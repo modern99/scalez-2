@@ -985,3 +985,26 @@ a.wer-namen:not(.button):is(:hover, :focus-visible) {
 }
 a.wer-namen:is(:hover, :focus-visible)::after { width: 1.3em; opacity: 1; }
 a.wer-namen:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 2px; }
+
+/* ---------- 18. «Wer ist ScaleZ»: Faktenliste sauber gefluchtet (15.12.2026) ----------
+   Ab 60 em (zwei Spalten): Die schwarze Linie oben steht auf Höhe der Oberkante der Grossbuchstaben im Titel,
+   die letzte Linie unten auf Höhe der Unterkante des Knopfs «Mehr über ScaleZ». Die vier Zeilen teilen
+   die Höhe gleichmässig, Bezeichnung und Wert stehen auf einer Grundlinie. */
+@media (min-width: 60em) {
+  .start-wer__grid { align-items: stretch !important; }
+  .start-wer .start-facts {
+    align-self: stretch;
+    grid-template-rows: repeat(4, auto);   /* freie Höhe wird gleichmässig auf die Zeilen verteilt */
+    align-content: stretch;
+    margin: var(--wer-oben, 0.5rem) 0 0 !important;
+  }
+  .start-wer .start-facts__item {
+    align-content: center;
+    padding-block: 0.6rem;
+  }
+}
+/* Schmale Desktops (60–80 em): Bezeichnung schmaler, Wert etwas kleiner, damit die Liste nicht länger wird als der Text links */
+@media (min-width: 60em) and (max-width: 79.99em) {
+  .start-wer .start-facts__item { grid-template-columns: 8rem minmax(0, 1fr) !important; }
+  .start-wer .start-facts__value { font-size: 1.0625rem; line-height: 1.35; }
+}
