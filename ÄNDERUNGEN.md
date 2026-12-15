@@ -4,7 +4,7 @@ Liste aller Designänderungen für die Umsetzung. Jede Änderung ist ein eigener
 
 ## Branch `design/startseite`
 
-### 1. Alle Seiten: einheitlicher Sand-Hintergrund, schwarze Schrift, Blocksatz ohne Worttrennung
+### 1. Alle Seiten: einheitlicher Sand-Hintergrund, schwarze Schrift, Blocksatz
 
 **Was sich ändert (sichtbar)**
 - Jeder Abschnitt auf allen 73 öffentlichen Seiten hat den Hintergrund **Sand** (`#F0EAE5`, `--color-highlight`). Olivgrün (Mud Green) und Dunkel (Core Black) gibt es in den Inhalten nicht mehr.
@@ -23,14 +23,12 @@ Liste aller Designänderungen für die Umsetzung. Jede Änderung ist ein eigener
    - Damit greifen die bestehenden Sand-Regeln aus `styles.css`, es braucht keine neuen Farbwerte.
 2. **Neu: `assets/css/design-sand.css`**, auf jeder öffentlichen Seite als **letztes** Stylesheet vor `</head>` eingebunden. Inhalt:
    - Korrekturen für Stellen, an denen `styles.css` Weiss fest vorgibt (Blog-/Jobs-Kopf `hero-mitte` inkl. Suche und Filter, Fachkräfte > Ablauf Überblick `fka-kurz`, Lohntabellen-Unterschrift Unternehmen > Finanzwesen).
-   - `hyphens: none` und `overflow-wrap/word-break: normal` für die ganze Seite (mit `!important`, weil `styles.css` an vielen Stellen `hyphens: auto/manual` setzt).
-   - `text-align: justify` für `main p, li, dd, blockquote, figcaption`.
+   - Blocksatz und Worttrennung: in Änderung 3 überarbeitet (Abschnitt 2 der Datei).
 3. **Neu: `assets/js/wort-passt.js`**, auf jeder öffentlichen Seite vor `</body>` eingebunden (`defer`). Verkleinert `h1`–`h4` in `<main>` schrittweise, falls das längste Wort sonst überläuft. Läuft beim Laden, nach dem Laden der Schriften und bei Grössenänderung.
 
 **Geprüft**
 - Alle 73 Seiten, Desktop (1440 px) und Handy (390 px, 320 px): keine Konsolenfehler, keine fehlenden Dateien, keine weisse Schrift auf Sand, kein Wort ragt über den Bildschirmrand.
 - Offen: Orange Akzentwörter in Titeln haben auf Sand einen Kontrast von 2,8 : 1 (WCAG-Richtwert für grosse Schrift: 3 : 1). Das war auf den bisherigen Sand-Abschnitten schon so.
-- Hinweis: Blocksatz ohne Worttrennung erzeugt in schmalen Spalten (Handy, Karten) teils grössere Wortabstände.
 
 ### 2. Teamfotos in besserer Qualität (alle Seiten)
 - Neue, schärfere Originalfotos von Max und Kevin. **Dateinamen und Bildmasse sind gleich geblieben**, im HTML ändert sich nichts. Ersetzt wurden:
@@ -60,3 +58,13 @@ Liste aller Designänderungen für die Umsetzung. Jede Änderung ist ein eigener
   - Verlauf von links: vorher 90 % → 72 % bei 40 % → klar bei 62 %; neu 70 % → 42 % bei 30 % → klar bei 52 %.
   - Ausblendung unten: vorher `9rem + 3vh`, neu `5rem` (Handy: 28 % → 16 % der Bildhöhe).
   - Ausblendung oben: vorher `3.5rem`, neu `1.5rem`.
+
+### 5. Startseite «Unsere Spezialisierungen»: Foto je Fachbereich
+- Jede der vier Karten hat ein abgedunkeltes Foto als Hintergrund (68 % dunkle Überlagerung, beim Überfahren 60 %), Schrift weiss mit leichtem Schatten, Etiketten weiss mit schwarzer Schrift. Die Linien-Zeichnung unten rechts entfällt auf diesen Karten.
+- Überfahren/Tastaturfokus: oranger Rahmen und orange Etiketten statt oranger Fläche (die Fläche würde das Foto verdecken).
+- Nur auf der Startseite (`.start-fachbereiche`). Dieselben Karten auf `/fachkraefte/` und `/unternehmen/fachbereiche/` sind unverändert.
+- Fotos von Pexels (frei nutzbar ohne Namensnennung, Pexels-Lizenz), gespeichert als `assets/images/fachbereich-foto-*-1000.webp`:
+  - Bauwesen: Bauarbeiter auf Gerüst, https://www.pexels.com/de-de/foto/41350646/
+  - Gebäudetechnik: Elektriker an Schalttafel (Pixabay), https://www.pexels.com/de-de/foto/257736/
+  - Industrie & Technik: Laserschneider in Fabrik, https://www.pexels.com/de-de/foto/29988963/
+  - Finance: Rechner und Finanzbericht (Bia Limova), https://www.pexels.com/de-de/foto/33175667/

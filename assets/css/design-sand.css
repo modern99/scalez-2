@@ -134,3 +134,59 @@ main :where(p, dd, li) {
     height: 16%;
   }
 }
+
+/* ---------- 4. Startseite «Unsere Spezialisierungen»: Foto je Fachbereich (15.12.2026) ----------
+   Fotos von Pexels (frei nutzbar, Pexels-Lizenz), abgedunkelt, damit die weisse Schrift gut lesbar ist.
+   Quellen siehe ÄNDERUNGEN.md. Die Linien-Zeichnung (::before) entfällt hier. */
+.start-fachbereiche .info-card--fb-bauwesen          { --fb-foto: url("../images/fachbereich-foto-bauwesen-1000.webp"); }
+.start-fachbereiche .info-card--fb-gebaeudetechnik   { --fb-foto: url("../images/fachbereich-foto-gebaeudetechnik-1000.webp"); }
+.start-fachbereiche .info-card--fb-industrie-technik { --fb-foto: url("../images/fachbereich-foto-industrie-technik-1000.webp"); }
+.start-fachbereiche .info-card--fb-finance           { --fb-foto: url("../images/fachbereich-foto-finance-1000.webp"); }
+
+.start-fachbereiche .info-card--fb {
+  --fb-dunkel: rgba(24, 23, 21, 0.68);
+  background: linear-gradient(var(--fb-dunkel), var(--fb-dunkel)), var(--fb-foto) center / cover no-repeat;
+  border-color: transparent;
+  color: var(--color-pure-white);
+  transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+}
+
+.start-fachbereiche .info-card--fb::before {
+  display: none;                                   /* Linien-Zeichnung ausblenden */
+}
+
+.start-fachbereiche .info-card--fb > p:not(.info-card__cta) {
+  max-width: none;                                 /* Platz der Zeichnung wird frei */
+}
+
+.start-fachbereiche .info-card--fb :is(.info-card__title, .info-card__link, .info-card__cta, p) {
+  color: var(--color-pure-white);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.start-fachbereiche .info-card--fb .tag {
+  background-color: var(--color-pure-white);
+  color: var(--color-core-black);
+}
+
+/* Überfahren / Tastaturfokus: Foto etwas heller, oranger Rahmen statt oranger Fläche */
+.start-fachbereiche .info-card--fb.info-card--hover-bg:is(:hover, :focus-within) {
+  --fb-dunkel: rgba(24, 23, 21, 0.6);
+  background: linear-gradient(var(--fb-dunkel), var(--fb-dunkel)), var(--fb-foto) center / cover no-repeat;
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+  color: var(--color-pure-white);
+}
+
+.start-fachbereiche .info-card--fb.info-card--hover-bg:is(:hover, :focus-within) :is(.info-card__title, .info-card__link, .info-card__cta, p) {
+  color: var(--color-pure-white);
+}
+
+.start-fachbereiche .info-card--fb.info-card--hover-bg:is(:hover, :focus-within) .tag {
+  background-color: var(--color-accent);
+  color: var(--color-core-black);
+}
+
+.start-fachbereiche .info-card--fb.info-card--hover-bg:is(:hover, :focus-within) :is(a, a:hover, a:focus-visible) {
+  text-decoration-color: var(--color-accent);
+}
