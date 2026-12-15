@@ -124,3 +124,11 @@ Liste aller Designänderungen für die Umsetzung. Jede Änderung ist ein eigener
 - **Foto besser sichtbar, Titel weiter lesbar:** Der Sand-Schleier ist links hinter dem Titel weiter fast deckend (94 % → 90 % bis zur Seitenmitte), läuft dann aber auf 8 % am rechten Rand aus (vorher 97 % → 62 %). Handy: 84 % statt 96 %.
 - **Startseite «Unsere Spezialisierungen», Karte Bauwesen:** neues Foto, Luftaufnahme einer Baustelle (vom Nutzer gewählt, https://www.pexels.com/de-de/foto/33987633/), ersetzt `fachbereich-foto-bauwesen-1000.webp`.
 - Umsetzung: `design-sand.css` Abschnitt 11.
+
+### 12. Startseite: «Zwei Wege» entfernt, drei Bereiche neu gestaltet, neue Titel
+- **«Zwei Wege zu ScaleZ» entfernt.**
+- **«So läuft es ab»:** statt vier Karten ein Zeitstrahl. Nummern 01–04 in Kreisen auf einer Linie (Schritt 1 orange), Titel und Text darunter. Auf dem Handy läuft der Zeitstrahl senkrecht links.
+- **Zahlen-Bereich:** Titel neu «Unsere Zahlen sprechen für sich» (vorher «Was wir zusagen, in Zahlen»). Vier grosse Zahlen nebeneinander, getrennt durch feine Linien, die erste Zahl in Orange. Die Erklärung steht klein darunter, die Quelle unten. Auf Tablet und Handy 2 × 2.
+- **Ratgeber:** Titel neu «Unser Ratgeber» (vorher «Lohn, Bewerbung und Karriere»), mit kurzer Einleitung. Links eine grosse Bildkachel mit dem Text auf dem Foto, rechts zwei Kacheln mit Foto und Text. Beim Überfahren zoomt das Foto leicht und «Weiterlesen» wird orange. Die Fotos sind von Pexels: 8112161 (Gespräch), 7859953 (Heizungstechnik), 39133847 (Bau).
+- **FAQ-Titel:** «Häufig gestellte Fragen» (vorher «Häufige Fragen zu Kosten, Dauer und Diskretion»).
+- Texte, Zahlen und Links sind unverändert. Umsetzung: `index.html`, `design-sand.css` Abschnitte 12–14.

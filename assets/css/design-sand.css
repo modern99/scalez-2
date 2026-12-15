@@ -687,3 +687,221 @@ main .blog-artikel + .page-section {
     background-image: linear-gradient(rgb(240 234 229 / 0.84), rgb(240 234 229 / 0.84)), var(--hero-bild-1000);
   }
 }
+
+/* ---------- 12. Startseite «So läuft es ab»: Zeitstrahl (15.12.2026) ----------
+   Vier Schritte auf einer Linie: Nummer im Kreis (Schritt 1 orange, Rest schwarz), Linie verbindet die Kreise.
+   Darunter Titel und Text. Handy: senkrechter Zeitstrahl links. */
+.start-ablauf {
+  --kreis: 3.25rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin: var(--space-xl) 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+.start-ablauf::before {                             /* Verbindungslinie durch die Kreismitten */
+  content: "";
+  position: absolute;
+  top: calc(var(--kreis) / 2);
+  left: calc(var(--kreis) / 2);
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-accent) 0, var(--color-accent) 12%, rgba(36, 33, 29, 0.25) 12%);
+}
+.start-ablauf__schritt { position: relative; }
+.start-ablauf__nr {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--kreis);
+  height: var(--kreis);
+  margin-bottom: 1.4rem;
+  border-radius: 50%;
+  background: var(--color-core-black);
+  color: var(--color-pure-white);
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 6px var(--color-highlight);   /* Sand-Ring trennt Kreis von der Linie */
+}
+.start-ablauf__schritt:first-child .start-ablauf__nr { background: var(--color-accent); color: var(--color-core-black); }
+.start-ablauf__titel {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.15rem, 1.6vw, 1.375rem);
+  line-height: 1.2;
+}
+.start-ablauf__text {
+  margin: 0;
+  color: var(--color-text-muted, #5d5850);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  text-align: left !important;                      /* schmale Spalten: kein Blocksatz */
+  hyphens: manual !important;
+}
+@media (max-width: 47.99em) {
+  .start-ablauf { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .start-ablauf::before {
+    top: calc(var(--kreis) / 2);
+    bottom: calc(var(--kreis) / 2);
+    left: calc(var(--kreis) / 2 - 1px);
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: rgba(36, 33, 29, 0.25);
+  }
+  .start-ablauf__schritt { padding-left: calc(var(--kreis) + 1.1rem); min-height: var(--kreis); }
+  .start-ablauf__nr { position: absolute; left: 0; top: 0; margin: 0; }
+  .start-ablauf__titel { padding-top: 0.75rem; }
+}
+
+/* ---------- 13. Startseite «Unsere Zahlen sprechen für sich» (15.12.2026) ----------
+   Vier grosse Zahlen nebeneinander, getrennt durch feine Linien, kräftige Linie oben; Erklärung klein darunter. */
+.start-zahlen__liste {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: var(--space-xl) 0 var(--space-l);
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--color-core-black);
+}
+.start-zahlen__item {
+  padding: clamp(1.25rem, 2.5vw, 2rem) clamp(1rem, 2vw, 1.75rem) 0;
+  border-left: 1px solid rgba(36, 33, 29, 0.15);
+}
+.start-zahlen__item:first-child { border-left: 0; padding-left: 0; }
+.start-zahlen__wert {
+  margin: 0 0 0.75rem;
+  color: var(--color-core-black);
+  font-size: clamp(2.6rem, 5vw, 4.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.start-zahlen__item:first-child .start-zahlen__wert { color: var(--color-accent); }
+.start-zahlen__text {
+  margin: 0;
+  max-width: 22ch;
+  color: var(--color-text-muted, #5d5850);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: left !important;
+  hyphens: manual !important;
+}
+.start-zahlen__quelle { margin-top: var(--space-l); }
+@media (max-width: 59.99em) {
+  .start-zahlen__liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .start-zahlen__item:nth-child(3) { border-left: 0; padding-left: 0; }
+  .start-zahlen__item:nth-child(n+3) { margin-top: 1.5rem; border-top: 1px solid rgba(36, 33, 29, 0.15); }
+}
+@media (max-width: 29.99em) {
+  .start-zahlen__item { padding-inline: 0.9rem 0; }
+  .start-zahlen__wert { font-size: 2.3rem; }
+}
+
+/* ---------- 14. Startseite «Unser Ratgeber»: Bild-Kacheln (15.12.2026) ----------
+   Links eine grosse Kachel (Foto mit Text darauf), rechts zwei Kacheln mit Foto links und Text rechts.
+   Ganze Kachel ist ein Link; beim Überfahren zoomt das Foto, «Weiterlesen» wird orange. Handy: untereinander. */
+.start-rat {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-rows: 1fr 1fr;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin: var(--space-l) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.start-rat__item--gross { grid-row: 1 / 3; }
+.start-rat__link {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--border-radius-tile);
+  background: var(--color-pure-white);
+  color: var(--color-core-black);
+  text-decoration: none;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.start-rat__link:is(:hover, :focus-visible) { box-shadow: 0 14px 34px -18px rgba(36, 33, 29, 0.45); transform: translateY(-2px); }
+.start-rat__link:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+.start-rat__bildrahmen { position: relative; overflow: hidden; min-height: 11rem; }
+.start-rat__bild {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.start-rat__link:is(:hover, :focus-visible) .start-rat__bild { transform: scale(1.05); }
+.start-rat__inhalt {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: clamp(1.1rem, 2vw, 1.6rem);
+}
+.start-rat__tag {
+  align-self: flex-start;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid currentColor;
+  border-radius: 99px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.start-rat__titel {
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.start-rat__kurz { color: #5d5850; font-size: 0.92rem; line-height: 1.5; }
+.start-rat__mehr {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+.start-rat__link:is(:hover, :focus-visible) .start-rat__mehr { color: var(--color-accent); }
+
+/* grosse Kachel: Foto füllt alles, Text weiss unten */
+.start-rat__item--gross .start-rat__link {
+  position: relative;
+  display: block;
+  min-height: 30rem;
+  color: var(--color-pure-white);
+  isolation: isolate;
+}
+.start-rat__item--gross .start-rat__bildrahmen { position: absolute; inset: 0; z-index: -2; }
+.start-rat__item--gross .start-rat__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgba(20, 18, 16, 0.88) 0%, rgba(20, 18, 16, 0.45) 45%, rgba(20, 18, 16, 0.05) 80%);
+}
+.start-rat__item--gross .start-rat__inhalt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+.start-rat__item--gross .start-rat__titel { font-size: clamp(1.6rem, 2.8vw, 2.4rem); }
+.start-rat__item--gross .start-rat__kurz { color: rgba(255, 255, 255, 0.85); max-width: 34ch; font-size: 1rem; }
+
+@media (max-width: 59.99em) {
+  .start-rat { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .start-rat__item--gross { grid-row: auto; }
+  .start-rat__item--gross .start-rat__link { min-height: 22rem; }
+}
+@media (max-width: 29.99em) {
+  .start-rat__link { grid-template-columns: minmax(0, 1fr); }
+  .start-rat__bildrahmen { min-height: 10rem; }
+}
