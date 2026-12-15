@@ -221,3 +221,9 @@ Die drei anderen Fachkräfte-Fachbereiche haben jetzt dasselbe Design wie Bauwes
 - **Arbeitsmarkt:** links die dunkle Karte mit der Kernaussage und Quelle, rechts der Text.
 - **Aktuelle Jobs:** Gebäudetechnik zeigt drei Job-Karten. Bei Industrie & Technik und Finance steht ein ruhiger Hinweis mit gestricheltem Rahmen, dass gerade keine offenen Mandate da sind.
 - Texte der Bereiche, Quellen und alle Kundenhinweise im HTML sind unverändert.
+
+### 26. Fachkräfte-Fachbereiche: neue Reihenfolge und «Warum ScaleZ» linksbündig
+Gilt für Bauwesen, Gebäudetechnik, Industrie & Technik und Finance.
+- **Neue Reihenfolge nach dem Hero:** Berufe, Unsere Leistung, Lohn, Warum ScaleZ. Danach wie bisher Karriere, Arbeitsmarkt, Aktuelle Jobs, Ablauf, Bewertungen, FAQ, Ratgeber, Abschluss.
+- **Warum ScaleZ neu gestaltet:** Der Titel steht jetzt links wie bei allen anderen Bereichen, mit orangem Strich an der Einleitung. Links ist ein grosses Porträt von Kevin Kigle mit Namensschild, rechts die drei Punkte als nummerierte Liste mit feinen Linien, darunter «Termin buchen». Vorher war der Bereich auf jeder Seite anders: zentriert mit rundem Porträt (Bauwesen, Industrie & Technik) oder als Panel mit kleinem Bild (Gebäudetechnik, Finance).
+- Texte unverändert. Umsetzung: die vier `index.html` und `design-sand.css` Abschnitt 23c.

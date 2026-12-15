@@ -1516,3 +1516,42 @@ a.ablauf-un-link:not(.button):is(:hover, :focus-visible) {
 .fk-bw-leer__text { margin: 0 auto !important; max-width: 36rem; color: #5d5850 !important; font-size: 1rem !important; line-height: 1.6 !important; text-align: center !important; }
 /* Leistung mit 7 Kacheln (Industrie & Technik): letzte Kachel über die ganze Breite */
 .fk-fb-neu .fk-bw-leistung > .mb2-bento__tile:last-child:nth-child(3n+1) { grid-column: 1 / -1 !important; }
+
+/* 23c. Fachkräfte-Fachbereiche: «Warum ScaleZ» linksbündig wie die übrigen Bereiche (16.12.2026)
+   Titel links, Porträt als ruhige Bildkarte, rechts drei nummerierte Punkte mit feinen Linien. */
+.fk-warum h2 { text-align: left !important; }
+.fk-warum__raster {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(1.75rem, 5vw, 5rem);
+  align-items: start;
+  margin-top: var(--space-xl);
+}
+.fk-warum__bild { position: relative; margin: 0; border-radius: 1.25rem; overflow: hidden; background: #d9d3ca; aspect-ratio: 4 / 5; }
+.fk-warum__bild img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.fk-warum__name {
+  position: absolute; left: 1rem; right: 1rem; bottom: 1rem;
+  display: flex; flex-direction: column; gap: 0.15rem;
+  padding: 0.85rem 1rem; border-radius: 0.9rem;
+  background: rgb(36 33 29 / 0.82); color: var(--color-pure-white);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.fk-warum__name strong { font-size: 0.95rem; }
+.fk-warum__name span { color: rgb(255 255 255 / 0.75); font-size: 0.8rem; }
+.fk-warum__liste { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--color-core-black); }
+.fk-warum__punkt {
+  display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1rem;
+  padding: clamp(1.25rem, 2.5vw, 1.9rem) 0;
+  border-bottom: 1px solid rgba(36, 33, 29, 0.15);
+}
+.fk-warum__nr { padding-top: 0.25rem; color: var(--color-accent); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; }
+.fk-warum__punkt h3 { margin: 0 0 0.45rem !important; color: var(--color-core-black) !important; font-size: clamp(1.15rem, 1.8vw, 1.4rem) !important; line-height: 1.25 !important; text-align: left !important; }
+.fk-warum__punkt p { margin: 0 !important; max-width: 36rem; color: #5d5850 !important; font-size: 0.98rem !important; line-height: 1.6 !important; text-align: left !important; hyphens: manual !important; }
+.fk-warum__aktion { justify-content: flex-start !important; margin-top: 2rem !important; }
+@media (max-width: 59.99em) {
+  .fk-warum__raster { grid-template-columns: minmax(0, 1fr); }
+  .fk-warum__bild { max-width: 22rem; aspect-ratio: 1 / 1; }
+}
+@media (max-width: 37.49em) { .fk-warum__punkt { grid-template-columns: 2.25rem minmax(0, 1fr); } }
+.fk-warum__name strong { color: var(--color-pure-white) !important; }
+.fk-warum__name span { color: rgb(255 255 255 / 0.78) !important; }
