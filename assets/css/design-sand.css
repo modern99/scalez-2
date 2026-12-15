@@ -667,3 +667,23 @@ main .blog-artikel + .page-section {
   }
   .start-bewertungen .rating-badge__score { font-size: 3rem; line-height: 1; }
 }
+
+/* ---------- 11. Fachkräfte › Bauwesen: neues Titelbild, Foto besser sichtbar (15.12.2026) ----------
+   Foto: Baustelle mit Kränen zwischen Bäumen (Pexels 33762933). Nur diese Seite; Unternehmen › Bauwesen behält sein Bild.
+   Sand-Schleier links hinter dem Titel weiterhin fast deckend (Titel lesbar), nach rechts deutlich schwächer,
+   damit das Foto sichtbar ist (vorher rechts 62 % Sand, jetzt 8 %). Handy: gleichmässig 84 % statt 96 %. */
+.page-content--fk-bauwesen .hero--bild-bauwesen {
+  --hero-bild-2000: url("../images/hero-fk-bauwesen-kraene-2000.webp");
+  --hero-bild-1000: url("../images/hero-fk-bauwesen-kraene-1000.webp");
+  --hero-bild-position: 60% 45%;
+}
+.page-content--fk-bauwesen .hero--standard.hero--bild.page-section--highlight {
+  background-image:
+    linear-gradient(90deg, rgb(240 234 229 / 0.94) 0, rgb(240 234 229 / 0.9) 44%, rgb(240 234 229 / 0.45) 64%, rgb(240 234 229 / 0.08) 100%),
+    var(--hero-bild-2000);
+}
+@media (max-width: 62.5em) {
+  .page-content--fk-bauwesen .hero--standard.hero--bild.page-section--highlight {
+    background-image: linear-gradient(rgb(240 234 229 / 0.84), rgb(240 234 229 / 0.84)), var(--hero-bild-1000);
+  }
+}

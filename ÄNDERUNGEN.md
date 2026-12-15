@@ -118,3 +118,9 @@ Liste aller Designänderungen für die Umsetzung. Jede Änderung ist ein eigener
   - Fachkräfte: zwei Techniker mit Helm und Schutzbrille in einer Werkhalle, https://www.pexels.com/de-de/foto/32845687/ (vom Nutzer ausgewählt)
   - Unternehmen: Besprechung am Konferenztisch, https://www.pexels.com/de-de/foto/5668492/ (vom Nutzer ausgewählt)
 - Umsetzung: `index.html` (Abschnitte umgestellt, zwei neu), `design-sand.css` Abschnitte 9 und 10. Bewertungstexte linksbündig (kurze Zitate im Blocksatz rissen Lücken).
+
+### 11. Fachkräfte › Bauwesen: neues Titelbild; Startseite: neues Bauwesen-Kachelfoto
+- **Titelbild Fachkräfte › Bauwesen:** Baustelle mit Kränen zwischen Bäumen (vom Nutzer gewählt, https://www.pexels.com/de-de/foto/33762933/), Dateien `hero-fk-bauwesen-kraene-{1000,2000}.webp`. Nur diese Seite; Unternehmen › Bauwesen behält das bisherige Bild.
+- **Foto besser sichtbar, Titel weiter lesbar:** Der Sand-Schleier ist links hinter dem Titel weiter fast deckend (94 % → 90 % bis zur Seitenmitte), läuft dann aber auf 8 % am rechten Rand aus (vorher 97 % → 62 %). Handy: 84 % statt 96 %.
+- **Startseite «Unsere Spezialisierungen», Karte Bauwesen:** neues Foto, Luftaufnahme einer Baustelle (vom Nutzer gewählt, https://www.pexels.com/de-de/foto/33987633/), ersetzt `fachbereich-foto-bauwesen-1000.webp`.
+- Umsetzung: `design-sand.css` Abschnitt 11.
