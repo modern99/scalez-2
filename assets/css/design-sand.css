@@ -224,3 +224,17 @@ main :where(p, dd, li) {
 .ue-warum__head > .action-row {
   margin-top: 0;               /* Abstand oben hätte die Knöpfe unter die Titelhöhe geschoben */
 }
+
+/* ---------- 6. Dezente Trennlinie zwischen den Abschnitten (15.12.2026) ----------
+   Seit alle Abschnitte Sand sind, fehlt die Trennung durch den Farbwechsel. Zwischen zwei
+   Abschnitten steht deshalb eine feine, etwas dunklere Sand-Linie (nicht schwarz).
+   Nicht zwischen Blog-Titel und Blog-Text (gehören zusammen).
+   !important: styles.css entfernt auf den Fachbereich-Seiten (main.fd) jede Linie mit sehr hoher Spezifität. */
+:root {
+  --abschnitt-linie: rgba(36, 33, 29, 0.12);       /* auf Sand ≈ #D6D0CB */
+}
+
+main .page-section + .page-section:not(.blog-artikel__body),
+main .blog-artikel + .page-section {
+  border-top: 1px solid var(--abschnitt-linie) !important;
+}

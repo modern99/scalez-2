@@ -77,3 +77,9 @@ Liste aller Designänderungen für die Umsetzung. Jede Änderung ist ein eigener
   - Unternehmen: «Welche Leistungen …», «In welchen Fachbereichen …», «Warum sollten Sie …»
 - Handy und Tablet: Spalten stehen untereinander, keine Änderung.
 - Umsetzung: `design-sand.css` Abschnitt 5 (`align-items: start` statt `end`/`center`).
+
+### 7. Alle Seiten: dezente Trennlinie zwischen den Abschnitten
+- Seit alle Abschnitte Sand sind, fehlt die Trennung durch den Farbwechsel. Zwischen zwei Abschnitten steht jetzt eine **feine 1-px-Linie in etwas dunklerem Sand** (`rgba(36,33,29,0.12)`, auf Sand ≈ `#D6D0CB`), über die volle Breite. Nicht schwarz.
+- Gilt auf allen öffentlichen Seiten (205 Übergänge), auch auf den Fachbereich-Seiten, wo `styles.css` Linien bisher entfernte.
+- Ausnahme: zwischen Blog-Titel und Blog-Text (gehören zusammen).
+- Umsetzung: `design-sand.css` Abschnitt 6, Farbe als Variable `--abschnitt-linie` (leicht anpassbar).
