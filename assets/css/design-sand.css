@@ -1008,3 +1008,42 @@ a.wer-namen:focus-visible { outline: 2px solid var(--color-accent); outline-offs
   .start-wer .start-facts__item { grid-template-columns: 8rem minmax(0, 1fr) !important; }
   .start-wer .start-facts__value { font-size: 1.0625rem; line-height: 1.35; }
 }
+
+/* ---------- 19. Startseite «So läuft es ab»: Unterzeile, Link-Satz, schwarze Knöpfe (15.12.2026) ---------- */
+.ablauf-unterzeile {
+  margin: 1rem 0 0 !important;
+  color: #6f6a64;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.start-ablauf-bereich h2 + .ablauf-unterzeile + .lede { margin-top: var(--space-l) !important; }
+a.ablauf-un-link:not(.button) {
+  color: var(--color-core-black) !important;
+  font-weight: 700 !important;
+  text-decoration: underline !important;
+  text-decoration-color: var(--color-accent) !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 4px !important;
+  transition: color 0.2s ease;
+}
+a.ablauf-un-link:not(.button):is(:hover, :focus-visible) {
+  color: var(--color-accent) !important;
+  text-decoration-thickness: 3px !important;
+}
+/* Beide Knöpfe schwarz; beim Überfahren nur der Rand orange, Schrift bleibt weiss */
+.start-ablauf-bereich a.button.ablauf-knopf {
+  border: 2px solid var(--color-core-black) !important;
+  background-color: var(--color-core-black) !important;
+  color: var(--color-pure-white) !important;
+  transition: border-color 0.2s ease;
+}
+.start-ablauf-bereich a.button.ablauf-knopf:is(:hover, :focus-visible) {
+  border-color: var(--color-accent) !important;
+  background-color: var(--color-core-black) !important;
+  color: var(--color-pure-white) !important;
+  box-shadow: none !important;
+}
+/* Unterzeile direkt unter dem Titel (Titel ohne eigenen Abstand nach unten) */
+.start-ablauf-bereich h2:has(+ .ablauf-unterzeile) { margin-bottom: 0 !important; }

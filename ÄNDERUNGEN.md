@@ -164,3 +164,10 @@ Liste aller Designänderungen für die Umsetzung. Jede Änderung ist ein eigener
 ### 18. Startseite: neue Reihenfolge ab «Aktuelle Jobs»
 Neu: Hero mit Filter → Wer ist ScaleZ → Fachkräfte/Unternehmen-Kacheln → Unsere Spezialisierungen → Aktuelle Jobs → **Unsere Zahlen sprechen für sich → Unsere Bewertungen → Die Köpfe hinter ScaleZ → So läuft es ab → Unser Ratgeber → Wir melden uns innerhalb von 48 Stunden → Häufig gestellte Fragen**.
 Vorher stand «So läuft es ab» direkt nach den Jobs, und die FAQ kam vor dem Kontaktformular. Die Inhalte selbst sind unverändert.
+
+### 19. Startseite «So läuft es ab»: nach oben verschoben, Unterzeile, Link-Satz, schwarze Knöpfe
+- Der Bereich steht jetzt direkt unter «Unsere Spezialisierungen», vor «Aktuelle Jobs».
+- Unter dem Titel steht eine kleine Unterzeile: «Der Ablauf für Fachkräfte».
+- Der Satz «Für Unternehmen gibt es einen eigenen Ablauf.» ist fett, orange unterstrichen und führt auf `/unternehmen/ablauf/`. Beim Überfahren wird er orange.
+- Die Knöpfe «Ablauf für Fachkräfte» und «Ablauf für Unternehmen» sind beide schwarz. Beim Überfahren wird nur der Rand orange, die Schrift bleibt weiss.
+- Umsetzung: `index.html` und `design-sand.css` Abschnitt 19.
