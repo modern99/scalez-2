@@ -195,3 +195,8 @@ Vorher stand «So läuft es ab» direkt nach den Jobs, und die FAQ kam vor dem K
 - «Details» mit schwarzem Pfeil-Kreis. Die ganze Karte ist klickbar.
 - Beim Überfahren: oranger Rand, die Karte hebt sich leicht an, der Pfeil-Kreis wird orange.
 - Weisse Karte mit feinem Rand und runden Ecken, mehr Luft. Umsetzung: `design-sand.css` Abschnitt 22.
+
+### 23. Korrektur: Seitenaufteilung der Jobs-Seite funktioniert wieder
+- Seit dem neuen Kartendesign (Eintrag 22) waren ausgeblendete Stellen trotzdem sichtbar. Darum standen wieder alle 28 Stellen auf Seite 1, und auch die Fachbereich-Filter blendeten nichts mehr aus.
+- Behoben: Seite 1 zeigt die Stellen 1–15, Seite 2 die Stellen 16–28 und so weiter. Die Filter blenden wieder korrekt aus.
+- Geprüft auf Desktop und Handy, per Klick auf «Weiter», per Adresse `?seite=2` und mit Filtern. Umsetzung: `design-sand.css`, Regel am Ende von Abschnitt 22.

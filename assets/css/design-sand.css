@@ -1289,3 +1289,6 @@ a.ablauf-un-link:not(.button):is(:hover, :focus-visible) {
 }
 #stellen .job-card__title .info-card__link:focus-visible { outline: none; }
 #stellen .job-card:has(.info-card__link:focus-visible) { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+/* Ausgeblendete Karten (Seitenaufteilung, Filter) wirklich ausblenden: die Kartenregel oben setzt display: flex !important */
+#stellen .job-card[hidden],
+#stellen [data-job-group][hidden] { display: none !important; }
