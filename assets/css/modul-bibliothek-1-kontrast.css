@@ -1,0 +1,201 @@
+/* ==========================================================================
+   Modul-Bibliothek 1: Kontrast-Korrekturen (08.12.2026)
+   Gilt nur in /modul-bibliothek/ (alles unter .module-demo, die Datei wird nur dort eingebunden).
+   Ziel: WCAG 2.x. Text ≥ 4,5 : 1 (Grosstext ≥ 3 : 1), Linien, Rahmen und Icons ≥ 3 : 1.
+   Nur Variablen der Marke; zwei neue Werte stehen unten in :root (Linienfarben mit Deckkraft, Neutral-Grey-Tint 1 aus dem Styleguide-PDF).
+   Messung: Browser (Chrome), alle 39 Layouts × 5 Hintergründe, Hintergrund per Knopf umgeschaltet.
+   ========================================================================== */
+
+:root {
+  /* Linien (Rahmen, Trenner) pro Hintergrund, jeweils ≥ 3 : 1 gegen die Fläche */
+  --mb1-line-dark: rgba(255, 255, 255, 0.4);      /* 3,7 : 1 auf Core Black, 3,5 : 1 auf Karte */
+  --mb1-line-white: rgba(37, 36, 34, 0.55);       /* 3,6 : 1 auf Weiss, 3,5 : 1 auf Sand/Hellgrau */
+  --mb1-line-mud: rgba(255, 255, 255, 0.6);       /* 3,1 : 1 auf Mud Green */
+  --mb1-line-slate: rgba(255, 255, 255, 0.6);     /* 3,1 : 1 auf Slate Grey */
+  --mb1-line-neutral: rgba(37, 36, 34, 0.6);      /* 3,2 : 1 auf Neutral Grey */
+  /* Neutral Grey, Tint 1 (Styleguide-PDF, gemessen): gedämpfter Text auf dunklen Karten, 7,4 bis 7,9 : 1 (AAA) statt 6,1 bis 6,5 : 1 */
+  --color-neutral-grey-tint-1: #C7C7C7;
+}
+
+/* ---------- 1. Rollen pro Hintergrund ---------- */
+.module-demo.page-section--dark {
+  --color-border: var(--mb1-line-dark);
+  --mb1-accent-line: var(--color-signal-orange);  /* 4,7 : 1 */
+}
+.module-demo.page-section--white {
+  --color-border: var(--mb1-line-white);
+  --mb1-accent-line: var(--color-signal-orange);  /* 3,3 : 1 (Linie, Icon) */
+}
+.module-demo.page-section--mud {
+  --color-border: var(--mb1-line-mud);
+  --mb1-accent-line: var(--color-pure-white);     /* Orange hätte 1,7 : 1 */
+}
+.module-demo.page-section--slate {
+  --color-border: var(--mb1-line-slate);
+  --mb1-accent-line: var(--color-pure-white);
+}
+.module-demo.page-section--neutral {
+  --color-border: var(--mb1-line-neutral);
+  --mb1-accent-line: var(--color-core-black);
+}
+
+/* Karten, Akkordeons und Tabellen auf Mud Green / Slate Grey sind weiss: innen dunkle Linien, dunkler Fokusrahmen */
+.module-demo.page-section--mud :is(.info-card, .faq-item, .salary-table__scroll),
+.module-demo.page-section--slate :is(.info-card, .faq-item, .salary-table__scroll) {
+  --color-border: var(--mb1-line-white);
+  --color-focus: var(--color-core-black);
+}
+
+/* Gedämpfter Text auf dunklen Karten: AAA */
+.module-demo.page-section--dark :is(.info-card, .faq-item, .salary-table__scroll, .content-placeholder, .fact-box) {
+  --color-text-muted: var(--color-neutral-grey-tint-1);
+}
+
+/* ---------- 2. Orange als Schrift oder Linie nur dort, wo es trägt ---------- */
+
+/* Hero 0A-0C: Akzentwort auf hellem oder mittlerem Grund in Textfarbe mit oranger Unterstreichung (wie Modulbibliothek 2) */
+.module-demo.page-section:not(.page-section--dark) .hero__title-accent {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: var(--space-xs);
+  text-underline-offset: var(--space-s);
+}
+
+/* Häkchen der Check-Liste */
+.module-demo .check-list__item::before {
+  color: var(--mb1-accent-line);
+}
+
+/* Orange Kopflinien (2 px): auf Mud Green, Slate Grey und Neutral Grey weiss bzw. Core Black */
+.module-demo :is(.number-list__item, .why-panel__point, .article-pair__item) {
+  border-top-color: var(--mb1-accent-line);
+}
+.module-demo .group-columns__title {
+  border-bottom-color: var(--mb1-accent-line);
+}
+
+/* Dachzeile in dunklen Karten: Orange hätte dort nur 4,0 : 1, darum weiss (Strich davor bleibt orange) */
+.module-demo.page-section--dark :is(.info-card, .faq-item, .salary-table__scroll) .eyebrow {
+  color: var(--color-dark-text);
+}
+
+/* ---------- 3. Platzhalter ---------- */
+/* Foto-Platzhalter im Hero ist immer dunkel: Schrift immer hell (vorher 1,3 bis 2,2 : 1 auf hellen Hintergründen) */
+.module-demo .content-placeholder--on-dark .content-placeholder__text {
+  color: var(--color-dark-text);
+}
+/* Helle Platzhalter-Fläche auf Mud Green / Slate Grey: dunkle Schrift (vorher weiss auf Hellgrau, 1,1 : 1) */
+.module-demo.page-section--mud .content-placeholder:not(.content-placeholder--on-dark) .content-placeholder__text,
+.module-demo.page-section--slate .content-placeholder:not(.content-placeholder--on-dark) .content-placeholder__text {
+  color: var(--color-core-black);
+}
+/* Gestrichelter Rahmen auf jedem Hintergrund ≥ 3 : 1; die helle Fläche auf Mud/Slate braucht eine dunkle Linie */
+.module-demo .content-placeholder {
+  border-color: var(--color-border);
+}
+.module-demo.page-section--mud :is(.content-placeholder:not(.content-placeholder--on-dark), .salary-bars__track),
+.module-demo.page-section--slate :is(.content-placeholder:not(.content-placeholder--on-dark), .salary-bars__track) {
+  --color-border: var(--mb1-line-white);
+}
+.module-demo .content-placeholder--on-dark {
+  border-color: var(--mb1-line-dark);
+}
+.module-demo .hero__media.content-placeholder--on-dark {
+  border-color: var(--mb1-line-dark);
+}
+
+/* ---------- 4. 5A Karriere-Schritte ---------- */
+/* Die Karten sind fest hellgrau (#F0EFEF): immer dunkle Schrift, auch wenn der Abschnitt dunkel, Mud oder Slate ist */
+.module-demo .step-card {
+  --color-text: var(--color-core-black);
+  --color-text-muted: var(--color-light-text-muted);
+  color: var(--color-text);
+}
+/* Auf Neutral Grey war der Nebentext Core Black (13,5 : 1): so lassen */
+.module-demo.page-section--neutral .step-card {
+  --color-text-muted: var(--color-core-black);
+}
+/* Auf Weiss und Neutral Grey bleibt die helle Karte. Auf Dunkel wird sie zur dunklen Karte mit feinem Rahmen. */
+.module-demo.page-section--dark .step-card {
+  --color-text: var(--color-dark-text);
+  --color-text-muted: var(--color-neutral-grey-tint-1);
+  border: var(--border-width) solid var(--mb1-line-dark);
+  border-top-width: calc(6 * var(--border-width));
+  background-color: var(--color-dark-card);
+}
+.module-demo.page-section--dark .step-card--1 { border-top-color: var(--color-neutral-grey); }
+.module-demo.page-section--dark .step-card--2 { border-top-color: var(--color-pure-white); }
+.module-demo.page-section--dark .step-card--3 { border-top-color: var(--color-light-orange); }
+.module-demo.page-section--dark .step-card--4 { border-top-color: var(--color-accent); }
+/* Auf Mud Green und Slate Grey weisse Karte (wie alle Karten dort) */
+.module-demo.page-section--mud .step-card,
+.module-demo.page-section--slate .step-card {
+  background-color: var(--color-pure-white);
+}
+/* Auf Weiss: die graue Karte hebt sich nur um 1,1 : 1 ab, darum feiner Rahmen */
+.module-demo.page-section--white .step-card {
+  border: var(--border-width) solid var(--mb1-line-white);
+  border-top-width: calc(6 * var(--border-width));
+}
+/* Streifen oben auf den hellen Karten (Weiss, Mud, Slate, Neutral): Neutral Grey hatte nur 1,8 : 1, darum Slate, Mud, Core Black, Orange (4,7 / 4,9 / 13 / 2,9 : 1) */
+.module-demo.page-section:not(.page-section--dark) .step-card--1 { border-top-color: var(--color-slate-grey); }
+.module-demo.page-section:not(.page-section--dark) .step-card--2 { border-top-color: var(--color-mud-green); }
+.module-demo.page-section:not(.page-section--dark) .step-card--3 { border-top-color: var(--color-core-black); }
+.module-demo.page-section:not(.page-section--dark) .step-card--4 { border-top-color: var(--color-accent); }
+/* Auf Mud Green und Slate Grey würden Slate und Mud im Hintergrund verschwinden: Neutral Grey, Light Orange Tint, Core Black, Orange */
+.module-demo.page-section--mud .step-card--1,
+.module-demo.page-section--slate .step-card--1 { border-top-color: var(--color-neutral-grey); }
+.module-demo.page-section--mud .step-card--2,
+.module-demo.page-section--slate .step-card--2 { border-top-color: var(--color-light-orange); }
+
+/* ---------- 5. 12A-12C Querverlinkung (Pillen) ---------- */
+/* Pillen sind weiss: auf Mud Green und Slate Grey dunkle Schrift (vorher weiss auf weiss) */
+.module-demo.page-section--mud .related-links__link,
+.module-demo.page-section--slate .related-links__link {
+  --color-text: var(--color-core-black);
+  --color-border: var(--mb1-line-white);
+  --color-focus: var(--color-core-black);
+  color: var(--color-core-black);
+}
+/* Linie über der Reihe (Trenner) bleibt hell, die Pillen haben dunklen Rand */
+.module-demo .related-links {
+  border-top-color: var(--color-border);
+}
+.module-demo.page-section--mud .related-links,
+.module-demo.page-section--slate .related-links {
+  --color-border: var(--mb1-line-mud);
+}
+
+/* ---------- 6. 8C Chevron-Schritte ---------- */
+/* Kopf in der Farbe des Hintergrunds verschwindet: auf Mud/Slate Schritt 2 weiss, Schritt 3 Core Black; auf Neutral Schritt 1 weiss */
+.module-demo.page-section--mud .chevron-steps__item:nth-child(2) .chevron-steps__head,
+.module-demo.page-section--slate .chevron-steps__item:nth-child(2) .chevron-steps__head {
+  background-color: var(--color-pure-white);
+  color: var(--color-core-black);
+}
+.module-demo.page-section--mud .chevron-steps__item:nth-child(3) .chevron-steps__head,
+.module-demo.page-section--slate .chevron-steps__item:nth-child(3) .chevron-steps__head {
+  background-color: var(--color-core-black);
+  color: var(--color-pure-white);
+}
+.module-demo.page-section--neutral .chevron-steps__item:nth-child(1) .chevron-steps__head {
+  background-color: var(--color-pure-white);
+  color: var(--color-core-black);
+}
+
+/* ---------- 7. Kästen und Balken, die mit dem Hintergrund verschmelzen ---------- */
+/* 6B: dunkler Kasten (.fact-box) auf dunklem Abschnitt */
+.module-demo.page-section--dark .fact-box {
+  border: var(--border-width) solid var(--mb1-line-dark);
+}
+/* 4C: Balkenspur und Balken */
+.module-demo .salary-bars__track {
+  border: var(--border-width) solid var(--color-border);
+}
+.module-demo.page-section:not(.page-section--dark) .salary-bars__bar {
+  box-shadow: 0 0 0 var(--border-width) var(--color-core-black); /* Orange auf Hellgrau nur 2,9 : 1, Umriss trägt die Form */
+}
+
+/* ---------- 8. Interaktion ---------- */
+/* Knopf-Hover: seit 14.12.2026 zentral (BUTTON-TYPEN in styles.css) */

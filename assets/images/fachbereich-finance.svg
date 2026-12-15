@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none" stroke="#6C6857" stroke-opacity=".5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M30 300h360M30 300V40"/>
+  <rect x="60" y="220" width="42" height="80" fill="#6C6857" fill-opacity=".06"/>
+  <rect x="122" y="180" width="42" height="120" fill="#6C6857" fill-opacity=".08"/>
+  <rect x="184" y="140" width="42" height="160" fill="#6C6857" fill-opacity=".1"/>
+  <rect x="246" y="95" width="42" height="205" fill="#6C6857" fill-opacity=".12"/>
+  <path d="M60 190l62-40 62-40 62-42 40-24"/><path d="M290 54h22v22"/>
+  <!-- Münzen -->
+  <ellipse cx="350" cy="276" rx="30" ry="9" fill="#6C6857" fill-opacity=".1"/><path d="M320 276v14c0 5 13 9 30 9s30-4 30-9v-14"/>
+  <ellipse cx="350" cy="252" rx="30" ry="9" fill="#6C6857" fill-opacity=".1"/><path d="M320 252v14M380 252v14"/>
+  <path d="M345 270h10M350 262v18" stroke-opacity="0"/>
+</svg>

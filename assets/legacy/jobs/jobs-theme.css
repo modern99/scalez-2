@@ -1,0 +1,353 @@
+/* Jobbörse: Farbfolge im Stil der Hintergrundfolgen von ScaleZ 2.0 (Nutzerauftrag 06.12.2026, überarbeitet 08.12.2026).
+   Hero dunkel, darunter eine ruhige Paper-Fläche (#F0EFEF) mit weissen Karten. Der alte Wechsel Weiss/Hellgrau alle
+   zwei Reihen ist entfernt (sprang beim Filtern und wirkte unruhig). Sicherung: docs/backup/jobs/.
+   Nur Farben aus styles.css (:root), keine neuen Hex-Werte. Liegt neben jobs.css, damit jobs.css unverändert aus dem Original gebaut bleibt. */
+
+.legacy-jobs {
+  --jobs-hero-background: var(--color-core-black); /* Hero dunkel (Core Black) */
+  --jobs-orange-tint: color-mix(in srgb, var(--color-signal-orange) 20%, transparent); /* orange Fläche auf dunklem Grund */
+  background-color: var(--color-paper);
+  overflow-x: clip; /* die Fläche ragt seitlich über, ohne Scrollbalken zu erzeugen */
+}
+
+/* ---- Desktop: Hero-Hintergrund läuft oben auch rund um die Navigationsleiste (E49) ----
+   .page-content > :first-child hat oben einen durchsichtigen Rand in Höhe des Headers. Dort zeigte sich bisher
+   der helle Grund der Jobbörse. Jetzt füllt derselbe dunkle Grund wie im Hero diesen Streifen. */
+@media (min-width: 60em) {
+  .page-content > .legacy-jobs:first-child {
+    background-image: linear-gradient(var(--jobs-hero-background), var(--jobs-hero-background));
+    background-repeat: no-repeat;
+    background-origin: border-box;
+    background-size: 100% var(--header-height);
+  }
+}
+
+/* ---- Hero dunkel (Titel, Suchleiste, Branchen-Filter) ---- */
+.legacy-jobs #legacy-jobs-root > section:first-child {
+  background-color: var(--jobs-hero-background);
+  color: var(--color-text-on-dark);
+  padding-bottom: 5rem; /* Platz für die überlappende Kartenfläche */
+}
+
+.legacy-jobs #legacy-jobs-root > section:first-child .container > p.text-muted-foreground {
+  color: var(--color-text-muted-on-dark);
+}
+
+/* ---- Branchen-Filter (Mehrfachauswahl: Klick schaltet an und aus, aria-pressed) ---- */
+.legacy-jobs #legacy-jobs-root [role="group"] > button {
+  color: var(--color-text-on-dark);
+  background-color: transparent;
+  border-color: var(--color-border-dark);
+}
+
+.legacy-jobs #legacy-jobs-root [role="group"] > button[aria-pressed="false"]:hover {
+  color: var(--color-signal-orange); /* Orange nur auf dunklem Grund als Schrift (4,7 : 1) */
+  border-color: var(--color-signal-orange);
+}
+
+/* Ausgewählt: oranger Rahmen und leicht orange Fläche, Schrift weiss */
+.legacy-jobs #legacy-jobs-root [role="group"] > button[aria-pressed="true"] {
+  color: var(--color-text-on-dark);
+  background-color: var(--jobs-orange-tint);
+  border-color: var(--color-signal-orange);
+}
+
+.legacy-jobs #legacy-jobs-root [role="group"] > button[aria-pressed="true"]:hover {
+  background-color: color-mix(in srgb, var(--color-signal-orange) 32%, transparent);
+}
+
+/* ---- Kartenbereich: eine ruhige Paper-Fläche mit runden oberen Ecken, überlappt den Hero ---- */
+.legacy-jobs #legacy-jobs-root > section:nth-child(2) {
+  position: relative;
+  margin-top: calc(-1 * var(--border-radius-section));
+  border-top: 0;
+  border-radius: var(--border-radius-section) var(--border-radius-section) 0 0;
+  background-color: var(--color-paper);
+}
+
+/* ---- Jobkarten: weiss, ohne Rahmen, runde Ecken. Beim Überfahren und bei Tastaturfokus orange Rahmen und leichtes Anheben. ---- */
+.legacy-jobs #legacy-jobs-root ul.grid > li > a {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-card);
+  border: 0;
+  border-radius: var(--border-radius-feature);
+  background-color: var(--color-card);
+  color: var(--color-text);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-core-black) 8%, transparent),
+              0 8px 24px -12px color-mix(in srgb, var(--color-core-black) 18%, transparent);
+  transition: background-color 250ms ease, color 250ms ease, transform 250ms ease, box-shadow 250ms ease;
+}
+
+/* Branchen-Pille: Paper-Fläche, dunkle Schrift, oranger Punkt */
+.legacy-jobs #legacy-jobs-root ul.grid > li > a > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--border-radius-pill);
+  background-color: var(--color-paper);
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+.legacy-jobs #legacy-jobs-root ul.grid > li > a > span:first-child::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--color-signal-orange); /* Fläche, nicht Schrift */
+}
+
+.legacy-jobs #legacy-jobs-root ul.grid > li > a > h2 {
+  margin-top: var(--space-m);
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-card-title);
+  transition: color 250ms ease;
+}
+
+.legacy-jobs #legacy-jobs-root ul.grid > li > a > h2 > span {
+  color: var(--color-text-muted); /* Mud Green, 7,0 : 1 auf Weiss */
+}
+
+/* Eckdaten: Ort und Pensum nebeneinander, Lohn in eigener Zeile und kräftiger */
+.legacy-jobs #legacy-jobs-root ul.grid > li > a > dl > div {
+  margin-top: 0; /* hebt space-y-2 des Originals auf, sonst sitzt das Pensum tiefer als der Ort */
+}
+
+.legacy-jobs #legacy-jobs-root ul.grid > li > a > dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: var(--space-m) 0 var(--space-l);
+  color: var(--color-text-muted);
+}
+
+.legacy-jobs #legacy-jobs-root ul.grid > li > a > dl > div:nth-child(3) {
+  flex-basis: 100%;
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.legacy-jobs #legacy-jobs-root ul.grid > li > a > dl svg {
+  color: var(--color-text-muted);
+  transition: color 250ms ease;
+}
+
+/* Fuss: Datum links, «Details» als Knopf rechts */
+.legacy-jobs #legacy-jobs-root ul.grid > li > a > div:last-child {
+  border-top-color: color-mix(in srgb, var(--color-core-black) 12%, transparent);
+  transition: border-color 250ms ease;
+}
+
+.legacy-jobs #legacy-jobs-root ul.grid > li > a > div:last-child > span:first-child {
+  color: var(--color-text-muted);
+  transition: color 250ms ease;
+}
+
+.legacy-jobs #legacy-jobs-root ul.grid > li > a > div:last-child > span:last-child {
+  padding: 0.5rem 1rem;
+  border-radius: var(--border-radius-pill);
+  background-color: var(--color-core-black);
+  color: var(--color-text-on-dark);
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+/* Überfahren und Tastaturfokus: Karte bleibt weiss, bekommt einen orangen Rahmen und hebt sich leicht an.
+   «Details» wird orange (Fläche, Core-Black-Schrift 4,7 : 1). Der Rahmen ist ein Ring (box-shadow), die Grösse der Karte ändert sich nicht. */
+.legacy-jobs #legacy-jobs-root ul.grid > li > a:is(:hover, :focus-visible) {
+  box-shadow: 0 0 0 2px var(--color-signal-orange),
+              0 0 20px 2px color-mix(in srgb, var(--color-signal-orange) 50%, transparent),
+              0 0 56px 10px color-mix(in srgb, var(--color-signal-orange) 28%, transparent),
+              0 24px 48px -12px color-mix(in srgb, var(--color-signal-orange) 40%, transparent); /* Leuchten um die Karte */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .legacy-jobs #legacy-jobs-root ul.grid > li > a:is(:hover, :focus-visible) {
+    transform: translateY(-4px);
+  }
+}
+
+.legacy-jobs #legacy-jobs-root ul.grid > li > a:is(:hover, :focus-visible) > dl svg {
+  color: var(--color-signal-orange); /* Symbole als Grafik, 3,3 : 1 auf Weiss */
+}
+
+.legacy-jobs #legacy-jobs-root ul.grid > li > a:is(:hover, :focus-visible) > div:last-child > span:last-child {
+  background-color: var(--color-signal-orange);
+  color: var(--color-core-black); /* 4,7 : 1 */
+}
+
+/* Eckdaten (Ort, Pensum, Lohn) sitzen in jeder Karte unten, knapp über der Trennlinie; der Titel bleibt oben */
+.legacy-jobs #legacy-jobs-root ul.grid > li > a > h2 {
+  margin-bottom: var(--space-m);
+}
+
+.legacy-jobs #legacy-jobs-root ul.grid > li > a > dl {
+  margin-top: auto;
+  margin-bottom: var(--space-m);
+}
+
+.legacy-jobs #legacy-jobs-root ul.grid > li > a > div:last-child {
+  margin-top: 0; /* mt-auto des Originals: der freie Platz liegt über den Eckdaten */
+}
+
+/* Fokus im Inhalt: Core Black (STYLEGUIDE), auf Paper gut sichtbar */
+.legacy-jobs #legacy-jobs-root ul.grid > li > a:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-core-black);
+  outline-offset: 3px;
+}
+
+/* Ohne JavaScript: die Einblend-Animationen des Originals (inline opacity:0) würden Titel, Suche und Filter
+   unsichtbar lassen. Ohne Skript alles sofort zeigen (Progressive Enhancement). */
+@media (scripting: none) {
+  .legacy-jobs #legacy-jobs-root [style*="opacity"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Hovert eine Karte, liegt ihr Leuchten über den Nachbarkarten (sonst verdecken spätere Karten es) */
+.legacy-jobs #legacy-jobs-root ul.grid > li > a:is(:hover, :focus-visible) {
+  z-index: 1; /* an der Karte selbst, nicht am li: so bleibt der Streifen des li hinter allen Karten */
+}
+
+/* ---- Hintergrundwechsel: alle drei Kartenreihen wechselt die Fläche (Paper, Sand, Paper ...) ----
+   Der Streifen hängt an der ersten Karte jeder Reihe der Sand-Bänder und reicht über die halbe Lücke nach oben und unten,
+   die Streifen der drei Reihen schliessen so nahtlos aneinander an. Er hängt nur von der Position ab und passt sich beim Filtern
+   und bei 3 / 2 / 1 Spalten an. Sand = --color-highlight (E31). Zurück zur einheitlichen Fläche: diesen Block löschen. */
+.legacy-jobs #legacy-jobs-root ul.grid {
+  isolation: isolate; /* Streifen (z-index -1) liegen hinter ALLEN Karten dieser Liste, nicht nur hinter ihrer eigenen */
+}
+
+.legacy-jobs #legacy-jobs-root ul.grid > li {
+  position: relative; /* Bezug für die Streifen; bewusst ohne isolation und ohne z-index, sonst deckt der Streifen beim Hover die Nachbarkarten zu */
+}
+
+/* 1 Spalte (unter 640 px): jede Karte ist eine Reihe, Karten 4-6, 10-12 ... */
+@media (max-width: 639.98px) {
+  .legacy-jobs #legacy-jobs-root ul.grid > li:nth-child(6n + 4)::before,
+  .legacy-jobs #legacy-jobs-root ul.grid > li:nth-child(6n + 5)::before,
+  .legacy-jobs #legacy-jobs-root ul.grid > li:nth-child(6n + 6)::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -0.5rem;
+    bottom: -0.5rem;
+    left: -100vmax;
+    right: -100vmax;
+    background-color: var(--color-highlight);
+  }
+}
+
+/* 2 Spalten (640 bis 1023 px): erste Karte der Reihen 4-6, 10-12 ... */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .legacy-jobs #legacy-jobs-root ul.grid > li:nth-child(12n + 7)::before,
+  .legacy-jobs #legacy-jobs-root ul.grid > li:nth-child(12n + 9)::before,
+  .legacy-jobs #legacy-jobs-root ul.grid > li:nth-child(12n + 11)::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -0.625rem;
+    bottom: -0.625rem;
+    left: -100vmax;
+    right: -100vmax;
+    background-color: var(--color-highlight);
+  }
+}
+
+/* 3 Spalten (ab 1024 px): erste Karte der Reihen 4-6, 10-12 ... */
+@media (min-width: 1024px) {
+  .legacy-jobs #legacy-jobs-root ul.grid > li:nth-child(18n + 10)::before,
+  .legacy-jobs #legacy-jobs-root ul.grid > li:nth-child(18n + 13)::before,
+  .legacy-jobs #legacy-jobs-root ul.grid > li:nth-child(18n + 16)::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -0.625rem;
+    bottom: -0.625rem;
+    left: -100vmax;
+    right: -100vmax;
+    background-color: var(--color-highlight);
+  }
+}
+
+/* ---- Hero-Höhe nach hero--standard (E73, STYLEGUIDE 3.7, Block HERO-VORLAGE in styles.css), Update Q 09.12.2026 ----
+   Nur die Höhe. Anordnung, Suchleiste und Branchen-Buttons bleiben wie im Original.
+   Formel wie die Vorlage: Hero füllt den Bildschirm (svh) bis auf einen Streifen --hero-peek unten, in dem man die nächste Sektion anreissen sieht.
+   Unterschiede zur Vorlage: (1) der Header-Bereich oben liegt hier als Streifen am .legacy-jobs (ab 60em, siehe oben), nicht im Hero, darum
+   wird --jobs-hero-kopf abgezogen; unter 60em liegt der Header im Fluss (4,25 rem) wie in der Vorlage. (2) Die Kartenfläche überlappt den Hero
+   um die Eckenrundung (--border-radius-section), das wird zur Höhe addiert, damit die Kante bei 100svh - --hero-peek liegt. */
+.legacy-jobs {
+  --jobs-hero-kopf: 4.25rem;
+}
+
+@media (min-width: 60em) {
+  .legacy-jobs {
+    --jobs-hero-kopf: var(--header-height);
+  }
+}
+
+.legacy-jobs #legacy-jobs-root > section:first-child {
+  /* E89: dieselbe Höhe wie jeder Hero (Block HERO-VORLAGE: --hero-peek, --hero-min, --hero-kopf), nur um Kopfstreifen und Eckenrundung korrigiert */
+  min-height: calc(max(100vh - var(--hero-kopf) - var(--hero-peek), var(--hero-min)) + var(--hero-kopf) - var(--jobs-hero-kopf) + var(--border-radius-section));
+  min-height: calc(max(100svh - var(--hero-kopf) - var(--hero-peek), var(--hero-min)) + var(--hero-kopf) - var(--jobs-hero-kopf) + var(--border-radius-section));
+}
+
+/* ---- Position von Dachzeile, Titel und Beschreibung wie in der Hero-Vorlage (Q 09.12.2026, Variante A) ----
+   Dachzeile, Titel und Beschreibung stehen oben links bündig mit Header und Footer (Seitenraster, wie die Brotkrumen und der Titel der Fachbereiche).
+   Suchleiste und Branchen-Buttons bleiben unverändert: gleiche Breite (60rem = max-w-5xl minus Innenabstand) und mittig wie im Original. */
+.legacy-jobs #legacy-jobs-root > section:first-child {
+  padding-top: var(--space-l); /* unter 60em liegt der Header im Fluss, wie in der Vorlage */
+}
+
+@media (min-width: 60em) {
+  .legacy-jobs #legacy-jobs-root > section:first-child {
+    padding-top: var(--space-xl); /* Dachzeile auf Höhe der Brotkrumen der Fachbereichsseiten */
+  }
+}
+
+/* ---- Brotkrumen über dem Titel (Q 09.12.2026) ----
+   Das Markup steht ausserhalb von #legacy-jobs-root (das Original-Skript ersetzt dessen Inhalt). Es liegt absolut über dem Hero-Abstand oben,
+   an derselben Stelle wie bei den Fachbereichen (Seitenraster, 40 px unter dem Header-Streifen). Farben wie in einem dunklen Abschnitt. */
+.legacy-jobs {
+  position: relative;
+}
+
+.legacy-jobs > .jobs-breadcrumb {
+  --color-text-muted: var(--color-text-muted-on-dark); /* Neutral Grey, 7,6 : 1 auf Core Black */
+  position: absolute;
+  z-index: 1;
+  top: var(--space-l);
+  left: 0;
+  right: 0;
+  max-width: var(--layout-max-width);
+  margin-inline: auto;
+  padding-inline: var(--layout-gutter);
+  color: var(--color-text-on-dark);
+}
+
+.legacy-jobs > .jobs-breadcrumb .breadcrumb__list {
+  margin-bottom: 0;
+}
+
+/* Hero-Abstand oben: Platz für die Brotkrumen (eine Zeile Kleingedrucktes plus Abstand), dann Dachzeile und Titel */
+.legacy-jobs #legacy-jobs-root > section:first-child {
+  padding-top: calc(var(--space-l) + var(--font-size-small) * var(--line-height-body) + 2 * var(--space-l)); /* Titel 24 px unter den Brotkrumen wie bei den Fachbereichen */
+}
+
+@media (min-width: 60em) {
+  .legacy-jobs > .jobs-breadcrumb {
+    top: var(--space-xl); /* unter dem durchsichtigen Header-Streifen (Rand am .legacy-jobs) */
+  }
+
+  .legacy-jobs #legacy-jobs-root > section:first-child {
+    padding-top: calc(var(--space-xl) + var(--font-size-small) * var(--line-height-body) + 2 * var(--space-l)); /* Titel bei 165 px wie bei den Fachbereichen (Brotkrumen 96 px, 21 px hoch, 48 px Abstand) */
+  }
+}
+
+/* Dachzeile «Jobbörse» ausgeblendet (Q 09.12.2026): die Brotkrumen und der Titel genügen. Sie wird vom Original-Skript erzeugt, darum per CSS. */
+.legacy-jobs #legacy-jobs-root > section:first-child .container > p:first-child {
+  display: none;
+}

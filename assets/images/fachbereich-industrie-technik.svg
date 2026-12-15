@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none" stroke="#6C6857" stroke-opacity=".5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- grosses Zahnrad -->
+  <g transform="translate(150 170)">
+    <circle r="62" fill="#6C6857" fill-opacity=".06"/><circle r="24"/>
+    <path d="M-10-62l-4-18h28l-4 18M-10 62l-4 18h28l-4-18M-62-10l-18-4v28l18-4M62-10l18-4v28l-18-4M-44-44l-16-8-8 14 14 12M44 44l16 8 8-14-14-12M44-44l16-8 8 14-14 12M-44 44l-16 8-8-14 14-12"/>
+  </g>
+  <!-- kleines Zahnrad -->
+  <g transform="translate(285 85)">
+    <circle r="34" fill="#6C6857" fill-opacity=".1"/><circle r="12"/>
+    <path d="M-6-34l-2-12h16l-2 12M-6 34l-2 12h16l-2-12M-34-6l-12-2v16l12-2M34-6l12-2v16l-12-2"/>
+  </g>
+  <!-- Fliessband -->
+  <path d="M215 270h175"/><path d="M215 300h175"/>
+  <circle cx="225" cy="285" r="15"/><circle cx="380" cy="285" r="15"/>
+  <rect x="270" y="236" width="36" height="34" fill="#6C6857" fill-opacity=".1"/>
+  <rect x="330" y="248" width="28" height="22" fill="#6C6857" fill-opacity=".1"/>
+  <!-- Schaltkreis -->
+  <path d="M330 150h50M330 170h30M360 170v25h20"/><circle cx="380" cy="150" r="5"/><circle cx="380" cy="195" r="5"/>
+</svg>

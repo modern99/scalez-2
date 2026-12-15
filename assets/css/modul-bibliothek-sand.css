@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Modulbibliotheken 1 und 2: Hintergrund «Sand» (09.12.2026, Wunsch Q)
+   Sand = --color-highlight (#F0EAE5, STYLEGUIDE 3.3, Klasse .page-section--highlight), kein neuer Wert.
+   Die Datei steht nur in /modul-bibliothek/ und /modul-bibliothek-2/ (noindex), styles.css bleibt unberührt.
+   Gerechnet (WCAG 2.x, Relative Luminanz), jeweils gegen Sand #F0EAE5:
+     Core Black 13,0 : 1 · Mud Green 4,7 : 1 · Slate Grey 4,5 : 1 · Weiss 1,19 : 1 · Hellgrau #F0EFEF 1,04 : 1
+     Neutral Grey 1,7 : 1 (zu schwach) · Signal Orange 2,8 : 1 (unter 3 : 1: nie als Schrift, nie als dünne Linie)
+   Folgen: Kacheln weiss (Hellgrau verschmilzt mit Sand), Linien und Ringe auf Sand in Core Black statt Orange,
+   Nebentext in Bibliothek 2 Core Black (wie auf Weiss), in Bibliothek 1 Mud Green (4,7 : 1, wie auf Weiss).
+   Orange bleibt Fläche mit Core-Black-Schrift (4,7 : 1) und Strich der Dachzeile.
+   Zum Zurücknehmen: Link auf diese Datei und den «Sand»-Knopf entfernen.
+   ========================================================================== */
+
+/* ---------- Bibliothek 1 (.module-demo) ---------- */
+.module-demo.page-section--highlight {
+  --color-border: var(--mb1-line-white);          /* Core Black 55 %: 3,5 : 1 auf Sand */
+  --mb1-accent-line: var(--color-core-black);     /* Orange hätte 2,8 : 1 */
+}
+
+.module-demo.page-section--highlight .step-card {
+  border: var(--border-width) solid var(--mb1-line-white);
+  border-top-width: calc(6 * var(--border-width));
+}
+
+/* Weisse Lohn-Tabelle und weisse Nummern-Kreise auf Sand (1,19 : 1): 1 px Linie innen, Core Black 55 % = 3,5 : 1 */
+.module-demo.page-section--highlight .salary-table__scroll {
+  outline: var(--border-width) solid var(--mb1-line-white);
+  outline-offset: calc(-1 * var(--border-width));
+}
+
+.module-demo.page-section--highlight .number-badge:not(.info-card *) {
+  box-shadow: inset 0 0 0 var(--border-width) var(--mb1-line-white);
+}
+
+/* ---------- Bibliothek 2 (.mb2) ---------- */
+.mb2.page-section--highlight {
+  --mb2-bg: var(--color-highlight);
+  --mb2-tile: var(--color-pure-white);
+  /* Kachelrand: Core Black 45 % auf Sand = 2,7 : 1 (Neutral Grey käme nur auf 1,7 : 1) */
+  --mb2-tile-line: color-mix(in srgb, var(--color-core-black) 45%, var(--color-highlight));
+  /* Linien und Umrisse direkt auf Sand: Orange 2,8 : 1 reicht nicht, Core Black 13,0 : 1 */
+  --mb2-accent-line: var(--color-core-black);
+  /* feine Trennlinien direkt auf Sand (Rahmen von Zetteln, Polaroids): Mud Green 4,7 : 1 */
+  --mb2-rule: var(--color-mud-green);
+  --color-text-muted: var(--color-core-black);
+}
+
+.mb2.page-section--highlight .eyebrow {
+  color: var(--color-core-black);
+}
+
+/* Pfeil-Kreis der Aktions-Zeilen: seit 14.12.2026 zentral im Block BUTTON-TYPEN (styles.css) */
+
+/* Zwei Sand-Module hintereinander: feine dunkle Linie dazwischen (wie bei Weiss) */
+.mb2.page-section--highlight + .mb2.page-section--highlight,
+.module-demo.page-section--highlight + .module-demo.page-section--highlight {
+  border-top: var(--border-width) solid var(--color-core-black);
+}
+
+/* Weisse Flächen auf Sand heben sich nur um 1,19 : 1 ab (WCAG-Richtwert der Bibliothek: Flächen unter 1,3 : 1 brauchen eine Linie).
+   Darum 1 px Linie innen (outline mit negativem Versatz, kein Platzverlust, folgt dem Radius): Core Black 45 % auf Sand = 2,7 : 1. */
+.mb2.page-section--highlight :is(.mb2-hero__card, .mb2-toc__entry, .mb2-cover, .mb2-page, .mb2-bento__tile:not(.mb2-bento__tile--lead, .mb2-bento__tile--inverse),
+  .mb2-spine__card, .mb2-stack__card, .mb2-rail__card, .mb2-flip, .mb2-receipt, .mb2-sheet__table, .mb2-path__panel, .mb2-fan__card,
+  .mb2-stagger__item, .mb2-ticket, .mb2-reviews__item, .mb2-bubble) {
+  outline: var(--border-width) solid var(--mb2-tile-line);
+  outline-offset: calc(-1 * var(--border-width));
+}
+
+.mb2.page-section--highlight .related-links__link {
+  border-color: var(--mb2-tile-line);
+}

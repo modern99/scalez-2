@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none" stroke="#6C6857" stroke-opacity=".5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M10 300h380"/>
+  <!-- Rohbau mit Geschossen -->
+  <rect x="60" y="150" width="120" height="150" fill="#6C6857" fill-opacity=".06"/>
+  <path d="M60 200h120M60 250h120M100 150v150M140 150v150"/>
+  <path d="M60 150l60-30 60 30"/>
+  <!-- Kran -->
+  <path d="M270 300V60M290 300V60M270 100l20 40M270 140l20 40M270 180l20 40M270 220l20 40M270 260l20 40M270 100l20-40M270 140l20-40M270 180l20-40M270 220l20-40M270 260l20-40"/>
+  <path d="M230 60h150M380 60v-14M260 60l-30-0M255 60l20-26 15 26M230 60v60M230 120l-8 10h16z"/>
+  <rect x="300" y="60" width="20" height="14" fill="#6C6857" fill-opacity=".1"/>
+  <path d="M340 60v50"/><rect x="326" y="110" width="28" height="22" fill="#6C6857" fill-opacity=".12"/>
+  <!-- Helm -->
+  <path d="M195 300a22 22 0 0 1 44 0z" fill="#6C6857" fill-opacity=".1"/><path d="M190 300h54"/>
+</svg>

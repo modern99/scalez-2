@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" fill="none" stroke="#6C6857" stroke-opacity=".5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- Haus -->
+  <path d="M70 160l110-90 110 90" /><path d="M95 145v155h170V145" fill="#6C6857" fill-opacity=".05"/>
+  <rect x="120" y="190" width="50" height="50" rx="3"/><path d="M145 190v50M120 215h50"/>
+  <rect x="200" y="215" width="40" height="85" rx="3"/>
+  <!-- Blitz -->
+  <path d="M345 40l-34 56h26l-14 50 44-66h-27z" fill="#6C6857" fill-opacity=".12"/>
+  <!-- Rohre -->
+  <path d="M10 270h60M265 270h125M330 270v-70M330 200h60M30 300h340"/>
+  <circle cx="330" cy="270" r="8"/><circle cx="330" cy="200" r="6" fill="#6C6857" fill-opacity=".12"/>
+  <!-- Heizkörper -->
+  <rect x="285" y="285" width="0" height="0"/>
+  <!-- Flamme / Wasser -->
+  <path d="M355 250c-14 14-18 24-10 32a12 12 0 0 0 20 0c8-8 4-18-10-32z" transform="translate(-10 -10) scale(.9)" fill="#6C6857" fill-opacity=".1"/>
+</svg>

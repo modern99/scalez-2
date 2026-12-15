@@ -1,0 +1,111 @@
+/* ==========================================================================
+   Einstieg in die Modulbibliotheken (intern, 09.12.2026): /modulbibliotheken/
+   Nur in dieser Seite eingebunden, nur Variablen aus styles.css, BEM mit Präfix mb-start__.
+   Farben: Weiss auf Core Black 15,5 : 1, Orange-Fläche mit Core-Black-Schrift 4,7 : 1,
+   Kachel #302F2C mit weisser Schrift 13,4 : 1. Orange nie als kleine Schrift auf Hell.
+   ========================================================================== */
+
+.mb-start {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+}
+
+.mb-start .page-section__inner {
+  width: 100%;
+}
+
+.mb-start__title {
+  margin-top: var(--space-s);
+}
+
+.mb-start__lede {
+  max-width: var(--layout-lede-width);
+  margin-top: var(--space-m);
+}
+
+.mb-start__choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-grid-gap);
+  margin-top: var(--space-xl);
+}
+
+.mb-start__choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-card);
+  border: var(--border-width) solid var(--color-dark-border);
+  border-radius: var(--border-radius-feature);
+  background-color: var(--color-dark-card);
+  color: var(--color-dark-text);
+}
+
+.mb-start__label {
+  margin: 0;
+  font-size: var(--font-size-eyebrow);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-dark-text);
+}
+
+/* Strich in Orange (Regel Q: Dachzeilen-Strich immer orange), Schrift weiss (Orange auf der Kachel nur 4,0 : 1) */
+.mb-start__label::before {
+  content: "";
+  display: inline-block;
+  width: var(--space-m);
+  height: calc(2 * var(--border-width));
+  margin-right: var(--space-xs);
+  vertical-align: middle;
+  background-color: var(--color-accent);
+}
+
+.mb-start__choice-title {
+  margin: 0;
+  font-size: var(--font-size-headline);
+  line-height: var(--line-height-tight);
+}
+
+.mb-start__text {
+  margin: 0;
+  color: var(--color-dark-text);
+}
+
+.mb-start__facts {
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0 0 var(--space-m);
+  padding-left: 1.2em;
+  color: var(--color-dark-text);
+}
+
+/* Der ganze Kasten ist klickbar: Link des Knopfes spannt über die Kachel */
+.mb-start__link {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.mb-start__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.mb-start__choice:hover {
+  border-color: var(--color-accent);
+}
+
+.mb-start__link:focus-visible {
+  outline: calc(2 * var(--border-width)) solid var(--color-accent);
+  outline-offset: var(--space-xs);
+}
+
+@media (min-width: 60em) {
+  .mb-start__choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

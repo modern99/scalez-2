@@ -1,0 +1,98 @@
+/* ==========================================================================
+   Fachkräfte > Gebäudetechnik: Eigenheiten nur für diese Seite (Klasse fb-gt am <main>), Stand 09.12.2026 nach Umbau auf die Kundenliste (Modulbibliothek 2).
+   Nach styles.css einbinden. Kontrast: Schrift beim Überfahren immer in Textfarbe bzw. Core Black.
+   ========================================================================== */
+
+/* ---------- Lohn (B2 4C): mehr Luft zwischen dem Satz «Frag uns nach deinem persönlichen Marktwert» und den beiden Fragen ---------- */
+.fb-gt .fb-lohn-hinweis {
+  margin-bottom: calc(var(--space-xl) + var(--space-l));
+}
+
+/* ---------- Offene Stellen (B2 7B): Titel und Beschreibung links, Lohn rechts (Kundenwunsch 09.12.2026, in der Bibliothek umgekehrt) ---------- */
+@media (min-width: 60em) {
+  .fb-gt .mb2-payrow {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) auto;
+  }
+  .fb-gt .mb2-payrow__salary {
+    text-align: right;
+  }
+}
+
+/* ---------- FAQ (B2 10A): Das Modul reserviert die Höhe, Aufklappen verschiebt nichts (Wunsch Rollo 09.12.2026).
+   Grundwert ohne JavaScript; das Skript setzt den genauen Wert (Höhe zugeklappt + höchste Antwort) ---------- */
+@media (min-width: 40em) {
+  .fb-gt .mb2-faq {
+    min-height: 40rem;
+  }
+}
+
+/* ---------- Buttons: Schimmer-Hover entfernt (14.12.2026), es gilt Block BUTTON-TYPEN in styles.css ---------- */
+
+/* ---------- Hero-Standard mit Bildfläche rechts (Wunsch Rollo 09.12.2026) ----------
+   Höhe, Streifen, Laufband und Plätze bleiben die von hero--standard (STYLEGUIDE 3.7). Nur ab 60em eine zweite Spalte für die Bildfläche,
+   sie steht neben Titel und Beschreibung/Knöpfen, das Laufband läuft darunter über die ganze Breite. Unter 60em entfällt die Platzhalterfläche. */
+.fb-gt .hero--standard .fb-hero-media { display: none; }
+@media (min-width: 60em) {
+  .fb-gt .hero--standard > .page-section__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 26rem);
+    column-gap: var(--space-xxl, var(--space-xl));
+  }
+  .fb-gt .hero--standard .breadcrumb,
+  .fb-gt .hero--standard .hero__title,
+  .fb-gt .hero--standard .mb2-hero-mega__row { grid-column: 1; }
+  .fb-gt .hero--standard .mb2-hero-mega__row { grid-template-columns: minmax(0, 1fr); } /* Knöpfe unter der Beschreibung */
+  .fb-gt .hero--standard .mb2-marquee { grid-column: 1 / -1; }
+  .fb-gt .hero--standard .fb-hero-media {
+    display: flex;
+    grid-column: 2;
+    grid-row: 2 / 5;
+    align-self: stretch;
+    aspect-ratio: auto;
+    min-height: 0;
+    justify-content: flex-end;
+    margin-bottom: var(--hero-luft);
+    animation: fb-hero-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+  }
+  .fb-gt .hero--standard .fb-hero-media .content-placeholder__text { text-align: left; }
+  .fb-gt .hero--standard .fb-hero-media__label {
+    display: block;
+    margin-bottom: var(--space-s);
+    color: var(--color-text);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+}
+@media (min-width: 60em) and (prefers-reduced-motion: reduce) {
+  .fb-gt .hero--standard .fb-hero-media { animation: none; }
+}
+
+/* ---------- Hero ohne Laufband (Rollo 09.12.2026): der Platz des Laufbands entfällt, Beschreibung, Knöpfe und Bildfläche rücken nach unten ---------- */
+.fb-gt .hero--standard { --hero-mq-platz: 0px; }
+
+/* Titel «Dein nächster Job in der / Gebäudetechnik.» braucht ca. 830 px pro Zeile. Wo die linke Spalte schmaler ist (60em bis 90em),
+   läuft der Titel über beide Spalten und die Bildfläche beginnt darunter (neben Beschreibung und Knöpfen). */
+@media (min-width: 60em) and (max-width: 89.99em) {
+  .fb-gt .hero--standard .hero__title { grid-column: 1 / -1; }
+  .fb-gt .hero--standard .fb-hero-media { grid-row: 3 / 5; }
+}
+
+/* ---------- Lohn (B2 4C): Kopfzeile gehört zur Tabelle (Wunsch Rollo 10.12.2026) ----------
+   Die sichtbare Tabellenüberschrift entfällt (bleibt als aria-label an der Tabelle), die Kopfzeile bekommt die Fläche der Tabelle statt des Abschnitts. */
+.fb-gt .mb2-lohn-c .mb2-sheet__table thead th {
+  background-color: var(--mb2-tile);
+  color: var(--mb2-on-tile);
+}
+
+/* ---------- Warum ScaleZ (B1 2A, Mud Green, Wunsch Rollo 11.12.2026): die drei Linien über den Punkten nur noch ein Drittel so lang ---------- */
+.fb-gt .why-panel__point {
+  position: relative;
+  border-top: 0;
+}
+.fb-gt .why-panel__point::before {
+  content: "";
+  display: block;
+  width: 33.333%;
+  margin-bottom: var(--space-m);
+  border-top: calc(2 * var(--border-width)) solid var(--mb1-accent-line, var(--color-accent));
+}
