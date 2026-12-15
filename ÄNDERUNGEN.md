@@ -213,3 +213,11 @@ Im gleichen Stil wie die neue Startseite: Weiss, Sand und Schwarz, Orange nur al
 - **FAQ:** ruhige Zeilen mit feinen Linien und einem Plus-Zeichen statt oranger Kreise; offen wird das Plus zum schwarzen Minus.
 - Die Einleitungen unter den Titeln haben den orangen Strich wie auf der Startseite. Die Knöpfe neben den Titeln sind schwarz mit orangem Rand beim Überfahren.
 - Texte in Leistung, Karriere, Arbeitsmarkt, Jobs, Ablauf, Bewertungen und FAQ sind unverändert, ebenso die Kundenhinweise «VOR LIVEGANG». Umsetzung: `fachkraefte/fachbereiche/bauwesen/index.html` und `design-sand.css` Abschnitt 23.
+
+### 25. Gebäudetechnik, Industrie & Technik und Finance im neuen Bauwesen-Design
+Die drei anderen Fachkräfte-Fachbereiche haben jetzt dasselbe Design wie Bauwesen (Eintrag 24). Die Gestaltung in `design-sand.css` Abschnitt 23 gilt deshalb für alle vier Seiten (Klasse `fk-fb-neu` am `<main>`).
+- **Hero:** Foto abgedunkelt statt hellem Schleier. Titel ist der Fachbereich («Gebäudetechnik», «Industrie & Technik», «Finance») mit der Zeile «Fachbereich für Fachkräfte» darüber. Der Text ist ausführlicher und gleich aufgebaut wie bei Bauwesen (wer wir sind, schriftlich oder per Telefon, kein Bewerbungs- oder Motivationsschreiben, kostenlos und vertraulich). Zwei schwarze Knöpfe «Kontakt» und «Offene Jobs ansehen». Bei Gebäudetechnik ist die leere Bildidee-Fläche entfernt, der Hinweis im HTML-Kommentar bleibt.
+- **Leistung, Karriere, Ablauf, Bewertungen, FAQ:** wie bei Bauwesen.
+- **Arbeitsmarkt:** links die dunkle Karte mit der Kernaussage und Quelle, rechts der Text.
+- **Aktuelle Jobs:** Gebäudetechnik zeigt drei Job-Karten. Bei Industrie & Technik und Finance steht ein ruhiger Hinweis mit gestricheltem Rahmen, dass gerade keine offenen Mandate da sind.
+- Texte der Bereiche, Quellen und alle Kundenhinweise im HTML sind unverändert.

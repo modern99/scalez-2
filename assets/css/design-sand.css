@@ -1296,12 +1296,12 @@ a.ablauf-un-link:not(.button):is(:hover, :focus-visible) {
 /* ==========================================================================
    23. Fachkräfte › Bauwesen: Seite neu gestaltet (16.12.2026)
    Gleiche Gestaltung wie die Startseite: Weiss, Sand, Schwarz, Orange nur als feiner Akzent.
-   Nur diese Seite (.page-content--fk-bauwesen). Texte unverändert ausser Hero.
+   Gilt für alle vier Fachkräfte-Fachbereiche (Klasse .fk-fb-neu am <main>, seit 16.12.2026). Texte unverändert ausser Hero.
    ========================================================================== */
-.page-content--fk-bauwesen { --bw-grau: #6f6a64; --bw-linie: rgba(36, 33, 29, 0.1); }
+.fk-fb-neu { --bw-grau: #6f6a64; --bw-linie: rgba(36, 33, 29, 0.1); }
 
 /* --- Hero: Foto klar, nur abgedunkelt (kein Sand-Schleier mehr), Schrift weiss --- */
-.page-content--fk-bauwesen .hero--standard.hero--bild.page-section--highlight.fk-bw-hero {
+.fk-fb-neu .hero--standard.hero--bild.page-section--highlight.fk-bw-hero {
   background-image:
     linear-gradient(90deg, rgb(20 18 16 / 0.78) 0%, rgb(20 18 16 / 0.6) 45%, rgb(20 18 16 / 0.3) 100%),
     linear-gradient(0deg, rgb(20 18 16 / 0.35), rgb(20 18 16 / 0) 40%),
@@ -1309,7 +1309,7 @@ a.ablauf-un-link:not(.button):is(:hover, :focus-visible) {
   background-color: #1b1a18 !important;
 }
 @media (max-width: 62.5em) {
-  .page-content--fk-bauwesen .hero--standard.hero--bild.page-section--highlight.fk-bw-hero {
+  .fk-fb-neu .hero--standard.hero--bild.page-section--highlight.fk-bw-hero {
     background-image: linear-gradient(rgb(20 18 16 / 0.66), rgb(20 18 16 / 0.66)), var(--hero-bild-1000) !important;
   }
 }
@@ -1354,7 +1354,7 @@ a.ablauf-un-link:not(.button):is(:hover, :focus-visible) {
 .fk-bw-hero__knoepfe { justify-content: flex-start !important; margin: 0 0 clamp(1rem, 3vw, 2rem) !important; }
 
 /* Schwarze Knöpfe auf dieser Seite: beim Überfahren nur oranger Rand, Schrift bleibt weiss */
-.page-content--fk-bauwesen :is(a.button.fk-bw-knopf, .preview-head__action.button) {
+.fk-fb-neu :is(a.button.fk-bw-knopf, .preview-head__action.button) {
   border: 2px solid var(--color-core-black) !important;
   background-color: var(--color-core-black) !important;
   color: var(--color-pure-white) !important;
@@ -1362,21 +1362,21 @@ a.ablauf-un-link:not(.button):is(:hover, :focus-visible) {
   transition: border-color 0.2s ease;
 }
 .fk-bw-hero a.button.fk-bw-knopf { border-color: rgb(255 255 255 / 0.28) !important; }
-.page-content--fk-bauwesen :is(a.button.fk-bw-knopf, .preview-head__action.button):is(:hover, :focus-visible) {
+.fk-fb-neu :is(a.button.fk-bw-knopf, .preview-head__action.button):is(:hover, :focus-visible) {
   border-color: var(--color-accent) !important;
   background-color: var(--color-core-black) !important;
   color: var(--color-pure-white) !important;
 }
 
 /* --- Leistung: ruhige weisse Karten, Orange nur in der kleinen Nummer --- */
-.page-content--fk-bauwesen .fk-bw-leistung {
+.fk-fb-neu .fk-bw-leistung {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   grid-auto-rows: auto !important;
   gap: 1rem !important;
   margin-top: var(--space-xl) !important;
 }
-.page-content--fk-bauwesen .fk-bw-leistung .mb2-bento__tile {
+.fk-fb-neu .fk-bw-leistung .mb2-bento__tile {
   grid-column: auto !important;
   grid-row: auto !important;
   display: flex !important;
@@ -1391,8 +1391,8 @@ a.ablauf-un-link:not(.button):is(:hover, :focus-visible) {
   box-shadow: none !important;
   transition: border-color 0.25s ease, transform 0.25s ease;
 }
-.page-content--fk-bauwesen .fk-bw-leistung .mb2-bento__tile:hover { border-color: var(--color-accent) !important; transform: translateY(-2px); }
-.page-content--fk-bauwesen .fk-bw-leistung .mb2-marker {
+.fk-fb-neu .fk-bw-leistung .mb2-bento__tile:hover { border-color: var(--color-accent) !important; transform: translateY(-2px); }
+.fk-fb-neu .fk-bw-leistung .mb2-marker {
   display: block !important;
   width: auto !important; height: auto !important;
   margin: 0 0 0.6rem !important;
@@ -1406,14 +1406,14 @@ a.ablauf-un-link:not(.button):is(:hover, :focus-visible) {
   letter-spacing: 0.08em;
   line-height: 1 !important;
 }
-.page-content--fk-bauwesen .fk-bw-leistung .mb2-marker::before { content: "0"; }
-.page-content--fk-bauwesen .fk-bw-leistung h3 { margin: 0 !important; color: var(--color-core-black) !important; font-size: 1.15rem !important; line-height: 1.25 !important; }
-.page-content--fk-bauwesen .fk-bw-leistung p { margin: 0 !important; color: #5d5850 !important; font-size: 0.92rem !important; line-height: 1.55 !important; text-align: left !important; hyphens: manual !important; }
-@media (max-width: 59.99em) { .page-content--fk-bauwesen .fk-bw-leistung { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
-@media (max-width: 37.49em) { .page-content--fk-bauwesen .fk-bw-leistung { grid-template-columns: minmax(0, 1fr) !important; } }
+.fk-fb-neu .fk-bw-leistung .mb2-marker::before { content: "0"; }
+.fk-fb-neu .fk-bw-leistung h3 { margin: 0 !important; color: var(--color-core-black) !important; font-size: 1.15rem !important; line-height: 1.25 !important; }
+.fk-fb-neu .fk-bw-leistung p { margin: 0 !important; color: #5d5850 !important; font-size: 0.92rem !important; line-height: 1.55 !important; text-align: left !important; hyphens: manual !important; }
+@media (max-width: 59.99em) { .fk-fb-neu .fk-bw-leistung { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 37.49em) { .fk-fb-neu .fk-bw-leistung { grid-template-columns: minmax(0, 1fr) !important; } }
 
 /* --- Karriere: Zeitstrahl wie Startseite + Weiterbildungen als Karten --- */
-.page-content--fk-bauwesen .fk-bw-wb { margin-top: var(--space-xl); padding-top: var(--space-l); border-top: 1px solid var(--bw-linie); }
+.fk-fb-neu .fk-bw-wb { margin-top: var(--space-xl); padding-top: var(--space-l); border-top: 1px solid var(--bw-linie); }
 .fk-bw-wb__titel { margin: 0 0 1.25rem !important; font-size: 1.25rem !important; }
 .fk-bw-wb__liste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
 .fk-bw-wb__item { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.5rem; border: 1px solid var(--bw-linie); border-radius: 1.25rem; background: var(--color-pure-white); }
@@ -1461,7 +1461,7 @@ a.ablauf-un-link:not(.button):is(:hover, :focus-visible) {
 @media (max-width: 59.99em) { .fk-bw-jobs { grid-template-columns: minmax(0, 1fr); } }
 
 /* --- Ablauf und Karriere: Zeitstrahl der Startseite, Abstand oben --- */
-.page-content--fk-bauwesen .fk-bw-ablauf, .page-content--fk-bauwesen .fk-bw-karriere { margin-bottom: 0; }
+.fk-fb-neu .fk-bw-ablauf, .fk-fb-neu .fk-bw-karriere { margin-bottom: 0; }
 
 /* --- Bewertungen: drei gleich hohe weisse Karten --- */
 .fk-bw-bew { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: var(--space-xl); }
@@ -1507,3 +1507,12 @@ a.ablauf-un-link:not(.button):is(:hover, :focus-visible) {
 .fk-bw-faq .mb2-faq__answer { padding: 0 3.5rem 1.5rem 3rem !important; }
 .fk-bw-faq .mb2-faq__answer p { margin: 0 !important; color: #5d5850 !important; font-size: 0.98rem !important; line-height: 1.65 !important; text-align: left !important; hyphens: manual !important; }
 @media (max-width: 37.49em) { .fk-bw-faq .mb2-faq__answer { padding: 0 0 1.25rem !important; } }
+
+/* 23b. Ergänzungen für Gebäudetechnik, Industrie & Technik, Finance (16.12.2026) */
+.fk-bw-markt__aussage { margin: 0 0 1rem !important; color: var(--color-pure-white) !important; font-size: clamp(1.35rem, 2.2vw, 1.75rem) !important; font-weight: 700 !important; line-height: 1.25 !important; letter-spacing: -0.015em; text-align: left !important; hyphens: manual !important; }
+.fk-bw-markt__karte a { color: inherit !important; text-decoration-color: rgb(255 255 255 / 0.5) !important; }
+.fk-bw-markt__text-spalte .fk-bw-markt__einstieg { font-size: clamp(1.1rem, 1.6vw, 1.35rem) !important; line-height: 1.45 !important; }
+.fk-bw-leer { margin: var(--space-xl) 0 var(--space-l); padding: 2rem; border: 1px dashed rgba(36, 33, 29, 0.25); border-radius: 1.25rem; background: rgb(255 255 255 / 0.55); text-align: center; }
+.fk-bw-leer__text { margin: 0 auto !important; max-width: 36rem; color: #5d5850 !important; font-size: 1rem !important; line-height: 1.6 !important; text-align: center !important; }
+/* Leistung mit 7 Kacheln (Industrie & Technik): letzte Kachel über die ganze Breite */
+.fk-fb-neu .fk-bw-leistung > .mb2-bento__tile:last-child:nth-child(3n+1) { grid-column: 1 / -1 !important; }
