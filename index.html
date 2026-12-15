@@ -350,6 +350,72 @@
          Hintergrundfolge ab Hub: W M N S W M N S D (Umbau 08.12.2026, docs/HINTERGRUNDFOLGEN.md; vorher W G D W S W G W G). Erzeugt mit tools/startseite_sektionen_bauen.py.
          Texte stammen aus bestehenden Seiten (Ablauf, FAQ, Warum wir, Über uns, Blog, Jobs), abgeleitete Stellen sind markiert. ===== -->
 
+    <!-- 1. Wer ist ScaleZ (W): Antwortabsatz, eigenständig zitierbar. ABGELEITET: aus Footer, Über uns, Warum wir, Fachbereichsseiten. -->
+    <section class="page-section page-section--highlight start-wer" aria-labelledby="wer-titel">
+      <div class="page-section__inner">
+        <div class="start-wer__grid">
+          <div class="start-wer__intro">
+            <h2 id="wer-titel">Wer ist ScaleZ</h2>
+            <p class="lede">ScaleZ ist eine spezialisierte Personalvermittlung und Headhunting-Firma aus Zürich. Wir besetzen ausschliesslich Festanstellungen in vier Fachbereichen: Bauwesen, Gebäudetechnik, Industrie &amp; Technik und Finanzwesen. Wir arbeiten für Unternehmen und Fachkräfte in der Deutschschweiz und werden von den Headhuntern <a class="text-link" href="ueber-uns/">Max Schönpflug und Kevin Kigle</a> geführt.</p>
+            <div class="action-row">
+          <a class="button button--secondary button--large" href="ueber-uns/">Mehr über ScaleZ</a>
+        </div>
+          </div>
+          <dl class="start-facts">
+          <div class="start-facts__item">
+            <dt class="start-facts__term">Was wir tun</dt>
+            <dd class="start-facts__value">Headhunting und Personalvermittlung</dd>
+          </div>
+          <div class="start-facts__item">
+            <dt class="start-facts__term">Fachbereiche</dt>
+            <dd class="start-facts__value">Bauwesen, Gebäudetechnik, Industrie &amp; Technik, Finanzwesen</dd>
+          </div>
+          <div class="start-facts__item">
+            <dt class="start-facts__term">Region</dt>
+            <dd class="start-facts__value">Deutschschweiz</dd>
+          </div>
+          <div class="start-facts__item">
+            <dt class="start-facts__term">Standort</dt>
+            <dd class="start-facts__value">Frankentalerstrasse 54, 8049 Zürich</dd>
+          </div>
+        </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fachkräfte oder Unternehmen (15.12.2026, Wunsch Nutzer): zwei grosse Bildkacheln direkt unter «Wer ist ScaleZ».
+         Ganze Kachel ist ein Link auf /fachkraefte/ bzw. /unternehmen/. Fotos von Pexels (frei nutzbar):
+         Fachkräfte https://www.pexels.com/de-de/foto/8961125/ · Unternehmen https://www.pexels.com/de-de/foto/8428059/ -->
+    <section class="page-section page-section--highlight start-weg" aria-labelledby="start-weg-titel">
+      <div class="page-section__inner">
+        <h2 id="start-weg-titel" class="visually-hidden">Für Fachkräfte oder für Unternehmen</h2>
+        <ul class="start-weg__grid card-grid--plain">
+          <li>
+            <a class="start-weg__kachel" href="fachkraefte/">
+              <img class="start-weg__bild" src="assets/images/start-weg-fachkraefte-800.webp" srcset="assets/images/start-weg-fachkraefte-800.webp 800w, assets/images/start-weg-fachkraefte-1400.webp 1400w" sizes="(min-width: 60em) 50vw, 100vw" width="1400" height="933" alt="" loading="lazy" decoding="async">
+              <span class="start-weg__text">
+                <span class="start-weg__eyebrow">Für Fachkräfte</span>
+                <span class="start-weg__titel">Alles für Fachkräfte im Überblick</span>
+                <span class="start-weg__kurz">Jobs, Ablauf, Lohn und Ratgeber</span>
+              </span>
+              <span class="start-weg__pfeil" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="start-weg__kachel" href="unternehmen/">
+              <img class="start-weg__bild" src="assets/images/start-weg-unternehmen-800.webp" srcset="assets/images/start-weg-unternehmen-800.webp 800w, assets/images/start-weg-unternehmen-1400.webp 1400w" sizes="(min-width: 60em) 50vw, 100vw" width="1400" height="934" alt="" loading="lazy" decoding="async">
+              <span class="start-weg__text">
+                <span class="start-weg__eyebrow">Für Unternehmen</span>
+                <span class="start-weg__titel">Alles für Unternehmen im Überblick</span>
+                <span class="start-weg__kurz">Leistungen, Ablauf, Kosten und Fachbereiche</span>
+              </span>
+              <span class="start-weg__pfeil" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- 0. Fachbereiche (M, 15.12.2026, Q): vier Karten 1:1 aus /fachkraefte/ (Modul «Fachbereiche»), ersetzt den Branchen-Hub. -->
     <section class="page-section page-section--highlight start-fachbereiche" aria-labelledby="start-fb-titel">
       <div class="page-section__inner">
@@ -383,39 +449,6 @@
         </ul>
         <div class="action-row">
           <a class="button button--secondary button--large" href="fachkraefte/fachbereiche/">Alle Fachbereiche im Überblick</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 1. Wer ist ScaleZ (W): Antwortabsatz, eigenständig zitierbar. ABGELEITET: aus Footer, Über uns, Warum wir, Fachbereichsseiten. -->
-    <section class="page-section page-section--highlight start-wer" aria-labelledby="wer-titel">
-      <div class="page-section__inner">
-        <div class="start-wer__grid">
-          <div class="start-wer__intro">
-            <h2 id="wer-titel">Wer ist ScaleZ</h2>
-            <p class="lede">ScaleZ ist eine spezialisierte Personalvermittlung und Headhunting-Firma aus Zürich. Wir besetzen ausschliesslich Festanstellungen in vier Fachbereichen: Bauwesen, Gebäudetechnik, Industrie &amp; Technik und Finanzwesen. Wir arbeiten für Unternehmen und Fachkräfte in der Deutschschweiz und werden von den Headhuntern <a class="text-link" href="ueber-uns/">Max Schönpflug und Kevin Kigle</a> geführt.</p>
-            <div class="action-row">
-          <a class="button button--secondary button--large" href="ueber-uns/">Mehr über ScaleZ</a>
-        </div>
-          </div>
-          <dl class="start-facts">
-          <div class="start-facts__item">
-            <dt class="start-facts__term">Was wir tun</dt>
-            <dd class="start-facts__value">Headhunting und Personalvermittlung</dd>
-          </div>
-          <div class="start-facts__item">
-            <dt class="start-facts__term">Fachbereiche</dt>
-            <dd class="start-facts__value">Bauwesen, Gebäudetechnik, Industrie &amp; Technik, Finanzwesen</dd>
-          </div>
-          <div class="start-facts__item">
-            <dt class="start-facts__term">Region</dt>
-            <dd class="start-facts__value">Deutschschweiz</dd>
-          </div>
-          <div class="start-facts__item">
-            <dt class="start-facts__term">Standort</dt>
-            <dd class="start-facts__value">Frankentalerstrasse 54, 8049 Zürich</dd>
-          </div>
-        </dl>
         </div>
       </div>
     </section>
@@ -533,40 +566,6 @@
       </div>
     </section>
 
-    <!-- 3. Zwei Wege (N): je drei Vorteile, Texte aus /fachkraefte/ und /unternehmen/ (Hero-Checklisten, Kennzahlen). -->
-    <section class="page-section page-section--highlight" aria-labelledby="wege-titel">
-      <div class="page-section__inner">
-        <h2 id="wege-titel">Zwei Wege zu ScaleZ</h2>
-        <p class="lede">Du suchst eine Stelle? Sie suchen Fachkräfte?</p>
-        <div class="card-grid card-grid--2">
-          <article class="info-card info-card--feature">
-            <p class="info-card__highlight start-ways__label">Für Fachkräfte</p>
-            <h3 class="info-card__title">Dein Headhunter für den nächsten Schritt</h3>
-            <ul class="check-list start-ways__list">
-              <li class="check-list__item">Kostenlos für dich, das Honorar zahlt die Firma</li>
-              <li class="check-list__item">Dein Chef erfährt nichts, dein Profil geht nur mit deinem Okay raus</li>
-              <li class="check-list__item">Rückmeldung innert 2 Arbeitstagen</li>
-            </ul>
-            <div class="action-row">
-              <a class="button button--secondary button--large" href="fachkraefte/">Für Fachkräfte</a>
-            </div>
-          </article>
-          <article class="info-card info-card--feature">
-            <p class="info-card__highlight start-ways__label">Für Unternehmen</p>
-            <h3 class="info-card__title">Fachkräfte per Direktansprache</h3>
-            <ul class="check-list start-ways__list">
-              <li class="check-list__item">1 bis 3 geprüfte Kandidaten statt Stapel von Dossiers</li>
-              <li class="check-list__item">Rückmeldung innerhalb von 24 Stunden</li>
-              <li class="check-list__item">Geld zurück, wenn keine Kandidaten kommen</li>
-            </ul>
-            <div class="action-row">
-              <a class="button button--secondary button--large" href="unternehmen/">Für Unternehmen</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- 4. So läuft es ab (S): vier Schritte. ABGELEITET: die Seite /fachkraefte/ablauf/ nennt fünf Schritte, Schritt 4 und 5 hier zusammengefasst. -->
     <section class="page-section page-section--highlight" aria-labelledby="ablauf-titel">
       <div class="page-section__inner">
@@ -601,6 +600,40 @@
       </div>
     </section>
 
+    <!-- 3. Zwei Wege (N): je drei Vorteile, Texte aus /fachkraefte/ und /unternehmen/ (Hero-Checklisten, Kennzahlen). -->
+    <section class="page-section page-section--highlight" aria-labelledby="wege-titel">
+      <div class="page-section__inner">
+        <h2 id="wege-titel">Zwei Wege zu ScaleZ</h2>
+        <p class="lede">Du suchst eine Stelle? Sie suchen Fachkräfte?</p>
+        <div class="card-grid card-grid--2">
+          <article class="info-card info-card--feature">
+            <p class="info-card__highlight start-ways__label">Für Fachkräfte</p>
+            <h3 class="info-card__title">Dein Headhunter für den nächsten Schritt</h3>
+            <ul class="check-list start-ways__list">
+              <li class="check-list__item">Kostenlos für dich, das Honorar zahlt die Firma</li>
+              <li class="check-list__item">Dein Chef erfährt nichts, dein Profil geht nur mit deinem Okay raus</li>
+              <li class="check-list__item">Rückmeldung innert 2 Arbeitstagen</li>
+            </ul>
+            <div class="action-row">
+              <a class="button button--secondary button--large" href="fachkraefte/">Für Fachkräfte</a>
+            </div>
+          </article>
+          <article class="info-card info-card--feature">
+            <p class="info-card__highlight start-ways__label">Für Unternehmen</p>
+            <h3 class="info-card__title">Fachkräfte per Direktansprache</h3>
+            <ul class="check-list start-ways__list">
+              <li class="check-list__item">1 bis 3 geprüfte Kandidaten statt Stapel von Dossiers</li>
+              <li class="check-list__item">Rückmeldung innerhalb von 24 Stunden</li>
+              <li class="check-list__item">Geld zurück, wenn keine Kandidaten kommen</li>
+            </ul>
+            <div class="action-row">
+              <a class="button button--secondary button--large" href="unternehmen/">Für Unternehmen</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- 5. Belege (W): nur Zahlen, die auf /unternehmen/, /unternehmen/warum-wir/ und /fachkraefte/ablauf/ stehen (E45).
          Die alten Startseiten-Zahlen (91 %, 30+ Partner, 30 h) sind ohne Beleg und stehen hier bewusst nicht. -->
     <section class="page-section page-section--highlight start-belege" aria-labelledby="belege-titel">
@@ -629,7 +662,28 @@
           </li>
         </ul>
         </div>
-        <ul class="review-track start-belege__reviews card-grid--plain" aria-label="Google-Bewertungen von Fachkräften">
+      </div>
+    </section>
+
+    <!-- Bewertungen (15.12.2026, Wunsch Nutzer): eigener Bereich «Unsere Bewertungen» unter den Zahlen.
+         Drei Google-Bewertungen 1:1 von /fachkraefte/bewertungen/, Bewertungsabzeichen von dort übernommen. -->
+    <section class="page-section page-section--highlight start-bewertungen" aria-labelledby="bewertungen-titel">
+      <div class="page-section__inner">
+        <div class="preview-head start-bewertungen__head">
+          <div>
+            <h2 id="bewertungen-titel">Unsere Bewertungen</h2>
+            <p class="lede">Echte Google-Bewertungen von Fachkräften, die mit uns den Job gewechselt haben.</p>
+          </div>
+          <a class="rating-badge" href="https://maps.app.goo.gl/Ld31FWDFkjTmfWf3A" rel="noopener">
+            <span class="rating-badge__score">5,0</span>
+            <span class="rating-badge__details">
+              <span class="rating-stars" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
+              <span class="rating-badge__label">Google-Bewertung, Stand 11.12.2026</span>
+              <span class="rating-badge__link">Alle auf Google lesen →</span>
+            </span>
+          </a>
+        </div>
+        <ul class="review-track start-belege__reviews start-bewertungen__liste card-grid--plain" aria-label="Google-Bewertungen von Fachkräften">
           <li class="review-card">
             <span class="rating-stars" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
             <blockquote class="review-card__quote"><p>Ich fühle mich hier sehr gut aufgehoben. Das Team ist super hilfsbereit, begleitet einen persönlich und sorgfältig durch den gesamten Bewerbungsprozess und stellt einem wirklich interessante Stellen und Unternehmen vor. Die Zusammenarbeit ist unkompliziert und angenehm. Kann ich nur weiterempfehlen!</p></blockquote>
@@ -640,9 +694,14 @@
             <blockquote class="review-card__quote"><p>Echt ein guter Beratungsservive! Max hat sich viel Zeit genommen, um sich persönlich um meine Anliegen zu kümmern. Das finden man nicht überall… Bin sehr gut vermittelt worden, ohne jegliche Probleme. Kann es nur weiter empfehlen!</p></blockquote>
             <p class="review-card__author"><span class="review-card__initial" aria-hidden="true">L</span>Lasse Kumm</p>
           </li>
+          <li class="review-card">
+            <span class="rating-stars" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
+            <blockquote class="review-card__quote"><p>Man wird hier persönlich unterstützt und im Bewerbungsprozess begleitet. Eine erfolgreiche, kompetente und unkomplizierte Stellenvermittlung!</p></blockquote>
+            <p class="review-card__author"><span class="review-card__initial" aria-hidden="true">N</span>Nicolas Weber</p>
+          </li>
         </ul>
         <div class="action-row start-belege__more">
-          <a class="button button--secondary button--large" href="fachkraefte/bewertungen/">Bewertungen von Fachkräften</a>
+          <a class="button button--secondary button--large" href="fachkraefte/bewertungen/">Alle Bewertungen lesen</a>
         </div>
       </div>
     </section>

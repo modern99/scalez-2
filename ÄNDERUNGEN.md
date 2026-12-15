@@ -98,3 +98,23 @@ Liste aller Designänderungen für die Umsetzung. Jede Änderung ist ein eigener
 - Handy: Funktion, Quelle, Betrag, darunter der Balken über die volle Breite.
 - **Texte, Zahlen und Quellen unverändert**: `assets/js/lohn-balken.js` liest die bestehende Tabelle und baut daraus die Liste. Die Tabelle bleibt im HTML (Suchmaschinen; ohne JavaScript sichtbar mit dem Design aus Änderung 8).
 - Eingebunden auf 7 Seiten: Fachkräfte und Unternehmen › Bauwesen, Gebäudetechnik; Fachkräfte › Industrie & Technik, Finance; Unternehmen › Finanzwesen. Design: `design-sand.css` Abschnitt 8.
+
+### 10. Startseite neu aufgebaut: Reihenfolge, Fachkräfte/Unternehmen-Kacheln, «Unsere Bewertungen»
+- **Neue Reihenfolge** (Wunsch Nutzer):
+  1. Titelbild mit Jobsuche (unverändert)
+  2. **Wer ist ScaleZ** (jetzt erster Block, vorher Platz 2)
+  3. **Neu: Fachkräfte oder Unternehmen**: zwei grosse Bildkacheln nebeneinander (Handy: untereinander). Ganze Kachel ist ein Link: links «Alles für Fachkräfte im Überblick» → `/fachkraefte/`, rechts «Alles für Unternehmen im Überblick» → `/unternehmen/`. Foto nach unten abgedunkelt, weisse Schrift, runder Pfeil; beim Überfahren zoomt das Foto leicht und der Pfeil wird orange. Überschrift nur für Screenreader («Für Fachkräfte oder für Unternehmen»).
+  4. Unsere Spezialisierungen
+  5. Aktuelle Jobs
+  6. So läuft es ab
+  7. Zwei Wege zu ScaleZ
+  8. Was wir zusagen, in Zahlen (jetzt nur noch die vier Zahlen)
+  9. **Neu: Unsere Bewertungen**: eigener Bereich mit Titel, Google-Abzeichen 5,0 (von `/fachkraefte/bewertungen/`) und drei Bewertungen (Ali Aitouny, Lasse Kumm, Nicolas Weber; Texte 1:1), Knopf «Alle Bewertungen lesen». Die zwei Bewertungen standen vorher unter den Zahlen.
+  10. Die Köpfe hinter ScaleZ
+  11. Lohn, Bewerbung und Karriere
+  12. Häufige Fragen
+  13. Wir melden uns innerhalb von 48 Stunden (Kontaktformular)
+- Fotos von Pexels (frei nutzbar), gespeichert als `assets/images/start-weg-{fachkraefte,unternehmen}-{800,1400}.webp`:
+  - Fachkräfte: Fachmann mit Helm auf der Baustelle, https://www.pexels.com/de-de/foto/8961125/
+  - Unternehmen: Handschlag im Büro, https://www.pexels.com/de-de/foto/8428059/
+- Umsetzung: `index.html` (Abschnitte umgestellt, zwei neu), `design-sand.css` Abschnitte 9 und 10. Bewertungstexte linksbündig (kurze Zitate im Blocksatz rissen Lücken).
