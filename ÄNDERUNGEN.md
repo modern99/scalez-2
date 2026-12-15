@@ -12,7 +12,7 @@ Liste aller Designänderungen für die Umsetzung. Jede Änderung ist ein eigener
 - Schrift durchgehend **schwarz** (Core Black). **Orange** bleibt als Akzent: zweite Titelzeilen, Knöpfe, Linien, Nummern.
 - Die Bild-Heros der Fachbereich-Seiten (Bauwesen, Gebäudetechnik, Industrie & Technik, Finanzwesen) sind jetzt hell: Das Foto liegt blass unter einem Sand-Verlauf, der Titel ist schwarz.
 - **Fliesstext im Blocksatz** (Absätze, Aufzählungen, Zitate). Kurze Beschriftungen, Etiketten und zentrierte Kurzlisten bleiben wie bisher (bestehende Ausnahmen im Block `TEXT-BLOCKSATZ` in `styles.css`).
-- **Keine Worttrennung mehr**: Wörter wie «Fachkräfte» oder «Gebäudetechnik» werden nie mit Bindestrich getrennt, die Zeile bricht immer zwischen ganzen Wörtern um.
+- **Worttrennung**: siehe Änderung 3 (überarbeitet).
 - Wird ein langes Wort in einer Überschrift auf schmalen Handys breiter als die Zeile, wird **nur diese Überschrift** so weit verkleinert, dass das Wort hineinpasst.
 
 **Wie umgesetzt (für die Übernahme)**
@@ -39,3 +39,12 @@ Liste aller Designänderungen für die Umsetzung. Jede Änderung ist ein eigener
   - `autor-max-160.webp` (Autorenbild Blog)
   - `max-kontakt-icon-450.webp`: **Startseite «Lieber direkt reden?»** zeigt jetzt Max stehend mit Telefon, Ausschnitt Kopf, Hand und Telefon (nicht zu nah, nicht zu weit).
 - Nicht ersetzt (kein neues Foto vorhanden): Anzug-Porträts (`*-portrait-*`), `autor-kevin-160.webp`.
+
+### 3. Blocksatz: Worttrennung nur, wo sie sinnvoll ist (ersetzt «nie trennen» aus Änderung 1)
+- Fliesstext bleibt im Blocksatz. Lange Wörter dürfen getrennt werden, aber nur mit Grenzen:
+  - nur Wörter ab **10 Buchstaben** («Mindestlöhne» → «Mindest-löhne»),
+  - mindestens **4 Buchstaben vor und nach** dem Trennstrich,
+  - höchstens **2 getrennte Zeilen** hintereinander (nur Safari),
+  - `text-wrap: pretty`: kein einzelnes kurzes Wort allein in der letzten Zeile.
+- **Nie getrennt:** Überschriften, Knöpfe, Etiketten, Menüs, Brotkrumen («Fachkräfte» bleibt ganz). Zu lange Wörter in Überschriften verkleinert weiterhin `wort-passt.js`.
+- Blocksatz und Ausnahmen (Inhaltsverzeichnisse, Fakten, Kurztexte) kommen wie bisher aus dem Block `TEXT-BLOCKSATZ` in `styles.css`; `design-sand.css` Abschnitt 2 macht die Trennung nur strenger.

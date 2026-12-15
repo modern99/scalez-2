@@ -3,7 +3,7 @@
    Wunsch: Auf allen öffentlichen Seiten ist jeder Abschnitt Sand (#F0EAE5).
    Dunkel bleiben nur der Balken oben (Header) und der Footer.
    Schrift schwarz (Core Black), Orange nur als Akzent.
-   Fliesstext im Blocksatz, Wörter werden nie getrennt.
+   Fliesstext im Blocksatz, Worttrennung nur wo sinnvoll (Abschnitt 2).
 
    So umgesetzt:
    1. In allen öffentlichen HTML-Seiten wurden die Abschnitts-Klassen
@@ -82,24 +82,24 @@
   color: var(--color-core-black);
 }
 
-/* ---------- 2. Blocksatz, keine Worttrennung ---------- */
-
-/* Nie ein Wort trennen oder umbrechen («Fachkräfte» bleibt ein Wort).
-   Gilt für die ganze Seite, auch für Titel, Knöpfe und Karten. */
-html body,
-html body * {
-  -webkit-hyphens: none !important; /* !important: styles.css setzt an vielen Stellen hyphens: auto */
-  hyphens: none !important;
-  overflow-wrap: normal !important;
-  word-break: normal !important;
+/* ---------- 2. Blocksatz und Worttrennung (überarbeitet 15.12.2026) ----------
+   Blocksatz und automatische Trennung im Fliesstext regelt bereits der Block TEXT-BLOCKSATZ in
+   styles.css (mit Ausnahmen für Kurztexte, Inhaltsverzeichnisse, Fakten, Tabellen). Hier nur strenger:
+   - getrennt werden nur Wörter ab 10 Buchstaben («Mindestlöhne» → «Mindest-löhne»),
+   - mindestens 4 Buchstaben vor und nach dem Trennstrich (keine «ab-» oder «-en»-Reste),
+   - höchstens 2 getrennte Zeilen hintereinander (nur Safari kennt diese Regel),
+   - text-wrap: pretty vermeidet ein einzelnes kurzes Wort allein in der letzten Zeile.
+   Überschriften, Knöpfe, Etiketten und Menüs werden nie getrennt («Fachkräfte» bleibt ganz);
+   zu lange Wörter in Überschriften verkleinert assets/js/wort-passt.js. */
+main :where(p, dd, li) {
+  hyphenate-limit-chars: 10 4 4;
+  -webkit-hyphenate-limit-before: 4;
+  -webkit-hyphenate-limit-after: 4;
+  -webkit-hyphenate-limit-lines: 2;
+  text-wrap: pretty;
 }
 
-/* Fliesstext im Blocksatz: Absätze, Aufzählungen, Zitate, Tabellen-Text,
-   Antworten im FAQ. Die letzte Zeile bleibt linksbündig. */
-main p,
-main li,
-main dd,
-main blockquote,
-main figcaption {
-  text-align: justify;
+:is(h1, h2, h3, h4, h5, h6, button, .button, .tag, .eyebrow, nav, .info-card__cta, .breadcrumb, [class*="-pill"], [class*="__label"]) {
+  -webkit-hyphens: manual !important;              /* !important: styles.css setzt teils hyphens: auto */
+  hyphens: manual !important;
 }

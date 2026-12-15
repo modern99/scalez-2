@@ -1,6 +1,6 @@
 /* ==========================================================================
    WORT-PASST (15.12.2026, Design «Alles Sand»)
-   Wörter werden nie getrennt (design-sand.css: hyphens: none). Auf schmalen
+   Überschriften werden nie getrennt (design-sand.css). Auf schmalen
    Bildschirmen kann ein langes Wort («Gebäudeautomation», «Markteinschätzung»)
    dann breiter sein als sein Platz. Dieses Skript verkleinert nur die
    betroffenen Überschriften schrittweise, bis das längste Wort hineinpasst.
