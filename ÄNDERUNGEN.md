@@ -90,3 +90,11 @@ Liste aller Designänderungen für die Umsetzung. Jede Änderung ist ein eigener
 - **Handy:** jede Zeile als Block in der Karte: Funktion, darunter Lohn, darunter Quelle.
 - Betrifft die Lohntabellen auf Fachkräfte und Unternehmen › Bauwesen, Gebäudetechnik, Industrie & Technik, Finance/Finanzwesen. Die Vergleichstabelle auf «Unternehmen › Warum wir» behält ihren Aufbau, nur die orange Markierung ist weg.
 - Texte und Zahlen unverändert. Umsetzung: `design-sand.css` Abschnitt 7.
+
+### 9. Lohntabellen als übersichtliche Lohnliste mit Balken (ersetzt die Ansicht aus Änderung 8)
+- Statt einer Tabelle: eine weisse Karte in **zwei Gruppen**:
+  1. **«Mindestlohn nach Gesamtarbeitsvertrag»** (GAV/LMV; bei Industrie «Mindestlöhne und Monatslöhne», weil dort auch ein Monats-Median steht): Funktion, Quelle klein darunter, Betrag rechts. Ohne Balken, weil Monats- und Jahreswerte nicht vergleichbar sind.
+  2. **«Jahreslohn brutto bei 100 %»** (Finance: «Median und mittlere Spanne»): jede Zeile mit einem **Balken auf einer gemeinsamen Skala** (z. B. 60k bis 140k, feine Rasterlinien). Balken = Lohnspanne, Punkt = Einzelwert, oranger Strich = Median (mit Legende). Nach Lohn sortiert, von tief nach hoch.
+- Handy: Funktion, Quelle, Betrag, darunter der Balken über die volle Breite.
+- **Texte, Zahlen und Quellen unverändert**: `assets/js/lohn-balken.js` liest die bestehende Tabelle und baut daraus die Liste. Die Tabelle bleibt im HTML (Suchmaschinen; ohne JavaScript sichtbar mit dem Design aus Änderung 8).
+- Eingebunden auf 7 Seiten: Fachkräfte und Unternehmen › Bauwesen, Gebäudetechnik; Fachkräfte › Industrie & Technik, Finance; Unternehmen › Finanzwesen. Design: `design-sand.css` Abschnitt 8.

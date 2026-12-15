@@ -375,3 +375,180 @@ main .blog-artikel + .page-section {
     white-space: normal;
   }
 }
+
+/* ---------- 8. Lohnliste mit Balken (15.12.2026, ersetzt die Tabellenansicht aus Abschnitt 7) ----------
+   assets/js/lohn-balken.js baut aus der Lohntabelle eine Liste in zwei Gruppen:
+   «Mindestlohn» (ohne Balken) und «Jahreslohn» mit Balken auf gemeinsamer Skala.
+   Balken = Spanne, Punkt = Einzelwert, ausblendender Balken = «ab …», oranger Strich = Median.
+   Die Funktion steht links, die Quelle klein darunter, der Lohn rechts. Ohne JavaScript bleibt die Tabelle (Abschnitt 7). */
+.mb2-sheet--lohnliste .mb2-sheet__scroll { display: none !important; }
+
+.lohnliste {
+  --lx: clamp(1.1rem, 2.4vw, 2rem);
+  --ink: #24211d;
+  background: var(--color-pure-white);
+  border: 1px solid var(--lohn-rand);
+  border-radius: var(--border-radius-tile);
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+.lohnliste__gruppe {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) max-content;
+  column-gap: clamp(1rem, 3vw, 2.5rem);
+}
+.lohnliste__gruppe--balken {
+  grid-template-columns: minmax(0, 1.15fr) minmax(8rem, 1fr) max-content;
+}
+.lohnliste__gruppe + .lohnliste__gruppe { border-top: 1px solid var(--lohn-rand); }
+
+.lohnliste__kopf,
+.lohnliste__liste,
+.lohnliste__zeile {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+.lohnliste__liste { margin: 0; padding: 0; list-style: none; }
+
+.lohnliste__kopf { padding: 1.35rem var(--lx) 0.7rem; }
+.lohnliste__titel {
+  grid-column: 1;
+  margin: 0;
+  color: var(--lohn-grau);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left !important;
+}
+
+/* Skala über den Balken */
+.lohnliste__achse { grid-column: 2; position: relative; height: 1rem; }
+.lohnliste__tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  color: var(--lohn-grau);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  white-space: nowrap;
+}
+.lohnliste__tick:first-child { transform: none; }
+.lohnliste__tick:last-child { transform: translateX(-100%); }
+
+.lohnliste__zeile {
+  padding: 0.95rem var(--lx);
+  border-top: 1px solid var(--lohn-linie);
+  transition: background-color 0.15s ease;
+}
+.lohnliste__zeile:hover { background: #f8f5f2; }
+
+.lohnliste__funktion { grid-column: 1; min-width: 0; }
+.lohnliste__name {
+  display: block;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.lohnliste__quelle {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--lohn-grau);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+.lohnliste__quelle a { color: inherit !important; font-weight: 400 !important; text-decoration-color: rgba(111, 106, 100, 0.45) !important; }
+
+.lohnliste__betrag {
+  grid-column: -2;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Spur mit feinen Rasterlinien je Skalenschritt */
+.lohnliste__spur {
+  grid-column: 2;
+  position: relative;
+  height: 1.5rem;
+  background:
+    linear-gradient(var(--lohn-linie), var(--lohn-linie)) center / 100% 1px no-repeat,
+    repeating-linear-gradient(to right, var(--lohn-linie) 0 1px, transparent 1px calc(100% / var(--ticks, 4) - 0.01px));
+  background-clip: content-box;
+}
+.lohnliste__spur::after {                          /* letzte Rasterlinie rechts */
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 1px;
+  background: var(--lohn-linie);
+}
+.lohnliste__spur--leer { background: none; }
+.lohnliste__spur--leer::after { content: none; }
+
+.lohnliste__balken {
+  position: absolute;
+  top: 50%;
+  height: 0.5rem;
+  min-width: 0.5rem;
+  border-radius: 99px;
+  background: var(--ink);
+  transform: translateY(-50%);
+}
+.lohnliste__balken--offen {
+  background: linear-gradient(to right, var(--ink) 0 35%, rgba(36, 33, 29, 0));
+  border-radius: 99px 0 0 99px;
+}
+.lohnliste__balken--punkt {
+  width: 0.7rem !important;
+  height: 0.7rem;
+  margin-left: -0.35rem;
+}
+.lohnliste__median {
+  position: absolute;
+  top: 50%;
+  width: 3px;
+  height: 0.95rem;
+  border-radius: 2px;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-pure-white);
+  transform: translate(-50%, -50%);
+}
+
+.lohnliste__legende {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.85rem var(--lx);
+  border-top: 1px solid var(--lohn-linie);
+  color: var(--lohn-grau);
+  font-size: 0.78rem;
+}
+.lohnliste__legende-balken { width: 1.6rem; height: 0.45rem; border-radius: 99px; background: var(--ink); }
+.lohnliste__legende-median { width: 3px; height: 0.9rem; margin-left: 1rem; border-radius: 2px; background: var(--color-accent); }
+
+/* Handy: Funktion und Quelle, darunter Lohn, darunter Balken über die volle Breite */
+@media (max-width: 39.99em) {
+  .lohnliste__gruppe,
+  .lohnliste__gruppe--balken { grid-template-columns: minmax(0, 1fr); }
+  .lohnliste__kopf,
+  .lohnliste__liste,
+  .lohnliste__zeile { grid-template-columns: minmax(0, 1fr); }
+  .lohnliste__titel,
+  .lohnliste__achse,
+  .lohnliste__funktion,
+  .lohnliste__spur,
+  .lohnliste__betrag { grid-column: 1; }
+  .lohnliste__achse { margin-top: 0.9rem; }
+  .lohnliste__zeile { row-gap: 0.35rem; }
+  .lohnliste__betrag { order: 2; text-align: left; white-space: normal; font-size: 1.0625rem; }
+  .lohnliste__spur { order: 3; }
+  .lohnliste__spur--leer { display: none; }
+}
