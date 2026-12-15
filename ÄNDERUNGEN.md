@@ -148,3 +148,8 @@ Liste aller Designänderungen für die Umsetzung. Jede Änderung ist ein eigener
 - Fachbereich-Kacheln beim Überfahren: Rand und Unterstrich bleiben orange. Die Schlagworte (Hochbau, Tiefbau …) haben nur noch einen orangen Rand und sind innen weiss statt orange gefüllt.
 - Job-Karten beim Überfahren: Der orange Rand bleibt, das Leuchten ist deutlich schwächer.
 - Umsetzung: `index.html` (Klasse `lede--strich`) und `design-sand.css` Abschnitt 16.
+
+### 16. «Wer ist ScaleZ»: Namen wieder als Link zu «Über uns»
+- «Max Schönpflug und Kevin Kigle» führt wieder auf «Über uns». Die Schrift ist normal (nicht fett) mit einem orangen Unterstrich.
+- Beim Überfahren mit der Maus wird der Text orange, der Unterstrich dicker, und ein kleiner Pfeil → erscheint. So sieht man, dass es ein Link ist.
+- Umsetzung: `index.html` (Klasse `wer-namen`) und `design-sand.css` Abschnitt 17.

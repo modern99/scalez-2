@@ -955,3 +955,33 @@ main .blog-artikel + .page-section {
 .kein-trennen { hyphens: none !important; -webkit-hyphens: none !important; white-space: nowrap; }
 /* Handy: Einleitungen mit Strich linksbündig, sonst grosse Lücken im Blocksatz */
 @media (max-width: 47.99em) { .lede.lede--strich { text-align: left !important; } }
+
+/* ---------- 17. «Wer ist ScaleZ»: Namen als Link zu «Über uns» (15.12.2026) ----------
+   Normale Schrift (nicht fett), oranger Unterstrich. Beim Überfahren: Text orange, Unterstrich dicker, Pfeil erscheint. */
+.start-wer a.wer-namen,
+a.wer-namen:not(.button) {
+  color: inherit !important;
+  font-weight: inherit !important;
+  text-decoration: underline !important;
+  text-decoration-color: var(--color-accent) !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 4px !important;
+  cursor: pointer;
+  transition: color 0.2s ease, text-decoration-thickness 0.2s ease;
+}
+a.wer-namen::after {
+  content: " →";
+  display: inline-block;
+  width: 0;
+  overflow: hidden;
+  opacity: 0;
+  vertical-align: bottom;
+  transition: width 0.2s ease, opacity 0.2s ease;
+}
+.start-wer a.wer-namen:is(:hover, :focus-visible),
+a.wer-namen:not(.button):is(:hover, :focus-visible) {
+  color: var(--color-accent) !important;
+  text-decoration-thickness: 3px !important;
+}
+a.wer-namen:is(:hover, :focus-visible)::after { width: 1.3em; opacity: 1; }
+a.wer-namen:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 2px; }
