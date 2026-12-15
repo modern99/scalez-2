@@ -68,3 +68,12 @@ Liste aller Designänderungen für die Umsetzung. Jede Änderung ist ein eigener
   - Gebäudetechnik: Elektriker an Schalttafel (Pixabay), https://www.pexels.com/de-de/foto/257736/
   - Industrie & Technik: Laserschneider in Fabrik, https://www.pexels.com/de-de/foto/29988963/
   - Finance: Rechner und Finanzbericht (Bia Limova), https://www.pexels.com/de-de/foto/33175667/
+
+### 6. Alle Seiten: rechte Spalte beginnt auf Höhe der Überschrift
+- In zweispaltigen Bereichen (links Überschrift und Text, rechts Fakten, Linien, Listen, Karten, Fotos oder Knopf) war die rechte Spalte bisher **unten bündig oder mittig** ausgerichtet und begann dadurch tiefer als die Überschrift. Jetzt beginnen beide Spalten **oben auf gleicher Höhe**.
+- Gefunden durch Vermessung aller 73 Seiten (Desktop 1440 px und 1100 px). Betroffen:
+  - Startseite: «Wer ist ScaleZ» (Faktenliste), «Die Köpfe hinter ScaleZ» (Teamkarten), «Aktuelle Jobs» (Knopf)
+  - Fachkräfte und Fachbereich-Seiten: Kopfzeilen mit Knopf rechts («Aktuelle Jobs», «Ablauf» u. a., Klasse `preview-head`), Fachbereiche-Übersicht, Ablauf «Team»
+  - Unternehmen: «Welche Leistungen …», «In welchen Fachbereichen …», «Warum sollten Sie …»
+- Handy und Tablet: Spalten stehen untereinander, keine Änderung.
+- Umsetzung: `design-sand.css` Abschnitt 5 (`align-items: start` statt `end`/`center`).

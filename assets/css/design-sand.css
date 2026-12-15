@@ -190,3 +190,37 @@ main :where(p, dd, li) {
 .start-fachbereiche .info-card--fb.info-card--hover-bg:is(:hover, :focus-within) :is(a, a:hover, a:focus-visible) {
   text-decoration-color: var(--color-accent);
 }
+
+/* ---------- 5. Zweispaltige Bereiche: rechte Spalte beginnt auf Höhe der Überschrift (15.12.2026) ----------
+   Wo links eine Überschrift steht und rechts daneben Fakten, Linien, Tabellen, Karten, Kreise oder ein Knopf,
+   war die rechte Spalte bisher mittig oder unten bündig ausgerichtet. Jetzt beginnen beide oben auf gleicher Höhe.
+   Gefunden durch Vermessung aller öffentlichen Seiten (Desktop 1440 px). Auf dem Handy stehen die Spalten
+   untereinander, dort ändert sich nichts. */
+.start-wer__grid,            /* Startseite «Wer ist ScaleZ»: Faktenliste rechts (vorher unten bündig) */
+.start-team-layout,          /* Startseite «Die Köpfe hinter ScaleZ»: Teamkarten rechts (vorher mittig) */
+.preview-head,               /* «Aktuelle Jobs», «Ablauf» usw.: Knopf rechts vom Titel (vorher unten bündig) */
+.mb2-why--team,              /* Fachkräfte > Ablauf «Team»: zwei Personen rechts (vorher mittig) */
+.fk-fb__head,                /* Fachkräfte > Fachbereiche: Kopfzeile (vorher unten bündig) */
+.ue-fb__head,                /* Unternehmen: «In welchen Fachbereichen …» (vorher unten bündig) */
+.ue-leist__inner {           /* Unternehmen: «Welche Leistungen …»: Leistungsliste rechts (vorher mittig) */
+  align-items: start;
+}
+
+.section-header,             /* Startseite «Aktuelle Jobs»: Knopf rechts (vorher unten bündig) */
+.ue-warum__head {            /* Unternehmen «Warum sollten Sie …»: Knöpfe rechts (vorher unten bündig) */
+  align-items: flex-start;
+}
+
+/* Stellen mit eigener, stärkerer Regel in styles.css */
+.preview-head > *,
+.preview-head__action {
+  align-self: start;
+}
+
+.page-content--fk-uebersicht .fk-fb__head {
+  align-items: start;
+}
+
+.ue-warum__head > .action-row {
+  margin-top: 0;               /* Abstand oben hätte die Knöpfe unter die Titelhöhe geschoben */
+}
