@@ -905,3 +905,15 @@ main .blog-artikel + .page-section {
   .start-rat__link { grid-template-columns: minmax(0, 1fr); }
   .start-rat__bildrahmen { min-height: 10rem; }
 }
+
+/* ---------- 15. Startseite: Fett in «Wer ist ScaleZ», Quelle unter den Zahlen dezent (15.12.2026) ---------- */
+.start-wer .lede strong, #wer-titel ~ .lede strong { font-weight: 700; color: var(--color-core-black); }
+.start-zahlen .start-zahlen__quelle,
+.start-zahlen .start-zahlen__quelle a {
+  font-size: 0.75rem !important;
+  line-height: 1.5 !important;
+  font-weight: 400 !important;
+  color: #6f6a64 !important;   /* dezent, aber noch ≥ 4,5 : 1 auf Sand */
+  text-align: left !important;
+}
+.start-zahlen .start-zahlen__quelle a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; text-decoration-color: rgba(36, 33, 29, 0.3) !important; }

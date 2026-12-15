@@ -137,3 +137,7 @@ Liste aller Designänderungen für die Umsetzung. Jede Änderung ist ein eigener
 - «Löhne in der Gebäudetechnik»: das neue Foto zeigt ein Team am Flipchart mit Handschlag (vom Nutzer gewählt, https://www.pexels.com/de-de/foto/7876662/).
 - «Löhne auf dem Bau»: das neue Foto zeigt zwei Bauleute mit Helm beim High five (vom Nutzer gewählt, https://www.pexels.com/de-de/foto/6285145/).
 - Die Dateinamen bleiben gleich: `ratgeber-gebaeudetechnik-1200.webp` und `ratgeber-bau-1200.webp`.
+
+### 14. Startseite: Fett in «Wer ist ScaleZ», Quelle unter den Zahlen dezenter
+- «Wer ist ScaleZ»: «Personalvermittlung und Headhunting-Firma» ist fett.
+- «Unsere Zahlen sprechen für sich»: Die Quellenzeile unten ist klein (12 px) und in gedämpftem Grau, die Links sind schlicht unterstrichen. Der Kontrast bleibt lesbar (≥ 4,5 : 1). Umsetzung: `design-sand.css` Abschnitt 15.
