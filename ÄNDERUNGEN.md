@@ -31,3 +31,11 @@ Liste aller Designänderungen für die Umsetzung. Jede Änderung ist ein eigener
 - Alle 73 Seiten, Desktop (1440 px) und Handy (390 px, 320 px): keine Konsolenfehler, keine fehlenden Dateien, keine weisse Schrift auf Sand, kein Wort ragt über den Bildschirmrand.
 - Offen: Orange Akzentwörter in Titeln haben auf Sand einen Kontrast von 2,8 : 1 (WCAG-Richtwert für grosse Schrift: 3 : 1). Das war auf den bisherigen Sand-Abschnitten schon so.
 - Hinweis: Blocksatz ohne Worttrennung erzeugt in schmalen Spalten (Handy, Karten) teils grössere Wortabstände.
+
+### 2. Teamfotos in besserer Qualität (alle Seiten)
+- Neue, schärfere Originalfotos von Max und Kevin. **Dateinamen und Bildmasse sind gleich geblieben**, im HTML ändert sich nichts. Ersetzt wurden:
+  - `team-max-frontal-{480,600,720}.webp`, `team-kevin-frontal-{480,600,720}.webp` (Startseite «Die Köpfe hinter ScaleZ»)
+  - `max-telefon-icon-{160,450}.webp`, `kevin-telefon-icon-{160,450}.webp` (Kontakt-Symbole, alle Seiten)
+  - `autor-max-160.webp` (Autorenbild Blog)
+  - `max-kontakt-icon-450.webp`: **Startseite «Lieber direkt reden?»** zeigt jetzt Max stehend mit Telefon, Ausschnitt Kopf, Hand und Telefon (nicht zu nah, nicht zu weit).
+- Nicht ersetzt (kein neues Foto vorhanden): Anzug-Porträts (`*-portrait-*`), `autor-kevin-160.webp`.
