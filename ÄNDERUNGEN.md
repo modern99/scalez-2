@@ -132,3 +132,8 @@ Liste aller Designänderungen für die Umsetzung. Jede Änderung ist ein eigener
 - **Ratgeber:** Titel neu «Unser Ratgeber» (vorher «Lohn, Bewerbung und Karriere»), mit kurzer Einleitung. Links eine grosse Bildkachel mit dem Text auf dem Foto, rechts zwei Kacheln mit Foto und Text. Beim Überfahren zoomt das Foto leicht und «Weiterlesen» wird orange. Die Fotos sind von Pexels: 8112161 (Gespräch), 7859953 (Heizungstechnik), 39133847 (Bau).
 - **FAQ-Titel:** «Häufig gestellte Fragen» (vorher «Häufige Fragen zu Kosten, Dauer und Diskretion»).
 - Texte, Zahlen und Links sind unverändert. Umsetzung: `index.html`, `design-sand.css` Abschnitte 12–14.
+
+### 13. Startseite «Unser Ratgeber»: zwei Fotos getauscht
+- «Löhne in der Gebäudetechnik»: das neue Foto zeigt ein Team am Flipchart mit Handschlag (vom Nutzer gewählt, https://www.pexels.com/de-de/foto/7876662/).
+- «Löhne auf dem Bau»: das neue Foto zeigt zwei Bauleute mit Helm beim High five (vom Nutzer gewählt, https://www.pexels.com/de-de/foto/6285145/).
+- Die Dateinamen bleiben gleich: `ratgeber-gebaeudetechnik-1200.webp` und `ratgeber-bau-1200.webp`.
