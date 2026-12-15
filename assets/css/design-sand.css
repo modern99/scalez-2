@@ -1125,3 +1125,167 @@ a.ablauf-un-link:not(.button):is(:hover, :focus-visible) {
   .job-pager { gap: 0.5rem; }
   .job-pager__btn--pfeil { padding: 0 0.9rem; }
 }
+
+/* ---------- 22. Jobs-Seite: Stellenkarten neu, ruhig und übersichtlich (16.12.2026) ----------
+   Hierarchie: 1. Stellentitel (gross), 2. Lohn (fett), 3. Ort und Pensum (kleine Felder mit Symbol), 4. Datum.
+   Branche dezent oben: kleiner grauer Text mit orangem Punkt statt schwarzer Pille (ersetzt Abschnitt 20 c).
+   Ganze Karte klickbar; beim Überfahren oranger Rand, Karte hebt sich leicht, Pfeil-Kreis wird orange. */
+#stellen .job-card {
+  --jc-grau: #6f6a64;
+  --jc-linie: rgba(36, 33, 29, 0.1);
+  position: relative;
+  display: flex !important;
+  flex-direction: column;
+  gap: 0 !important;
+  padding: 1.6rem 1.6rem 1.25rem !important;
+  border: 1px solid var(--jc-linie) !important;
+  border-radius: 1.25rem !important;
+  background: var(--color-pure-white) !important;
+  box-shadow: 0 1px 2px rgba(36, 33, 29, 0.04) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+#stellen .job-card:is(:hover, :focus-within) {
+  border-color: var(--color-accent) !important;
+  box-shadow: 0 0 0 1px var(--color-accent), 0 18px 36px -22px rgba(36, 33, 29, 0.35) !important;
+  transform: translateY(-3px);
+}
+
+/* Branche: dezent */
+#stellen .job-card .tag {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  margin: 0 0 0.9rem !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: var(--jc-grau) !important;
+  font-size: 0.6875rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase;
+}
+#stellen .job-card .tag::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  flex: none;
+}
+
+/* Titel */
+#stellen .job-card__title {
+  margin: 0 0 1rem !important;
+  font-size: clamp(1.15rem, 1.5vw, 1.3rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.22 !important;
+  letter-spacing: -0.012em;
+  text-align: left !important;
+  hyphens: manual !important;
+}
+#stellen .job-card__title .info-card__link { color: var(--color-core-black) !important; text-decoration: none !important; }
+#stellen .job-card__title .info-card__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
+#stellen .job-card__title .info-card__meta {
+  color: var(--jc-grau) !important;
+  font-size: 0.75rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* Fakten: Ort und Pensum als kleine Felder, Lohn darunter fett */
+#stellen .job-card__facts {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 0.45rem !important;
+  margin: 0 0 1.35rem !important;
+  padding: 0 !important;
+}
+#stellen .job-card__fact {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 !important;
+  padding: 0.3rem 0.7rem 0.3rem 0.6rem !important;
+  border-radius: 99px;
+  background: #f4f0ec;
+  color: #4a4540 !important;
+}
+#stellen .job-card__fact dd {
+  margin: 0 !important;
+  color: inherit !important;
+  font-size: 0.8125rem !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+}
+#stellen .job-card__fact::before {
+  content: "";
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask: var(--jc-icon) center / contain no-repeat;
+  mask: var(--jc-icon) center / contain no-repeat;
+  opacity: 0.75;
+}
+#stellen .job-card__fact:nth-child(1) { --jc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E"); }
+#stellen .job-card__fact:nth-child(2) { --jc-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E"); }
+#stellen .job-card__fact--salary {
+  flex-basis: 100%;
+  margin-top: 0.55rem !important;
+  padding: 0 !important;
+  background: none;
+  color: var(--color-core-black) !important;
+}
+#stellen .job-card__fact--salary::before { display: none; }
+#stellen .job-card__fact--salary dd {
+  font-size: 1.0625rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fuss: Datum links, «Details» mit Pfeil-Kreis rechts */
+#stellen .job-card__footer {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: auto 0 0 !important;
+  padding: 1rem 0 0 !important;
+  border-top: 1px solid var(--jc-linie) !important;
+  color: var(--jc-grau) !important;
+  font-size: 0.78rem !important;
+}
+#stellen .job-card__more {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-core-black) !important;
+  font-size: 0.875rem !important;
+  font-weight: 700 !important;
+}
+#stellen .job-card__more::after {
+  content: "→" !important;
+  display: inline-grid !important;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  margin: 0 !important;
+  border-radius: 50%;
+  background: var(--color-core-black) !important;
+  color: var(--color-pure-white) !important;
+  font-size: 0.95rem;
+  line-height: 1;
+  transition: background-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
+}
+#stellen .job-card:is(:hover, :focus-within) .job-card__more::after {
+  background: var(--color-accent) !important;
+  color: var(--color-core-black) !important;
+  transform: translateX(3px);
+}
+#stellen .job-card__title .info-card__link:focus-visible { outline: none; }
+#stellen .job-card:has(.info-card__link:focus-visible) { outline: 3px solid var(--color-accent); outline-offset: 3px; }

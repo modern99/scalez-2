@@ -187,3 +187,11 @@ Vorher stand «So läuft es ab» direkt nach den Jobs, und die FAQ kam vor dem K
 - Ohne JavaScript bleiben alle Stellen auf einer Seite sichtbar (für Suchmaschinen).
 - Dadurch steht die Initiativbewerbung unten schneller im Blick.
 - Umsetzung: `assets/js/job-search.js` (Seitenaufteilung) und `design-sand.css` Abschnitt 21.
+
+### 22. Jobs-Seite: Stellenkarten neu gestaltet
+- Klare Rangfolge in jeder Karte: Stellentitel gross, dann Ort und Pensum, dann der Lohn fett, unten Datum und «Details».
+- Branche dezent: kleiner grauer Text mit orangem Punkt statt der schwarzen Pille, damit sie nicht mehr vom Titel ablenkt.
+- Ort und Pensum stehen in kleinen hellen Feldern mit Symbol (Ortsmarke, Uhr).
+- «Details» mit schwarzem Pfeil-Kreis. Die ganze Karte ist klickbar.
+- Beim Überfahren: oranger Rand, die Karte hebt sich leicht an, der Pfeil-Kreis wird orange.
+- Weisse Karte mit feinem Rand und runden Ecken, mehr Luft. Umsetzung: `design-sand.css` Abschnitt 22.
