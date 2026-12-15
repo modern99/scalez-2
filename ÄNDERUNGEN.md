@@ -115,7 +115,6 @@ Liste aller Designänderungen für die Umsetzung. Jede Änderung ist ein eigener
   12. Häufige Fragen
   13. Wir melden uns innerhalb von 48 Stunden (Kontaktformular)
 - Fotos von Pexels (frei nutzbar), gespeichert als `assets/images/start-weg-{fachkraefte,unternehmen}-{800,1400}.webp`:
-  - Fachkräfte: lächelnder Techniker mit Helm an einer CNC-Maschine, https://www.pexels.com/de-de/foto/32845668/
-  - Unternehmen: Beratungsgespräch am Laptop mit Bauplan, https://www.pexels.com/de-de/foto/15764095/
-  - (Erste Wahl Baustelle/Handschlag auf Wunsch ersetzt.)
+  - Fachkräfte: zwei Techniker mit Helm und Schutzbrille in einer Werkhalle, https://www.pexels.com/de-de/foto/32845687/ (vom Nutzer ausgewählt)
+  - Unternehmen: Besprechung am Konferenztisch, https://www.pexels.com/de-de/foto/5668492/ (vom Nutzer ausgewählt)
 - Umsetzung: `index.html` (Abschnitte umgestellt, zwei neu), `design-sand.css` Abschnitte 9 und 10. Bewertungstexte linksbündig (kurze Zitate im Blocksatz rissen Lücken).
