@@ -537,6 +537,49 @@
     var filterBar = document.querySelector("[data-job-filters]");
     if (filterBar) { filterBar.hidden = false; }
 
+    // Seitenweise Anzeige (15.12.2026, Wunsch Nutzer): 15 Stellen pro Seite, Navigation unter der Liste.
+    // Ohne JavaScript bleiben alle Stellen sichtbar. Neue Filter springen auf Seite 1; Seite steht als «seite» in der URL.
+    var PRO_SEITE = 15;
+    var seite = 1;
+    var pager = document.createElement("nav");
+    pager.className = "job-pager";
+    pager.setAttribute("aria-label", "Seiten der Stellenliste");
+    pager.hidden = true;
+    var lastGroup = groups.length ? groups[groups.length - 1] : cards[cards.length - 1].parentNode;
+    lastGroup.parentNode.insertBefore(pager, lastGroup.nextSibling);
+
+    function pagerButton(label, target, opts) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "job-pager__btn" + (opts && opts.cls ? " " + opts.cls : "");
+      b.innerHTML = label;
+      if (opts && opts.aria) { b.setAttribute("aria-label", opts.aria); }
+      if (opts && opts.current) { b.setAttribute("aria-current", "page"); }
+      if (opts && opts.disabled) { b.disabled = true; }
+      b.addEventListener("click", function () {
+        seite = target;
+        apply(true);
+        var ziel = status || section;
+        var top = ziel.getBoundingClientRect().top + window.pageYOffset - 120;
+        window.scrollTo({ top: top, behavior: "smooth" });
+      });
+      return b;
+    }
+
+    function renderPager(seiten) {
+      pager.innerHTML = "";
+      pager.hidden = seiten <= 1;
+      if (seiten <= 1) { return; }
+      pager.appendChild(pagerButton('<span aria-hidden="true">←</span> Zurück', seite - 1, { cls: "job-pager__btn--pfeil", disabled: seite === 1, aria: "Vorherige Seite" }));
+      var liste = document.createElement("span");
+      liste.className = "job-pager__seiten";
+      for (var i = 1; i <= seiten; i++) {
+        liste.appendChild(pagerButton(String(i), i, { current: i === seite, aria: "Seite " + i }));
+      }
+      pager.appendChild(liste);
+      pager.appendChild(pagerButton('Weiter <span aria-hidden="true">→</span>', seite + 1, { cls: "job-pager__btn--pfeil", disabled: seite === seiten, aria: "Nächste Seite" }));
+    }
+
     var entries = cards.map(function (card) {
       return {
         card: card,
@@ -560,10 +603,12 @@
       return /^\d{1,3}$/.test(state.umkreis) ? Number(state.umkreis) : Infinity;
     }
 
-    function apply() {
+    function apply(keepPage) {
+      if (keepPage !== true) { seite = 1; }
       var maxKm = radiusKm();
       var counts = {};
       var shown = 0;
+      var treffer = [];
       entries.forEach(function (entry) {
         var inRadius = true;
         if (center && maxKm !== Infinity) {
@@ -573,8 +618,14 @@
         if (ok) { counts[entry.branche] = (counts[entry.branche] || 0) + 1; }
         var visible = ok && (!state.branche || entry.branche === state.branche);
         entry.card.hidden = !visible;
-        if (visible) { shown += 1; }
+        if (visible) { shown += 1; treffer.push(entry); }
       });
+      var seiten = Math.max(1, Math.ceil(shown / PRO_SEITE));
+      if (seite > seiten) { seite = seiten; }
+      treffer.forEach(function (entry, i) {
+        if (i < (seite - 1) * PRO_SEITE || i >= seite * PRO_SEITE) { entry.card.hidden = true; }
+      });
+      renderPager(seiten);
       groups.forEach(function (group) {
         group.hidden = group.querySelector("[data-job-card]:not([hidden])") === null;
       });
@@ -592,6 +643,7 @@
         if (hasFilters) { text += " von " + entries.length; }
         if (center && maxKm !== Infinity) { text += " · bis " + state.umkreis + " km um " + center.label; }
         if (ortNotFound) { text += " · Ort «" + state.ort + "» nicht gefunden"; }
+        if (seiten > 1) { text += " · Seite " + seite + " von " + seiten; }
         status.textContent = text;
       }
       if (reset) { reset.hidden = !hasFilters; }
@@ -607,6 +659,7 @@
         params.set("ort", state.ort);
         if (state.umkreis) { params.set("umkreis", state.umkreis); }
       }
+      if (seite > 1) { params.set("seite", String(seite)); }
       var query = params.toString();
       history.replaceState(null, "", location.pathname + (query ? "?" + query : "") + location.hash);
     }
@@ -654,6 +707,8 @@
       state.ort = params.get("ort") || "";
       var radius = params.get("umkreis");
       state.umkreis = radius && /^\d{1,3}$/.test(radius) ? String(Number(radius)) : "";
+      var s = Number(params.get("seite"));
+      seite = s >= 1 && s <= 99 ? Math.floor(s) : 1;
     }
 
     function submit() {
@@ -688,7 +743,7 @@
 
     readUrl();
     syncFields();
-    if (state.ort) { resolveOrt(); } else { apply(); }
+    if (state.ort) { resolveOrt(); } else { apply(true); }
     return true;
   }
 

@@ -178,3 +178,12 @@ Vorher stand «So läuft es ab» direkt nach den Jobs, und die FAQ kam vor dem K
 - Fachbereich-Pillen: Die gewählte Pille (z. B. «Alle Fachbereiche») ist schwarz mit weisser Schrift und einem orangen Rand von 2 px, wie die schwarzen Knöpfe auf der Startseite beim Überfahren. Beim Überfahren der anderen Pillen erscheint derselbe orange Rand.
 - Die Branche oben in jeder Stellenkarte steht jetzt als dunkle Pille mit weisser Schrift statt auf hellem Orange.
 - Nur auf der Jobs-Seite; die Pillen im Blog bleiben unverändert. Umsetzung: `jobs/index.html` und `design-sand.css` Abschnitt 20.
+
+### 21. Jobs-Seite: 15 Stellen pro Seite
+- Die Liste zeigt pro Seite 15 Stellen. Unter der Liste gibt es «← Zurück», die Seitenzahlen und «Weiter →». Die aktuelle Seite ist schwarz, beim Überfahren erscheint ein oranger Rand.
+- Beim Blättern springt die Seite zum Anfang der Liste. Oben steht z. B. «28 Stellen · Seite 1 von 2».
+- Filter und Suche (Fachbereich, Stichwort, Ort) gelten weiter für alle Stellen und springen bei jeder Änderung auf Seite 1. Bei 15 oder weniger Treffern gibt es keine Seitenknöpfe.
+- Die Seite steht in der Adresse (`?seite=2`), so funktionieren Neu laden und Teilen.
+- Ohne JavaScript bleiben alle Stellen auf einer Seite sichtbar (für Suchmaschinen).
+- Dadurch steht die Initiativbewerbung unten schneller im Blick.
+- Umsetzung: `assets/js/job-search.js` (Seitenaufteilung) und `design-sand.css` Abschnitt 21.
