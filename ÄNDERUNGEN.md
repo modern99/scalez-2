@@ -160,3 +160,7 @@ Liste aller Designänderungen für die Umsetzung. Jede Änderung ist ein eigener
 - Die vier Zeilen verteilen sich gleichmässig über diese Höhe, Bezeichnung und Wert stehen auf einer Linie.
 - Auf schmalen Desktops (ca. 960–1280 px) ist die Bezeichnungsspalte schmaler und der Wert etwas kleiner, damit die Fluchtung auch dort stimmt. Auf dem Handy stehen die Spalten weiter untereinander, dort ändert sich nichts.
 - Umsetzung: `design-sand.css` Abschnitt 18.
+
+### 18. Startseite: neue Reihenfolge ab «Aktuelle Jobs»
+Neu: Hero mit Filter → Wer ist ScaleZ → Fachkräfte/Unternehmen-Kacheln → Unsere Spezialisierungen → Aktuelle Jobs → **Unsere Zahlen sprechen für sich → Unsere Bewertungen → Die Köpfe hinter ScaleZ → So läuft es ab → Unser Ratgeber → Wir melden uns innerhalb von 48 Stunden → Häufig gestellte Fragen**.
+Vorher stand «So läuft es ab» direkt nach den Jobs, und die FAQ kam vor dem Kontaktformular. Die Inhalte selbst sind unverändert.
