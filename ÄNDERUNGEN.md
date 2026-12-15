@@ -48,3 +48,15 @@ Liste aller Designänderungen für die Umsetzung. Jede Änderung ist ein eigener
   - `text-wrap: pretty`: kein einzelnes kurzes Wort allein in der letzten Zeile.
 - **Nie getrennt:** Überschriften, Knöpfe, Etiketten, Menüs, Brotkrumen («Fachkräfte» bleibt ganz). Zu lange Wörter in Überschriften verkleinert weiterhin `wort-passt.js`.
 - Blocksatz und Ausnahmen (Inhaltsverzeichnisse, Fakten, Kurztexte) kommen wie bisher aus dem Block `TEXT-BLOCKSATZ` in `styles.css`; `design-sand.css` Abschnitt 2 macht die Trennung nur strenger.
+
+### 4. Startseite: neues Hero-Bild, Personen weiter links, weniger heller Übergang
+- **Bild:** Das bisherige breite Büro-Bild war nur 1565 px breit (trotz Dateinamen «3724»). Neu: die beiden Personen aus dem scharfen Originalfoto, passgenau in den breiten Büro-Hintergrund gesetzt; rechts um rund 14 % erweitert (Glaswand weich auslaufend, wie Tiefenunschärfe). Dadurch stehen Max und Kevin auf Desktop weiter links.
+- **Dateien** (`assets/legacy/startseite/images/`):
+  - Desktop ab 1024 px: `hero-team-desktop-{1440,2000,2446}.webp` (mit Erweiterung rechts)
+  - Handy/Tablet: `hero-team-mobil-{800,1440,2146}.webp` (ohne Erweiterung, damit die Personen im Ausschnitt bleiben)
+  - Alte `hero-team-lg-*` und `hero-team-wide-*` gelöscht.
+  - `srcSet`/`src` angepasst in `index.html` **und** `assets/legacy/startseite/startseite-app.js` (das Skript zeichnet den Hero neu).
+- **Übergang** (`design-sand.css` Abschnitt 3), damit das Foto als Hintergrund wirkt:
+  - Verlauf von links: vorher 90 % → 72 % bei 40 % → klar bei 62 %; neu 70 % → 42 % bei 30 % → klar bei 52 %.
+  - Ausblendung unten: vorher `9rem + 3vh`, neu `5rem` (Handy: 28 % → 16 % der Bildhöhe).
+  - Ausblendung oben: vorher `3.5rem`, neu `1.5rem`.

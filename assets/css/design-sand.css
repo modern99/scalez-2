@@ -103,3 +103,34 @@ main :where(p, dd, li) {
   -webkit-hyphens: manual !important;              /* !important: styles.css setzt teils hyphens: auto */
   hyphens: manual !important;
 }
+
+/* ---------- 3. Startseite: Hero-Bild (15.12.2026) ----------
+   Neues Bild: hero-team-desktop-*.webp (ab 1024 px) und hero-team-mobil-*.webp.
+   Die beiden stehen weiter links, das Foto soll als Hintergrund wirken:
+   weniger heller Verlauf von links und weniger Ausblendung unten/oben. */
+@media (min-width: 1024px) {
+  /* Verlauf links: vorher 90 % → 72 % bei 40 % → klar bei 62 % */
+  #legacy-startseite .bg-gradient-to-r {
+    background-image: linear-gradient(to right,
+      hsl(var(--page-edge) / 0.7) 0%,
+      hsl(var(--page-edge) / 0.42) 30%,
+      hsl(var(--page-edge) / 0) 52%);
+  }
+
+  /* Ausblendung unten: vorher 9rem + 3vh */
+  #legacy-startseite .fade-to-page-b {
+    height: 5rem;
+  }
+
+  /* Ausblendung oben: vorher 3.5rem */
+  #legacy-startseite .fade-to-page-t {
+    height: 1.5rem;
+  }
+}
+
+@media (max-width: 1023.98px) {
+  /* Handy/Tablet: Ausblendung unten vorher 28 % der Bildhöhe */
+  #legacy-startseite .fade-to-page-b {
+    height: 16%;
+  }
+}
