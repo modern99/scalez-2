@@ -238,3 +238,140 @@ main .page-section + .page-section:not(.blog-artikel__body),
 main .blog-artikel + .page-section {
   border-top: 1px solid var(--abschnitt-linie) !important;
 }
+
+/* ---------- 7. Lohntabellen: ein ruhiges, einheitliches Design (15.12.2026) ----------
+   Vorher hatte jede Seite ein anderes Tabellendesign (Gitter, Zebra, Kartenzeilen, Liste) und in Zeile 4 stand
+   immer eine orange Markierung (Rahmen, Balken oder Fläche), unabhängig vom Inhalt. Jetzt überall gleich:
+   weisse Karte mit runden Ecken, feine Trennlinien, Funktion links, Lohn rechtsbündig und fett, Quelle klein und grau.
+   Keine orange Markierung mehr; beim Überfahren wird die Zeile nur leicht sandfarben.
+   Gilt für alle Lohntabellen (.mb2-lohn-c) auf Fachkräfte- und Unternehmen-Seiten. Die Vergleichstabelle auf
+   «Warum wir» (--compare) behält ihren Aufbau, verliert nur die Markierung.
+   !important: styles.css enthält mehrere seitenbezogene Tabellendesigns mit hoher Spezifität. */
+:root {
+  --lohn-linie: rgba(36, 33, 29, 0.09);
+  --lohn-rand: rgba(36, 33, 29, 0.14);
+  --lohn-grau: #6f6a64;                              /* Quelle/Kopfzeile, 5,2 : 1 auf Weiss */
+}
+
+/* Markierung Zeile 4 überall entfernen (auch Vergleichstabelle) */
+.mb2-sheet__table tbody tr:nth-child(4) :is(th, td),
+.mb2-sheet__table tbody tr:nth-child(4) .mb2-sheet__amount {
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+.mb2-lohn-c .mb2-sheet:not(:has(.mb2-sheet__table--compare)) {
+  --lohn-pad-x: clamp(1rem, 2.2vw, 1.75rem);
+}
+
+.mb2-lohn-c .mb2-sheet:not(:has(.mb2-sheet__table--compare)) .mb2-sheet__scroll {
+  background: var(--color-pure-white) !important;
+  border: 1px solid var(--lohn-rand) !important;
+  border-radius: var(--border-radius-tile) !important;
+  outline: 0 !important;
+  overflow: hidden;
+}
+
+.mb2-lohn-c .mb2-sheet:not(:has(.mb2-sheet__table--compare)) .mb2-sheet__table {
+  border-collapse: collapse !important;
+  border-spacing: 0 !important;
+  background: transparent !important;
+  outline: 0 !important;
+  min-width: 0;
+}
+
+.mb2-lohn-c .mb2-sheet:not(:has(.mb2-sheet__table--compare)) .mb2-sheet__table :is(th, td) {
+  padding: 1.05rem var(--lohn-pad-x) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  border-top: 1px solid var(--lohn-linie) !important;
+  background: transparent !important;
+  color: var(--color-core-black) !important;
+  vertical-align: middle !important;
+  box-shadow: none !important;
+  text-align: left;
+}
+
+/* Kopfzeile: klein, grau, ohne Fläche */
+.mb2-lohn-c .mb2-sheet:not(:has(.mb2-sheet__table--compare)) .mb2-sheet__table thead th {
+  padding-block: 0.9rem 0.8rem !important;
+  border-top: 0 !important;
+  border-bottom: 1px solid var(--lohn-rand) !important;
+  color: var(--lohn-grau) !important;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.mb2-lohn-c .mb2-sheet:not(:has(.mb2-sheet__table--compare)) .mb2-sheet__table tbody tr:first-child > * {
+  border-top: 0 !important;
+}
+
+/* Funktion */
+.mb2-lohn-c .mb2-sheet:not(:has(.mb2-sheet__table--compare)) .mb2-sheet__table tbody th {
+  font-weight: 500 !important;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+/* Lohn: rechtsbündig, fett, Ziffern gleich breit */
+.mb2-lohn-c .mb2-sheet:not(:has(.mb2-sheet__table--compare)) .mb2-sheet__table :is(thead th:nth-child(2), td.mb2-sheet__amount) {
+  text-align: right !important;
+}
+.mb2-lohn-c .mb2-sheet:not(:has(.mb2-sheet__table--compare)) .mb2-sheet__amount {
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Quelle: klein, grau, Abstand zum Lohn */
+.mb2-lohn-c .mb2-sheet:not(:has(.mb2-sheet__table--compare)) .mb2-sheet__table :is(thead th:nth-child(3), td.mb2-sheet__source) {
+  padding-left: calc(1.5 * var(--lohn-pad-x)) !important;
+  width: 26%;
+}
+.mb2-lohn-c .mb2-sheet:not(:has(.mb2-sheet__table--compare)) .mb2-sheet__table td.mb2-sheet__source,
+.mb2-lohn-c .mb2-sheet:not(:has(.mb2-sheet__table--compare)) .mb2-sheet__table td.mb2-sheet__source a {
+  color: var(--lohn-grau) !important;
+  font-size: 0.8125rem !important;
+  text-decoration-color: rgba(111, 106, 100, 0.45) !important;
+}
+
+/* Überfahren: nur ganz leicht sandfarben */
+.mb2-lohn-c .mb2-sheet:not(:has(.mb2-sheet__table--compare)) .mb2-sheet__table tbody tr:hover > * {
+  background: #f8f5f2 !important;
+}
+
+/* Hinweise unter der Tabelle */
+.mb2-lohn-c .mb2-sheet:not(:has(.mb2-sheet__table--compare)) .mb2-sheet__note {
+  color: var(--lohn-grau);
+  font-size: 0.8125rem;
+}
+
+/* Handy (unter 40 em): jede Zeile als Block in der weissen Karte (Funktion, Lohn, Quelle untereinander) */
+@media (max-width: 39.99em) {
+  .mb2-lohn-c .mb2-sheet:not(:has(.mb2-sheet__table--compare)) .mb2-sheet__table tbody tr {
+    padding: 0.95rem 1.1rem !important;
+    border: 0 !important;
+    border-top: 1px solid var(--lohn-linie) !important;
+    gap: 0.2rem !important;
+  }
+  .mb2-lohn-c .mb2-sheet:not(:has(.mb2-sheet__table--compare)) .mb2-sheet__table tbody tr:first-child {
+    border-top: 0 !important;
+  }
+  .mb2-lohn-c .mb2-sheet:not(:has(.mb2-sheet__table--compare)) .mb2-sheet__table tbody :is(th, td) {
+    padding: 0 !important;
+    border: 0 !important;
+    text-align: left !important;
+    width: auto;
+  }
+  .mb2-lohn-c .mb2-sheet:not(:has(.mb2-sheet__table--compare)) .mb2-sheet__table tbody tr > :is(th, td.mb2-sheet__amount, td.mb2-sheet__source) {
+    padding: 0 !important;
+    width: auto !important;
+    text-align: left !important;
+  }
+  .mb2-lohn-c .mb2-sheet:not(:has(.mb2-sheet__table--compare)) .mb2-sheet__amount {
+    font-size: 1.0625rem !important;
+    white-space: normal;
+  }
+}

@@ -83,3 +83,10 @@ Liste aller Designänderungen für die Umsetzung. Jede Änderung ist ein eigener
 - Gilt auf allen öffentlichen Seiten (205 Übergänge), auch auf den Fachbereich-Seiten, wo `styles.css` Linien bisher entfernte.
 - Ausnahme: zwischen Blog-Titel und Blog-Text (gehören zusammen).
 - Umsetzung: `design-sand.css` Abschnitt 6, Farbe als Variable `--abschnitt-linie` (leicht anpassbar).
+
+### 8. Lohntabellen: einheitlich und ruhig, ohne orange Markierung
+- **Vorher:** Jede Fachbereich-Seite hatte ein anderes Tabellendesign (Gitter, Zebra, Kartenzeilen, offene Liste). Zusätzlich war in jeder Tabelle die **4. Zeile fest orange markiert** (Rahmen, Balken oder volle Fläche), unabhängig vom Inhalt (z. B. «Zeichner Architektur oder Ingenieurbau»).
+- **Neu, überall gleich:** weisse Karte mit runden Ecken und feinem Rand; Kopfzeile klein und grau; feine Trennlinien; Funktion links, **Lohn rechtsbündig und fett** (gleich breite Ziffern), Quelle klein und grau. Keine orange Markierung mehr; beim Überfahren wird die Zeile nur leicht sandfarben.
+- **Handy:** jede Zeile als Block in der Karte: Funktion, darunter Lohn, darunter Quelle.
+- Betrifft die Lohntabellen auf Fachkräfte und Unternehmen › Bauwesen, Gebäudetechnik, Industrie & Technik, Finance/Finanzwesen. Die Vergleichstabelle auf «Unternehmen › Warum wir» behält ihren Aufbau, nur die orange Markierung ist weg.
+- Texte und Zahlen unverändert. Umsetzung: `design-sand.css` Abschnitt 7.
