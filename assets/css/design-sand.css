@@ -1047,3 +1047,33 @@ a.ablauf-un-link:not(.button):is(:hover, :focus-visible) {
 }
 /* Unterzeile direkt unter dem Titel (Titel ohne eigenen Abstand nach unten) */
 .start-ablauf-bereich h2:has(+ .ablauf-unterzeile) { margin-bottom: 0 !important; }
+
+/* ---------- 20. Jobs-Seite (/jobs/) (15.12.2026) ----------
+   a) Titel «Hier findest du deinen nächsten Job.»: alles Schwarz, «deinen nächsten Job» mit orangem Unterstrich.
+   b) Fachbereich-Pillen: gewählte Pille schwarz, Schrift weiss, oranger Rand 2 px (wie Hover der schwarzen Knöpfe auf der Startseite).
+   c) Branche oben in jeder Stellenkarte: dunkle Pille (Core Black) mit weisser Schrift statt hellem Orange.
+   Nur Jobs-Seite; Blog-Pillen bleiben unverändert. */
+.jobs-titel-strich {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.12em;
+  text-decoration-skip-ink: none;
+}
+.hero-mitte .blog-toolbar--jobs .blog-chip { border: 2px solid transparent; }
+.hero-mitte .blog-toolbar--jobs .blog-chip:hover {
+  border-color: var(--color-accent);
+  box-shadow: none;
+}
+.hero-mitte .blog-toolbar--jobs .blog-chip[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background-color: var(--color-core-black);
+  color: var(--color-pure-white);
+}
+.hero-mitte .blog-toolbar--jobs .blog-chip[aria-pressed="true"] .job-search__chip-count { color: rgb(255 255 255 / 0.75); }
+#stellen .job-card .tag {
+  background-color: var(--color-core-black) !important;
+  border-color: var(--color-core-black) !important;
+  color: var(--color-pure-white) !important;
+}

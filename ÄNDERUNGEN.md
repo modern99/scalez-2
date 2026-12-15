@@ -171,3 +171,10 @@ Vorher stand «So läuft es ab» direkt nach den Jobs, und die FAQ kam vor dem K
 - Der Satz «Für Unternehmen gibt es einen eigenen Ablauf.» ist fett, orange unterstrichen und führt auf `/unternehmen/ablauf/`. Beim Überfahren wird er orange.
 - Die Knöpfe «Ablauf für Fachkräfte» und «Ablauf für Unternehmen» sind beide schwarz. Beim Überfahren wird nur der Rand orange, die Schrift bleibt weiss.
 - Umsetzung: `index.html` und `design-sand.css` Abschnitt 19.
+
+### 20. Jobs-Seite (/jobs/): Titel, Fachbereich-Pillen, Branchen-Pillen
+- Der Titel heisst neu «Hier findest du deinen nächsten Job.» (vorher «Finde deinen nächsten Job.»). Alles steht in Schwarz, «deinen nächsten Job» hat einen orangen Unterstrich.
+- Der Knopf «Jobs anzeigen» bleibt unverändert.
+- Fachbereich-Pillen: Die gewählte Pille (z. B. «Alle Fachbereiche») ist schwarz mit weisser Schrift und einem orangen Rand von 2 px, wie die schwarzen Knöpfe auf der Startseite beim Überfahren. Beim Überfahren der anderen Pillen erscheint derselbe orange Rand.
+- Die Branche oben in jeder Stellenkarte steht jetzt als dunkle Pille mit weisser Schrift statt auf hellem Orange.
+- Nur auf der Jobs-Seite; die Pillen im Blog bleiben unverändert. Umsetzung: `jobs/index.html` und `design-sand.css` Abschnitt 20.
