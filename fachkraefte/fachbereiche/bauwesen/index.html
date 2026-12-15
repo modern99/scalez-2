@@ -379,7 +379,7 @@
          Hintergrundfolge: D W M N W M N W M N W M D (D Core Black, W Weiss, M Mud Green, N Neutral Grey; kein Slate Grey mehr). -->
 
     <!-- 0 Hero · Hero-Standard (E75, Vorlage vorlagen/hero-vorlage.html); war B2 0C «Riesentitel mit Laufband» (D), ohne Vollbild-Pin (Klassen «hero mb2-hero-c», nicht «mb2»): steht oben wie bei den Unternehmen-Fachbereichen, Titel, Zeile und Laufband blenden beim Laden automatisch ein (CSS in styles.css, Block FACHBEREICH-MODULE). Orange Schrift auf Core Black erlaubt (4,7 : 1). -->
-    <section class="page-section page-section--highlight hero hero--standard hero--bild hero--bild-bauwesen" aria-labelledby="seitentitel">
+    <section class="page-section page-section--highlight hero hero--standard hero--bild hero--bild-bauwesen fk-bw-hero" aria-labelledby="seitentitel">
       <div class="page-section__inner">
         <nav class="breadcrumb" aria-label="Brotkrumen">
           <ol class="breadcrumb__list">
@@ -391,13 +391,12 @@
         </nav>
         <!-- Foto-Platzhalter aus dem Bestand entfällt in diesem Modul (kein Bildfeld). Bildidee: Polier auf einer Zürcher Baustelle mit Helm und Plan in der Hand,
              im Hintergrund der Rohbau, Blick zur Kamera. Kein fremdes Firmenlogo auf Helm oder Kleidung. -->
-        <h1 class="hero__title mb2-hero-mega__title" id="seitentitel">Dein nächster Job im<br>Bauwesen. <span class="hero__title-accent">Ohne Bewerbung<br>schreiben.</span></h1>
-        <div class="mb2-hero-mega__row">
-          <p class="hero__lede">Wir sind Headhunter für Hochbau, Tiefbau, Architektur und Immobilien in der Deutschschweiz. In 15 Minuten weisst du, ob sich ein Wechsel für dich lohnt.</p>
-          <div class="action-row">
-            <a class="button button--primary button--large" href="../../../kontakt/">Termin buchen</a>
-            <a class="button button--secondary button--large" href="#offene-stellen">Offene Jobs ansehen</a>
-          </div>
+        <p class="fk-bw-hero__eyebrow">Fachbereich für Fachkräfte</p>
+        <h1 class="hero__title fk-bw-hero__titel" id="seitentitel">Bauwesen</h1>
+        <p class="hero__lede fk-bw-hero__lede">Wir sind Headhunter für Hochbau, Tiefbau, Architektur und Immobilien in der Deutschschweiz. Wir kennen die Firmen, die Löhne und viele Stellen, die nie ausgeschrieben werden. So finden wir ohne Umwege deinen nächsten Job. Melde dich schriftlich oder per Telefon bei uns. Ein Bewerbungs- oder Motivationsschreiben brauchst du nicht, dein Lebenslauf reicht. Für dich ist das kostenlos und vertraulich.</p>
+        <div class="action-row fk-bw-hero__knoepfe">
+          <a class="button button--secondary button--large fk-bw-knopf" href="../../../kontakt/">Kontakt</a>
+          <a class="button button--secondary button--large fk-bw-knopf" href="#offene-stellen">Offene Jobs ansehen</a>
         </div>
       </div>
     </section>
@@ -406,8 +405,8 @@
     <section class="page-section page-section--highlight mb2 mb2-leistung mb2-kompakt" aria-labelledby="leistung-titel">
       <div class="page-section__inner">
         <h2 id="leistung-titel">Unsere Leistung</h2>
-        <p class="lede">Was macht ScaleZ für dich? Wir übernehmen die Jobsuche für dich, vom ersten Gespräch bis zum unterschriebenen Vertrag. Du sagst uns, was du willst. Wir finden die passende Stelle und begleiten dich bis zum Start. Für dich ist das kostenlos, bezahlt werden wir von der Firma.</p>
-        <ul class="mb2-bento">
+        <p class="lede lede--strich">Was macht ScaleZ für dich? Wir übernehmen die Jobsuche für dich, vom ersten Gespräch bis zum unterschriebenen Vertrag. Du sagst uns, was du willst. Wir finden die passende Stelle und begleiten dich bis zum Start. Für dich ist das kostenlos, bezahlt werden wir von der Firma.</p>
+        <ul class="mb2-bento fk-bw-leistung">
           <li class="mb2-bento__tile mb2-bento__tile--lead mb2-accent" data-mb2-anim="up"><span class="mb2-marker" aria-hidden="true">1</span><h3>Wir suchen für dich</h3><p>Wir kennen die Firmen im Bauwesen und viele Stellen, die nie ausgeschrieben werden. Du bekommst nur Angebote, die zu deinen Wünschen passen.</p></li>
           <li class="mb2-bento__tile mb2-tile" data-mb2-anim="up"><span class="mb2-marker" aria-hidden="true">2</span><h3>Du schreibst keine Bewerbung</h3><p>Dein Lebenslauf reicht. Das Profil für die Firma schreiben wir. Darin erklären wir, warum du passt.</p></li>
           <li class="mb2-bento__tile mb2-tile" data-mb2-anim="up"><span class="mb2-marker" aria-hidden="true">3</span><h3>Du weisst mehr als im Inserat</h3><p>Wer wird dein Chef? Wie gross ist das Team? Warum ist die Stelle frei? Diese Antworten bekommst du vor dem ersten Gespräch.</p></li>
@@ -516,19 +515,35 @@
         <h2 id="karriere-titel">Karriere</h2>
         <!-- VOR LIVEGANG DRINGEND (Kundenabstimmung A3): Für ein FH-Studium (Bauingenieur, Architektur) braucht es in der Regel
              eine Berufsmaturität. Text bleibt bis zur Klärung 1:1 wie Quelle. -->
-        <p class="lede">Wie kommst du im Bauwesen weiter? Im Bau gibt es zwei Wege nach oben. Der eine führt über die Baustelle zum Polier und zur Bauführung. Der andere führt über das Planungsbüro zur Bauleitung, zum Ingenieur oder zur Architektur. Beide Wege stehen dir auch ohne Matura offen.</p>
-        <ol class="mb2-metro mb2-list-reset">
-          <li class="mb2-metro__stop" data-mb2-anim="up"><span class="mb2-metro__dot" aria-hidden="true"></span><div class="mb2-metro__body"><p class="step-label">Schritt 1</p><h3>Lehre EFZ</h3><p>Maurer, Strassenbauer, Zeichner Architektur oder Zeichner Ingenieurbau.</p></div></li>
-          <li class="mb2-metro__stop" data-mb2-anim="up"><span class="mb2-metro__dot" aria-hidden="true"></span><div class="mb2-metro__body"><p class="step-label">Schritt 2</p><h3>Erfahrung sammeln</h3><p>Als Vorarbeiter auf der Baustelle oder als Zeichner mit eigenen Teilprojekten.</p></div></li>
-          <li class="mb2-metro__stop" data-mb2-anim="up"><span class="mb2-metro__dot" aria-hidden="true"></span><div class="mb2-metro__body"><p class="step-label">Schritt 3</p><h3>Weiterbildung</h3><p>Polier mit Fachausweis, Bauführer HF oder Studium an einer Fachhochschule, oft berufsbegleitend.</p></div></li>
-          <li class="mb2-metro__stop" data-mb2-anim="up"><span class="mb2-metro__dot" aria-hidden="true"></span><div class="mb2-metro__body"><p class="step-label">Schritt 4</p><h3>Führung</h3><p>Bauführung, Projektleitung oder Gesamtprojektleitung mit Verantwortung für grosse Projekte.</p></div></li>
+        <p class="lede lede--strich">Wie kommst du im Bauwesen weiter? Im Bau gibt es zwei Wege nach oben. Der eine führt über die Baustelle zum Polier und zur Bauführung. Der andere führt über das Planungsbüro zur Bauleitung, zum Ingenieur oder zur Architektur. Beide Wege stehen dir auch ohne Matura offen.</p>
+        <ol class="start-ablauf fk-bw-karriere">
+          <li class="start-ablauf__schritt">
+            <span class="start-ablauf__nr" aria-hidden="true">01</span>
+            <h3 class="start-ablauf__titel">Lehre EFZ</h3>
+            <p class="start-ablauf__text">Maurer, Strassenbauer, Zeichner Architektur oder Zeichner Ingenieurbau.</p>
+          </li>
+          <li class="start-ablauf__schritt">
+            <span class="start-ablauf__nr" aria-hidden="true">02</span>
+            <h3 class="start-ablauf__titel">Erfahrung sammeln</h3>
+            <p class="start-ablauf__text">Als Vorarbeiter auf der Baustelle oder als Zeichner mit eigenen Teilprojekten.</p>
+          </li>
+          <li class="start-ablauf__schritt">
+            <span class="start-ablauf__nr" aria-hidden="true">03</span>
+            <h3 class="start-ablauf__titel">Weiterbildung</h3>
+            <p class="start-ablauf__text">Polier mit Fachausweis, Bauführer HF oder Studium an einer Fachhochschule, oft berufsbegleitend.</p>
+          </li>
+          <li class="start-ablauf__schritt">
+            <span class="start-ablauf__nr" aria-hidden="true">04</span>
+            <h3 class="start-ablauf__titel">Führung</h3>
+            <p class="start-ablauf__text">Bauführung, Projektleitung oder Gesamtprojektleitung mit Verantwortung für grosse Projekte.</p>
+          </li>
         </ol>
-        <div class="mb2-lines">
-          <h3>Welche Weiterbildungen lohnen sich?</h3>
-          <ul class="mb2-lines__list mb2-list-reset">
-            <li class="mb2-lines__item" data-mb2-anim="right"><div><h4>Polier mit eidg. Fachausweis</h4><p>Der Weg von der Vorarbeit in die Leitung der Baustelle. Angeboten unter anderem am Campus Sursee.</p></div></li>
-            <li class="mb2-lines__item" data-mb2-anim="right"><div><h4>Dipl. Techniker HF Bauführung</h4><p>Die Höhere Fachschule für alle, die Bauprojekte für ein Bauunternehmen führen wollen.</p></div></li>
-            <li class="mb2-lines__item" data-mb2-anim="right"><div><h4>Immobilienbewirtschafter mit eidg. Fachausweis</h4><p>Für den Wechsel in die Bewirtschaftung von Liegenschaften. Angeboten von SVIT und anderen Schulen.</p></div></li>
+        <div class="fk-bw-wb">
+          <h3 class="fk-bw-wb__titel">Welche Weiterbildungen lohnen sich?</h3>
+          <ul class="fk-bw-wb__liste">
+            <li class="fk-bw-wb__item"><span class="fk-bw-wb__label">Weiterbildung</span><h4>Polier mit eidg. Fachausweis</h4><p>Der Weg von der Vorarbeit in die Leitung der Baustelle. Angeboten unter anderem am Campus Sursee.</p></li>
+            <li class="fk-bw-wb__item"><span class="fk-bw-wb__label">Weiterbildung</span><h4>Dipl. Techniker HF Bauführung</h4><p>Die Höhere Fachschule für alle, die Bauprojekte für ein Bauunternehmen führen wollen.</p></li>
+            <li class="fk-bw-wb__item"><span class="fk-bw-wb__label">Weiterbildung</span><h4>Immobilienbewirtschafter mit eidg. Fachausweis</h4><p>Für den Wechsel in die Bewirtschaftung von Liegenschaften. Angeboten von SVIT und anderen Schulen.</p></li>
           </ul>
         </div>
       </div>
@@ -536,28 +551,25 @@
 
     <!-- 6 Arbeitsmarkt · B2 6B «Zeitungsseite mit 2 Spalten» (N). Der Bestand hat keine Beschreibung unter dem Titel, darum entfällt sie.
          Zwischenüberschrift links = erster Satz des Bestands («Sehr gut.»), rechts = bisherige Kopfzeile des Kastens; Wortlaut sonst unverändert. -->
-    <section class="page-section page-section--highlight mb2 mb2-arbeitsmarkt-b" aria-labelledby="chancen-titel">
+    <section class="page-section page-section--highlight mb2 mb2-arbeitsmarkt-b fk-bw-markt-bereich" aria-labelledby="chancen-titel">
       <div class="page-section__inner">
-        <div class="mb2-paper">
-          <div class="mb2-paper__masthead" data-mb2-anim="clip">
-            <h2 id="chancen-titel">Arbeitsmarkt</h2>
-        <p class="lede">Wie gut sind deine Chancen im Bauwesen?</p>
-          </div>
-          <div class="mb2-paper__columns">
+        <h2 id="chancen-titel">Arbeitsmarkt</h2>
+        <p class="lede lede--strich">Wie gut sind deine Chancen im Bauwesen?</p>
+        <div class="fk-bw-markt">
             <!-- VOR LIVEGANG DRINGEND (Kundenabstimmung A6): Der Fachkräftemangel-Index Schweiz 2026 ist am 26.11.2026 erschienen,
                die Seite zitiert 2025. Zahlen und Rang mit der Ausgabe 2026 abgleichen. Text bleibt bis dahin 1:1. -->
-            <article class="mb2-paper__article" data-mb2-anim="up">
-              <p>Sehr gut. Bauführer, Poliere und Produktionsleiter stehen im Fachkräftemangel-Index Schweiz 2025 auf Rang 2 von 32 Berufsgruppen.</p>
-              <p>Die Studie nennt als Grund die robuste Auftragslage der Baubranche.</p>
-              <p>Für dich heisst das mehr Auswahl. Wer eine Baustelle führen kann, wird oft direkt angesprochen.</p>
-              <p>Ein Wechsel lohnt sich vor allem dann, wenn du mehr Verantwortung, einen kürzeren Arbeitsweg oder bessere Arbeitszeiten suchst.</p>
-            </article>
             <!-- VOR LIVEGANG DRINGEND (Kundenabstimmung A5): Der Index rangiert Berufsgruppen, nicht Branchen; Studie sagt «robuste Auftragslage». -->
-            <article class="mb2-paper__article" data-mb2-anim="up">
-              <h3>Fachkräftemangel-Index Schweiz 2025</h3>
-              <p>Bauführer, Poliere und Produktionsleiter belegen Rang 2 von 32 Berufsgruppen. Nur vier Berufsgruppen gelten 2025 als Mangelberufe. Die Baubranche gehört dazu, weil die Auftragslage stabil bleibt.</p>
-              <p class="mb2-paper__source">Quelle Adecco Group und Universität Zürich, November 2025</p>
-            </article>
+          <aside class="fk-bw-markt__karte" aria-label="Fachkräftemangel-Index Schweiz 2025">
+            <p class="fk-bw-markt__label">Fachkräftemangel-Index Schweiz 2025</p>
+            <p class="fk-bw-markt__zahl">Rang 2 <span>von 32</span></p>
+            <p class="fk-bw-markt__text">Bauführer, Poliere und Produktionsleiter belegen Rang 2 von 32 Berufsgruppen. Nur vier Berufsgruppen gelten 2025 als Mangelberufe. Die Baubranche gehört dazu, weil die Auftragslage stabil bleibt.</p>
+            <p class="fk-bw-markt__quelle">Quelle Adecco Group und Universität Zürich, November 2025</p>
+          </aside>
+          <div class="fk-bw-markt__text-spalte">
+            <p class="fk-bw-markt__einstieg">Sehr gut. Bauführer, Poliere und Produktionsleiter stehen im Fachkräftemangel-Index Schweiz 2025 auf Rang 2 von 32 Berufsgruppen.</p>
+            <p>Die Studie nennt als Grund die robuste Auftragslage der Baubranche.</p>
+            <p>Für dich heisst das mehr Auswahl. Wer eine Baustelle führen kann, wird oft direkt angesprochen.</p>
+            <p>Ein Wechsel lohnt sich vor allem dann, wenn du mehr Verantwortung, einen kürzeren Arbeitsweg oder bessere Arbeitszeiten suchst.</p>
           </div>
         </div>
       </div>
@@ -573,25 +585,31 @@
             <!-- PLATZHALTER Jobliste (Marker «Automatisch»): später serverseitig aus der Jobbörse ins HTML,
                  nicht per JavaScript nachladen (CLAUDE.md 4.5, PLAN F10). Kein JobPosting-Schema auf dieser Seite.
                  Die 3 Karten sind Beispiele aus der Quelle (wie Gebäudetechnik, F3), keine geprüften offenen Stellen (Kundenabstimmung B3). -->
-            <p class="lede">Offene Stellen im Bauwesen. Angebote direkt aus unserer Jobbörse</p>
+            <p class="lede lede--strich">Offene Stellen im Bauwesen. Angebote direkt aus unserer Jobbörse</p>
           </div>
           <a class="button button--secondary button--large preview-head__action" href="../../../jobs/">Alle Jobs ansehen</a>
         </div>
-        <ul class="mb2-payrows mb2-list-reset">
-          <li class="mb2-payrow" data-mb2-anim="left">
-            <div class="mb2-payrow__info"><p class="tag">Hochbau</p><h3><a class="mb2-link" href="../../../jobs/">Polier Hochbau (m/w/d)</a></h3><p class="mb2-payrow__meta">Grossraum Zürich · 100 % · Führung der Baustelle vor Ort</p></div>
-            <p class="mb2-payrow__salary">CHF 95'000 - 125'000</p>
-            <span class="mb2-payrow__arrow" aria-hidden="true">→</span>
+        <ul class="fk-bw-jobs">
+          <li class="fk-bw-job">
+            <p class="fk-bw-job__branche">Hochbau</p>
+            <h3 class="fk-bw-job__titel"><a class="fk-bw-job__link" href="../../../jobs/">Polier Hochbau (m/w/d)</a></h3>
+            <p class="fk-bw-job__meta">Grossraum Zürich · 100 % · Führung der Baustelle vor Ort</p>
+            <p class="fk-bw-job__lohn">CHF 95'000 - 125'000 <span>/ Jahr</span></p>
+            <p class="fk-bw-job__fuss" aria-hidden="true"><span>Details</span></p>
           </li>
-          <li class="mb2-payrow" data-mb2-anim="left">
-            <div class="mb2-payrow__info"><p class="tag">Tiefbau</p><h3><a class="mb2-link" href="../../../jobs/">Bauleiter Infrastruktur (m/w/d)</a></h3><p class="mb2-payrow__meta">Zürich · Für Leute mit erster Erfahrung</p></div>
-            <p class="mb2-payrow__salary">CHF 90'000 - 115'000</p>
-            <span class="mb2-payrow__arrow" aria-hidden="true">→</span>
+          <li class="fk-bw-job">
+            <p class="fk-bw-job__branche">Tiefbau</p>
+            <h3 class="fk-bw-job__titel"><a class="fk-bw-job__link" href="../../../jobs/">Bauleiter Infrastruktur (m/w/d)</a></h3>
+            <p class="fk-bw-job__meta">Zürich · Für Leute mit erster Erfahrung</p>
+            <p class="fk-bw-job__lohn">CHF 90'000 - 115'000 <span>/ Jahr</span></p>
+            <p class="fk-bw-job__fuss" aria-hidden="true"><span>Details</span></p>
           </li>
-          <li class="mb2-payrow" data-mb2-anim="left">
-            <div class="mb2-payrow__info"><p class="tag">Architektur</p><h3><a class="mb2-link" href="../../../jobs/">Architekt Entwurf (m/w/d)</a></h3><p class="mb2-payrow__meta">Baar, Kanton Zug · 80-100 % · Entwurfsplanung im Architekturbüro</p></div>
-            <p class="mb2-payrow__salary">CHF 90'000 - 110'000</p>
-            <span class="mb2-payrow__arrow" aria-hidden="true">→</span>
+          <li class="fk-bw-job">
+            <p class="fk-bw-job__branche">Architektur</p>
+            <h3 class="fk-bw-job__titel"><a class="fk-bw-job__link" href="../../../jobs/">Architekt Entwurf (m/w/d)</a></h3>
+            <p class="fk-bw-job__meta">Baar, Kanton Zug · 80-100 % · Entwurfsplanung im Architekturbüro</p>
+            <p class="fk-bw-job__lohn">CHF 90'000 - 110'000 <span>/ Jahr</span></p>
+            <p class="fk-bw-job__fuss" aria-hidden="true"><span>Details</span></p>
           </li>
         </ul>
         <p class="page-section__footnote">Nichts Passendes dabei? Viele Stellen besetzen wir, bevor sie online gehen. <a class="text-link" href="../../bewerben/">Lass uns deinen Lebenslauf da ›</a></p>
@@ -604,15 +622,31 @@
         <div class="preview-head">
           <div>
             <h2 id="ablauf-titel">Ablauf</h2>
-            <p class="lede">Wie läuft ein Wechsel mit ScaleZ ab? Du brauchst kein Motivationsschreiben und kein perfektes Dossier. Dein Lebenslauf oder dein LinkedIn-Profil reicht für den Start. Ohne dein Okay geht deine Bewerbung an keine Firma.</p>
+            <p class="lede lede--strich">Wie läuft ein Wechsel mit ScaleZ ab? Du brauchst kein Motivationsschreiben und kein perfektes Dossier. Dein Lebenslauf oder dein LinkedIn-Profil reicht für den Start. Ohne dein Okay geht deine Bewerbung an keine Firma.</p>
           </div>
           <a class="button button--secondary button--large preview-head__action" href="../../ablauf/">Mehr zum Ablauf mit ScaleZ</a>
         </div>
-        <ol class="mb2-chevrons">
-          <li class="mb2-chevrons__item" data-mb2-anim="clip"><div class="mb2-chevrons__head"><h3>Kennenlernen</h3></div><div class="mb2-chevrons__body"><p>Ein Gespräch von 15 bis 30 Minuten, am Telefon oder per Video. Wir klären, was du suchst und was du nicht mehr willst.</p></div></li>
-          <li class="mb2-chevrons__item" data-mb2-anim="clip"><div class="mb2-chevrons__head"><h3>Passende Stellen</h3></div><div class="mb2-chevrons__body"><p>Du bekommst nur Jobs, die zu dir passen. Zu jeder Stelle erfährst du mehr über die Firma, das Team und die Aufgaben, als im Inserat steht.</p></div></li>
-          <li class="mb2-chevrons__item" data-mb2-anim="clip"><div class="mb2-chevrons__head"><h3>Gespräche</h3></div><div class="mb2-chevrons__body"><p>Wir bereiten dich auf jedes Gespräch vor. Danach holen wir das Feedback der Firma ein und sagen dir ehrlich, wie es steht.</p></div></li>
-          <li class="mb2-chevrons__item" data-mb2-anim="clip"><div class="mb2-chevrons__head"><h3>Vertrag und Start</h3></div><div class="mb2-chevrons__body"><p>Wir verhandeln den Lohn mit dir zusammen. Auch nach deinem Start bleiben wir erreichbar.</p></div></li>
+        <ol class="start-ablauf fk-bw-ablauf">
+          <li class="start-ablauf__schritt">
+            <span class="start-ablauf__nr" aria-hidden="true">01</span>
+            <h3 class="start-ablauf__titel">Kennenlernen</h3>
+            <p class="start-ablauf__text">Ein Gespräch von 15 bis 30 Minuten, am Telefon oder per Video. Wir klären, was du suchst und was du nicht mehr willst.</p>
+          </li>
+          <li class="start-ablauf__schritt">
+            <span class="start-ablauf__nr" aria-hidden="true">02</span>
+            <h3 class="start-ablauf__titel">Passende Stellen</h3>
+            <p class="start-ablauf__text">Du bekommst nur Jobs, die zu dir passen. Zu jeder Stelle erfährst du mehr über die Firma, das Team und die Aufgaben, als im Inserat steht.</p>
+          </li>
+          <li class="start-ablauf__schritt">
+            <span class="start-ablauf__nr" aria-hidden="true">03</span>
+            <h3 class="start-ablauf__titel">Gespräche</h3>
+            <p class="start-ablauf__text">Wir bereiten dich auf jedes Gespräch vor. Danach holen wir das Feedback der Firma ein und sagen dir ehrlich, wie es steht.</p>
+          </li>
+          <li class="start-ablauf__schritt">
+            <span class="start-ablauf__nr" aria-hidden="true">04</span>
+            <h3 class="start-ablauf__titel">Vertrag und Start</h3>
+            <p class="start-ablauf__text">Wir verhandeln den Lohn mit dir zusammen. Auch nach deinem Start bleiben wir erreichbar.</p>
+          </li>
         </ol>
       </div>
     </section>
@@ -624,24 +658,24 @@
       <div class="page-section__inner">
         <div class="preview-head">
           <div><h2 id="erfahrungen-titel">Bewertungen</h2>
-        <p class="lede">Was Fachkräfte über ScaleZ sagen?</p></div>
+        <p class="lede lede--strich">Was Fachkräfte über ScaleZ sagen?</p></div>
           <a class="button button--secondary button--large preview-head__action" href="../../bewertungen/">Alle Bewertungen von Fachkräften</a>
         </div>
-        <div class="mb2-bubbles">
-          <figure class="mb2-bubble mb2-bubble--review" data-mb2-anim="scale">
-            <p class="mb2-bubble__stars" role="img" aria-label="5 von 5 Sternen"><span aria-hidden="true">★★★★★</span></p>
-            <blockquote class="mb2-bubble__quote"><p>Ich fühle mich hier sehr gut aufgehoben. Das Team ist super hilfsbereit, begleitet einen persönlich und sorgfältig durch den gesamten Bewerbungsprozess und stellt einem wirklich interessante Stellen und Unternehmen vor.</p></blockquote>
-            <figcaption class="mb2-bubble__author">Ali A., Google-Bewertung</figcaption>
+        <div class="fk-bw-bew">
+          <figure class="fk-bw-bew__karte">
+            <p class="fk-bw-bew__sterne" role="img" aria-label="5 von 5 Sternen"><span aria-hidden="true">★★★★★</span></p>
+            <blockquote class="fk-bw-bew__zitat"><p>Ich fühle mich hier sehr gut aufgehoben. Das Team ist super hilfsbereit, begleitet einen persönlich und sorgfältig durch den gesamten Bewerbungsprozess und stellt einem wirklich interessante Stellen und Unternehmen vor.</p></blockquote>
+            <figcaption class="fk-bw-bew__autor"><span class="fk-bw-bew__initial" aria-hidden="true">A</span><span><strong>Ali A.</strong><small>Google-Bewertung</small></span></figcaption>
           </figure>
-          <figure class="mb2-bubble mb2-bubble--review" data-mb2-anim="scale">
-            <p class="mb2-bubble__stars" role="img" aria-label="5 von 5 Sternen"><span aria-hidden="true">★★★★★</span></p>
-            <blockquote class="mb2-bubble__quote"><p>Max hat sich viel Zeit genommen, um sich persönlich um meine Anliegen zu kümmern. Bin sehr gut vermittelt worden, ohne jegliche Probleme.</p></blockquote>
-            <figcaption class="mb2-bubble__author">Lasse K., Google-Bewertung</figcaption>
+          <figure class="fk-bw-bew__karte">
+            <p class="fk-bw-bew__sterne" role="img" aria-label="5 von 5 Sternen"><span aria-hidden="true">★★★★★</span></p>
+            <blockquote class="fk-bw-bew__zitat"><p>Max hat sich viel Zeit genommen, um sich persönlich um meine Anliegen zu kümmern. Bin sehr gut vermittelt worden, ohne jegliche Probleme.</p></blockquote>
+            <figcaption class="fk-bw-bew__autor"><span class="fk-bw-bew__initial" aria-hidden="true">L</span><span><strong>Lasse K.</strong><small>Google-Bewertung</small></span></figcaption>
           </figure>
-          <figure class="mb2-bubble mb2-bubble--review" data-mb2-anim="scale">
-            <p class="mb2-bubble__stars" role="img" aria-label="5 von 5 Sternen"><span aria-hidden="true">★★★★★</span></p>
-            <blockquote class="mb2-bubble__quote"><p>Sehr professionelle Betreuung! Interessante Stellenangebote, einfacher und schneller Kontakt, angenehme Zusammenarbeit!</p></blockquote>
-            <figcaption class="mb2-bubble__author">Joanna W., Google-Bewertung</figcaption>
+          <figure class="fk-bw-bew__karte">
+            <p class="fk-bw-bew__sterne" role="img" aria-label="5 von 5 Sternen"><span aria-hidden="true">★★★★★</span></p>
+            <blockquote class="fk-bw-bew__zitat"><p>Sehr professionelle Betreuung! Interessante Stellenangebote, einfacher und schneller Kontakt, angenehme Zusammenarbeit!</p></blockquote>
+            <figcaption class="fk-bw-bew__autor"><span class="fk-bw-bew__initial" aria-hidden="true">J</span><span><strong>Joanna W.</strong><small>Google-Bewertung</small></span></figcaption>
           </figure>
         </div>
       </div>
@@ -649,11 +683,11 @@
 
     <!-- 10 FAQ · B2 10A «Zeilen mit Pfeil» (W): aufklappbar ohne JavaScript (<details>), Antworten stehen trotzdem im HTML.
          Texte wortgleich im JSON-LD (FAQPage) im <head>. -->
-    <section class="page-section page-section--highlight mb2 mb2-faq-section mb2-kompakt" aria-labelledby="faq-titel">
+    <section class="page-section page-section--highlight mb2 mb2-faq-section mb2-kompakt fk-bw-faq" aria-labelledby="faq-titel">
       <div class="page-section__inner">
         <div class="preview-head">
           <div><h2 id="faq-titel">FAQ</h2>
-        <p class="lede">Häufige Fragen zu Jobs im Bauwesen.</p></div>
+        <p class="lede lede--strich">Häufige Fragen zu Jobs im Bauwesen.</p></div>
           <a class="button button--secondary button--large preview-head__action" href="../../faq/">Alle Fragen für Fachkräfte</a>
         </div>
         <div class="mb2-faq">

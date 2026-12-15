@@ -200,3 +200,16 @@ Vorher stand «So läuft es ab» direkt nach den Jobs, und die FAQ kam vor dem K
 - Seit dem neuen Kartendesign (Eintrag 22) waren ausgeblendete Stellen trotzdem sichtbar. Darum standen wieder alle 28 Stellen auf Seite 1, und auch die Fachbereich-Filter blendeten nichts mehr aus.
 - Behoben: Seite 1 zeigt die Stellen 1–15, Seite 2 die Stellen 16–28 und so weiter. Die Filter blenden wieder korrekt aus.
 - Geprüft auf Desktop und Handy, per Klick auf «Weiter», per Adresse `?seite=2` und mit Filtern. Umsetzung: `design-sand.css`, Regel am Ende von Abschnitt 22.
+
+### 24. Fachkräfte › Bauwesen: Seite neu gestaltet
+Im gleichen Stil wie die neue Startseite: Weiss, Sand und Schwarz, Orange nur als feiner Akzent. Gilt nur für diese Seite.
+- **Hero:** Kräne-Foto (Pexels 33762933) klar und ohne hellen Schleier, nur abgedunkelt, damit die weisse Schrift lesbar bleibt. Titel neu «Bauwesen» mit der kleinen Zeile «Fachbereich für Fachkräfte» darüber. Der Text ist neu und ausführlicher: Headhunter für Hochbau, Tiefbau, Architektur und Immobilien; Kontakt schriftlich oder per Telefon; kein Bewerbungs- oder Motivationsschreiben nötig; kostenlos und vertraulich. Einziger oranger Akzent ist der Strich links am Text. Zwei schwarze Knöpfe «Kontakt» und «Offene Jobs ansehen»; beim Überfahren wird nur der Rand orange, die Schrift bleibt weiss.
+- **Unsere Leistung:** sechs gleich grosse weisse Karten statt der orange gefüllten Kachel. Orange nur noch in der kleinen Nummer (01–06), beim Überfahren ein oranger Rand.
+- **Karriere:** Die vier Schritte stehen jetzt auf einem Zeitstrahl wie «So läuft es ab» auf der Startseite. Die Weiterbildungen erscheinen als drei weisse Karten.
+- **Arbeitsmarkt:** Links eine dunkle Karte mit der Kennzahl «Rang 2 von 32» (Fachkräftemangel-Index), rechts der Text mit dem ersten Satz als Einstieg. Die Zeitungsoptik ist entfernt.
+- **Aktuelle Jobs:** drei Karten im Stil der Jobs-Seite (Branche dezent, Titel, Details, Lohn, Pfeil-Kreis). Die ganze Karte ist klickbar.
+- **Ablauf:** Zeitstrahl wie auf der Startseite statt der orangen Pfeilbänder.
+- **Bewertungen:** drei gleich hohe weisse Karten mit Sternen, Zitat und Name statt schräger Sprechblasen.
+- **FAQ:** ruhige Zeilen mit feinen Linien und einem Plus-Zeichen statt oranger Kreise; offen wird das Plus zum schwarzen Minus.
+- Die Einleitungen unter den Titeln haben den orangen Strich wie auf der Startseite. Die Knöpfe neben den Titeln sind schwarz mit orangem Rand beim Überfahren.
+- Texte in Leistung, Karriere, Arbeitsmarkt, Jobs, Ablauf, Bewertungen und FAQ sind unverändert, ebenso die Kundenhinweise «VOR LIVEGANG». Umsetzung: `fachkraefte/fachbereiche/bauwesen/index.html` und `design-sand.css` Abschnitt 23.
