@@ -1,0 +1,105 @@
+/* ==========================================================================
+   DESIGN «ALLES SAND» (15.12.2026)
+   Wunsch: Auf allen öffentlichen Seiten ist jeder Abschnitt Sand (#F0EAE5).
+   Dunkel bleiben nur der Balken oben (Header) und der Footer.
+   Schrift schwarz (Core Black), Orange nur als Akzent.
+   Fliesstext im Blocksatz, Wörter werden nie getrennt.
+
+   So umgesetzt:
+   1. In allen öffentlichen HTML-Seiten wurden die Abschnitts-Klassen
+      page-section--mud und page-section--dark (Bild-Heros der Fachbereiche)
+      durch page-section--highlight (= Sand) ersetzt, und die Seitenthemen
+      fd-black / fd-mud am <main> durch fd-sand. Damit greifen die
+      bestehenden Sand-Regeln aus styles.css.
+   2. Diese Datei wird auf jeder öffentlichen Seite als letztes Stylesheet
+      geladen. Sie korrigiert nur Stellen, an denen styles.css Weiss fest
+      vorgibt, und regelt Blocksatz und Worttrennung.
+   Zum Zurücknehmen: Link auf diese Datei entfernen und Klassen zurücksetzen.
+   ========================================================================== */
+
+/* ---------- 1. Weisse Schrift und Linien auf Sand korrigieren ---------- */
+
+/* Blog- und Jobs-Kopf (hero-mitte): Titel, Einleitung, Suche */
+.hero-mitte .hero__title,
+.hero-mitte .hero__lede,
+.blog-toolbar .blog-search,
+.blog-toolbar .job-search--card,
+.blog-toolbar .job-search__note,
+.blog-toolbar .job-search__note-link {
+  color: var(--color-core-black);
+}
+
+/* Zweite Titelzeile als oranger Akzent (wie auf den übrigen Seiten) */
+.hero-mitte .hero__title-accent {
+  color: var(--color-signal-orange);
+}
+
+.blog-toolbar .blog-search__box,
+.blog-toolbar .blog-search__box:focus-within {
+  border-color: var(--color-core-black);
+}
+
+.blog-toolbar .blog-search__option span {
+  border-color: var(--color-core-black);
+  color: var(--color-core-black);
+}
+
+.blog-toolbar .blog-search__option:hover span {
+  background-color: transparent;
+  border-color: var(--color-signal-orange);
+}
+
+.blog-toolbar .blog-search__option input:checked + span {
+  border-color: var(--color-core-black);
+  background-color: var(--color-core-black);
+  color: var(--color-pure-white);
+}
+
+.blog-toolbar .blog-search__option input:focus-visible + span,
+.hero-mitte .blog-chip:focus-visible {
+  outline-color: var(--color-core-black);
+}
+
+.blog-toolbar .blog-search__hint {
+  color: var(--color-core-black);
+}
+
+.blog-toolbar .job-search--card .job-search__trigger {
+  border-color: var(--color-core-black);
+}
+
+/* Fachkräfte > Ablauf, Überblick: Text und Trennlinien schwarz */
+.fka-hell .fka-kurz__item {
+  border-top-color: var(--color-core-black);
+}
+
+.fka-hell .fka-kurz__text p {
+  color: var(--color-core-black);
+}
+
+/* Unternehmen > Finanzwesen, Lohntabelle: Unterschrift schwarz */
+.page-content--un-finanzwesen .mb2-lohn-c .mb2-sheet__caption {
+  color: var(--color-core-black);
+}
+
+/* ---------- 2. Blocksatz, keine Worttrennung ---------- */
+
+/* Nie ein Wort trennen oder umbrechen («Fachkräfte» bleibt ein Wort).
+   Gilt für die ganze Seite, auch für Titel, Knöpfe und Karten. */
+html body,
+html body * {
+  -webkit-hyphens: none !important; /* !important: styles.css setzt an vielen Stellen hyphens: auto */
+  hyphens: none !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+/* Fliesstext im Blocksatz: Absätze, Aufzählungen, Zitate, Tabellen-Text,
+   Antworten im FAQ. Die letzte Zeile bleibt linksbündig. */
+main p,
+main li,
+main dd,
+main blockquote,
+main figcaption {
+  text-align: justify;
+}

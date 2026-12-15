@@ -1,0 +1,33 @@
+# Designänderungen ScaleZ 2.0
+
+Liste aller Designänderungen für die Umsetzung. Jede Änderung ist ein eigener Commit auf dem genannten Branch.
+
+## Branch `design/startseite`
+
+### 1. Alle Seiten: einheitlicher Sand-Hintergrund, schwarze Schrift, Blocksatz ohne Worttrennung
+
+**Was sich ändert (sichtbar)**
+- Jeder Abschnitt auf allen 73 öffentlichen Seiten hat den Hintergrund **Sand** (`#F0EAE5`, `--color-highlight`). Olivgrün (Mud Green) und Dunkel (Core Black) gibt es in den Inhalten nicht mehr.
+- **Dunkel bleiben nur** der Balken oben (Header/Navigation) und der Footer (Impressum, Datenschutz).
+- Schrift durchgehend **schwarz** (Core Black). **Orange** bleibt als Akzent: zweite Titelzeilen, Knöpfe, Linien, Nummern.
+- Die Bild-Heros der Fachbereich-Seiten (Bauwesen, Gebäudetechnik, Industrie & Technik, Finanzwesen) sind jetzt hell: Das Foto liegt blass unter einem Sand-Verlauf, der Titel ist schwarz.
+- **Fliesstext im Blocksatz** (Absätze, Aufzählungen, Zitate). Kurze Beschriftungen, Etiketten und zentrierte Kurzlisten bleiben wie bisher (bestehende Ausnahmen im Block `TEXT-BLOCKSATZ` in `styles.css`).
+- **Keine Worttrennung mehr**: Wörter wie «Fachkräfte» oder «Gebäudetechnik» werden nie mit Bindestrich getrennt, die Zeile bricht immer zwischen ganzen Wörtern um.
+- Wird ein langes Wort in einer Überschrift auf schmalen Handys breiter als die Zeile, wird **nur diese Überschrift** so weit verkleinert, dass das Wort hineinpasst.
+
+**Wie umgesetzt (für die Übernahme)**
+1. **HTML, alle öffentlichen Seiten** (nicht `modul-bibliothek*`, `modulbibliotheken`):
+   - Klasse `page-section--mud` → `page-section--highlight` (148 Stellen).
+   - Bild-Heros: `page-section--dark` → `page-section--highlight` (8 Stellen, nur `hero--bild`).
+   - Seitenthema am `<main>`: `fd-black` (Fachkräfte > Gebäudetechnik) und `fd-mud` (Fachkräfte > Industrie & Technik) → `fd-sand`.
+   - Damit greifen die bestehenden Sand-Regeln aus `styles.css`, es braucht keine neuen Farbwerte.
+2. **Neu: `assets/css/design-sand.css`**, auf jeder öffentlichen Seite als **letztes** Stylesheet vor `</head>` eingebunden. Inhalt:
+   - Korrekturen für Stellen, an denen `styles.css` Weiss fest vorgibt (Blog-/Jobs-Kopf `hero-mitte` inkl. Suche und Filter, Fachkräfte > Ablauf Überblick `fka-kurz`, Lohntabellen-Unterschrift Unternehmen > Finanzwesen).
+   - `hyphens: none` und `overflow-wrap/word-break: normal` für die ganze Seite (mit `!important`, weil `styles.css` an vielen Stellen `hyphens: auto/manual` setzt).
+   - `text-align: justify` für `main p, li, dd, blockquote, figcaption`.
+3. **Neu: `assets/js/wort-passt.js`**, auf jeder öffentlichen Seite vor `</body>` eingebunden (`defer`). Verkleinert `h1`–`h4` in `<main>` schrittweise, falls das längste Wort sonst überläuft. Läuft beim Laden, nach dem Laden der Schriften und bei Grössenänderung.
+
+**Geprüft**
+- Alle 73 Seiten, Desktop (1440 px) und Handy (390 px, 320 px): keine Konsolenfehler, keine fehlenden Dateien, keine weisse Schrift auf Sand, kein Wort ragt über den Bildschirmrand.
+- Offen: Orange Akzentwörter in Titeln haben auf Sand einen Kontrast von 2,8 : 1 (WCAG-Richtwert für grosse Schrift: 3 : 1). Das war auf den bisherigen Sand-Abschnitten schon so.
+- Hinweis: Blocksatz ohne Worttrennung erzeugt in schmalen Spalten (Handy, Karten) teils grössere Wortabstände.

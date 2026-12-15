@@ -138,6 +138,7 @@
   <script src="assets/legacy/startseite/startseite-init.js"></script>
   <script type="module" src="assets/legacy/startseite/startseite-app.js"></script>
   <noscript><style>#legacy-startseite [style*="opacity: 0"]{opacity:1!important;transform:none!important}</style></noscript>
+<link rel="stylesheet" href="assets/css/design-sand.css">
 </head>
 <body>
   <!-- HEADER:START -->
@@ -350,7 +351,7 @@
          Texte stammen aus bestehenden Seiten (Ablauf, FAQ, Warum wir, Über uns, Blog, Jobs), abgeleitete Stellen sind markiert. ===== -->
 
     <!-- 0. Fachbereiche (M, 15.12.2026, Q): vier Karten 1:1 aus /fachkraefte/ (Modul «Fachbereiche»), ersetzt den Branchen-Hub. -->
-    <section class="page-section page-section--mud start-fachbereiche" aria-labelledby="start-fb-titel">
+    <section class="page-section page-section--highlight start-fachbereiche" aria-labelledby="start-fb-titel">
       <div class="page-section__inner">
         <h2 id="start-fb-titel">Unsere Spezialisierungen</h2>
         <p class="lede">Wähle dein Feld. Wir kennen es. Wir arbeiten nur in vier Fachbereichen. Dort kennen wir die Firmen, die Löhne und die Wege nach oben.</p>
@@ -421,7 +422,7 @@
 
     <!-- 2. Aktuelle Jobs (M, kompakte Jobcards): sechs Beispiele aus der Jobbörse (tools/jobs-daten.json, Stand 06.12.2026), von Hand gewählt, kein JobPosting-Schema.
          Später ersetzt durch die automatische Jobliste (PLAN F10, serverseitig). -->
-    <section class="page-section page-section--mud" id="aktuelle-jobs" aria-labelledby="jobs-titel">
+    <section class="page-section page-section--highlight" id="aktuelle-jobs" aria-labelledby="jobs-titel">
       <div class="page-section__inner">
         <div class="section-header">
           <div>
@@ -567,7 +568,7 @@
     </section>
 
     <!-- 4. So läuft es ab (S): vier Schritte. ABGELEITET: die Seite /fachkraefte/ablauf/ nennt fünf Schritte, Schritt 4 und 5 hier zusammengefasst. -->
-    <section class="page-section page-section--mud" aria-labelledby="ablauf-titel">
+    <section class="page-section page-section--highlight" aria-labelledby="ablauf-titel">
       <div class="page-section__inner">
         <h2 id="ablauf-titel">So läuft es ab</h2>
         <p class="lede">In vier Schritten zur neuen Stelle. Zuerst sprechen wir mit dir. Erst wenn du zustimmst, stellen wir dich einer Firma vor. Der Ablauf gilt für Fachkräfte, für Unternehmen gibt es einen <a class="text-link start-link-orange" href="unternehmen/ablauf/"><span class="start-link-orange__text">eigenen Ablauf</span></a>.</p>
@@ -647,7 +648,7 @@
     </section>
 
     <!-- 6. Team (M): Max und Kevin mit Foto, Link auf /ueber-uns/. Rollen wie auf /fachkraefte/ablauf/ (Kundenabstimmung B7). -->
-    <section class="page-section page-section--mud" aria-labelledby="team-titel">
+    <section class="page-section page-section--highlight" aria-labelledby="team-titel">
       <div class="page-section__inner start-team-layout">
         <div class="start-team-layout__intro">
           <h2 id="team-titel">Die Köpfe hinter ScaleZ</h2>
@@ -716,7 +717,7 @@
     </section>
 
     <!-- 8. FAQ (S): fünf Fragen zu Kosten, Dauer und Diskretion, Texte wortgleich von /fachkraefte/faq/ und /unternehmen/, auch im JSON-LD (FAQPage). -->
-    <section class="page-section page-section--mud" aria-labelledby="faq-titel">
+    <section class="page-section page-section--highlight" aria-labelledby="faq-titel">
       <div class="page-section__inner">
         <div class="faq-section__intro">
           <h2 id="faq-titel">Häufige Fragen zu Kosten, Dauer und Diskretion</h2>
@@ -1036,5 +1037,6 @@
   <!-- TEMPORÄR: Schriftvergleich -->
   <script src="assets/js/font-switch.js" defer></script>
   <!-- FOOTER:END -->
+<script src="assets/js/wort-passt.js" defer></script>
 </body>
 </html>

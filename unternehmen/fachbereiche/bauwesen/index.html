@@ -96,6 +96,7 @@
     ]
   }
   </script>
+<link rel="stylesheet" href="../../../assets/css/design-sand.css">
 </head>
 <body>
   <!-- HEADER:START -->
@@ -308,7 +309,7 @@
          Hintergrundfolge: D W N M D, Reihenfolge Hero · Offene Mandate · Löhne · Blog · Abschluss (D Core Black, W Weiss, M Mud Green, N Neutral Grey; Slate Grey entfällt seit 09.12.2026). -->
 
     <!-- 0 Hero · Hero-Standard (E83, Vorlage vorlagen/hero-vorlage.html, STYLEGUIDE 3.7); war B1 0A «Bild rechts» (Klassen «hero hero--intro module-demo»): Brotkrumen und Titel oben, Beschreibung links, Knöpfe rechts, Höhe = Bildschirm minus Streifen. Zweite Sektion «Das Wichtigste in Kürze» hat die Dachzeile «Überblick» (neu, E89). Kein Laufband (im Bestand gibt es keine drei Versprechen für den Hero, nichts erfunden). Orange Schrift auf Core Black erlaubt (4,7 : 1). -->
-    <section class="page-section page-section--dark hero hero--standard hero--bild hero--bild-bauwesen" aria-labelledby="seitentitel">
+    <section class="page-section page-section--highlight hero hero--standard hero--bild hero--bild-bauwesen" aria-labelledby="seitentitel">
       <div class="page-section__inner">
         <nav class="breadcrumb" aria-label="Brotkrumen">
           <ol class="breadcrumb__list">
@@ -354,7 +355,7 @@
 
     <!-- 1 Offene Mandate · echte Jobcards aus der Jobbörse (Wunsch Rollo 11.12.2026): die ersten 5 Stellen des Fachbereichs Bauwesen (Quelle tools/jobs-daten.json, Zuordnung wie tools/jobs_erzeugen.py, nur Stellen mit Bewerbungsfrist heute oder später, Reihenfolge wie in der Jobbörse), Optik wie «Aktuelle Jobs» der Startseite (.start-job, auf Weiss in eigener Variante, Block UN-BAUWESEN-JOBS).
          Nach 5 Karten ist Schluss; darunter ein Knopf «Alle Jobs im Bauwesen anzeigen» zur Jobbörse mit Vorfilter auf die drei Branchen des Bauwesens (Bau & Infrastruktur | Architektur | Immobilien, «|» getrennt, von assets/legacy/jobs/jobs.js verstanden). Stand der Daten beim Bauen: 2026-12-11. Ersetzt B2 7B (Platzhalter). -->
-    <section class="page-section page-section--mud fb-mandate" id="offene-mandate" aria-labelledby="mandate-titel">
+    <section class="page-section page-section--highlight fb-mandate" id="offene-mandate" aria-labelledby="mandate-titel">
       <div class="page-section__inner">
         <p class="eyebrow">Offene Mandate</p>
         <h2 id="mandate-titel">Welche Stellen besetzen wir aktuell im Bauwesen?</h2>
@@ -488,7 +489,7 @@
 
     <!-- 3 Blog «Ratgeber» · B2 11C «Zeilen mit Farbfläche» (M), Wunsch Rollo 09.12.2026 nachts: drei bestehende Beiträge aus dem Ratgeber (fachkraefte/ratgeber/index.html), Titel, Dachzeile und Teaser wortgleich von dort; die Links springen zum Beitrag auf der Ratgeber-Seite (eigene Artikelseiten gibt es noch nicht).
          Ausgewählt sind die Beiträge, die zum Bauwesen passen (Löhne auf dem Bau, Architektur, Fachkräftemangel). Überschrift «Weiterlesen» und Dachzeile «Ratgeber» wie auf den Fachkräfte-Seiten. -->
-    <section class="page-section page-section--mud mb2 mb2-ratgeber-c" aria-labelledby="ratgeber-titel">
+    <section class="page-section page-section--highlight mb2 mb2-ratgeber-c" aria-labelledby="ratgeber-titel">
       <div class="page-section__inner">
         <div class="preview-head">
           <div>
@@ -608,5 +609,6 @@
   <!-- TEMPORÄR: Schriftvergleich -->
   <script src="../../../assets/js/font-switch.js" defer></script>
   <!-- FOOTER:END -->
+<script src="../../../assets/js/wort-passt.js" defer></script>
 </body>
 </html>
