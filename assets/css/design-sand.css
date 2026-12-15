@@ -917,3 +917,41 @@ main .blog-artikel + .page-section {
   text-align: left !important;
 }
 .start-zahlen .start-zahlen__quelle a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; text-decoration-color: rgba(36, 33, 29, 0.3) !important; }
+
+/* ---------- 16. Startseite: orange Designstrich, ruhigere Hover (15.12.2026) ----------
+   a) Einleitung unter den Titeln (Spezialisierungen, Jobs, Ablauf, Bewertungen, Team, Ratgeber): kurzer oranger Strich links.
+   b) Fachbereich-Kacheln beim Überfahren: Rand und Unterstrich orange wie bisher, die drei Schlagworte nur orange umrandet (innen weiss).
+   c) Job-Karten: oranger Rand bleibt, Leuchten deutlich schwächer. */
+.lede.lede--strich {
+  position: relative;
+  padding-left: 1.1rem;
+  border-left: 0 !important;
+}
+.lede.lede--strich::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  bottom: 0.2em;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--color-accent);
+}
+
+.start-fachbereiche .info-card--fb .tag { transition: border-color 0.2s ease; }
+.start-fachbereiche .info-card--fb:is(:hover, :focus-within) .info-card__pillars .tag {
+  background-color: var(--color-pure-white) !important;
+  color: var(--color-core-black) !important;
+  border-color: var(--color-accent) !important;
+  box-shadow: inset 0 0 0 1px var(--color-accent) !important;
+}
+
+:is(.page-section--mud, .page-section--highlight) a.start-job__card:not(.button):is(:hover, :focus-visible) {
+  box-shadow:
+    0 0 0 2px var(--color-accent),
+    0 10px 24px -14px rgb(255 77 5 / 0.35) !important;
+}
+/* Namen im Fliesstext nicht trennen («Schön-pflug») */
+.kein-trennen { hyphens: none !important; -webkit-hyphens: none !important; white-space: nowrap; }
+/* Handy: Einleitungen mit Strich linksbündig, sonst grosse Lücken im Blocksatz */
+@media (max-width: 47.99em) { .lede.lede--strich { text-align: left !important; } }

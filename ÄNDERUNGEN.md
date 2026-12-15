@@ -141,3 +141,10 @@ Liste aller Designänderungen für die Umsetzung. Jede Änderung ist ein eigener
 ### 14. Startseite: Fett in «Wer ist ScaleZ», Quelle unter den Zahlen dezenter
 - «Wer ist ScaleZ»: «Personalvermittlung und Headhunting-Firma» ist fett.
 - «Unsere Zahlen sprechen für sich»: Die Quellenzeile unten ist klein (12 px) und in gedämpftem Grau, die Links sind schlicht unterstrichen. Der Kontrast bleibt lesbar (≥ 4,5 : 1). Umsetzung: `design-sand.css` Abschnitt 15.
+
+### 15. Startseite: oranger Designstrich, ruhigere Hover-Effekte
+- «Wer ist ScaleZ»: «Max Schönpflug und Kevin Kigle» ist kein Link mehr, also nicht mehr fett und nicht unterstrichen. Zu «Über uns» führt der Knopf «Mehr über ScaleZ» darunter. Die Namen werden nicht mehr getrennt.
+- Kurzer oranger Strich links neben der Einleitung unter dem Titel bei: Unsere Spezialisierungen, Aktuelle Jobs, So läuft es ab, Unsere Bewertungen, Die Köpfe hinter ScaleZ, Unser Ratgeber. Auf dem Handy steht diese Einleitung linksbündig.
+- Fachbereich-Kacheln beim Überfahren: Rand und Unterstrich bleiben orange. Die Schlagworte (Hochbau, Tiefbau …) haben nur noch einen orangen Rand und sind innen weiss statt orange gefüllt.
+- Job-Karten beim Überfahren: Der orange Rand bleibt, das Leuchten ist deutlich schwächer.
+- Umsetzung: `index.html` (Klasse `lede--strich`) und `design-sand.css` Abschnitt 16.
