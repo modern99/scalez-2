@@ -272,3 +272,11 @@ Gilt für alle vier Fachbereiche. Die acht nummerierten Bildkarten sind ersetzt 
   - Elektroprojektleiter wird ohne Bindestrich geschrieben.
   - Die KV-Branche heisst «Treuhand und Immobilien».
 - Für Quentin: Der Kommentar «Kundenabstimmung C2» zur Marke «Tiefbau» ist mit den alten Karten entfallen. Die Bilder `berufe-*-800.webp` werden auf Bauwesen nicht mehr verwendet.
+
+### 31. Fachkräfte-Fachbereiche: FAQ-Löhne mit offiziellen Zahlen
+Die Lohnfragen in den FAQ nannten Zahlen von lohncheck.ch, jobs.ch, Careerplus, Robert Half und aus einzelnen Mandaten. Diese Zahlen passten nicht zur neuen Lohnübersicht. Jetzt stammen sie aus derselben Quelle wie die Übersicht: dem Lohnrechner Salarium des Bundesamts für Statistik (Region Zürich, 35 Jahre, 5 Dienstjahre) und den Gesamtarbeitsverträgen 2026.
+- **Bauwesen:** Bauführer, Polier (jetzt mit Mindestlohn nach Baukadervertrag) und Architekt.
+- **Gebäudetechnik:** Elektroinstallateur.
+- **Industrie & Technik:** Konstrukteur, SPS-Programmierer und MEM-Mindestlohn. Der MEM-Mindestlohn stimmt jetzt mit dem GAV-Block überein.
+- **Finance:** Buchhalter, Nutzen des Fachausweises, Controller und Treuhänder.
+- Geändert sind sowohl der sichtbare Text als auch die Daten für Suchmaschinen.
