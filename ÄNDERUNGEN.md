@@ -609,3 +609,13 @@ Auf Bauwesen, Gebäudetechnik und Finanzwesen ersetzt eine Lohnübersicht die Ta
 - **Jede Zeile:** Funktion, darunter klein die Quelle (unverändert), daneben ein Balken für die Lohnspanne auf einer gemeinsamen Achse (z. B. 50k bis 130k) und rechts der Betrag. Wo ein Median angegeben ist (Finanzwesen), markiert ihn ein oranger Punkt. «ab»-Werte laufen nach rechts aus. Monatslöhne (LMV) stehen ohne Balken. Beim Darüberfahren wird der Balken orange.
 - **Handy:** Name, Quelle, Balken und Betrag stehen untereinander, ohne seitliches Scrollen.
 - Beträge, Quellen und Hinweistexte sind 1:1 übernommen.
+
+### 78. Unternehmen › Ablauf: komplett neu gestaltet
+Die Seite `/unternehmen/ablauf/` hat jetzt den Stil der Leistungen-Seite und des Ablaufs für Fachkräfte. Alle Texte und das JSON-LD sind 1:1 übernommen. Neu sind nur die Dachzeilen, die Haken im Hero, die Kurzbezeichnungen der drei Karten und der Satz im Abschluss (aus Schritt 1).
+- **Hero:** Neues Foto (Team im Büro, Pexels 3184291), abgedunkelt. Er zeigt nur Titel, Knöpfe («Kostenlose Markteinschätzung», «Zu den neun Schritten») und drei dezente Haken. Die Einleitung steht jetzt im «Wichtigsten in Kürze».
+- **Das Wichtigste in Kürze:** Links stehen Titel und Einleitung, rechts die fünf Punkte in einer Tafel (wie Leistungen).
+- **Der Ablauf auf einen Blick:** Die sechs Phasen stehen als Zeitstrahl mit oranger Linie, je mit Zeitpunkt, Phase und «Ihr Ergebnis». Auf dem Handy steht der Zeitstrahl senkrecht.
+- **Wie arbeitet ein Headhunter im Suchmandat?:** Die neun Schritte sind Karten am orangen Zeitstrahl. Die sechs Kanäle in Schritt 3 stehen als hervorgehobene Kästchen. Links stehen das Foto von Max und der Knopf «Weitere Fragen?», die beim Scrollen stehen bleiben.
+- **Wichtig zu wissen:** Drei weisse Karten mit orangem Strich (Ihr Beitrag, Ohne Ergebnis, Erfolgsbasis). Der Sprunglink #erfolgsbasis funktioniert weiter.
+- **Abschluss und FAQ:** Der Abschluss «Starten wir mit dem Erstgespräch?» ist derselbe Block wie überall, darunter die Fragen ganz unten (wie Leistungen).
+- **Zurücknehmen:** Abschnitt 44 in `design-sand.css` löschen, HTML aus Git zurückholen, `hero-un-ablauf-*.webp` löschen.
