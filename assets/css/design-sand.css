@@ -3683,3 +3683,8 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 @media (max-width: 37.5em) { .sw2 .sw2-fakten { grid-template-columns: minmax(0, 1fr); } }
 .sw2 .sw2-fakt dt, .sw2 .sw2-fakt dd { text-align: left !important; hyphens: manual !important; }
 .sw2.start-wer .sw2-text p.lede { color: #4a463f !important; }
+/* 65b. «Wer ist ScaleZ»: Text links, Foto rechts (Wunsch Max); Namen ohne Link */
+@media (min-width: 62.51em) {
+  .sw2 .sw2-raster { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+  .sw2 .sw2-text { order: -1; }
+}

@@ -924,3 +924,8 @@ Quentin und wir haben parallel auf `design/startseite` gearbeitet. Beide Stände
 - **Jetzt Handy:** Erst der Text, dann die vier Karten untereinander und der Knopf, am Schluss das Foto.
 - **Inhalt:** Texte und Fakten sind gleich geblieben. Der Text in den Karten steht linksbündig statt im Blocksatz.
 - **CSS:** Abschnitt 65, Klasse `.sw2`. Das Foto ist dasselbe wie oben auf «Über uns» (`team-max-kevin-*.webp`).
+
+### 120. Startseite › «Wer ist ScaleZ»: Text links, Foto rechts, Namen ohne Link
+- Wunsch Max: Auf dem Desktop steht der Text jetzt links und das Foto rechts. Auf dem Handy bleibt die Reihenfolge gleich: Text, Karten, Knopf, Foto.
+- «Max Schönpflug und Kevin Kigle» im Text ist kein Link mehr und nicht mehr orange unterstrichen. Zu «Über uns» führt der Knopf «Mehr über ScaleZ».
+- Das Namensschild im Foto bleibt reiner Text, ohne Knopf.
