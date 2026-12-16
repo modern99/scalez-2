@@ -696,3 +696,17 @@ Die Seite `/blog/` hat jetzt dieselbe Linie wie die übrigen neuen Seiten. Alle 
 - **Weitere Beiträge:** Gleiche Karten wie auf der Übersicht (oranger Strich, Datum, «Lesen» mit Pfeil).
 - **Abschluss:** Derselbe Block wie überall, mit derselben Person wie bisher (Max oder Kevin).
 - **Zurücknehmen:** Abschnitt 50 in `design-sand.css` löschen, HTML der Beiträge aus Git zurückholen.
+
+### 87. Steuerrechner-Seite und Rechner neu gestaltet
+`/fachkraefte/steuerrechner/` hat jetzt den gleichen Stil wie die übrigen neuen Seiten. Alle Texte, Zahlen, Quellen und FAQ-Antworten sind unverändert.
+- **Neue Reihenfolge (Wunsch Max):** Rechner → Das Wichtigste in Kürze → Wie viel bleibt von meinem Bruttolohn? → Kantone → Quellensteuer → Job in einem anderen Kanton → So rechnen wir → «Willst du wissen, was dir ein Wechsel netto bringt?» → FAQ.
+- **Hero:** Dunkel mit orangem Schimmer, Titel gross, rechts drei Schritte «Bruttolohn eintragen · Wohnort und Alter wählen · Sofort sehen, was dir bleibt».
+- **Rechner:** Weisse Tafel mit orangem Strich oben. Links stehen die Angaben mit dem kurzen Hinweis «Graue Werte sind ein Beispiel», rechts das Ergebnis. Oben steht der Nettolohn gross auf dunklem Feld, darunter die Abzüge Zeile für Zeile.
+- **Beispielwerte:** Leere Felder zeigen grau CHF 100'000, Zürich und 35 - 44 Jahre. Der Rechner rechnet damit sofort ein Beispiel und markiert es mit «Beispiel». Sobald man eigene Zahlen eingibt, gilt die eigene Rechnung. Rechenweg und Tarifdaten sind unverändert (`assets/js/steuerrechner.js`).
+- **Lohnabzüge:** Statt der Tabelle steht eine Tafel mit den Sätzen als orange Marken.
+- **Kantone:** Statt der Tabelle steht ein Balkenvergleich, Zug orange (am tiefsten) und Neuenburg dunkel (am höchsten).
+- **Quellensteuer:** Als dunkle Sektion.
+- **Anderer Kanton:** Drei nummerierte Karten.
+- **So rechnen wir:** Eine Tafel, links der Begriff, rechts die Erklärung. Haftungshinweis und Quellen stehen klein in einem Kasten darunter.
+- **Abschluss und FAQ:** Wie auf den anderen Seiten.
+- **Zurücknehmen:** Abschnitt 51 in `design-sand.css` löschen, HTML und `steuerrechner.js` aus Git zurückholen.

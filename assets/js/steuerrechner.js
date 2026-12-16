@@ -3,7 +3,9 @@
    Tarifdaten: public/assets/data/steuerrechner/2026/<kanton>.json (eine Datei pro Kanton, wird erst beim Wählen geladen).
    Läuft nur im Browser, es wird nichts gespeichert oder gesendet. Ohne JavaScript bleibt das Formular leer.
    Startzustand (14.12.2026): Bruttolohn 0, Wohnort und Alter «Keine Angabe» (value="", abgeblendet); rechts steht der Starthinweis aus dem HTML (#strh-leer),
-   solange der Lohn 0 ist oder Wohnort/Alter fehlen. Die Texte stehen im HTML, hier nur die Meldungen für fehlende Angaben. */
+   solange der Lohn 0 ist oder Wohnort/Alter fehlen. Die Texte stehen im HTML, hier nur die Meldungen für fehlende Angaben.
+   Beispielwerte (16.12.2026, Wunsch Max): leere Felder rechnen mit BEISPIEL (CHF 100'000, Zürich, 35 - 44 Jahre). Die Werte stehen grau
+   als Platzhalter im Formular, das Ergebnis zeigt dann den Hinweis «Beispiel» (#strh-beispiel) und wird scharf, sobald alles eigene Werte sind. */
 (function () {
   'use strict';
 
@@ -21,6 +23,7 @@
   };
   var ALTER_GUTSCHRIFT = { '18-24': 0, '25-34': 0.07, '35-44': 0.1, '45-54': 0.15, '55-64': 0.18, '65+': 0 };
   var MAX_KINDER = 5;
+  var BEISPIEL = { lohn: 100000, kanton: 'ZH', alter: '35-44' };
   var KANTONE = {
     AG: 'Aargau', AI: 'Appenzell Innerrhoden', AR: 'Appenzell Ausserrhoden', BE: 'Bern', BL: 'Basel-Landschaft',
     BS: 'Basel-Stadt', FR: 'Freiburg', GE: 'Genf', GL: 'Glarus', GR: 'Graubünden', JU: 'Jura', LU: 'Luzern',
@@ -35,7 +38,7 @@
     lohn: $('strh-lohn'), lohnFehler: $('strh-lohn-fehler'), kanton: $('strh-kanton'), zivil: $('strh-zivilstand'),
     kinder: $('strh-kinder'), alter: $('strh-alter'), kircheHilfe: $('strh-kirche-hilfe'),
     kirche: form.querySelectorAll('input[name="kirche"]'), partner: form.querySelectorAll('input[name="partner"]'),
-    waehrung: $('strh-waehrung'), kurs: $('strh-kurs'), leer: $('strh-leer'), rows: $('strh-zeilen'), hinweis: $('strh-hinweis')
+    waehrung: $('strh-waehrung'), kurs: $('strh-kurs'), beispiel: $('strh-beispiel'), leer: $('strh-leer'), rows: $('strh-zeilen'), hinweis: $('strh-hinweis')
   };
   function f(name) { return form.querySelector('[data-f="' + name + '"]'); }
   var START_HINWEIS = el.leer.textContent; /* Starthinweis steht im HTML */
@@ -129,6 +132,8 @@
   var zaehler = 0;
   /* Vorschau: ohne gültige Angaben steht das Ergebnis unscharf (Klasse is-vorschau, aria-hidden) hinter dem Hinweis; kein Layoutsprung, da die Zeilen immer im Fluss bleiben */
   function zeigeLeer(text) {
+    if (el.beispiel) el.beispiel.hidden = true;
+    el.rows.classList.remove('is-beispiel');
     el.rows.classList.add('is-vorschau');
     el.rows.setAttribute('aria-hidden', 'true');
     el.leer.hidden = false;
@@ -216,12 +221,17 @@
   function rechnen() {
     var nr = ++zaehler;
     var text = el.lohn.value, eingabe = parseBetrag(text);
+    var bsp = [];
+    if (text.trim() === '') { eingabe = BEISPIEL.lohn; bsp.push(el.waehrung.value + " 100'000"); }
     var ungueltig = text.trim() !== '' && eingabe === null;
     var cur = aktuelleWaehrung;
     el.lohn.setAttribute('aria-invalid', ungueltig ? 'true' : 'false');
     el.lohnFehler.hidden = !ungueltig;
 
-    var kanton = el.kanton.value;
+    var kanton = el.kanton.value || BEISPIEL.kanton;
+    if (!el.kanton.value) bsp.push(KANTONE[BEISPIEL.kanton]);
+    var alter = el.alter.value || BEISPIEL.alter;
+    if (!el.alter.value) bsp.push('35 - 44 Jahre');
     var verheiratet = el.zivil.value === 'married';
     sperren(el.partner, !verheiratet);
 
@@ -238,14 +248,14 @@
       }
       var fehlt = [];
       if (!daten) fehlt.push('deinen Wohnort');
-      if (!el.alter.value) fehlt.push('dein Alter');
+      if (!alter) fehlt.push('dein Alter');
       if (fehlt.length) {
         zeigeLeer('Wähle noch ' + fehlt.join(' und ') + ', um deine Steuern zu berechnen.');
         return;
       }
       var wahl = tarifWaehlen(daten, tarifCode(verheiratet, radio(el.partner) === 'ja', Number(el.kinder.value)), radio(el.kirche) === 'ja');
       var st = steuer(tarifEntpacken(daten.tariffs[wahl.code]), brutto);
-      var soz = sozialabzuege(brutto, el.alter.value);
+      var soz = sozialabzuege(brutto, alter);
       var netto = brutto - soz.total - st.steuer;
 
       setze('brutto', cur + ' ' + fmt(brutto * faktor));
@@ -260,6 +270,11 @@
       setze('steuer-satz', pct(st.satz));
       setze('netto', cur + ' ' + fmt(netto * faktor));
       el.leer.hidden = true;
+      el.rows.classList.toggle('is-beispiel', bsp.length > 0);
+      if (el.beispiel) {
+        el.beispiel.textContent = bsp.length ? 'Beispiel mit ' + bsp.join(', ') + '. Trag deine Zahlen ein.' : '';
+        el.beispiel.hidden = !bsp.length;
+      }
       el.rows.classList.remove('is-vorschau');
       el.rows.removeAttribute('aria-hidden');
     }).catch(function () {

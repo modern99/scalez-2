@@ -3145,3 +3145,131 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 .ba2 .blog-artikel__text figure { margin: 0 0 2rem !important; padding: 1.4rem 1.4rem 1.2rem !important; border: 0 !important; border-left: 3px solid var(--color-accent) !important; border-radius: 0 1rem 1rem 0 !important; background: #f7f3ee !important; }
 .ba2 .blog-artikel__text figure > :first-child { margin-top: 0 !important; }
 .ba2 .blog-artikel__text figure table { background: transparent; }
+
+/* ==========================================================================
+   51. Steuerrechner (/fachkraefte/steuerrechner/): neu (16.12.2026). Klassen .ul2 .st2 am <main>, Texte unverändert.
+   Hero dunkel mit orangem Schimmer, der Rechner ist das Bild: weisse Tafel, links Angaben, rechts Ergebnis.
+   Leere Felder zeigen graue Beispielwerte (Platzhalter), das Ergebnis rechnet damit und steht dann grau mit Hinweis «Beispiel».
+   ZURÜCKNEHMEN: Abschnitt löschen, HTML aus Git zurückholen.
+   ========================================================================== */
+/* Hero */
+.st2 .st2-hero { background: radial-gradient(60rem 30rem at 85% 10%, rgb(255 80 5 / 0.16), transparent 60%), #1b1a18 !important; color: var(--color-pure-white); }
+.st2 .st2-hero > .page-section__inner { display: block !important; padding-bottom: clamp(3rem, 6vw, 5rem); }
+.st2 .st2-hero :is(.breadcrumb__link, .breadcrumb__item, .breadcrumb__item::before, .breadcrumb__item::after) { color: rgb(255 255 255 / 0.72) !important; }
+.st2 .st2-hero .breadcrumb__item[aria-current] { color: var(--color-pure-white) !important; }
+.st2 .st2-hero .fk-bw-hero__eyebrow { display: flex; align-items: center; gap: 0.75rem; margin: clamp(1.75rem, 4vw, 3rem) 0 0.9rem !important; color: rgb(255 255 255 / 0.85) !important; font-size: 0.75rem !important; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+.st2 .st2-hero .fk-bw-hero__eyebrow::before { content: ""; width: 2rem; height: 2px; background: var(--color-accent); }
+.st2-hero__kopf { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: end; }
+.st2 .st2-hero__titel { margin: 0 !important; max-width: 14ch; color: var(--color-pure-white) !important; font-size: clamp(2.6rem, 6vw, 5rem) !important; line-height: 1.02 !important; letter-spacing: -0.03em; }
+.st2 .st2-hero__titel span { display: block; color: var(--color-accent); }
+.st2 .st2-hero .rg2-hero__punkte { display: flex; flex-wrap: wrap; margin: 1.5rem 0 0 !important; padding: 0; list-style: none; }
+.st2 .st2-hero .rg2-hero__punkte li { display: flex; align-items: center; }
+.st2-schritte { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+.st2-schritte li { display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1.1rem; border: 1px solid rgb(255 255 255 / 0.14); border-radius: 1rem; background: rgb(255 255 255 / 0.04); color: var(--color-pure-white); font-size: 0.98rem; font-weight: 500; }
+.st2-schritte__nr { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--color-accent); color: var(--color-pure-white); font-size: 0.85rem; font-weight: 700; }
+
+/* Rechner: weisse Tafel mit orangem Strich oben, links Angaben, rechts Ergebnis */
+.st2 .strh.st2-rechner { position: relative; display: grid !important; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 0; width: 100% !important; max-width: none !important; margin: clamp(2rem, 4vw, 3rem) 0 0 !important; padding: 0 !important; border-radius: 1.5rem; overflow: hidden; box-shadow: 0 2rem 4rem rgb(0 0 0 / 0.35); grid-row: auto !important; align-self: auto !important; }
+.st2 .strh.st2-rechner::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--color-accent); z-index: 2; }
+.st2 .st2-rechner__eingabe { padding: clamp(1.5rem, 3vw, 2.5rem); }
+.st2 .st2-rechner .strh__title { margin: 0 0 0.35rem !important; font-size: 1.4rem !important; }
+.st2 .st2-rechner__hilfe { margin: 0 0 1.5rem; color: #5f5a54; font-size: 0.92rem; line-height: 1.5; }
+.st2 .st2-rechner .strh__grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 1.1rem 1rem !important; align-content: start !important; }
+.st2 .st2-rechner .form-field__label { color: var(--color-core-black) !important; font-size: 0.85rem !important; font-weight: 600; }
+.st2 .st2-rechner .form-field__help { color: #6a655f !important; }
+.st2 .st2-rechner .strh__input, .st2 .st2-rechner .strh-dd__trigger { border-radius: 0.75rem !important; border-color: #d9d2ca !important; background: #faf8f5 !important; }
+.st2 .st2-rechner #strh-lohn { font-size: 1.25rem !important; font-weight: 700; }
+.st2 .st2-rechner #strh-lohn::placeholder { color: #a39d96; font-weight: 600; opacity: 1; }
+.st2 .st2-rechner .strh-dd__trigger.is-leer { color: #8f8981 !important; font-style: normal; }
+.st2 .st2-rechner :is(.strh__input, .strh-dd__trigger):focus-visible { outline: 2px solid var(--color-accent) !important; outline-offset: 1px; }
+
+/* Ergebnis: Sand, grosser Nettobetrag oben */
+.st2 .strh__result.st2-rechner__ergebnis { display: flex !important; flex-direction: column; margin: 0 !important; padding: clamp(1.5rem, 3vw, 2.5rem) !important; border-radius: 0 !important; background: #f0eae5 !important; font-size: 0.95rem; grid-column: auto !important; grid-row: auto !important; }
+.st2 .st2-ergebnis__titel { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 1rem; color: var(--color-core-black); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.st2 .st2-ergebnis__titel::before { content: ""; width: 2rem; height: 2px; background: var(--color-accent); }
+.st2 .st2-ergebnis__beispiel { margin: 0 0 1rem; padding: 0.55rem 0.8rem; border-radius: 0.6rem; background: var(--color-pure-white); color: #5f5a54; font-size: 0.82rem; line-height: 1.4; }
+.st2 .st2-ergebnis__beispiel::before { content: "Beispiel"; display: inline-block; margin-right: 0.5rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: #e7dfd6; color: var(--color-core-black); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.st2 .st2-rechner__ergebnis .strh__stage { flex: 1; }
+.st2 .st2-rechner__ergebnis .strh__zeilen { display: flex !important; flex-direction: column; }
+.st2 .st2-rechner__ergebnis .strh__total { order: -1; display: block !important; margin: 0 0 1.25rem !important; padding: 1.25rem 1.4rem !important; border: 0 !important; border-radius: 1rem; background: #1b1a18; color: var(--color-pure-white); }
+.st2 .st2-rechner__ergebnis .strh__row--total { display: flex; flex-direction: column; align-items: flex-start !important; gap: 0.3rem; padding: 0 !important; font-size: 0.85rem; font-weight: 600; }
+.st2 .st2-rechner__ergebnis .strh__row--total dt { color: rgb(255 255 255 / 0.75); }
+.st2 .st2-rechner__ergebnis .strh__row--total .strh__amount { color: var(--color-pure-white); font-size: clamp(2rem, 3.4vw, 2.6rem) !important; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
+.st2 .st2-rechner__ergebnis .strh__rows { display: block !important; }
+.st2 .st2-rechner__ergebnis .strh__rows .strh__row { display: flex !important; align-items: baseline !important; padding: 0.55rem 0 !important; border-bottom: 1px solid rgb(36 33 29 / 0.1); }
+.st2 .st2-rechner__ergebnis .strh__rows .strh__row:last-child { border-bottom: 0; }
+.st2 .st2-rechner__ergebnis .strh__detail { color: #6a655f !important; }
+.st2 .st2-rechner__ergebnis .strh__zeilen.is-beispiel .strh__rows .strh__amount { color: #6a655f; }
+.st2 .st2-rechner__ergebnis .strh__zeilen.is-beispiel .strh__total { background: #4a4640; }
+.st2 .st2-rechner__ergebnis :is(.strh__note, .strh__kurs) { min-height: 0 !important; margin: 1rem 0 0 !important; color: #5f5a54 !important; font-size: 0.78rem !important; }
+.st2 .st2-rechner__ergebnis .strh__kurs[hidden] { display: none !important; }
+
+/* Abschnitte */
+.st2 .st2-zwei { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: start; }
+.st2 .st2-zwei--kopf { align-items: end; margin-bottom: 2.25rem; }
+.st2 .st2-zwei--kopf h2, .st2 .st2-zwei--kopf .lede { margin-bottom: 0 !important; }
+.st2 .st2-karten { display: grid; gap: 1rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.st2 .st2-karten--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.st2 .st2-karten--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
+.st2 .st2-karte { position: relative; display: flex; flex-direction: column; gap: 0.6rem; padding: 1.6rem 1.4rem 1.7rem; border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgb(36 33 29 / 0.08); }
+.st2 .st2-karte::before { content: ""; position: absolute; top: 0; left: 1.4rem; width: 2.5rem; height: 3px; background: var(--color-accent); }
+.st2 .st2-karte__nr { color: #b33c06; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; }
+.st2 .st2-karte h3 { margin: 0 !important; font-size: 1.15rem !important; line-height: 1.25 !important; }
+.st2 .st2-karte p { margin: 0 !important; color: #4a463f !important; font-size: 0.95rem !important; line-height: 1.6 !important; }
+
+/* Abzüge-Tafel */
+.st2 .st2-tafel { margin: 0; padding: 0; list-style: none; border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgb(36 33 29 / 0.08); overflow: hidden; }
+.st2 .st2-abzug { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.35rem 1rem; padding: 1.2rem 1.5rem; }
+.st2 .st2-abzug + .st2-abzug { border-top: 1px solid rgb(36 33 29 / 0.1); }
+.st2 .st2-abzug__name { color: var(--color-core-black); font-weight: 700; }
+.st2 .st2-abzug__satz { justify-self: end; padding: 0.15rem 0.7rem; border-radius: 999px; background: var(--color-accent); color: var(--color-pure-white) !important; font-size: 0.9rem; font-weight: 700; white-space: nowrap; }
+.st2 .st2-abzug__satz--text { background: #efe8e0; color: var(--color-core-black) !important; font-weight: 600; font-size: 0.82rem; }
+.st2 .st2-abzug__text { grid-column: 1 / -1; color: #5f5a54; font-size: 0.92rem; line-height: 1.5; }
+.st2 .st2-quelle { margin: 0.9rem 0 0 !important; color: #6a655f !important; font-size: 0.78rem !important; line-height: 1.5 !important; }
+.st2 .st2-quelle a { color: inherit !important; }
+
+/* Kantone: Balken */
+.st2 .st2-vergleich { padding: clamp(1.25rem, 3vw, 2rem); border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgb(36 33 29 / 0.08); }
+.st2 .st2-vergleich__titel { margin: 0 0 1.25rem !important; color: var(--color-core-black); font-size: 0.95rem !important; font-weight: 700; }
+.st2 .st2-vergleich__liste { display: grid; gap: 0.7rem; margin: 0; padding: 0; list-style: none; }
+.st2 .st2-kanton { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 6.5rem 6.5rem; gap: 1rem; align-items: center; font-size: 0.93rem; }
+.st2 .st2-kanton__name { color: var(--color-core-black); font-weight: 600; }
+.st2 .st2-kanton__spur { height: 0.8rem; border-radius: 999px; background: #f0eae5; overflow: hidden; }
+.st2 .st2-kanton__balken { display: block; height: 100%; border-radius: 999px; background: #8f8981; }
+.st2 .st2-kanton--tief .st2-kanton__balken { background: var(--color-accent); }
+.st2 .st2-kanton--hoch .st2-kanton__balken { background: #1b1a18; }
+.st2 .st2-kanton__betrag { color: var(--color-core-black); font-weight: 700; text-align: right !important; font-variant-numeric: tabular-nums; }
+.st2 .st2-kanton__rang { color: #6a655f; font-size: 0.82rem; text-align: right !important; }
+
+/* Quellensteuer dunkel */
+.st2 .st2-quelle-sektion__satz { margin: 0 !important; color: var(--color-pure-white) !important; font-size: clamp(1.25rem, 2.2vw, 1.6rem) !important; font-weight: 500; line-height: 1.45 !important; }
+
+/* Wechsel: Knopf */
+.st2 .st2-wechsel__knopf { margin-top: 2rem; }
+
+/* Methode: Tafel mit Begriffen links, Text rechts; Haftung und Quellen klein */
+.st2 .st2-methode__tafel { margin: 2rem 0 0; border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgb(36 33 29 / 0.08); overflow: hidden; }
+.st2 .st2-methode__zeile { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 1rem 2rem; padding: 1.3rem 1.6rem; }
+.st2 .st2-methode__zeile + .st2-methode__zeile { border-top: 1px solid rgb(36 33 29 / 0.1); }
+.st2 .st2-methode__zeile dt { position: relative; padding-top: 0.9rem; color: var(--color-core-black); font-weight: 700; }
+.st2 .st2-methode__zeile dt::before { content: ""; position: absolute; top: 0; left: 0; width: 1.75rem; height: 2px; background: var(--color-accent); }
+.st2 .st2-methode__zeile dd { margin: 0; color: #4a463f; font-size: 0.95rem; line-height: 1.65; }
+.st2 .st2-methode__fuss { display: grid; gap: 0.5rem; margin-top: 1.5rem; padding: 1.1rem 1.3rem; border-radius: 1rem; background: rgb(36 33 29 / 0.04); }
+.st2 .st2-methode__haftung, .st2 .st2-methode__fuss .st2-quelle { margin: 0 !important; color: #5f5a54 !important; font-size: 0.78rem !important; line-height: 1.55 !important; }
+.st2 .st2-faq__knopf { margin-top: 0.5rem; }
+
+@media (max-width: 62.5em) {
+  .st2-hero__kopf, .st2 .st2-zwei { grid-template-columns: minmax(0, 1fr); }
+  .st2 .strh.st2-rechner { grid-template-columns: minmax(0, 1fr); }
+  .st2 .st2-karten--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .st2 .st2-karten--3 { grid-template-columns: minmax(0, 1fr); }
+  .st2 .st2-methode__zeile { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+}
+@media (max-width: 37.5em) {
+  .st2 .st2-karten--4 { grid-template-columns: minmax(0, 1fr); }
+  .st2 .st2-rechner .strh__grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .st2 .st2-kanton { grid-template-columns: minmax(0, 1fr) auto; gap: 0.35rem 1rem; }
+  .st2 .st2-kanton__spur { grid-column: 1 / -1; grid-row: 2; }
+  .st2 .st2-kanton__rang { display: none; }
+  .st2 .st2-schritte { display: none; }
+}
