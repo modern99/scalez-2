@@ -245,3 +245,15 @@ Gilt für alle vier Fachbereiche. Die alte Lohntabelle mischte Werte aus ScaleZ-
 - **Design:** ruhige weisse Karten, Spannen als feine graue Balken mit schwarzem Median-Punkt, Quelle und Profil klein darunter. Die schrägen Zettel «Was bewegt deinen Lohn am stärksten?» und «Wie hilft dir ScaleZ beim Lohn?» sind ersetzt durch eine helle Karte links und eine dunkle Karte rechts mit dem Knopf «Termin buchen».
 - Texte: Die Einleitungen passen jetzt zu den neuen Zahlen. Bei Finance stützt sich der Satz zum Fachausweis jetzt auf die BFS-Werte (rund CHF 19'700 pro Jahr mehr als mit Lehre allein) statt auf Careerplus.
 - Für Quentin: Der Hinweis «VOR LIVEGANG DRINGEND (Kundenabstimmung A1)» zum Baukadervertrag bleibt stehen, ist mit der neuen Kachel aber erledigt. Die Kommentare zur LMV-Tabelle «liefert der Kunde» und zum nicht benannten Inserat sind mit den alten Zeilen entfallen. `lohn-balken.js` wird auf diesen Seiten nicht mehr gebraucht, ist aber noch eingebunden und harmlos.
+
+### 29. Fachkräfte-Fachbereiche: Lohn-Reihenfolge und Karriere als klare Wege
+Gilt für alle vier Fachbereiche.
+- **Lohn:** «Mindestlohn nach Gesamtarbeitsvertrag 2026» steht jetzt unter «Marktlohn nach Funktion». Beide haben eine richtige Überschrift mit einer Zeile Erklärung («Das verdienen Fachleute heute …» und «Das muss dir dein Arbeitgeber mindestens bezahlen, wenn ein GAV gilt.»). Die Quellenangabe zu den Marktlöhnen steht direkt unter der Marktlohn-Übersicht.
+- **Karriere neu:** Statt einer Zeitleiste, die mehrere Berufe vermischte, zeigt jede Seite drei klare Wege. Jeder Weg hat vier Stufen: Einstieg (Lehre), Praxis, Weiterbildung und Ziel. Das Ziel ist dunkel hervorgehoben.
+  - Bauwesen: Auf der Baustelle (Maurer EFZ → Vorarbeiter → Polier → Bauführung), Im Planungsbüro (Zeichner EFZ → Projektzeichner → Techniker HF oder FH → Projektleitung), In der Immobilienbranche (Kaufmann EFZ → Sachbearbeitung → Bewirtschafter → Leitung Bewirtschaftung).
+  - Gebäudetechnik: Heizung, Lüftung, Sanitär · Elektro · Planung.
+  - Industrie & Technik: Anlage und Service · Automation · Konstruktion und Entwicklung.
+  - Finance: Rechnungswesen · Treuhand · Steuern.
+- **Neu «Gut zu wissen»** mit drei kurzen Punkten, z. B. Berufsmaturität für die Fachhochschule und die Bundesbeiträge (bis zur Hälfte der Kurskosten für Kurse auf eine eidgenössische Prüfung).
+- Die bisherigen Karten «Welche Weiterbildungen lohnen sich?» sind in die Wege eingeflossen.
+- Für Quentin: Bei Bauwesen stand bisher «Beide Wege stehen dir auch ohne Matura offen». Der Hinweis «VOR LIVEGANG DRINGEND (Kundenabstimmung A3)» bleibt stehen. Der neue Text sagt jetzt korrekt, dass es für die Fachhochschule in der Regel eine Berufsmaturität braucht.
