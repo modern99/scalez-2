@@ -2072,3 +2072,9 @@ html body .review-controls__button:hover, html body .review-controls__button:foc
 @media (min-width: 64em) {
   #legacy-startseite section.relative.z-10:first-child div.mt-8 form div.absolute.z-40 { left: auto !important; right: calc(100% + 0.75rem) !important; }
 }
+/* 37b (16.12.2026, Q): Titel und Suchkarte vertikal in der Mitte des Bildes statt unten, Titel mittig zur Karte */
+@media (min-width: 64em) {
+  #legacy-startseite section.relative.z-10:first-child > div.relative > div.container > div.flex.flex-col {
+    align-items: center !important; padding-top: 2rem !important; padding-bottom: 2rem !important;
+  }
+}

@@ -493,3 +493,7 @@ Das Hauptbild der Seite «Ablauf mit ScaleZ» ist jetzt das von der Geschäftsle
 - **Auswahllisten (Branche, Umkreis):** Sie sind ebenfalls dunkel. Auf dem Desktop öffnen sie sich links neben der Karte, damit sie nicht aus dem Bildschirm ragen.
 - **Handy:** Titel oben, Karte darunter, im gleichen dunklen Stil.
 - **Zurücknehmen:** Abschnitt 37 in `design-sand.css` löschen.
+
+### 62. Startseite: Titel und Suchkarte in der Mitte des Bildes
+- Titel und Suchkarte sitzen auf dem Desktop jetzt vertikal mittig im Anfangsbild statt unten am Rand. Titel und Karte stehen auf gleicher Höhe zueinander. Handy unverändert.
+- **Zurücknehmen:** Block «37b» in `design-sand.css` löschen.
