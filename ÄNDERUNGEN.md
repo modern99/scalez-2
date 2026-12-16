@@ -863,3 +863,10 @@ Quentin und wir haben parallel auf `design/startseite` gearbeitet. Beide Stände
 ### 111. Blog: neues Bild im Hero
 - Neues Bild (Pexels 9572413, Wunsch Max): ein Mann an der Schreibmaschine, von oben, abgedunkelt. Es steht im Hero der Blog-Übersicht und, wie bisher das alte Bild, im Kopf aller 17 Blogartikel. Die Dateien heissen `assets/images/hero-blog-schreibmaschine-2000.webp` und `-1000.webp`.
 - Die alten Dateien `hero-blog-2000/1000.webp` werden nicht mehr verwendet und können gelöscht werden.
+
+### 112. Jobs und Blog: Bild weiter weg statt nah gezoomt
+- **Vorher:** Das Foto füllte die ganze Fläche des Heros und wurde dafür stark beschnitten. Es wirkte zu nah.
+- **Desktop:** Das Foto ist jetzt ganz zu sehen, ohne Beschnitt. Es steht rechts und läuft nach links weich in eine dunkle, unscharfe Fassung desselben Bildes aus. Das Weiche liegt hinter Titel und Suche. Das scharfe Foto ist hoch aufgelöst (bis 2600 px breit), die Qualität leidet nicht.
+- **Handy:** Das Foto steht in voller Breite mitten im Hero, oben und unten weich ausgeblendet.
+- **Gilt für:** Jobs-Übersicht, Blog-Übersicht und den Kopf aller 17 Blogartikel.
+- **Dateien:** `hero-jobs-weit-2600/1400.webp`, `hero-jobs-hoch-1000.webp`, `hero-blog-schreibmaschine-weit-2600/1400.webp`, `hero-blog-schreibmaschine-hoch-1000.webp`. Sie sind erzeugt aus den Pexels-Originalen, CSS Abschnitt 60.

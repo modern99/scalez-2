@@ -3610,3 +3610,18 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 }
 @media (max-width: 62.5em) { .jb3 .jb3-hero, .jb3 .jb3-hero > .page-section__inner { min-height: 0 !important; } }
 .jb3 .jb3-hero > .page-section__inner { padding-bottom: clamp(2.5rem, 6vw, 4.5rem) !important; }
+
+/* ==========================================================================
+   60. Jobs und Blog: Bild weiter weg (16.12.2026, Wunsch Max). Statt das Foto auf die ganze Fläche zu zoomen, steht es jetzt ganz sichtbar
+   rechts und läuft nach links weich in eine dunkle, unscharfe Fassung desselben Bildes aus (hinter dem Text). Auf dem Handy steht das Foto
+   in voller Breite unten. Dateien: hero-<name>-weit-2600/1400.webp (quer), hero-<name>-hoch-1000.webp (Handy), erzeugt aus den Pexels-Originalen.
+   ========================================================================== */
+.jb3 .jb3-hero { --hero-bild-2000: url("../images/hero-jobs-weit-2600.webp") !important; --hero-bild-1000: url("../images/hero-jobs-weit-1400.webp") !important; background-position: 100% 50% !important; }
+.ub2:not(.jb3) .ub2-hero { --hero-bild-2000: url("../images/hero-blog-schreibmaschine-weit-2600.webp") !important; --hero-bild-1000: url("../images/hero-blog-schreibmaschine-weit-1400.webp") !important; background-position: 100% 50% !important; }
+.ba2 .blog-artikel-hero::before { background-image: url("../images/hero-blog-schreibmaschine-weit-2600.webp") !important; background-position: 100% 50% !important; }
+@media (max-width: 62.5em) { .ba2 .blog-artikel-hero::before { background-image: url("../images/hero-blog-schreibmaschine-weit-1400.webp") !important; } }
+@media (max-width: 47.99em) {
+  .jb3 .jb3-hero { --hero-bild-1000: url("../images/hero-jobs-hoch-1000.webp") !important; background-position: 50% 50% !important; }
+  .ub2:not(.jb3) .ub2-hero { --hero-bild-1000: url("../images/hero-blog-schreibmaschine-hoch-1000.webp") !important; background-position: 50% 50% !important; }
+  .ba2 .blog-artikel-hero::before { background-image: url("../images/hero-blog-schreibmaschine-hoch-1000.webp") !important; background-position: 50% 50% !important; }
+}
