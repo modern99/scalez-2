@@ -512,3 +512,9 @@ Seite `/fachkraefte/ratgeber/`, gleiche Bausteine wie die neue Ablauf-Seite. Der
 - **Termin:** Dunkle Leiste «Lieber direkt fragen? 15 Minuten, kostenlos und unverbindlich» mit Knopf «Termin buchen». Danach folgen Autorenzeile (Datum 16.12.2026) und Abschluss mit Kevin, unverändert.
 - **Unverändert:** Alle Texte, Quellen und Sprungmarken (z. B. `#vorlagen`, `#beitrag-loehne-bau`) bleiben gleich, die Startseite verlinkt darauf.
 - **Zurücknehmen:** Abschnitt 38 in `design-sand.css` löschen, `fachkraefte/ratgeber/index.html` aus Git zurückholen.
+
+### 65. Ratgeber: Bild beim Bewerbungsgespräch, Abschluss wie auf den anderen Seiten
+- **Bild:** Der Beitrag «Das Bewerbungsgespräch» hat jetzt auch ein Bild (Gesprächssituation mit Notizblock, Pexels 7176026). So sehen beide Bewerbungs-Karten gleich aus.
+- **«Lieber direkt fragen?» entfernt:** Die dunkle Leiste unter den Beiträgen ist weg, damit es nicht doppelt wird.
+- **Abschluss:** «Bereit für den nächsten Schritt?» nutzt jetzt den gleichen Block wie Ablauf und Fachbereiche: eine dunkle Karte mit Kevin, Text und den Knöpfen «Termin buchen» und «Lebenslauf hochladen». Der alte, bildschirmhohe Kontakt-Block ist ersetzt.
+- **Reihenfolge:** Wobei können wir dir helfen? → Welche Vorlagen gibt es kostenlos? → Welche Kündigungsfrist habe ich? → Welche Ratgeber gibt es zu Lohn und Karriere? → Bereit für den nächsten Schritt?

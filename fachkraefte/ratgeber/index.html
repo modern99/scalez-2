@@ -21,7 +21,6 @@
   <link rel="stylesheet" href="../../assets/css/styles.css">
   <link rel="stylesheet" href="../../assets/css/modul-bibliothek-sand.css">
   <!-- Abschluss-Block ganzer Bildschirm (Partial contact-hero-end): misst Querlink-Zeile, Footer und Header. Im Head, nie zwischen den Partial-Markierungen (tools/partials_einsetzen.py überschreibt sie). -->
-  <script src="../../assets/js/abschluss-voll.js" defer></script>
   <!-- <link rel="icon" href="../../favicon.ico"> sobald das Favicon in public/ liegt -->
 
   <!-- Strukturierte Daten: WebPage, BreadcrumbList (= sichtbare Breadcrumbs), kein FAQPage.
@@ -555,7 +554,8 @@
                 <span class="rg2-beitrag__status">Artikel folgt</span>
               </div>
             </li>
-            <li class="rg2-beitrag" id="beitrag-bewerbungsgespraech">
+            <li class="rg2-beitrag rg2-beitrag--bild" id="beitrag-bewerbungsgespraech">
+              <img class="rg2-beitrag__bild" src="../../assets/images/ratgeber-bewerbungsgespraech-1200.webp" width="1200" height="800" alt="" loading="lazy" decoding="async">
               <div class="rg2-beitrag__inhalt">
                 <div class="info-card__tags"><p class="tag">Bewerbung</p></div>
                 <h4>Das Bewerbungsgespräch</h4>
@@ -613,13 +613,6 @@
             </li>
           </ul>
         </div>
-        <div class="rg2-fragen">
-          <div>
-            <p class="rg2-fragen__titel">Lieber direkt fragen?</p>
-            <p class="rg2-fragen__text">15 Minuten, kostenlos und unverbindlich.</p>
-          </div>
-          <a class="button button--primary button--large" href="../../kontakt/">Termin buchen</a>
-        </div>
         <!-- AUTORENZEILE:START autor="kevin" datum="2026-12-16" -->
         <div class="page-autorenzeile">
           <img class="page-autorenzeile__bild" src="../../assets/images/autor-kevin-frontal-320.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
@@ -632,18 +625,22 @@
         <!-- AUTORENZEILE:END -->
       </div>
     </section>
-    <!-- FK-ABSCHLUSS:START titel="Bereit für den nächsten Schritt?" bg="mud" person="kevin" -->
-    <section class="page-section page-section--highlight page-section--finale-voll mb2 mb2-kontakt" data-finale-bildschirm aria-labelledby="abschluss-titel">
+    <!-- FK-ABSCHLUSS:START titel="Bereit für den nächsten Schritt?" bg="highlight" person="kevin" (16.12.2026: gleicher Abschluss wie Ablauf und Fachbereiche, ersetzt den vollen Kontakt-Block) -->
+    <section class="page-section page-section--highlight fk-schritt-bereich" aria-labelledby="abschluss-titel">
       <div class="page-section__inner">
-        <div class="mb2-contact mb2-contact--kevin">
-          <div class="mb2-contact__intro">
-            <figure class="mb2-contact__kevin" data-mb2-anim="scale">
-              <img class="mb2-contact__kevin-bild" src="../../assets/images/kevin-telefon-icon-450.webp" alt="Kevin Kigle, Partner bei ScaleZ" width="450" height="450" loading="lazy" decoding="async">
-              <figcaption class="mb2-contact__kevin-name"><strong>Kevin Kigle</strong>Partner und Headhunter</figcaption>
-            </figure>
-            <div><h2 class="mb2-contact__title" id="abschluss-titel">Bereit für den nächsten Schritt?</h2><p class="mb2-contact__text">15 Minuten mit Kevin - kostenlos, diskret und unverbindlich.</p></div>
+        <div class="fk-schritt">
+          <figure class="fk-schritt__person">
+            <img src="../../assets/images/kevin-telefon-icon-450.webp" alt="Kevin Kigle, Partner bei ScaleZ" width="450" height="450" loading="lazy" decoding="async">
+            <figcaption><strong>Kevin Kigle</strong>Partner und Headhunter</figcaption>
+          </figure>
+          <div class="fk-schritt__text">
+            <h2 id="abschluss-titel">Bereit für den nächsten Schritt?</h2>
+            <p>15 Minuten mit Kevin, kostenlos, diskret und unverbindlich. Oder lade deinen Lebenslauf hoch, wir melden uns persönlich bei dir.</p>
           </div>
-          <div class="mb2-contact__actions"><a class="mb2-action mb2-action--primary" data-mb2-anim="right" href="../../kontakt/">Termin buchen</a><a class="mb2-action" data-mb2-anim="right" href="../bewerben/">Lebenslauf hochladen</a></div>
+          <div class="fk-schritt__knoepfe">
+            <a class="button button--primary button--large" href="../../kontakt/">Termin buchen</a>
+            <a class="button button--secondary button--large" href="../bewerben/">Lebenslauf hochladen</a>
+          </div>
         </div>
       </div>
     </section>
