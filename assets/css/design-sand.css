@@ -2864,3 +2864,13 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 }
 .ua2 .ua2-phase__zeit { color: #b33c06 !important; }
 .ua2 .fka2-schritt__karte ul li::before, .ua2 .fka2-schritt__karte ul li::marker { content: none !important; display: none !important; }
+
+
+/* ==========================================================================
+   45. Unternehmen › FAQ (/unternehmen/faq/): komplett neu (16.12.2026), gleicher Aufbau wie die FAQ für Fachkräfte (40). Klassen .fq2 .ul2 .uf2 am <main>.
+   Zurücknehmen: Block löschen, HTML und hero-un-faq-* aus Git.
+   ========================================================================== */
+.uf2 .uf2-hero { --hero-bild-2000: url("../images/hero-un-faq-2000.webp"); --hero-bild-1000: url("../images/hero-un-faq-1000.webp"); background-position: 55% 40% !important; }
+.uf2 .fq2-themen { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 59.99em) { .uf2 .fq2-themen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 37.49em) { .uf2 .fq2-themen { grid-template-columns: minmax(0, 1fr); } }

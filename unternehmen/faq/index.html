@@ -21,7 +21,6 @@
   <link rel="stylesheet" href="../../assets/css/styles.css">
   <link rel="stylesheet" href="../../assets/css/modul-bibliothek-sand.css">
   <!-- Abschluss-Block ganzer Bildschirm (Partial contact-hero-end): misst Querlink-Zeile, Footer und Header. Im Head, nie zwischen den Partial-Markierungen (tools/partials_einsetzen.py überschreibt sie). -->
-  <script src="../../assets/js/abschluss-voll.js" defer></script>
   <!-- FAQ: Platz für die grösste Antwort unter jeder Liste reservieren (Q 14.12.2026, /unternehmen/faq/). Im Head, nie zwischen den Partial-Markierungen (tools/partials_einsetzen.py überschreibt sie). Zusatz: ohne JavaScript fehlt nur der Leerraum. -->
   <!-- <link rel="icon" href="../../favicon.ico"> sobald das Favicon in public/ liegt -->
 
@@ -47,7 +46,7 @@
         "breadcrumb": {
           "@id": "https://www.scale-z.ch/unternehmen/faq/#breadcrumb"
         },
-        "dateModified": "2026-12-14",
+        "dateModified": "2026-12-16",
         "mainEntity": [
           {
             "@type": "Question",
@@ -376,196 +375,232 @@
   </header>
   <!-- HEADER:END -->
 
-  <main class="page-content page-content--un-faq" id="hauptinhalt">
-    <!-- ===== INHALT: neue Seite Unternehmen > FAQ (09.12.2026, Wunsch Q). Titel «FAQ», «Noch Fragen? Hier die Antworten.» und die elf Fragen mit Antworten 1:1 aus Qs Vorgabe (alle Fragen als H3, FAQPage im Kopf).
-         Abgeleitet (nicht von Q, mit Q prüfen): Hero-Absatz, Laufband (drei Versprechen der Unternehmen-Übersicht), Themen-Überschriften «Fragen zu ...» mit Dachzeile «Thema n von 4», Sprungmarken, Abschluss (Text und Knopf wie auf /unternehmen/ablauf/), Title/Description.
-         Aufbau wie /fachkraefte/faq/ (Rollo 11.12.2026): alle vier Themen als nummerierte Zeilen (B2 10A), Texte wortgleich, kein Animations-JS. Hintergrundfolge D W M W N D (Slate Grey gestrichen, Core Black nur erste und letzte Sektion). -->
+  <main class="page-content page-content--un-faq fk-fb-neu fq2 ul2 uf2" id="hauptinhalt">
+    <!-- ===== INHALT: komplett neu gestaltet am 16.12.2026 (Design «Alles Sand», gleicher Aufbau wie die FAQ für Fachkräfte, Klassen .fq2 .ul2 .uf2). Ansprache «Sie».
+         Aufbau: Hero mit Bild · Welche Fragen haben Sie? (4 Themen-Kacheln) · Alle Fragen (links Themen-Navigation, rechts die Fragen je Thema) · Abschluss.
+         Fragen und Antworten 1:1 aus der Vorversion (Vorgabe Q), wortgleich im JSON-LD (FAQPage) im head. Neu: Kurzbeschreibungen der Themen-Kacheln und Haken im Hero. Vorversion: Git-Verlauf. -->
 
-    <!-- Hero-Standard (E89, Vorlage vorlagen/hero-vorlage.html, STYLEGUIDE.md 3.7): Brotkrumen und Titel oben, Beschreibung links, Knopf rechts, Laufband unten. -->
-    <section class="page-section page-section--highlight hero hero--standard" aria-labelledby="seitentitel">
+    <!-- 0 Hero mit Bild (Pexels 3184338, Team am Tisch, abgedunkelt) -->
+    <section class="page-section page-section--highlight hero hero--standard hero--bild fk-bw-hero uf2-hero" aria-labelledby="seitentitel">
       <div class="page-section__inner">
-        <nav class="breadcrumb" aria-label="Brotkrumen">
+        <nav aria-label="Brotkrumen" class="breadcrumb">
           <ol class="breadcrumb__list">
             <li class="breadcrumb__item"><a class="breadcrumb__link" href="../../">Start</a></li>
             <li class="breadcrumb__item"><a class="breadcrumb__link" href="../">Unternehmen</a></li>
-            <li class="breadcrumb__item" aria-current="page">FAQ</li>
+            <li aria-current="page" class="breadcrumb__item">FAQ</li>
           </ol>
         </nav>
-        <h1 class="hero__title mb2-hero-mega__title" id="seitentitel">FAQ. <span class="hero__title-accent">Noch Fragen? Hier die Antworten.</span></h1>
-        <div class="mb2-hero-mega__row">
-          <p class="hero__lede">Hier finden Sie Antworten auf die Fragen, die uns Unternehmen am häufigsten stellen. Ihre Frage ist nicht dabei? Fordern Sie eine kostenlose Markteinschätzung an oder kontaktieren Sie uns direkt.</p>
-          <div class="action-row">
-            <a class="button button--secondary button--large" href="../../kontakt/">Kostenlose Markteinschätzung anfordern</a>
+        <p class="fk-bw-hero__eyebrow">FAQ für Unternehmen</p>
+        <h1 class="hero__title fk-bw-hero__titel fq2-hero__titel" id="seitentitel">Noch Fragen? Hier die Antworten.</h1>
+        <p class="hero__lede fk-bw-hero__lede">Hier finden Sie Antworten auf die Fragen, die uns Unternehmen am häufigsten stellen. Ihre Frage ist nicht dabei? Fordern Sie eine kostenlose Markteinschätzung an oder kontaktieren Sie uns direkt.</p>
+        <div class="action-row">
+          <a class="button button--primary button--large" href="#fragen-auswahl">Zu den Fragen</a>
+          <a class="button button--secondary button--large" href="../../kontakt/">Kostenlose Markteinschätzung</a>
+        </div>
+        <ul class="rg2-hero__punkte">
+          <li><span class="fka2-haken" aria-hidden="true">✓</span>11 Antworten auf einen Blick</li>
+          <li><span class="fka2-haken" aria-hidden="true">✓</span>Referenzen vor dem ersten Gespräch</li>
+          <li><span class="fka2-haken" aria-hidden="true">✓</span>Geld zurück, wenn keine Kandidaten kommen</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 1 Übersicht: fünf Themen als Kacheln (Sprungmarken) -->
+    <section class="page-section page-section--highlight fq2-uebersicht" id="fragen-auswahl" aria-labelledby="fragen-auswahl-titel">
+      <div class="page-section__inner">
+        <p class="rg2-eyebrow">Übersicht</p>
+        <h2 id="fragen-auswahl-titel">Welche Fragen haben Sie?</h2>
+        <p class="lede">Wählen Sie ein Thema. Wir bringen Sie direkt zu den passenden Antworten.</p>
+        <ul class="fq2-themen">
+          <li>
+            <a class="fq2-thema" href="#fragen-kosten">
+              <span class="fq2-thema__nr" aria-hidden="true">01</span>
+              <span class="fq2-thema__name">Kosten</span>
+              <span class="fq2-thema__text">Honorar, Fälligkeit, Garantie und Spesen.</span>
+              <span class="fq2-thema__fuss">4 Fragen <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="fq2-thema" href="#fragen-bewertungen">
+              <span class="fq2-thema__nr" aria-hidden="true">02</span>
+              <span class="fq2-thema__name">Bewertungen und Marktlage</span>
+              <span class="fq2-thema__text">Erfahrung und Ihre Marktlage.</span>
+              <span class="fq2-thema__fuss">2 Fragen <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="fq2-thema" href="#fragen-zusammenarbeit">
+              <span class="fq2-thema__nr" aria-hidden="true">03</span>
+              <span class="fq2-thema__name">Zusammenarbeit</span>
+              <span class="fq2-thema__text">Tempo, Diskretion und Ihr Beitrag.</span>
+              <span class="fq2-thema__fuss">3 Fragen <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="fq2-thema" href="#fragen-scalez">
+              <span class="fq2-thema__nr" aria-hidden="true">04</span>
+              <span class="fq2-thema__name">ScaleZ</span>
+              <span class="fq2-thema__text">Wer wir sind und wie wir arbeiten.</span>
+              <span class="fq2-thema__fuss">2 Fragen <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2 Alle Fragen: links Themen-Navigation (bleibt beim Scrollen stehen), rechts die fünf Themen-Blöcke -->
+    <section class="page-section page-section--highlight fq2-fragen" aria-label="Alle Fragen">
+      <div class="page-section__inner">
+        <div class="fq2-raster">
+          <nav class="fq2-nav" aria-label="Themen">
+            <p class="rg2-eyebrow">Themen</p>
+            <ul>
+              <li><a href="#fragen-kosten"><span aria-hidden="true">01</span>Kosten</a></li>
+              <li><a href="#fragen-bewertungen"><span aria-hidden="true">02</span>Bewertungen und Marktlage</a></li>
+              <li><a href="#fragen-zusammenarbeit"><span aria-hidden="true">03</span>Zusammenarbeit</a></li>
+              <li><a href="#fragen-scalez"><span aria-hidden="true">04</span>ScaleZ</a></li>
+            </ul>
+            <a class="fq2-nav__termin" href="../../kontakt/">Frage nicht dabei? <strong>Kontakt aufnehmen <span aria-hidden="true">→</span></strong></a>
+          </nav>
+          <div class="fq2-bloecke">
+        <section class="fq2-block" id="fragen-kosten" aria-labelledby="fragen-kosten-titel">
+          <div class="fq2-block__kopf">
+            <span class="fq2-block__nr" aria-hidden="true">01</span>
+            <h2 id="fragen-kosten-titel">Fragen zu Kosten</h2>
+            <span class="fq2-block__zahl">4 Fragen</span>
+          </div>
+          <div class="fq2-liste">
+            <details class="fq2-frage" name="faq-kosten">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Was kostet eine Besetzung und wann wird das Honorar fällig?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Unser Honorar ist ein Prozentsatz des Jahreslohns der besetzten Position. Beim Suchmandat wird die Hälfte bei Mandatsstart fällig, die andere Hälfte bei Unterzeichnung des Arbeitsvertrags. Bei Erfolgsbasis zahlen Sie erst, wenn der Vertrag unterschrieben ist. Die genauen Konditionen erhalten Sie mit Ihrer Offerte.</p>
+              </div>
+            </details>
+            <details class="fq2-frage" name="faq-kosten">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Zahle ich nur, wenn jemand eingestellt wird?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Bei der Vermittlung auf Erfolgsbasis ja. Beim Suchmandat leisten Sie eine Anzahlung. Präsentieren wir innerhalb von drei Monaten keine Kandidaten, erhalten Sie diese vollständig zurück.</p>
+              </div>
+            </details>
+            <details class="fq2-frage" name="faq-kosten">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Was passiert, wenn die neue Person in der Probezeit kündigt?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Für diesen Fall gilt bei beiden Modellen eine Garantieleistung. Die Details stehen in Ihrer Offerte, und wir erklären sie Ihnen gerne im Erstgespräch.</p>
+              </div>
+            </details>
+            <details class="fq2-frage" name="faq-kosten">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Gibt es Zusatzkosten oder Spesen?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Nein. Recherche, Direktansprache, Erstgespräche und Referenzen sind im Honorar enthalten. Reisekosten verrechnen wir nur nach vorheriger Absprache. Sie kennen die Gesamtkosten, bevor die Suche startet.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="fq2-block" id="fragen-bewertungen" aria-labelledby="fragen-bewertungen-titel">
+          <div class="fq2-block__kopf">
+            <span class="fq2-block__nr" aria-hidden="true">02</span>
+            <h2 id="fragen-bewertungen-titel">Fragen zu Bewertungen und Marktlage</h2>
+            <span class="fq2-block__zahl">2 Fragen</span>
+          </div>
+          <div class="fq2-liste">
+            <details class="fq2-frage" name="faq-bewertungen">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Habt ihr bereits vergleichbare Positionen besetzt?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Ja. Wir besetzen regelmässig Positionen in allen vier Fachbereichen, vom Zeichner EFZ über Bauleiter und Projektleiter bis zu Führungsfunktionen im Finanzwesen. Mit welchen Unternehmen und Personen wir zusammenarbeiten, behandeln wir jedoch streng vertraulich. Unsere Kunden verlassen sich darauf, dass ihre Personalsuche nicht öffentlich wird, und unsere Kandidaten darauf, dass ihr Stellenwechsel diskret bleibt. Aus Gründen des Datenschutzes und der vertraglich vereinbarten Vertraulichkeit nennen wir deshalb ohne ausdrückliche Zustimmung weder Firmennamen noch Details zu einzelnen Besetzungen. Im persönlichen Gespräch zeigen wir Ihnen gerne anhand anonymisierter Beispiele, wie wir vergleichbare Positionen in Ihrem Fachbereich besetzt haben.</p>
+              </div>
+            </details>
+            <details class="fq2-frage" name="faq-bewertungen">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Wie schätzt ihr die Marktlage für meine Stelle ein?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Das sagen wir Ihnen kostenlos und unverbindlich. Sie erhalten innerhalb von 48 Stunden eine Einschätzung, wie viele passende Fachkräfte es gibt, welcher Lohn realistisch ist und wie lange die Suche voraussichtlich dauert.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="fq2-block" id="fragen-zusammenarbeit" aria-labelledby="fragen-zusammenarbeit-titel">
+          <div class="fq2-block__kopf">
+            <span class="fq2-block__nr" aria-hidden="true">03</span>
+            <h2 id="fragen-zusammenarbeit-titel">Fragen zu Zusammenarbeit</h2>
+            <span class="fq2-block__zahl">3 Fragen</span>
+          </div>
+          <div class="fq2-liste">
+            <details class="fq2-frage" name="faq-zusammenarbeit">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Wie schnell erhalte ich die ersten Kandidaten?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>In der Regel ab der zweiten Woche. Die meisten Suchen schliessen wir innerhalb von 23 Tagen mit einem unterschriebenen Arbeitsvertrag ab, spätestens bis zum Ende der Suchfrist von drei Monaten.</p>
+              </div>
+            </details>
+            <details class="fq2-frage" name="faq-zusammenarbeit">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Muss ich exklusiv mit euch arbeiten?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Nein. Für schwierige Positionen empfehlen wir aber ein Exklusivmandat. Dann können wir den Markt systematisch angehen, und Kandidaten werden nicht von mehreren Beratern gleichzeitig angesprochen.</p>
+              </div>
+            </details>
+            <details class="fq2-frage" name="faq-zusammenarbeit">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Erfährt meine Konkurrenz oder mein Team von der Suche?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Nein. Wir nennen Ihren Firmennamen erst, wenn ein Kandidat ernsthaft interessiert ist und Sie zugestimmt haben.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="fq2-block" id="fragen-scalez" aria-labelledby="fragen-scalez-titel">
+          <div class="fq2-block__kopf">
+            <span class="fq2-block__nr" aria-hidden="true">04</span>
+            <h2 id="fragen-scalez-titel">Fragen zu ScaleZ</h2>
+            <span class="fq2-block__zahl">2 Fragen</span>
+          </div>
+          <div class="fq2-liste">
+            <details class="fq2-frage" name="faq-scalez">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Was unterscheidet euch von einer grossen Personalberatung?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Sie haben einen fixen Ansprechpartner, wir arbeiten in klar definierten Fachbereichen und schlagen Ihnen nur wenige Kandidaten vor. Mehr dazu unter <a class="text-link" href="../warum-wir/">Warum ScaleZ</a>.</p>
+              </div>
+            </details>
+            <details class="fq2-frage" name="faq-scalez">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">In welchen Regionen sucht ihr?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Wir sind in der ganzen Deutschschweiz tätig, unter anderem in den Regionen Zürich, Basel, Bern, Aargau, Solothurn, Zug und Luzern.</p>
+              </div>
+            </details>
+          </div>
+        </section>
           </div>
         </div>
-        <!-- Laufband: die Versprechen der Unternehmen-Übersicht. Die zweite Hälfte der Liste ist nur die Wiederholung für die Endlosschleife (aria-hidden). -->
-        <div class="mb2-marquee">
-          <ul class="mb2-marquee__track mb2-list-reset">
-            <li class="mb2-marquee__item">Rückmeldung innerhalb von 24 Stunden</li>
-            <li class="mb2-marquee__item">Referenzen vor dem ersten Gespräch</li>
-            <li class="mb2-marquee__item">Geld zurück, wenn keine Kandidaten kommen</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Rückmeldung innerhalb von 24 Stunden</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Referenzen vor dem ersten Gespräch</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Geld zurück, wenn keine Kandidaten kommen</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Auswahl der Themen (Q 14.12.2026, wie /fachkraefte/faq/): eigener Block über allen Fragen mit Überschrift (neuer Text, Sie-Form, mit Q prüfen), darunter die vier Kategorien als Sprungmarken, erst danach die Themen mit Fragen. Mud Green (Hero dunkel, danach Sand). -->
-    <section class="page-section page-section--highlight mb2 faq-topic faq-auswahl" id="fragen-auswahl" aria-labelledby="fragen-auswahl-titel">
-      <div class="page-section__inner">
-        <div class="faq-topic__head">
-          <h2 id="fragen-auswahl-titel">Welche Fragen haben Sie?</h2>
-        </div>
-        <!-- Sprungmarken zu den vier Themen -->
-        <nav class="related-links related-links--jump" aria-label="Themen">
-          <ul class="related-links__list">
-            <li><a class="related-links__link" href="#fragen-kosten">Kosten</a></li>
-            <li><a class="related-links__link" href="#fragen-bewertungen">Bewertungen</a></li>
-            <li><a class="related-links__link" href="#fragen-zusammenarbeit">Zusammenarbeit</a></li>
-            <li><a class="related-links__link" href="#fragen-scalez">ScaleZ</a></li>
-          </ul>
-        </nav>
-      </div>
-    </section>
-
-    <!-- Thema 1 · Fragen zu Kosten: weiss, nummerierte Zeilen (Pfeil im orangen Kreis, immer nur eine Antwort offen), Modul B2 10A ohne Animation, Fragen 1 bis 4. Alle vier Themen nutzen dieses Modul wie die Fachkräfte-FAQ (Rollo 11.12.2026) -->
-    <section class="page-section page-section--highlight mb2 faq-topic" id="fragen-kosten" aria-labelledby="fragen-kosten-titel">
-      <div class="page-section__inner">
-        <div class="faq-topic__head">
-          <h2 id="fragen-kosten-titel">Fragen zu Kosten</h2>
-        </div>
-        <div class="mb2-faq">
-          <details class="mb2-faq__row" name="faq-kosten">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Was kostet eine Besetzung und wann wird das Honorar fällig?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Unser Honorar ist ein Prozentsatz des Jahreslohns der besetzten Position. Beim Suchmandat wird die Hälfte bei Mandatsstart fällig, die andere Hälfte bei Unterzeichnung des Arbeitsvertrags. Bei Erfolgsbasis zahlen Sie erst, wenn der Vertrag unterschrieben ist. Die genauen Konditionen erhalten Sie mit Ihrer Offerte.</p>
-            </div>
-          </details>
-          <details class="mb2-faq__row" name="faq-kosten">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Zahle ich nur, wenn jemand eingestellt wird?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Bei der Vermittlung auf Erfolgsbasis ja. Beim Suchmandat leisten Sie eine Anzahlung. Präsentieren wir innerhalb von drei Monaten keine Kandidaten, erhalten Sie diese vollständig zurück.</p>
-            </div>
-          </details>
-          <details class="mb2-faq__row" name="faq-kosten">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Was passiert, wenn die neue Person in der Probezeit kündigt?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Für diesen Fall gilt bei beiden Modellen eine Garantieleistung. Die Details stehen in Ihrer Offerte, und wir erklären sie Ihnen gerne im Erstgespräch.</p>
-            </div>
-          </details>
-          <details class="mb2-faq__row" name="faq-kosten">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Gibt es Zusatzkosten oder Spesen?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Nein. Recherche, Direktansprache, Erstgespräche und Referenzen sind im Honorar enthalten. Reisekosten verrechnen wir nur nach vorheriger Absprache. Sie kennen die Gesamtkosten, bevor die Suche startet.</p>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    
-    <!-- Thema 2 · Fragen zu Bewertungen und Marktlage: Mud Green, nummerierte Zeilen wie Thema 1 (Modul B2 10A), Fragen 5 und 6 -->
-    <section class="page-section page-section--highlight mb2 faq-topic" id="fragen-bewertungen" aria-labelledby="fragen-bewertungen-titel">
-      <div class="page-section__inner">
-        <div class="faq-topic__head">
-          <h2 id="fragen-bewertungen-titel">Fragen zu Bewertungen und Marktlage</h2>
-        </div>
-        <div class="mb2-faq">
-          <details class="mb2-faq__row" name="faq-bewertungen">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Habt ihr bereits vergleichbare Positionen besetzt?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Ja. Wir besetzen regelmässig Positionen in allen vier Fachbereichen, vom Zeichner EFZ über Bauleiter und Projektleiter bis zu Führungsfunktionen im Finanzwesen. Mit welchen Unternehmen und Personen wir zusammenarbeiten, behandeln wir jedoch streng vertraulich. Unsere Kunden verlassen sich darauf, dass ihre Personalsuche nicht öffentlich wird, und unsere Kandidaten darauf, dass ihr Stellenwechsel diskret bleibt. Aus Gründen des Datenschutzes und der vertraglich vereinbarten Vertraulichkeit nennen wir deshalb ohne ausdrückliche Zustimmung weder Firmennamen noch Details zu einzelnen Besetzungen. Im persönlichen Gespräch zeigen wir Ihnen gerne anhand anonymisierter Beispiele, wie wir vergleichbare Positionen in Ihrem Fachbereich besetzt haben.</p>
-            </div>
-          </details>
-          <details class="mb2-faq__row" name="faq-bewertungen">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Wie schätzt ihr die Marktlage für meine Stelle ein?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Das sagen wir Ihnen kostenlos und unverbindlich. Sie erhalten innerhalb von 48 Stunden eine Einschätzung, wie viele passende Fachkräfte es gibt, welcher Lohn realistisch ist und wie lange die Suche voraussichtlich dauert.</p>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- Thema 3 · Fragen zu Zusammenarbeit: weiss, nummerierte Zeilen wie Thema 1 (Modul B2 10A), Fragen 7 bis 9 -->
-    <section class="page-section page-section--highlight mb2 faq-topic" id="fragen-zusammenarbeit" aria-labelledby="fragen-zusammenarbeit-titel">
-      <div class="page-section__inner">
-        <div class="faq-topic__head">
-          <h2 id="fragen-zusammenarbeit-titel">Fragen zu Zusammenarbeit</h2>
-        </div>
-        <div class="mb2-faq">
-          <details class="mb2-faq__row" name="faq-zusammenarbeit">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Wie schnell erhalte ich die ersten Kandidaten?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>In der Regel ab der zweiten Woche. Die meisten Suchen schliessen wir innerhalb von 23 Tagen mit einem unterschriebenen Arbeitsvertrag ab, spätestens bis zum Ende der Suchfrist von drei Monaten.</p>
-            </div>
-          </details>
-          <details class="mb2-faq__row" name="faq-zusammenarbeit">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Muss ich exklusiv mit euch arbeiten?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Nein. Für schwierige Positionen empfehlen wir aber ein Exklusivmandat. Dann können wir den Markt systematisch angehen, und Kandidaten werden nicht von mehreren Beratern gleichzeitig angesprochen.</p>
-            </div>
-          </details>
-          <details class="mb2-faq__row" name="faq-zusammenarbeit">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Erfährt meine Konkurrenz oder mein Team von der Suche?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Nein. Wir nennen Ihren Firmennamen erst, wenn ein Kandidat ernsthaft interessiert ist und Sie zugestimmt haben.</p>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- Thema 4 · Fragen zu ScaleZ: Neutral Grey (Slate Grey ist gestrichen), nummerierte Zeilen wie Thema 1 (Modul B2 10A), Fragen 10 und 11 -->
-    <section class="page-section page-section--highlight mb2 faq-topic" id="fragen-scalez" aria-labelledby="fragen-scalez-titel">
-      <div class="page-section__inner">
-        <div class="faq-topic__head">
-          <h2 id="fragen-scalez-titel">Fragen zu ScaleZ</h2>
-        </div>
-        <div class="mb2-faq">
-          <details class="mb2-faq__row" name="faq-scalez">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Was unterscheidet euch von einer grossen Personalberatung?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Sie haben einen fixen Ansprechpartner, wir arbeiten in klar definierten Fachbereichen und schlagen Ihnen nur wenige Kandidaten vor. Mehr dazu unter <a class="text-link" href="../warum-wir/">Warum ScaleZ</a>.</p>
-            </div>
-          </details>
-          <details class="mb2-faq__row" name="faq-scalez">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">In welchen Regionen sucht ihr?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Wir sind in der ganzen Deutschschweiz tätig, unter anderem in den Regionen Zürich, Basel, Bern, Aargau, Solothurn, Zug und Luzern.</p>
-            </div>
-          </details>
-        </div>
-        <!-- AUTORENZEILE:START autor="max" datum="2026-12-14" -->
+        <!-- AUTORENZEILE:START autor="max" datum="2026-12-16" -->
         <div class="page-autorenzeile">
           <img class="page-autorenzeile__bild" src="../../assets/images/autor-max-160.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
           <p class="page-autorenzeile__text">
             <span class="page-autorenzeile__name">Autor: <a class="text-link" href="../../ueber-uns/" rel="author">Max Schönpflug</a>, Gründer und Headhunter bei ScaleZ</span>
-            <span class="page-autorenzeile__datum">Zuletzt aktualisiert <time datetime="2026-12-14">14. Dezember 2026</time></span>
+            <span class="page-autorenzeile__datum">Zuletzt aktualisiert <time datetime="2026-12-16">16. Dezember 2026</time></span>
           </p>
         </div>
         <!-- AUTORENZEILE:END -->
       </div>
     </section>
 
-    <!-- Abschluss · Partial «contact-hero-end» (partials/contact-hero-end.html, Core Black, Bildschirmhöhe, Inhalt mittig; Rollo 11.12.2026): Titel und Knopf wie bisher auf dieser Seite, kein Fliesstext; Sicherung docs/archiv/unternehmen-faq-index-vor-contact-hero-end.html. abschluss-voll.js steht im head. -->
-    <section class="page-section page-section--highlight page-section--finale-voll mb2 mb2-kontakt" data-finale-bildschirm aria-labelledby="abschluss-titel">
+    <!-- ABSCHLUSS (16.12.2026): gleicher Block wie auf allen neuen Seiten (.fk-schritt), mit Max; Titel wie in der Vorversion -->
+    <section class="page-section page-section--highlight fk-schritt-bereich" aria-labelledby="abschluss-titel">
       <div class="page-section__inner">
-        <div class="mb2-contact mb2-contact--kevin">
-          <div class="mb2-contact__intro">
-            <figure class="mb2-contact__kevin" data-mb2-anim="scale">
-              <img class="mb2-contact__kevin-bild" src="../../assets/images/max-telefon-icon-450.webp" alt="Max Schönpflug, Gründer von ScaleZ" width="450" height="450" loading="lazy" decoding="async">
-              <figcaption class="mb2-contact__kevin-name"><strong>Max Schönpflug</strong>Gründer und Headhunter</figcaption>
-            </figure>
-            <div><h2 class="mb2-contact__title" id="abschluss-titel">Starten wir mit dem Erstgespräch?</h2></div>
+        <div class="fk-schritt">
+          <figure class="fk-schritt__person">
+            <img src="../../assets/images/max-telefon-icon-450.webp" alt="Max Schönpflug, Gründer von ScaleZ" width="450" height="450" loading="lazy" decoding="async">
+            <figcaption><strong>Max Schönpflug</strong>Gründer und Headhunter</figcaption>
+          </figure>
+          <div class="fk-schritt__text">
+            <h2 id="abschluss-titel">Starten wir mit dem Erstgespräch?</h2>
+            <p>Kostenlos und unverbindlich, vor Ort oder per Teams. Danach sagen wir Ihnen ehrlich, wie viele passende Fachkräfte es gibt, welcher Lohn realistisch ist und wie lange die Suche voraussichtlich dauert.</p>
           </div>
-          <div class="mb2-contact__actions"><a class="mb2-action mb2-action--primary" data-mb2-anim="right" href="../../kontakt/">Termin buchen</a><a class="mb2-action" data-mb2-anim="right" href="../../kontakt/">Kostenlose Markteinschätzung</a></div>
+          <div class="fk-schritt__knoepfe">
+            <a class="button button--primary button--large" href="../../kontakt/">Termin buchen</a>
+            <a class="button button--secondary button--large" href="../../kontakt/">Kostenlose Markteinschätzung</a>
+          </div>
         </div>
       </div>
     </section>
-
     <!-- ===== ENDE INHALT ===== -->
 
     <!-- KONTAKT-UNTERNEHMEN:START -->

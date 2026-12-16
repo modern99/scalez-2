@@ -619,3 +619,11 @@ Die Seite `/unternehmen/ablauf/` hat jetzt den Stil der Leistungen-Seite und des
 - **Wichtig zu wissen:** Drei weisse Karten mit orangem Strich (Ihr Beitrag, Ohne Ergebnis, Erfolgsbasis). Der Sprunglink #erfolgsbasis funktioniert weiter.
 - **Abschluss und FAQ:** Der Abschluss «Starten wir mit dem Erstgespräch?» ist derselbe Block wie überall, darunter die Fragen ganz unten (wie Leistungen).
 - **Zurücknehmen:** Abschnitt 44 in `design-sand.css` löschen, HTML aus Git zurückholen, `hero-un-ablauf-*.webp` löschen.
+
+### 79. Unternehmen › FAQ: komplett neu gestaltet
+Die Seite `/unternehmen/faq/` hat jetzt denselben Aufbau wie die FAQ für Fachkräfte, in der Ansprache «Sie». Alle 11 Fragen und Antworten sind 1:1 übernommen, ebenso das JSON-LD.
+- **Hero:** Neues Foto (Team am Tisch, Pexels 3184338), abgedunkelt. Titel «Noch Fragen? Hier die Antworten.», der Text wie bisher, die Knöpfe «Zu den Fragen» und «Kostenlose Markteinschätzung». Die drei bisherigen Laufband-Versprechen stehen jetzt als dezente Haken da (11 Antworten, Referenzen vor dem ersten Gespräch, Geld zurück).
+- **Welche Fragen haben Sie?:** Vier Themen-Kacheln (Kosten, Bewertungen und Marktlage, Zusammenarbeit, ScaleZ) mit Kurzbeschreibung und Anzahl Fragen. Sie springen zum Thema.
+- **Alle Fragen:** Links steht die Themen-Navigation (bleibt beim Scrollen stehen), rechts die Fragen je Thema als aufklappbare weisse Zeilen. Die Sprungmarken `#fragen-…` sind unverändert.
+- **Abschluss:** «Starten wir mit dem Erstgespräch?» mit Max, gleicher Block wie überall.
+- **Zurücknehmen:** Abschnitt 45 in `design-sand.css` löschen, HTML aus Git zurückholen, `hero-un-faq-*.webp` löschen.
