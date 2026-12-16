@@ -892,3 +892,11 @@ Quentin und wir haben parallel auf `design/startseite` gearbeitet. Beide Stände
 - Unter dem Titel der Liste steht neu: «Platz 1 zahlt am wenigsten Steuern, Platz 19 am meisten.»
 - Screenreader lesen «Platz 1 Zug» usw. vor.
 - Grundlage ist dieselbe wie bisher: Quellensteuertarife 2026, CHF 100'000, ledig, ohne Kirchensteuer. CSS: Abschnitt 62.
+
+### 116. Steuerrechner › Kantone: Platz in der ganzen Schweiz statt 1 bis 19
+- Wunsch Max: Die Zahl im Kreis ist jetzt der Platz unter **allen 26 Kantonen** der Schweiz, nicht mehr eine Durchnummerierung der Liste. Beispiele: Zug 1, Zürich 3, Luzern 13, St. Gallen 16, Bern 22, Solothurn 23.
+- Die Plätze sind mit dem Rechner der Seite für alle 26 Kantone berechnet: gleiche Grundlage wie die Liste, also Quellensteuer 2026, CHF 100'000, ledig, ohne Kirchensteuer.
+- Die Kantone, die nicht in der Liste stehen, sind im Hinweis unter dem Listentitel genannt, damit klar ist, warum Nummern fehlen: Wallis 15, Tessin 17, Genf 18, Waadt 21, Freiburg 24, Jura 25, Neuenburg 26.
+- Der Hinweis erinnert ausserdem daran, den eigenen Wert im Rechner zu prüfen.
+- Screenreader lesen «Platz 22 von 26 Bern» vor.
+- Ersetzt die Nummerierung aus Nr. 115.
