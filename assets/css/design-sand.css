@@ -3389,3 +3389,57 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
   :is(.ko2, .start-contact) .contact-switch__panel--fachkraefte .contact-group + .contact-group > .contact-group__fields { grid-template-rows: auto minmax(0, 1fr) !important; }
   :is(.ko2, .start-contact) .contact-switch .contact-switch__panel--fachkraefte .form-field__input--multiline { min-height: 4.75rem !important; height: 100%; }
 }
+
+/* ==========================================================================
+   53. Job-Detailseiten (/jobs/<stelle>/): neu (16.12.2026). Klassen .ul2 .jb2 am <main>, Texte und Daten unverändert.
+   Kopf der Stelle als Bild-Hero (Bild des Fachbereichs), darunter Inhalt in zwei Spalten: Karten mit orangem Strich links,
+   Eckdaten-Tafel mit orangem Bewerben-Knopf rechts (sticky). «So geht es weiter» dunkel, Abschluss wie überall.
+   ZURÜCKNEHMEN: Abschnitt löschen, HTML aus Git zurückholen.
+   ========================================================================== */
+.jb2 .jb2-hero--bau { --hero-bild-2000: url("../images/hero-fk-bauwesen-kraene-2000.webp"); --hero-bild-1000: url("../images/hero-fk-bauwesen-kraene-1000.webp"); }
+.jb2 .jb2-hero--gt { --hero-bild-2000: url("../images/hero-gebaeudetechnik-klimageraete-2000.webp"); --hero-bild-1000: url("../images/hero-gebaeudetechnik-klimageraete-1000.webp"); }
+.jb2 .jb2-hero > .page-section__inner { padding-bottom: clamp(2.5rem, 5vw, 4rem) !important; }
+.jb2 .jb2-hero .job-detail__back { margin: 1.5rem 0 0; }
+.jb2 .jb2-hero .job-detail__back-link { height: 2.4rem; padding: 0 1rem; border-color: rgb(255 255 255 / 0.4) !important; background: transparent !important; color: var(--color-pure-white) !important; }
+.jb2 .jb2-hero .job-detail__back-link:hover { background: rgb(255 255 255 / 0.1) !important; }
+.jb2 .jb2-hero__kopf { max-width: 52rem; padding: 0 !important; }
+.jb2 .jb2-hero .jb2-hero__branche { display: inline-flex !important; align-items: center; gap: 0.75rem; margin: clamp(1.5rem, 3vw, 2.25rem) 0 0.9rem !important; padding: 0 !important; background: none !important; color: rgb(255 255 255 / 0.85) !important; text-decoration: none; }
+.jb2 .jb2-hero .jb2-hero__branche::before { content: ""; width: 2rem; height: 2px; background: var(--color-accent); }
+.jb2 .jb2-hero .jb2-hero__branche:hover { color: var(--color-pure-white) !important; }
+.jb2 .jb2-hero .job-detail__title { margin: 0 !important; color: var(--color-pure-white) !important; font-size: clamp(2.2rem, 4.6vw, 3.8rem) !important; font-weight: 700 !important; line-height: 1.05 !important; letter-spacing: -0.025em; hyphens: manual !important; }
+.jb2 .jb2-hero .job-detail__suffix { color: rgb(255 255 255 / 0.7) !important; font-size: 0.45em !important; font-weight: 500 !important; letter-spacing: 0; }
+.jb2 .jb2-hero .job-detail__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 0 !important; padding: 0; list-style: none; }
+.jb2 .jb2-hero .job-detail__chip { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.85rem !important; border: 1px solid rgb(255 255 255 / 0.25) !important; border-radius: 999px; background: rgb(20 18 16 / 0.45) !important; color: var(--color-pure-white) !important; font-size: 0.85rem !important; font-weight: 600; }
+.jb2 .jb2-hero .job-detail__chip .job-detail__icon { color: var(--color-accent); }
+.jb2 .jb2-hero .job-detail__teaser { max-width: 46rem; margin: 1.5rem 0 0 !important; padding-left: 1.1rem; border-left: 3px solid var(--color-accent); color: rgb(255 255 255 / 0.88) !important; font-size: clamp(1rem, 1.3vw, 1.12rem) !important; line-height: 1.6 !important; text-align: left !important; }
+
+/* Inhalt: zwei Spalten */
+.jb2 .jb2-inhalt { --jd-pad-top: clamp(3rem, 6vw, 4.5rem) !important; }
+@media (min-width: 64em) {
+  .jb2 .job-detail { grid-template-columns: minmax(0, 1fr) 22rem !important; gap: 2.5rem !important; }
+}
+.jb2 .job-detail__main { display: grid; gap: 1rem; }
+.jb2 .job-detail__card { position: relative; margin: 0 !important; padding: 1.75rem 1.75rem 1.6rem !important; border: 1px solid rgb(36 33 29 / 0.08) !important; border-radius: 1.25rem !important; background: var(--color-pure-white) !important; box-shadow: none !important; }
+.jb2 .job-detail__card::before { content: ""; position: absolute; top: 0; left: 1.75rem; width: 2.5rem; height: 3px; background: var(--color-accent); }
+.jb2 .job-detail__card-title { margin: 0 0 1rem !important; color: var(--color-core-black) !important; font-size: 1.3rem !important; font-weight: 700 !important; }
+.jb2 .job-detail__list { display: grid; gap: 0.65rem; margin: 0; padding: 0; list-style: none; }
+.jb2 .job-detail__item { display: flex; align-items: flex-start; gap: 0.75rem; color: #4a463f !important; font-size: 0.98rem !important; line-height: 1.55 !important; text-align: left !important; hyphens: manual !important; }
+.jb2 .job-detail__item .job-detail__icon { flex: none; width: 1.05rem; height: 1.05rem; margin-top: 0.2rem; color: var(--color-accent) !important; }
+.jb2 .job-detail-section .job-detail__card--muted { background: #1b1a18 !important; border-color: #1b1a18 !important; }
+.jb2 .job-detail__card--muted p { color: rgb(255 255 255 / 0.86) !important; line-height: 1.6; text-align: left !important; }
+
+/* Eckdaten */
+.jb2 .job-detail__panel { position: relative; padding: 1.5rem !important; border: 1px solid rgb(36 33 29 / 0.08) !important; border-radius: 1.25rem !important; background: var(--color-pure-white) !important; box-shadow: 0 1.25rem 3rem rgb(36 33 29 / 0.08) !important; overflow: hidden; }
+.jb2 .job-detail__panel::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--color-accent); }
+.jb2 .job-detail__panel-title { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 1rem !important; color: var(--color-core-black) !important; font-size: 0.75rem !important; font-weight: 700 !important; letter-spacing: 0.14em; text-transform: uppercase; }
+.jb2 .job-detail__panel-title::before { content: ""; width: 2rem; height: 2px; background: var(--color-accent); }
+.jb2 .job-detail__fact + .job-detail__fact { border-top: 1px solid rgb(36 33 29 / 0.08); }
+.jb2 .job-detail__fact { padding-block: 0.55rem !important; }
+.jb2 .job-detail__fact-icon { background: rgb(255 80 5 / 0.1) !important; color: var(--color-accent) !important; }
+.jb2 .job-detail__apply { width: 100%; margin-top: 1rem !important; }
+.jb2 .job-detail__note { color: #6a655f !important; font-size: 0.75rem !important; text-align: center !important; }
+.jb2 .job-detail__contact { text-align: center !important; color: #4a463f !important; font-size: 0.88rem !important; }
+.jb2 .job-detail__card--muted .job-detail__card-title { color: var(--color-pure-white) !important; }
+.jb2 .job-detail__panel-title { text-transform: uppercase !important; letter-spacing: 0.14em !important; font-size: 0.75rem !important; }
+@media (max-width: 63.99em) { .jb2 .job-detail__aside { order: -1; } }
+@media (max-width: 62.5em) { .jb2 .jb2-hero, .jb2 .jb2-hero > .page-section__inner { min-height: 0 !important; } }

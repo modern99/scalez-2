@@ -19,7 +19,6 @@
 
   <link rel="stylesheet" href="../../assets/css/styles.css">
   <link rel="stylesheet" href="../../assets/css/modul-bibliothek-sand.css">
-  <script src="../../assets/js/abschluss-voll.js" defer></script>
 
   <!-- Strukturierte Daten (@graph). #website und #organization werden auf Start- bzw. Über-uns-Seite definiert. -->
   <script type="application/ld+json">
@@ -315,12 +314,13 @@
   </header>
   <!-- HEADER:END -->
 
-  <main class="page-content" id="hauptinhalt">
+  <main class="page-content fk-fb-neu ul2 jb2" id="hauptinhalt">
     <!-- ===== INHALT: Stelle «Elektro-Baustellenleiter:in Gebäudeinstallation (m/w/d)», Portal-Design (Vorlage: Pilotseite Projektleiter Gebäudeautomation vom 14.12.2026), erzeugt mit tools/jobs_erzeugen.py aus tools/jobs-daten.json.
          Nicht von Hand ändern, sonst gehen Änderungen beim nächsten Lauf verloren (Daten ändern und neu erzeugen).
          CSS: Block JOB-DETAIL-PORTAL am Ende von styles.css. -->
 
-    <section class="page-section page-section--highlight job-detail-section" aria-labelledby="seitentitel">
+    <!-- Hero (16.12.2026, Design «Alles Sand», Klasse .jb2): Bild des Fachbereichs, Titel, Eckpunkte und Kurztext der Stelle; Inhalt darunter unverändert -->
+    <section class="page-section page-section--highlight hero hero--standard hero--bild fk-bw-hero jb2-hero jb2-hero--gt" aria-labelledby="seitentitel">
       <div class="page-section__inner">
         <nav class="breadcrumb" aria-label="Brotkrumen">
           <ol class="breadcrumb__list">
@@ -329,14 +329,11 @@
             <li class="breadcrumb__item" aria-current="page">Elektro-Baustellenleiter:in Gebäudeinstallation (m/w/d)</li>
           </ol>
         </nav>
-        <div class="job-detail">
-          <nav class="job-detail__back" aria-label="Zurück zur Übersicht">
+        <nav class="job-detail__back" aria-label="Zurück zur Übersicht">
             <a class="job-detail__back-link" href="../"><svg class="job-detail__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> Alle Jobs</a>
           </nav>
-
-          <div class="job-detail__main">
-            <header class="job-detail__header">
-              <a class="job-detail__branche" href="../../fachkraefte/fachbereiche/gebaeudetechnik/">Gebäudetechnik</a>
+        <header class="job-detail__header jb2-hero__kopf">
+          <a class="job-detail__branche fk-bw-hero__eyebrow jb2-hero__branche" href="../../fachkraefte/fachbereiche/gebaeudetechnik/">Gebäudetechnik</a>
               <h1 class="job-detail__title" id="seitentitel">Elektro-Baustellenleiter:in Gebäudeinstallation <span class="job-detail__suffix">(m/w/d)</span></h1>
               <ul class="job-detail__chips">
                 <li class="job-detail__chip"><svg class="job-detail__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg> Münchenstein</li>
@@ -344,7 +341,18 @@
                 <li class="job-detail__chip"><svg class="job-detail__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg> CHF 90'000 - 115'000 / Jahr bei 100%</li>
               </ul>
               <p class="job-detail__teaser">Du führst Elektroinstallationsteams und koordinierst Projekte im Gewerbe-, Industrie- und Dienstleistungsbereich. Verantwortung für Planung, Durchführung und Qualität. Ein etablierter Elektroinstallationsbetrieb in der Region Basel sucht dich unbefristet.</p>
-            </header>
+        </header>
+      </div>
+    </section>
+
+    <section class="page-section page-section--highlight job-detail-section jb2-inhalt" aria-label="Details zur Stelle">
+      <div class="page-section__inner">
+
+        <div class="job-detail">
+
+
+          <div class="job-detail__main">
+
 
         <section class="job-detail__card" aria-labelledby="aufgaben-titel">
           <h2 class="job-detail__card-title" id="aufgaben-titel">Deine Aufgaben</h2>
@@ -413,7 +421,7 @@
                 <dd>31.12.2026</dd>
               </div>
               </dl>
-              <a class="button button--secondary button--large job-detail__apply" href="../../fachkraefte/bewerben/">Jetzt bewerben</a>
+              <a class="button button--primary button--large job-detail__apply" href="../../fachkraefte/bewerben/">Jetzt bewerben</a>
               <p class="job-detail__note">Diskrete Besetzung · Alle Angaben vertraulich</p>
             </section>
             <p class="job-detail__contact">Fragen zur Stelle? <a class="job-detail__contact-link" href="../../kontakt/">Kontakt aufnehmen</a></p>
@@ -424,22 +432,25 @@
 
     <!-- ===== ENDE INHALT ===== -->
 
-    <!-- FK-ABSCHLUSS:START titel="Lieber gleich mit einem Menschen reden?" bg="mud" -->
-    <section class="page-section page-section--highlight page-section--finale-voll mb2 mb2-kontakt" data-finale-bildschirm aria-labelledby="abschluss-titel">
+    <!-- ABSCHLUSS (16.12.2026): gleicher Block wie auf allen neuen Seiten (.fk-schritt), mit Kevin; Titel, Text und Knöpfe wie bisher -->
+    <section class="page-section page-section--highlight fk-schritt-bereich" aria-labelledby="abschluss-titel">
       <div class="page-section__inner">
-        <div class="mb2-contact mb2-contact--kevin">
-          <div class="mb2-contact__intro">
-            <figure class="mb2-contact__kevin" data-mb2-anim="scale">
-              <img class="mb2-contact__kevin-bild" src="../../assets/images/kevin-telefon-icon-450.webp" alt="Kevin Kigle, Partner bei ScaleZ" width="450" height="450" loading="lazy" decoding="async">
-              <figcaption class="mb2-contact__kevin-name"><strong>Kevin Kigle</strong>Partner und Headhunter</figcaption>
-            </figure>
-            <div><h2 class="mb2-contact__title" id="abschluss-titel">Lieber gleich mit einem Menschen reden?</h2><p class="mb2-contact__text">15 Minuten mit Kevin - kostenlos, diskret und unverbindlich.</p></div>
+        <div class="fk-schritt">
+          <figure class="fk-schritt__person">
+            <img src="../../assets/images/kevin-telefon-icon-450.webp" alt="Kevin Kigle, Partner bei ScaleZ" width="450" height="450" loading="lazy" decoding="async">
+            <figcaption><strong>Kevin Kigle</strong>Partner und Headhunter</figcaption>
+          </figure>
+          <div class="fk-schritt__text">
+            <h2 id="abschluss-titel">Lieber gleich mit einem Menschen reden?</h2>
+            <p>15 Minuten mit Kevin - kostenlos, diskret und unverbindlich.</p>
           </div>
-          <div class="mb2-contact__actions"><a class="mb2-action mb2-action--primary" data-mb2-anim="right" href="../../kontakt/">Termin buchen</a><a class="mb2-action" data-mb2-anim="right" href="../../fachkraefte/bewerben/">Lebenslauf hochladen</a></div>
+          <div class="fk-schritt__knoepfe">
+            <a class="button button--primary button--large" href="../../kontakt/">Termin buchen</a>
+            <a class="button button--secondary button--large" href="../../fachkraefte/bewerben/">Lebenslauf hochladen</a>
+          </div>
         </div>
       </div>
     </section>
-    <!-- FK-ABSCHLUSS:END -->
 
     <!-- KONTAKT-FACHKRAEFTE:START -->
     <!-- Kontaktformular vorübergehend deaktiviert (E47). Partial: partials/kontakt-fachkraefte.html. Einschalten: KONTAKTFORMULAR_AKTIV = True in tools/partials_einsetzen.py -->

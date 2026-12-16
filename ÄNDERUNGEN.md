@@ -756,3 +756,13 @@ Die Seite `/blog/` hat jetzt dieselbe Linie wie die übrigen neuen Seiten. Alle 
 - Weniger Innenabstand in der Formular-Tafel, niedrigere Felder, kleinere Abstände zwischen Feldern und Abschnitten, kleinere Hinweistexte und ein kleinerer Umschalter.
 - Die Lücke vor «Felder mit * sind Pflicht» beim Fachkraft-Formular ist weg. Beide Formulare bleiben auf dem Desktop gleich hoch (Wunsch Q vom 09.12.), das Feld «Was suchst du?» füllt den Platz.
 - Felder, Reihenfolge und Texte sind unverändert.
+
+### 95. Job-Detailseiten neu gestaltet (alle 28 Stellen unter /jobs/<stelle>/)
+Texte, Eckdaten, Links und strukturierte Daten (JobPosting) sind unverändert. Geändert ist nur der Aufbau.
+- **Hero mit Bild des Fachbereichs:** Kräne bei Bauwesen, Klimageräte bei Gebäudetechnik. Darin stehen «Alle Jobs», die Dachzeile mit Fachbereich und orangem Strich, der grosse weisse Titel mit (m/w/d), die Eckpunkte als dunkle Pillen und der Kurztext mit orangem Strich.
+- **Inhalt in zwei Spalten:**
+  - Links stehen Aufgaben, Profil und Angebot als weisse Karten mit orangem Strich und orangen Symbolen. «So geht es weiter» ist eine dunkle Karte.
+  - Rechts stehen die Eckdaten als Tafel mit orangem Strich oben und orangem Knopf «Jetzt bewerben». Die Tafel bleibt beim Scrollen stehen. Auf dem Handy steht sie direkt unter dem Hero, damit «Jetzt bewerben» früh sichtbar ist.
+- **Abschluss:** Derselbe Block wie überall, mit Kevin. Titel, Text und Knöpfe sind wie bisher.
+- **Hinweis für Quentin:** Die Seiten wurden laut Kommentar mit `tools/jobs_erzeugen.py` erzeugt. Dieses Werkzeug liegt nicht im Projekt. Wird es neu ausgeführt, muss die Vorlage gleich angepasst werden, sonst geht das neue Design verloren.
+- **Zurücknehmen:** Abschnitt 53 in `design-sand.css` löschen, HTML aus Git zurückholen.
