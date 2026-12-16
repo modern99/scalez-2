@@ -22,7 +22,6 @@
   <link rel="stylesheet" href="../../assets/css/styles.css">
   <link rel="stylesheet" href="../../assets/css/modul-bibliothek-sand.css">
   <!-- Seiteneigene Skripte im head (nicht zwischen den FOOTER-Markierungen, dort überschreibt partials_einsetzen.py) -->
-  <script src="../../assets/js/abschluss-voll.js" defer></script>
 
   <!-- Strukturierte Daten: BlogPosting und BreadcrumbList (= sichtbare Breadcrumbs). Organisation und Website stehen im Footer-Partial. -->
   <script type="application/ld+json">
@@ -289,7 +288,7 @@
   </header>
   <!-- HEADER:END -->
 
-  <main class="page-content" id="hauptinhalt">
+  <main class="page-content fk-fb-neu ul2 ub2 ba2" id="hauptinhalt">
     <!-- ===== INHALT: Blogbeitrag «Drei Dinge, an denen du einen schlechten Arbeitgeber schon im Bewerbungsgespräch erkennst» (erzeugt von tools/blog_artikel_bauen.py aus content/blog/drei-zeichen-schlechter-arbeitgeber-bewerbungsgespraech.html).
          Hintergrundfolge: D M W D (Hero, Text auf Mud Green, weitere Beiträge, Abschluss). Alles im HTML, keine Animation, kein JavaScript nötig. ===== -->
     <article class="blog-artikel">
@@ -315,7 +314,7 @@
         </div>
       </section>
 
-      <!-- Beitragstext auf Mud Green (Wunsch Rollo 11.12.2026) -->
+      <!-- Beitragstext (16.12.2026): weisse Tafel auf Sand, Inhaltsverzeichnis als Karte daneben, Stil wie die übrigen neuen Seiten (.ba2) -->
       <section class="page-section page-section--highlight blog-artikel__body" aria-label="Beitragstext">
         <div class="page-section__inner">
           <div class="blog-artikel__layout">
@@ -336,31 +335,31 @@
     <!-- Weitere Beiträge -->
     <section class="page-section page-section--highlight blog-mehr" aria-labelledby="mehr-titel">
       <div class="page-section__inner">
-        <p class="eyebrow">Weiterlesen</p>
+        <p class="rg2-eyebrow">Weiterlesen</p>
         <h2 id="mehr-titel">Weitere Beiträge.</h2>
         <ul class="blog-grid">
           <li class="blog-grid__item" data-blog-card data-kategorie="bewerbung" data-id="die-frage-vor-der-arbeitgeber-angst-haben">
-            <article class="blog-card blog-card--paper">
+            <article class="blog-card">
               <p class="blog-card__pill">Bewerbung und Gespräch</p>
               <h3 class="blog-card__title"><a class="blog-card__link" href="../die-frage-vor-der-arbeitgeber-angst-haben/" data-blog-titel>Die eine Frage, vor der Arbeitgeber wirklich Angst haben</a></h3>
               <p class="blog-card__text" data-blog-text>Am Ende eines Gesprächs fragen die meisten nach Ferientagen oder Homeoffice. Es gibt eine Frage, die viel mehr über einen Arbeitgeber verrät - und fast niemand stellt sie.</p>
-              <p class="blog-card__date"><time datetime="2026-07-09">09.07.2026</time></p>
+              <div class="ub2-karte__fuss"><p class="blog-card__date"><time datetime="2026-07-09">09.07.2026</time></p><span class="ub2-karte__lesen" aria-hidden="true">Lesen <span class="ub2-karte__pfeil">→</span></span></div>
             </article>
           </li>
           <li class="blog-grid__item" data-blog-card data-kategorie="bewerbung" data-id="immer-schneller-immer-besser-druck-im-bewerbungsprozess">
-            <article class="blog-card blog-card--paper">
+            <article class="blog-card">
               <p class="blog-card__pill">Bewerbung und Gespräch</p>
               <h3 class="blog-card__title"><a class="blog-card__link" href="../immer-schneller-immer-besser-druck-im-bewerbungsprozess/" data-blog-titel>Immer schneller, immer besser, immer erreichbar. Und am Ende reicht es trotzdem nie.</a></h3>
               <p class="blog-card__text" data-blog-text>Unternehmen, die sich wochenlang nicht melden. Kandidaten, die sich gewissenhaft vorbereiten und trotzdem in einer Endlosschleife aus Gesprächsrunden landen. Warum gute Prozesse nicht durch mehr Druck entstehen.</p>
-              <p class="blog-card__date"><time datetime="2026-07-07">07.07.2026</time></p>
+              <div class="ub2-karte__fuss"><p class="blog-card__date"><time datetime="2026-07-07">07.07.2026</time></p><span class="ub2-karte__lesen" aria-hidden="true">Lesen <span class="ub2-karte__pfeil">→</span></span></div>
             </article>
           </li>
           <li class="blog-grid__item" data-blog-card data-kategorie="loehne-beruf" data-id="tiefbau-zuerich-karriere-lohn-2026">
-            <article class="blog-card blog-card--paper">
+            <article class="blog-card">
               <p class="blog-card__pill">Löhne nach Beruf</p>
               <h3 class="blog-card__title"><a class="blog-card__link" href="../tiefbau-zuerich-karriere-lohn-2026/" data-blog-titel>Tiefbau Zürich 2026 Lohn und Karriere als Bauleiter</a></h3>
               <p class="blog-card__text" data-blog-text>Bauleiter im Tiefbau verdienen in Zürich meist CHF 90&#x27;000 bis 115&#x27;000, Projektleiter CHF 95&#x27;000 bis 135&#x27;000. Die Stufen und was den Sprung ausmacht.</p>
-              <p class="blog-card__date"><time datetime="2026-11-09">09.11.2026</time></p>
+              <div class="ub2-karte__fuss"><p class="blog-card__date"><time datetime="2026-11-09">09.11.2026</time></p><span class="ub2-karte__lesen" aria-hidden="true">Lesen <span class="ub2-karte__pfeil">→</span></span></div>
             </article>
           </li>
         </ul>
@@ -377,22 +376,25 @@
       </div>
     </section>
 
-    <!-- Abschluss · Partial «contact-hero-end» (Core Black, Bildschirmhöhe), abschluss-voll.js steht im head -->
-    <section class="page-section page-section--highlight page-section--finale-voll mb2 mb2-kontakt" data-finale-bildschirm aria-labelledby="abschluss-titel">
+    <!-- ABSCHLUSS (16.12.2026): gleicher Block wie auf allen neuen Seiten (.fk-schritt); Person, Titel, Text und Knöpfe wie bisher -->
+    <section class="page-section page-section--highlight fk-schritt-bereich" aria-labelledby="abschluss-titel">
       <div class="page-section__inner">
-        <div class="mb2-contact mb2-contact--kevin">
-          <div class="mb2-contact__intro">
-            <figure class="mb2-contact__kevin" data-mb2-anim="scale">
-              <img class="mb2-contact__kevin-bild" src="../../assets/images/max-telefon-icon-450.webp" alt="Max Schönpflug, Gründer von ScaleZ" width="450" height="450" loading="lazy" decoding="async">
-              <figcaption class="mb2-contact__kevin-name"><strong>Max Schönpflug</strong>Gründer und Headhunter</figcaption>
-            </figure>
-            <div><h2 class="mb2-contact__title" id="abschluss-titel">Bereit für den nächsten Schritt?</h2><p class="mb2-contact__text">15 Minuten mit Kevin oder Max. Kostenlos, diskret und unverbindlich.</p></div>
+        <div class="fk-schritt">
+          <figure class="fk-schritt__person">
+            <img src="../../assets/images/max-telefon-icon-450.webp" alt="Max Schönpflug, Gründer von ScaleZ" width="450" height="450" loading="lazy" decoding="async">
+            <figcaption><strong>Max Schönpflug</strong>Gründer und Headhunter</figcaption>
+          </figure>
+          <div class="fk-schritt__text">
+            <h2 id="abschluss-titel">Bereit für den nächsten Schritt?</h2>
+            <p>15 Minuten mit Kevin oder Max. Kostenlos, diskret und unverbindlich.</p>
           </div>
-          <div class="mb2-contact__actions"><a class="mb2-action mb2-action--primary" data-mb2-anim="right" href="../../kontakt/">Termin buchen</a><a class="mb2-action" data-mb2-anim="right" href="../../fachkraefte/bewerben/">Lebenslauf hochladen</a></div>
+          <div class="fk-schritt__knoepfe">
+            <a class="button button--primary button--large" href="../../kontakt/">Termin buchen</a>
+            <a class="button button--secondary button--large" href="../../fachkraefte/bewerben/">Lebenslauf hochladen</a>
+          </div>
         </div>
       </div>
     </section>
-
     <!-- ===== ENDE INHALT ===== -->
 
   </main>

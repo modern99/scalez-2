@@ -683,3 +683,16 @@ Die Seite `/blog/` hat jetzt dieselbe Linie wie die übrigen neuen Seiten. Alle 
 - **Seiten wie bei den Jobs:** 15 Beiträge pro Seite, darunter «← Zurück · 1 · 2 · Weiter →». Die Anzeige oben sagt z. B. «17 Beiträge · Seite 1 von 2». Ein Thema oder eine Suche springt auf Seite 1. Ohne JavaScript sind alle Beiträge sichtbar.
 - **Abschluss:** Derselbe Block wie überall, mit Kevin. Titel, Text und Knöpfe sind wie bisher.
 - **Zurücknehmen:** Abschnitt 49 in `design-sand.css` löschen, `blog/index.html` und `assets/js/blog.js` aus Git zurückholen, `hero-blog-*.webp` löschen.
+
+### 86. Blog: Artikelseiten im gleichen Stil, Seitenwahl abgesichert
+**Seitenwahl (15 Beiträge pro Seite):** Lokal zeigte die Übersicht schon 15 Beiträge auf Seite 1 und 2 auf Seite 2. Die GitHub-Vorschau zeigt den Stand erst nach dem nächsten Push. Damit kein Browser die alte Skriptdatei aus dem Zwischenspeicher nimmt, wird `blog.js` jetzt mit Versionsnummer geladen (`blog.js?v=20261216-1`).
+
+**Alle 17 Artikelseiten** (`/blog/<beitrag>/`) passen jetzt zur Übersicht und zu den übrigen neuen Seiten. Texte, Tabellen, Quellen und JSON-LD sind unverändert.
+- **Hero dunkel mit dem Blog-Bild:** Oben steht die Kategorie als Dachzeile mit orangem Strich, daneben das Fachbereich-Kärtchen. Darunter folgen der grosse weisse Titel, die Einleitung mit orangem Strich und Autor mit Foto, Datum und Lesezeit.
+- **Text als weisse Tafel auf Sand:** Jede Zwischenüberschrift hat einen kurzen orangen Strich. Listen haben orange Punkte, Links eine orange Unterstreichung. Der Text ist linksbündig statt im Blocksatz.
+- **Kästen und Tabellen** («Auf einen Blick», «Untergrenze»): sandfarben mit orangem Strich links, Tabellen mit klarer Kopfzeile.
+- **Inhaltsverzeichnis:** Weisse Karte mit Nummern 01, 02 … in Orange, die beim Scrollen stehen bleibt.
+- **Autorbox** am Textende als sandfarbene Karte.
+- **Weitere Beiträge:** Gleiche Karten wie auf der Übersicht (oranger Strich, Datum, «Lesen» mit Pfeil).
+- **Abschluss:** Derselbe Block wie überall, mit derselben Person wie bisher (Max oder Kevin).
+- **Zurücknehmen:** Abschnitt 50 in `design-sand.css` löschen, HTML der Beiträge aus Git zurückholen.
