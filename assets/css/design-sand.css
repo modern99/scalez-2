@@ -2916,3 +2916,40 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 @media (max-width: 74.99em) { .uw2-karten { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 59.99em) { .uw2-stimmen__raster { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 37.49em) { .uw2-karten { grid-template-columns: minmax(0, 1fr); } }
+
+
+/* ==========================================================================
+   47. Unternehmen › Übersicht (/unternehmen/): komplett neu (16.12.2026). Klassen .ul2 .uo2 am <main> (Bausteine aus 42 bis 44).
+   Zurücknehmen: Block löschen, HTML und hero-un-uebersicht-* aus Git.
+   ========================================================================== */
+.uo2 .uo2-hero { --hero-bild-2000: url("../images/hero-un-uebersicht-2000.webp"); --hero-bild-1000: url("../images/hero-un-uebersicht-1000.webp"); background-position: 50% 40% !important; }
+.uo2 .fk-bw-hero .action-row { margin-top: 0.5rem; }
+.uo2 .fk-bw-hero .hero__title.ul2-hero__titel { max-width: 15em; font-size: clamp(2.2rem, 5vw, 4.2rem) !important; }
+.uo2 .ul2-kurz__text .lede { margin-bottom: 0 !important; }
+.uo2 .uo2-knopf { margin-top: 1.75rem !important; }
+.uo2 .uo2-kopf__lede { max-width: 34rem; margin: 0 !important; }
+/* Fachbereiche: vier Bildkarten */
+.uo2-fb__raster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.uo2-fb__raster > li { margin: 0; padding: 0; list-style: none; }
+.uo2-fb__raster > li::before, .uo2-fb__raster > li::marker { content: none; display: none; }
+.uo2-fb { position: relative; display: flex; align-items: flex-end; min-height: 22rem; overflow: hidden; border-radius: 1.25rem; background: var(--color-core-black); color: var(--color-pure-white); text-decoration: none; isolation: isolate; }
+.uo2-fb img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; object-fit: cover; transition: transform 0.5s ease; }
+.uo2-fb::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(20 18 16 / 0.1) 30%, rgb(20 18 16 / 0.88) 100%); }
+.uo2-fb:hover img { transform: scale(1.05); }
+.uo2-fb__text { display: grid; gap: 0.35rem; padding: 1.5rem; }
+.uo2 .uo2-fb__pos { color: rgb(255 255 255 / 0.85); font-size: 0.8rem; font-weight: 500; }
+.uo2 .uo2-fb__name { margin: 0 !important; color: var(--color-pure-white) !important; font-size: clamp(1.25rem, 1.8vw, 1.5rem) !important; line-height: 1.2 !important; }
+.uo2-fb__pfeil { position: absolute; top: 1.25rem; right: 1.25rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--color-accent); color: var(--color-pure-white); font-weight: 700; transition: transform 0.25s ease; }
+.uo2-fb:hover .uo2-fb__pfeil { transform: translateX(3px); }
+.uo2-fb:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+/* Warum: Aussagen */
+.uo2-aussagen { display: grid; gap: 1.5rem; }
+.uo2 .uo2-aussage { margin: 0 !important; padding-left: 1.25rem; border-left: 2px solid var(--color-accent); color: var(--color-pure-white) !important; font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 500; line-height: 1.45; }
+.uo2 .uo2-aussage strong { color: #ff8a5c !important; font-weight: 600; }
+/* Ablauf-Karten */
+.uo2 .uo2-ablauf__text { margin: 0 !important; color: var(--color-core-black) !important; font-size: clamp(1.1rem, 1.5vw, 1.25rem); font-weight: 500; line-height: 1.5; }
+.uo2 .uo2-faq__knopf { margin-top: 1.5rem; }
+/* Links im dunklen Abschluss */
+.uo2 .fk-schritt__text a.text-link { color: var(--color-pure-white) !important; text-decoration-color: var(--color-accent); }
+@media (max-width: 74.99em) { .uo2-fb__raster { grid-template-columns: repeat(2, minmax(0, 1fr)); } .uo2-fb { min-height: 18rem; } }
+@media (max-width: 37.49em) { .uo2-fb__raster { grid-template-columns: minmax(0, 1fr); } .uo2-fb { min-height: 14rem; } }

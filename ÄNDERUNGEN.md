@@ -638,3 +638,14 @@ Die Seite `/unternehmen/warum-wir/` hat jetzt den Stil der Leistungen-Seite. All
 - **Bewertungen:** Drei Karten mit Sternen, die erste dunkel.
 - **Abschluss und FAQ:** Der Abschluss mit Max ist derselbe Block wie überall. Die drei Fragen stehen ganz unten.
 - **Zurücknehmen:** Abschnitt 46 in `design-sand.css` löschen, HTML aus Git zurückholen, `hero-un-warum-*.webp` löschen.
+
+### 81. Unternehmen › Übersicht: komplett neu gestaltet
+Die Einstiegsseite `/unternehmen/` hat jetzt den Stil der übrigen Unternehmens-Seiten. Alle Texte, der Titel (H1) und das JSON-LD sind 1:1 übernommen.
+- **Hero:** Neues Foto (Händedruck, Pexels 3184465), abgedunkelt. Er zeigt Titel, beide Knöpfe und das bisherige Laufband als drei dezente Haken. Die Einleitung steht im «Wichtigsten in Kürze».
+- **Das Wichtigste in Kürze:** Links stehen Titel und Einleitung, rechts die fünf Punkte (statt der grossen Ziffern-Kacheln).
+- **Fachbereiche:** Steht jetzt weiter oben, als vier Bildkarten mit denselben Fotos wie die Fachbereichsseiten, Beispielberuf und orangem Pfeil.
+- **Leistungen:** Links Text und Knopf, rechts die sechs Bestandteile jeder Suche als nummerierte Tafel.
+- **Warum ScaleZ:** Eine dunkle Sektion. Die zwei Aussagen stehen mit orangem Strich, die Versprechen sind orange hervorgehoben.
+- **Ablauf:** Drei weisse Karten (Neun Schritte, Suchfrist, Rückerstattung), der Knopf «Ablauf mit uns» oben rechts.
+- **Abschluss und FAQ:** «Haben Sie weitere Fragen?» mit Max, gleicher Block wie überall. Die vier Fragen stehen ganz unten.
+- **Zurücknehmen:** Abschnitt 47 in `design-sand.css` löschen, HTML aus Git zurückholen, `hero-un-uebersicht-*.webp` löschen.
