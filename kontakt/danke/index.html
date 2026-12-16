@@ -275,9 +275,10 @@
   </header>
   <!-- HEADER:END -->
 
-  <main class="page-content" id="hauptinhalt">
-    <!-- ===== DUMMY: Platzhalter-Seite nach dem Absenden des Formulars (K3). Text später mit dem Kunden festlegen. Hintergrundfolge: D ===== -->
-    <section class="page-section page-section--highlight hero" aria-labelledby="seitentitel">
+  <main class="page-content fk-fb-neu ul2 dk2" id="hauptinhalt">
+    <!-- ===== Danke-Seite nach dem Absenden (16.12.2026, Design «Alles Sand», Klasse .dk2). Hero mit dem Kontakt-Bild, darunter drei Wege weiter.
+         Dankestext = VORSCHLAG (vorher Platzhalter K3), gestützt auf «Rückmeldung innert 2 Arbeitstagen» (Bewerben-Seite) und «Ein Berater von ScaleZ in Zürich meldet sich persönlich» (Startseite). Mit Kunde bestätigen. -->
+    <section class="page-section page-section--highlight hero hero--standard hero--bild fk-bw-hero dk2-hero" aria-labelledby="seitentitel">
       <div class="page-section__inner">
         <nav class="breadcrumb" aria-label="Brotkrumen">
           <ol class="breadcrumb__list">
@@ -286,14 +287,27 @@
             <li class="breadcrumb__item" aria-current="page">Danke</li>
           </ol>
         </nav>
-        <div class="hero__content">
-          <h1 class="hero__title" id="seitentitel">Nachricht gesendet. <span class="hero__title-accent">Wir melden uns!</span></h1>
-          <div class="content-placeholder content-placeholder--on-dark"><p class="content-placeholder__text">Platzhalter: Dankestext</p></div>
-          <div class="action-row">
-            <a class="button button--primary button--large" href="../../">Zur Startseite</a>
-            <a class="button button--secondary button--large" href="../../jobs/">Zur Jobbörse</a>
-          </div>
+        <span class="dk2-hero__haken" aria-hidden="true">✓</span>
+        <p class="fk-bw-hero__eyebrow">Danke</p>
+        <h1 class="hero__title dk2-hero__titel" id="seitentitel">Nachricht gesendet. <span>Wir melden uns!</span></h1>
+        <p class="hero__lede dk2-hero__lede">Danke für deine Nachricht. Ein Berater von ScaleZ in Zürich meldet sich persönlich bei dir, in der Regel innert 2 Arbeitstagen.</p>
+        <div class="action-row">
+          <a class="button button--primary button--large" href="../../">Zur Startseite</a>
+          <a class="button button--secondary button--large" href="../../jobs/">Zur Jobbörse</a>
         </div>
+      </div>
+    </section>
+
+    <!-- Bis dahin: drei Wege weiter -->
+    <section class="page-section page-section--highlight dk2-weiter" aria-labelledby="weiter-titel">
+      <div class="page-section__inner">
+        <p class="rg2-eyebrow">Bis dahin</p>
+        <h2 id="weiter-titel">Schon mal reinschauen?</h2>
+        <ul class="dk2-karten">
+          <li><a class="dk2-karte" href="../../jobs/"><span class="dk2-karte__nr" aria-hidden="true">01</span><strong>Offene Stellen</strong><span>Alle Jobs in Bauwesen und Gebäudetechnik.</span><span class="dk2-karte__pfeil" aria-hidden="true">→</span></a></li>
+          <li><a class="dk2-karte" href="../../fachkraefte/steuerrechner/"><span class="dk2-karte__nr" aria-hidden="true">02</span><strong>Steuerrechner</strong><span>Sieh, was dir von deinem Lohn bleibt.</span><span class="dk2-karte__pfeil" aria-hidden="true">→</span></a></li>
+          <li><a class="dk2-karte" href="../../blog/"><span class="dk2-karte__nr" aria-hidden="true">03</span><strong>Blog</strong><span>Löhne, Karriere und Markt in der Schweiz.</span><span class="dk2-karte__pfeil" aria-hidden="true">→</span></a></li>
+        </ul>
       </div>
     </section>
   </main>

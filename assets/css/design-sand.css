@@ -3510,3 +3510,26 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
   .bv2 .bv2-karten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 37.5em) { .bv2 .bv2-karten { grid-template-columns: minmax(0, 1fr); } .bv2 .bv2-form .contact-form-card { padding: 1.25rem 1.1rem 1.35rem !important; } }
+
+/* ==========================================================================
+   55. Danke-Seite (/kontakt/danke/): neu (16.12.2026). Klassen .ul2 .dk2. Hero mit Kontakt-Bild und orangem Haken, darunter drei Link-Karten.
+   ========================================================================== */
+.dk2 .dk2-hero { --hero-bild-2000: url("../images/hero-kontakt-team-2000.webp"); --hero-bild-1000: url("../images/hero-kontakt-team-1000.webp"); background-position: 50% 40% !important; }
+.dk2 .dk2-hero__haken { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; margin-top: clamp(1.75rem, 4vw, 3rem); border-radius: 50%; background: var(--color-accent); color: var(--color-pure-white); font-size: 1.4rem; font-weight: 700; box-shadow: 0 0 0 8px rgb(255 80 5 / 0.18); }
+.dk2 .dk2-hero .fk-bw-hero__eyebrow { display: flex; align-items: center; gap: 0.75rem; margin-top: 1.5rem !important; }
+.dk2 .dk2-hero .fk-bw-hero__eyebrow::before { content: ""; width: 2rem; height: 2px; background: var(--color-accent); }
+.dk2 .dk2-hero__titel { margin: 0 0 1.25rem !important; color: var(--color-pure-white) !important; font-size: clamp(2.6rem, 6vw, 5rem) !important; line-height: 1.02 !important; letter-spacing: -0.03em; }
+.dk2 .dk2-hero__titel span { display: block; color: var(--color-accent); }
+.dk2 .dk2-hero__lede { max-width: 38rem; color: rgb(255 255 255 / 0.88) !important; }
+.dk2 .dk2-hero .action-row { margin-top: 1.75rem; }
+.dk2 .dk2-hero .button--secondary { border-color: rgb(255 255 255 / 0.7) !important; background: transparent !important; color: var(--color-pure-white) !important; }
+.dk2 .dk2-hero .button--secondary:hover { background: var(--color-pure-white) !important; color: var(--color-core-black) !important; }
+.dk2 .dk2-karten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.dk2 .dk2-karte { position: relative; display: flex; flex-direction: column; gap: 0.5rem; height: 100%; padding: 1.6rem 1.4rem 1.6rem; border: 1px solid rgb(36 33 29 / 0.08); border-radius: 1.25rem; background: var(--color-pure-white); color: var(--color-core-black) !important; text-decoration: none !important; transition: transform 0.2s, box-shadow 0.2s; }
+.dk2 .dk2-karte::before { content: ""; position: absolute; top: 0; left: 1.4rem; width: 2.5rem; height: 3px; background: var(--color-accent); }
+.dk2 .dk2-karte:hover { transform: translateY(-3px); box-shadow: 0 1rem 2.5rem rgb(36 33 29 / 0.1); }
+.dk2 .dk2-karte__nr { color: #b33c06; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; }
+.dk2 .dk2-karte strong { font-size: 1.15rem; }
+.dk2 .dk2-karte > span:not(.dk2-karte__nr):not(.dk2-karte__pfeil) { color: #4a463f; font-size: 0.95rem; line-height: 1.55; }
+.dk2 .dk2-karte__pfeil { display: grid; place-items: center; width: 2rem; height: 2rem; margin-top: auto; border-radius: 50%; background: var(--color-accent); color: var(--color-pure-white); font-weight: 700; }
+@media (max-width: 62.5em) { .dk2 .dk2-hero, .dk2 .dk2-hero > .page-section__inner { min-height: 0 !important; } .dk2 .dk2-karten { grid-template-columns: minmax(0, 1fr); } }

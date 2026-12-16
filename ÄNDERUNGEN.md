@@ -775,3 +775,8 @@ Texte, Eckdaten, Links und strukturierte Daten (JobPosting) sind unverändert. G
 - **Kosten und Diskretion:** Dunkle Sektion mit zwei Karten.
 - **Abschluss «Lieber erst reden?»:** Wie überall, mit Kevin. Die FAQ steht ganz unten.
 - **Zurücknehmen:** Abschnitt 54 in `design-sand.css` löschen, HTML aus Git zurückholen.
+
+### 97. Danke-Seite (/kontakt/danke/) neu gestaltet
+- **Hero mit dem Kontakt-Bild:** Ein oranger Haken, «Nachricht gesendet. Wir melden uns!» und die Knöpfe zur Startseite und zur Jobbörse.
+- **Dankestext ersetzt den Platzhalter.** Es ist ein **Vorschlag**, bitte mit dem Kunden bestätigen: «Danke für deine Nachricht. Ein Berater von ScaleZ in Zürich meldet sich persönlich bei dir, in der Regel innert 2 Arbeitstagen.» Er stützt sich auf Aussagen, die schon auf der Website stehen.
+- **Neu «Bis dahin»:** Drei Karten zu Offene Stellen, Steuerrechner und Blog.
