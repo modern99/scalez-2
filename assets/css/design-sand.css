@@ -1900,3 +1900,10 @@ html body .review-controls__button:hover, html body .review-controls__button:foc
 }
 .fk-leistung__ohne::before { content: "✕"; }
 .fk-leistung__mit::before { content: "✓"; }
+
+/* 32. Berufe: Sparten-Bilder hier statt im HTML (16.12.2026)
+   Pfade relativ zu dieser CSS-Datei, damit die Bilder auch in einem Unterordner (GitHub Pages /scalez-2/) laden. */
+.fk-berufe__sparte--hochbau     { --sparte-bild: url("../images/berufe-sparte-hochbau-1200.webp"); }
+.fk-berufe__sparte--tiefbau     { --sparte-bild: url("../images/berufe-sparte-tiefbau-1200.webp"); }
+.fk-berufe__sparte--architektur { --sparte-bild: url("../images/berufe-sparte-architektur-1200.webp"); }
+.fk-berufe__sparte--immobilien  { --sparte-bild: url("../images/berufe-sparte-immobilien-1200.webp"); }

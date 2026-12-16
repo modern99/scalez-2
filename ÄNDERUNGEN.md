@@ -411,3 +411,6 @@ Gilt für alle vier Fachbereiche.
   - Auf dem Handy trennen feine Linien die Artikel.
 - **Unsere Leistung:** Die ✕ bei «Allein suchen» und die ✓ bei «Mit ScaleZ» sind jetzt identisch: gleich grosser oranger Kreis, weisses Zeichen, gleiche Grösse.
 - **Autorenzeile:** Sie ist auf dem Handy linksbündig, ohne Lücken im Text.
+
+### 50. Berufe: Sparten-Bilder laden auch in der GitHub-Vorschau
+Auf modern99.github.io/scalez-2 fehlten die Hintergrundbilder von Hochbau, Tiefbau, Planung und Architektur sowie Immobilien. Die Karten waren dort nur schwarz. Der Grund: Der Bildpfad stand im HTML und zeigte aus dem Unterordner «scalez-2» hinaus. Jetzt stehen die Pfade in `design-sand.css`, wie bei den anderen Hintergrundbildern. So laden sie lokal, in der GitHub-Vorschau und später auf der echten Domain. Die Optik ist unverändert.
