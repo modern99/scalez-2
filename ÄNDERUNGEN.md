@@ -975,3 +975,14 @@ Wunsch Max: Die Seite soll zeigen, dass ScaleZ eine klare Idee, eine langfristig
   4. Wissen teilen
 - **Texte:** Abgeleitet aus Aussagen, die schon auf der Website stehen (Haltung, Werte, Texte von Max und Kevin, Angebote wie Lohnvergleiche und Steuerrechner). Keine erfundenen Zahlen oder Daten. **Bitte von Max bestätigen.**
 - **CSS:** Abschnitt 67.
+
+### 125. Blog: «Passende Jobs» unter den Artikeln
+- Wunsch Max: Unter einem Blogartikel stehen, wenn es passt, bis zu drei offene Stellen als Karten. Sie stehen im Abschnitt «Offene Stellen · Passende Jobs.», über «Weitere Beiträge», mit dem Knopf «Alle Jobs ansehen». So kommt man vom Blog direkt zu den Jobs.
+- **So wird ausgewählt** (automatisch beim Bauen, `passendeStellen()` in `tools/build.mjs`):
+  - Wörter aus dem Stellentitel, die im Artikel vorkommen, geben Punkte: im Artikeltitel 4, im Kurztext oder in der Einleitung 2, im Text 1.
+  - Passt die Branche der Stelle zu den Fachbereichen des Artikels, gibt es 2 Punkte dazu.
+  - Allgemeine Wörter wie «Projektleiter» oder «Elektro» zählen wenig.
+  - Ab 2 Punkten erscheint eine Stelle, die besten drei werden gezeigt. Es kommen nur offene Stellen in Frage.
+- **Beispiel:** Unter «Lohn Projektleiter Gebäudeautomation Schweiz 2026» stehen «Projektleiter Gebäudeautomation», «Projektleiter Heizung, Lüftung und Klima» und «Verkaufsingenieur HLK und Gebäudeautomation».
+- **Wo es erscheint:** heute unter 8 von 17 Artikeln. Allgemeine Artikel ohne Fachbereich, etwa «Lohn nach Vereinbarung», zeigen keine Jobs.
+- **Für Quentin:** Die Vorlage `vorlagen/artikel.html` hat einen neuen Block `{{#hatJobs}}`. Die Artikel sind neu gebaut, `--vergleich` meldet alle aktuell, die Tests laufen 9/9. Wenn sich die Stellen ändern, ändern sich die Karten beim nächsten Build automatisch.

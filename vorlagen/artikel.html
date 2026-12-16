@@ -79,6 +79,20 @@
       </section>
     </article>
 
+{{#hatJobs}}
+    <!-- Passende Stellen (16.12.2026, Wunsch Max): nur wenn eine offene Stelle zum Artikel passt, siehe passendeStellen() in tools/build.mjs -->
+    <section class="page-section page-section--highlight blog-mehr blog-jobs" aria-labelledby="jobs-titel">
+      <div class="page-section__inner">
+        <p class="rg2-eyebrow">Offene Stellen</p>
+        <h2 id="jobs-titel">Passende Jobs.</h2>
+        <ul class="blog-grid">
+{{{passendeJobs}}}
+        </ul>
+        <p class="blog-mehr__alle"><a class="button button--secondary" href="../../jobs/">Alle Jobs ansehen</a></p>
+      </div>
+    </section>
+
+{{/hatJobs}}
     <!-- Weitere Beiträge -->
     <section class="page-section page-section--highlight blog-mehr" aria-labelledby="mehr-titel">
       <div class="page-section__inner">

@@ -167,7 +167,37 @@ const BLOG_KARTE = `          <li class="blog-grid__item" data-blog-card data-ka
           </li>`;
 const blogKarte = (a, pfad, zusatz, katName) => fuelle(BLOG_KARTE, { ...a, pfad, zusatz, kategorieName: katName(a.kategorie), datum: datumDe(a.publiziert) });
 
-function artikelSeite(a, alle, vorlage, teile, katName) {
+/* Passende Stellen unter einem Artikel (16.12.2026, Wunsch Max): Wörter aus dem Stellentitel, die im Artikel vorkommen,
+   zählen je nach Ort (Titel 4, Kurztext/Einleitung 2, Text 1); passt die Branche zu den Fachbereichen des Artikels, gibt es 2 dazu.
+   Allgemeine Wörter wie «Projektleiter» zählen nur, wenn sie im Titel stehen, und nur 1. Ab 2 Punkten (also mindestens gleiche Branche) wird eine Stelle gezeigt, die besten drei. */
+const ALLGEMEIN = new Set(['projektleiter', 'projektingenieur', 'teamleiter', 'leiter', 'mitarbeiter', 'schwerpunkt', 'weiterbildung', 'fachrichtung', 'einstieg', 'perspektive', 'entwicklungsperspektive', 'berufsbildungsfunktion', 'kontrollkompetenz', 'service', 'unterhalt', 'mieterausbau', 'elektro', 'techniker', 'servicetechniker']);
+const normal = (t) => t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/:innen|:in\b/g, '');
+const stellenWoerter = (titel) => [...new Set(normal(titel.replace(/\(m\/w\/d\)/i, '')).split(/[^a-z]+/).filter((w) => w.length >= 5))];
+export function passendeStellen(a, stellen) {
+  const titel = normal(a.titel), kurz = normal(`${a.auszug} ${a.einleitung}`), text = normal(klartext(a.html));
+  return stellen.map((j) => {
+    let punkte = a.fachbereiche.includes(BRANCHEN[j.branche].name) ? 2 : 0;
+    for (const w of stellenWoerter(j.titel)) {
+      if (ALLGEMEIN.has(w)) { if (titel.includes(w)) punkte += 1; continue; }
+      punkte += titel.includes(w) ? 4 : kurz.includes(w) ? 2 : text.includes(w) ? 1 : 0;
+    }
+    return { j, punkte };
+  }).filter((x) => x.punkte >= 2).sort((x, y) => y.punkte - x.punkte || y.j.publiziert.localeCompare(x.j.publiziert) || x.j.slug.localeCompare(y.j.slug)).slice(0, 3).map((x) => x.j);
+}
+const JOB_KARTE = `          <li class="blog-grid__item">
+            <article class="blog-card blog-card--job">
+              <p class="blog-card__pill">{{branche}}</p>
+              <h3 class="blog-card__title"><a class="blog-card__link" href="../../jobs/{{slug}}/">{{titelKurz}}</a></h3>
+              <p class="blog-card__text">{{ort}} · {{pensum}}</p>
+              <div class="ub2-karte__fuss"><p class="blog-card__date">{{lohn}}</p><span class="ub2-karte__lesen" aria-hidden="true">Details <span class="ub2-karte__pfeil">→</span></span></div>
+            </article>
+          </li>`;
+const jobKarte = (j) => {
+  const [, titelKurz] = j.titel.match(/^(.*?)\s*(\(m\/w\/d\))$/i) || [null, j.titel];
+  return fuelle(JOB_KARTE, { slug: j.slug, titelKurz, branche: BRANCHEN[j.branche].name, ort: j.ort, pensum: pensumText(j), lohn: lohnKurz(j) });
+};
+
+function artikelSeite(a, alle, vorlage, teile, katName, offene) {
   const url = `${BASIS}/blog/${a.slug}/`, autor = AUTOREN[a.autor], kontakt = a.kontakt || a.autor, seitentitel = `${a.titel} | ScaleZ Blog`, geaendert = a.geaendert || a.publiziert;
   const woerter = klartext(a.html).split(' ').length, minuten = a.minuten || Math.max(1, Math.round(woerter / 250));
   const inhalt = [], vergeben = new Set();
@@ -187,7 +217,8 @@ function artikelSeite(a, alle, vorlage, teile, katName) {
     schema: json({ '@context': 'https://schema.org', '@graph': [beitrag, krumen(url, ['Start', '/'], ['Blog', '/blog/'], [a.titel, `/blog/${a.slug}/`])] }),
     kategorieName: katName(a.kategorie), autorName: autor.name, autorRolle: autor.rolle, autorZeile: autor.zeile, autorBild: autor.bild,
     kontakt, kontaktName: AUTOREN[kontakt].name, kontaktZeile: AUTOREN[kontakt].zeile, kontaktAlt: AUTOREN[kontakt].alt,
-    publiziertDe: datumDe(a.publiziert), geaendertDe: datumDe(geaendert), mehr: mehr.map((b) => blogKarte(b, '../', '', katName)).join('\n')
+    publiziertDe: datumDe(a.publiziert), geaendertDe: datumDe(geaendert), mehr: mehr.map((b) => blogKarte(b, '../', '', katName)).join('\n'),
+    passendeJobs: passendeStellen(a, offene).map(jobKarte).join('\n'), hatJobs: passendeStellen(a, offene).length > 0
   });
 }
 function blogUebersicht(html, artikel, katName) {
@@ -207,7 +238,7 @@ export function erzeuge({ stichtag, auchAbgelaufene }) {
   const offene = stellenAlle.filter((j) => istOffen(j, stichtag)), stellen = auchAbgelaufene ? stellenAlle : offene;
   const seiten = new Map(), jobVorlage = lies('vorlagen/stelle.html'), blogVorlage = lies('vorlagen/artikel.html'), jobTeile = rahmen('jobs/index.html'), blogTeile = rahmen('blog/index.html');
   for (const j of stellen) seiten.set(`jobs/${j.slug}/index.html`, stelleSeite(j, jobVorlage, jobTeile, stichtag));
-  for (const a of artikel) seiten.set(`blog/${a.slug}/index.html`, artikelSeite(a, artikel, blogVorlage, blogTeile, katName));
+  for (const a of artikel) seiten.set(`blog/${a.slug}/index.html`, artikelSeite(a, artikel, blogVorlage, blogTeile, katName, offene));
   seiten.set('jobs/index.html', stellenUebersicht(lies('jobs/index.html'), stellen));
   seiten.set('blog/index.html', blogUebersicht(lies('blog/index.html'), artikel, katName));
   seiten.set('fachkraefte/index.html', neueStellen(lies('fachkraefte/index.html'), offene));
