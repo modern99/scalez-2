@@ -3273,3 +3273,23 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
   .st2 .st2-kanton__rang { display: none; }
   .st2 .st2-schritte { display: none; }
 }
+/* 51b (16.12.2026, Wunsch Max): Hero hell statt schwarz, Nettobetrag auf Orange statt Schwarz, Wechsel-Text unter den Kacheln */
+.st2 .st2-hero { background: radial-gradient(55rem 28rem at 88% 0%, rgb(255 80 5 / 0.14), transparent 60%), #e6ddd3 !important; color: var(--color-core-black); }
+.st2 .st2-hero :is(.breadcrumb__link, .breadcrumb__item, .breadcrumb__item::before, .breadcrumb__item::after) { color: #5f5a54 !important; }
+.st2 .st2-hero .breadcrumb__item[aria-current] { color: var(--color-core-black) !important; }
+.st2 .st2-hero .fk-bw-hero__eyebrow { color: var(--color-core-black) !important; font-weight: 700; }
+.st2 .st2-hero__titel { color: var(--color-core-black) !important; }
+.st2 .st2-hero .rg2-hero__punkte li { color: var(--color-core-black) !important; }
+.st2 .st2-hero .rg2-hero__punkte .fka2-haken { background: var(--color-accent) !important; border: 0 !important; color: var(--color-pure-white) !important; }
+.st2 .st2-schritte li { border-color: rgb(36 33 29 / 0.08); background: var(--color-pure-white); color: var(--color-core-black); }
+.st2 .strh.st2-rechner { box-shadow: 0 1.5rem 3.5rem rgb(36 33 29 / 0.14); }
+.st2 .st2-rechner__ergebnis .strh__total { background: var(--color-accent) !important; }
+.st2 .st2-rechner__ergebnis .strh__row--total dt, .st2 .st2-rechner__ergebnis .strh__row--total .strh__amount { color: var(--color-core-black) !important; }
+.st2 .st2-rechner__ergebnis .strh__zeilen.is-beispiel .strh__total { background: #ffd9c4 !important; }
+.st2 .st2-kanton--hoch .st2-kanton__balken { background: #4a4640; }
+.st2 .st2-kanton__rang { white-space: nowrap; }
+.st2 .st2-wechsel__kopf { margin-bottom: 2rem; }
+.st2 .st2-wechsel__satz { margin: 1.75rem 0 0 !important; max-width: 62ch; }
+.st2 .st2-hero__titel span { color: #d24000 !important; }
+.st2 .st2-kanton { grid-template-columns: 11.5rem minmax(0, 1fr) 6.5rem 8rem; }
+@media (max-width: 37.5em) { .st2 .st2-kanton { grid-template-columns: minmax(0, 1fr) auto; } }

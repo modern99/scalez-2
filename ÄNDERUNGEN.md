@@ -710,3 +710,9 @@ Die Seite `/blog/` hat jetzt dieselbe Linie wie die übrigen neuen Seiten. Alle 
 - **So rechnen wir:** Eine Tafel, links der Begriff, rechts die Erklärung. Haftungshinweis und Quellen stehen klein in einem Kasten darunter.
 - **Abschluss und FAQ:** Wie auf den anderen Seiten.
 - **Zurücknehmen:** Abschnitt 51 in `design-sand.css` löschen, HTML und `steuerrechner.js` aus Git zurückholen.
+
+### 88. Steuerrechner: heller Hero, alle Deutschschweizer Kantone, Feinschliff
+- **Hero hell statt schwarz:** Sandfarbener Hintergrund mit leichtem orangem Schimmer, Titel dunkel mit orangem Teil, die drei Schritte als weisse Kärtchen. Der Nettobetrag im Rechner steht auf Orange statt Schwarz (beim Beispiel heller).
+- **Kantone:** Neu stehen alle 19 Kantone der Deutschschweiz in der Liste, mit Betrag und Prozent vom Lohn. Die Werte sind gleich gerechnet wie der Rechner oben (Quellensteuertarif 2026 der ESTV, Tarif A0, ledig, ohne Kinder, ohne Kirchensteuer, CHF 100'000). Sie ersetzen die 9 Kantonshauptorte aus dem Steuerjahr 2024. Einleitung und Quellenhinweis sind entsprechend angepasst: Zug zahlt weniger als einen Drittel von Solothurn.
+- **Job in einem anderen Kanton:** Der Satz «Ein neuer Job allein ändert deine Steuern nicht …» steht jetzt unter den drei Kacheln Pendeln, Umziehen, Gesamtpaket.
+- **So rechnen wir:** «Schweizer Pass oder» und «Bewilligung C» stehen auf zwei Zeilen.

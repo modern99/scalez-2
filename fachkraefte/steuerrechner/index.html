@@ -599,74 +599,134 @@
     <!-- 4 Kantone: Balken je Kantonshauptort (Länge = Steuern pro Jahr, Achse bis CHF 20'000) -->
     <section class="page-section page-section--highlight st2-kantone" aria-labelledby="kantone-titel">
       <div class="page-section__inner">
-        <!-- VOR LIVEGANG DRINGEND (Kundenabstimmung A1, A2): Steuerjahr 2024 veraltet; Werte nur über eine private Zweitquelle belegt, amtliche Fundstelle vom Kunden nötig. Bis dahin kein Quellenlink (E37). -->
+        <!-- Kantone (16.12.2026, Wunsch Max): alle 19 Kantone der Deutschschweiz, Werte aus den Quellensteuertarifen 2026 im Projekt (assets/data/steuerrechner/2026, Tarif A0N, Monatslohn 8333.33), gleich wie der Rechner. Ersetzt die 9 Kantonshauptorte (ESTV-Steuerbelastung 2024). -->
         <div class="st2-zwei st2-zwei--kopf">
           <div>
             <p class="rg2-eyebrow">Kantone</p>
             <h2 id="kantone-titel">Wie stark unterscheiden sich die Steuern nach Kanton?</h2>
           </div>
-          <p class="lede">Sehr stark. Bei gleichem Lohn zahlst du in der Stadt Zug weniger als einen Drittel der Steuern, die in Neuenburg anfallen. Die Tabelle zeigt die Steuern für eine ledige Person mit CHF 100'000 Bruttolohn ohne Kirchensteuer.</p>
+          <p class="lede">Sehr stark. Bei gleichem Lohn zahlst du im Kanton Zug weniger als einen Drittel der Steuern, die im Kanton Solothurn anfallen. Die Liste zeigt alle Kantone der Deutschschweiz für eine ledige Person ohne Kinder mit CHF 100'000 Bruttolohn ohne Kirchensteuer.</p>
         </div>
-        <div class="st2-vergleich" role="region" aria-label="Steuern pro Jahr bei CHF 100'000 Bruttolohn, ledig, ohne Kirchensteuer, Steuerjahr 2024">
-          <p class="st2-vergleich__titel">Steuern pro Jahr bei CHF 100'000 Bruttolohn, ledig, ohne Kirchensteuer, Steuerjahr 2024</p>
+        <div class="st2-vergleich" role="region" aria-label="Steuern pro Jahr bei CHF 100'000 Bruttolohn, ledig, ohne Kinder, ohne Kirchensteuer, Kantone der Deutschschweiz 2026">
+          <p class="st2-vergleich__titel">Steuern pro Jahr bei CHF 100'000 Bruttolohn, ledig, ohne Kinder, ohne Kirchensteuer, Kantone der Deutschschweiz 2026</p>
           <ol class="st2-vergleich__liste">
             <li class="st2-kanton st2-kanton--tief">
               <span class="st2-kanton__name">Zug</span>
-              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:28.1%"></span></span>
-              <span class="st2-kanton__betrag">CHF 5'630</span>
-              <span class="st2-kanton__rang">Rang 1 von 26</span>
+              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:29.5%"></span></span>
+              <span class="st2-kanton__betrag">CHF 4'430</span>
+              <span class="st2-kanton__rang">4,43 % vom Lohn</span>
             </li>
             <li class="st2-kanton">
               <span class="st2-kanton__name">Schwyz</span>
-              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:47.8%"></span></span>
-              <span class="st2-kanton__betrag">CHF 9'550</span>
-              <span class="st2-kanton__rang">Rang 2 von 26</span>
+              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:39.8%"></span></span>
+              <span class="st2-kanton__betrag">CHF 5'970</span>
+              <span class="st2-kanton__rang">5,97 % vom Lohn</span>
             </li>
             <li class="st2-kanton">
               <span class="st2-kanton__name">Zürich</span>
-              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:60.6%"></span></span>
-              <span class="st2-kanton__betrag">CHF 12'120</span>
-              <span class="st2-kanton__rang">Rang 7 von 26</span>
+              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:59.7%"></span></span>
+              <span class="st2-kanton__betrag">CHF 8'950</span>
+              <span class="st2-kanton__rang">8,95 % vom Lohn</span>
+            </li>
+            <li class="st2-kanton">
+              <span class="st2-kanton__name">Nidwalden</span>
+              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:62.5%"></span></span>
+              <span class="st2-kanton__betrag">CHF 9'380</span>
+              <span class="st2-kanton__rang">9,38 % vom Lohn</span>
+            </li>
+            <li class="st2-kanton">
+              <span class="st2-kanton__name">Uri</span>
+              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:67.0%"></span></span>
+              <span class="st2-kanton__betrag">CHF 10'050</span>
+              <span class="st2-kanton__rang">10,05 % vom Lohn</span>
+            </li>
+            <li class="st2-kanton">
+              <span class="st2-kanton__name">Appenzell Innerrhoden</span>
+              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:69.3%"></span></span>
+              <span class="st2-kanton__betrag">CHF 10'390</span>
+              <span class="st2-kanton__rang">10,39 % vom Lohn</span>
+            </li>
+            <li class="st2-kanton">
+              <span class="st2-kanton__name">Aargau</span>
+              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:71.3%"></span></span>
+              <span class="st2-kanton__betrag">CHF 10'700</span>
+              <span class="st2-kanton__rang">10,70 % vom Lohn</span>
+            </li>
+            <li class="st2-kanton">
+              <span class="st2-kanton__name">Obwalden</span>
+              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:71.9%"></span></span>
+              <span class="st2-kanton__betrag">CHF 10'790</span>
+              <span class="st2-kanton__rang">10,79 % vom Lohn</span>
+            </li>
+            <li class="st2-kanton">
+              <span class="st2-kanton__name">Graubünden</span>
+              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:72.3%"></span></span>
+              <span class="st2-kanton__betrag">CHF 10'850</span>
+              <span class="st2-kanton__rang">10,85 % vom Lohn</span>
+            </li>
+            <li class="st2-kanton">
+              <span class="st2-kanton__name">Schaffhausen</span>
+              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:74.7%"></span></span>
+              <span class="st2-kanton__betrag">CHF 11'210</span>
+              <span class="st2-kanton__rang">11,21 % vom Lohn</span>
             </li>
             <li class="st2-kanton">
               <span class="st2-kanton__name">Luzern</span>
-              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:64.0%"></span></span>
-              <span class="st2-kanton__betrag">CHF 12'810</span>
-              <span class="st2-kanton__rang">Rang 10 von 26</span>
+              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:75.2%"></span></span>
+              <span class="st2-kanton__betrag">CHF 11'280</span>
+              <span class="st2-kanton__rang">11,28 % vom Lohn</span>
             </li>
             <li class="st2-kanton">
-              <span class="st2-kanton__name">Aarau</span>
-              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:65.0%"></span></span>
-              <span class="st2-kanton__betrag">CHF 13'000</span>
-              <span class="st2-kanton__rang">Rang 12 von 26</span>
+              <span class="st2-kanton__name">Glarus</span>
+              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:76.5%"></span></span>
+              <span class="st2-kanton__betrag">CHF 11'480</span>
+              <span class="st2-kanton__rang">11,48 % vom Lohn</span>
             </li>
             <li class="st2-kanton">
-              <span class="st2-kanton__name">Basel</span>
-              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:73.9%"></span></span>
-              <span class="st2-kanton__betrag">CHF 14'770</span>
-              <span class="st2-kanton__rang">Rang 16 von 26</span>
+              <span class="st2-kanton__name">Thurgau</span>
+              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:77.5%"></span></span>
+              <span class="st2-kanton__betrag">CHF 11'620</span>
+              <span class="st2-kanton__rang">11,62 % vom Lohn</span>
+            </li>
+            <li class="st2-kanton">
+              <span class="st2-kanton__name">Appenzell Ausserrhoden</span>
+              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:82.1%"></span></span>
+              <span class="st2-kanton__betrag">CHF 12'310</span>
+              <span class="st2-kanton__rang">12,31 % vom Lohn</span>
             </li>
             <li class="st2-kanton">
               <span class="st2-kanton__name">St. Gallen</span>
-              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:76.2%"></span></span>
-              <span class="st2-kanton__betrag">CHF 15'250</span>
-              <span class="st2-kanton__rang">Rang 18 von 26</span>
+              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:83.1%"></span></span>
+              <span class="st2-kanton__betrag">CHF 12'470</span>
+              <span class="st2-kanton__rang">12,47 % vom Lohn</span>
+            </li>
+            <li class="st2-kanton">
+              <span class="st2-kanton__name">Basel-Stadt</span>
+              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:89.5%"></span></span>
+              <span class="st2-kanton__betrag">CHF 13'430</span>
+              <span class="st2-kanton__rang">13,43 % vom Lohn</span>
+            </li>
+            <li class="st2-kanton">
+              <span class="st2-kanton__name">Basel-Landschaft</span>
+              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:89.8%"></span></span>
+              <span class="st2-kanton__betrag">CHF 13'470</span>
+              <span class="st2-kanton__rang">13,47 % vom Lohn</span>
             </li>
             <li class="st2-kanton">
               <span class="st2-kanton__name">Bern</span>
-              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:83.2%"></span></span>
-              <span class="st2-kanton__betrag">CHF 16'640</span>
-              <span class="st2-kanton__rang">Rang 22 von 26</span>
+              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:95.3%"></span></span>
+              <span class="st2-kanton__betrag">CHF 14'300</span>
+              <span class="st2-kanton__rang">14,30 % vom Lohn</span>
             </li>
             <li class="st2-kanton st2-kanton--hoch">
-              <span class="st2-kanton__name">Neuenburg</span>
-              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:91.0%"></span></span>
-              <span class="st2-kanton__betrag">CHF 18'210</span>
-              <span class="st2-kanton__rang">Rang 26 von 26</span>
+              <span class="st2-kanton__name">Solothurn</span>
+              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:98.7%"></span></span>
+              <span class="st2-kanton__betrag">CHF 14'800</span>
+              <span class="st2-kanton__rang">14,80 % vom Lohn</span>
             </li>
           </ol>
         </div>
-        <p class="st2-quelle">Steuern von Bund, Kanton und Gemeinde. Quelle ESTV, Steuerbelastung in den Kantonshauptorten, Steuerjahr 2024. Innerhalb eines Kantons unterscheiden sich die Gemeinden zum Teil deutlich.</p>
+        <p class="st2-quelle">Steuern von Bund, Kanton und Gemeinde mit durchschnittlichem Gemeindesteuerfuss. Gerechnet wie im Rechner oben mit dem Quellensteuertarif 2026 des Kantons (Tarif A0, <a class="text-link" href="https://www.estv.admin.ch/de/quellensteuertarife-import-in-lohnbuchhaltungssysteme">ESTV</a>). Innerhalb eines Kantons unterscheiden sich die Gemeinden zum Teil deutlich.</p>
       </div>
     </section>
 
@@ -687,12 +747,9 @@
     <!-- 6 Anderer Kanton: Einleitung, drei Karten, Knopf -->
     <section class="page-section page-section--highlight st2-wechsel" aria-labelledby="wechsel-titel">
       <div class="page-section__inner">
-        <div class="st2-zwei st2-zwei--kopf">
-          <div>
-            <p class="rg2-eyebrow">Jobwechsel</p>
-            <h2 id="wechsel-titel">Lohnt sich ein Job in einem anderen Kanton?</h2>
-          </div>
-          <p class="lede">Ein neuer Job allein ändert deine Steuern nicht. Entscheidend ist, wo du wohnst. Ein höherer Lohn in einem anderen Kanton bringt dir also netto mehr, solange du am selben Ort wohnen bleibst.</p>
+        <div class="st2-wechsel__kopf">
+          <p class="rg2-eyebrow">Jobwechsel</p>
+          <h2 id="wechsel-titel">Lohnt sich ein Job in einem anderen Kanton?</h2>
         </div>
         <div class="st2-karten st2-karten--3">
           <article class="st2-karte">
@@ -711,6 +768,7 @@
             <p>Firmenwagen, Homeoffice oder ein höherer Arbeitgeberanteil an der Pensionskasse verändern, was dir am Ende bleibt.</p>
           </article>
         </div>
+        <p class="lede st2-wechsel__satz">Ein neuer Job allein ändert deine Steuern nicht. Entscheidend ist, wo du wohnst. Ein höherer Lohn in einem anderen Kanton bringt dir also netto mehr, solange du am selben Ort wohnen bleibst.</p>
         <div class="action-row st2-wechsel__knopf">
           <a class="button button--primary button--large" href="../../kontakt/">Termin buchen</a>
           <span class="action-row__note">Wir rechnen mit dir durch, ob sich ein Angebot unter dem Strich lohnt.</span>
@@ -727,7 +785,7 @@
             <div class="st2-methode__zeile"><dt>Sozialabzüge</dt><dd>AHV/IV/EO 5,3 %. Arbeitslosenversicherung 1,1 % bis CHF 148'200. Nichtberufsunfall: Annahme 1,2 % bis CHF 148'200, der effektive Satz hängt vom Versicherer ab. Pensionskasse: gesetzliche Mindest-Altersgutschrift von 7 bis 18 % des koordinierten Lohns, die Hälfte davon zahlst du, viele Pensionskassen verlangen mehr. Ab 65: AHV-Freibetrag von CHF 16'800, keine Arbeitslosenversicherung.</dd></div>
             <div class="st2-methode__zeile"><dt>Steuern</dt><dd>Quellensteuertarif 2026 deines Wohnkantons. Er enthält die direkte Bundessteuer, die Kantons- und Gemeindesteuer mit einem durchschnittlichen Gemeindesteuerfuss und auf Wunsch die Kirchensteuer. Übliche Pauschalabzüge sind im Tarif bereits eingerechnet.</dd></div>
             <div class="st2-methode__zeile"><dt>Steuersatz</dt><dd>Der Satz richtet sich nach dem Monatslohn (Jahreslohn geteilt durch 12) und gilt für den ganzen Bruttolohn. Arbeiten beide Ehepartner, geht der Tarif von einem ähnlichen Einkommen der Partnerin oder des Partners aus.</dd></div>
-            <div class="st2-methode__zeile"><dt>Schweizer Pass oder Bewilligung C</dt><dd>Dann werden die Steuern nicht vom Lohn abgezogen, sondern mit der Steuererklärung bezahlt. Die Schätzung zeigt die Grössenordnung.</dd></div>
+            <div class="st2-methode__zeile"><dt>Schweizer Pass oder<br>Bewilligung C</dt><dd>Dann werden die Steuern nicht vom Lohn abgezogen, sondern mit der Steuererklärung bezahlt. Die Schätzung zeigt die Grössenordnung.</dd></div>
         </dl>
         <div class="st2-methode__fuss">
           <p class="st2-methode__haftung"><strong>Unverbindliche Schätzung.</strong> Die Ergebnisse dieses Rechners sind eine unverbindliche Schätzung und dienen nur der Orientierung. Sie sind keine Steuer-, Rechts- oder Finanzberatung und ersetzen keine individuelle Abklärung. Grundlage sind die Quellensteuertarife 2026 der Kantone, publiziert von der Eidgenössischen Steuerverwaltung ESTV, sowie die gesetzlichen Beitragssätze der Sozialversicherungen. Persönliche Abzüge (z.B. Säule 3a, Berufsauslagen, Krankenkassenprämien), Vermögen, weitere Einkommen, der Steuerfuss deiner Wohngemeinde und die Bedingungen deiner Pensionskasse fliessen nicht ein. Deine tatsächlichen Lohnabzüge und Steuern können deshalb abweichen. Die ScaleZ GmbH übernimmt keine Gewähr für die Richtigkeit, Vollständigkeit und Aktualität der Ergebnisse. Eine Haftung für Entscheide, die auf dieser Schätzung beruhen, ist ausgeschlossen, soweit das Gesetz dies zulässt. Verbindlich Auskunft geben die Steuerverwaltung deines Kantons oder eine Steuerfachperson. Genauer rechnet auch der <a class="text-link" href="https://swisstaxcalculator.estv.admin.ch/#/home">Steuerrechner der ESTV</a>. Die Berechnung läuft in deinem Browser. Deine Eingaben werden nicht gespeichert.</p>
