@@ -430,3 +430,8 @@ Nur auf der Seite Gebäudetechnik, nach Vorgabe der Geschäftsleitung.
   - Gebäudeautomation und Sicherheit: vernetzte Smart-Home-Geräte (Pexels 18136105). Es ersetzt das Bild aus Eintrag 51.
   - Verkauf: Handschlag nach einem Gespräch am Tisch (Pexels 7691709). Dieses Bild hat Claude selbst ausgewählt.
 - **Hauptbild oben:** Gebäudetechnik zeigt jetzt einen Technikraum in einer Tiefgarage mit Lüftungskanälen und Klimagerät (Pexels 31462219). Es ersetzt die Klimageräte. Die alten Bilddateien bleiben im Ordner, werden aber nicht mehr verwendet.
+
+### 53. Gebäudetechnik: Projektleiter zusammengefasst, Verkauf-Bild ausgerichtet
+- **Elektro (jetzt 8):** «Projektleiter Elektro / Elektroprojektleiter Installation und Sicherheit» ist eine Zeile. Die Karte ist jetzt gleich lang wie Heizung, Lüftung, Klima, Sanitär.
+- **Gebäudeautomation und Sicherheit (jetzt 6):** «Projektleiter Gebäudeautomation / Gebäudetechnik» ist eine Zeile mit «Fachausweis, HF oder FH». Die Karte ist gleich lang wie Verkauf.
+- **Verkauf:** Das Bild ist so verschoben, dass der Handschlag in der Mitte des Kopfs steht und die Frau im Hintergrund kaum zu sehen ist. Auf dem Handy ist es dafür etwas näher herangezoomt.

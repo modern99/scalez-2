@@ -1918,3 +1918,7 @@ html body .review-controls__button:hover, html body .review-controls__button:foc
   --hero-bild-1000: url("../images/hero-gebaeudetechnik-tiefgarage-1000.webp") !important;
   --hero-bild-position: 55% 50% !important;
 }
+/* Verkauf: Handschlag mittig, Frau im Hintergrund weg. Auf dem Handy ist der Kopf höher, darum dort näher heran. */
+@media (max-width: 47.99em) {
+  .fk-berufe__sparte--verkauf .fk-berufe__kopf { background-size: 175% auto; background-position: 42% 66%; }
+}
