@@ -414,3 +414,25 @@ Gilt für alle vier Fachbereiche.
 
 ### 50. Berufe: Sparten-Bilder laden auch in der GitHub-Vorschau
 Auf modern99.github.io/scalez-2 fehlten die Hintergrundbilder von Hochbau, Tiefbau, Planung und Architektur sowie Immobilien. Die Karten waren dort nur schwarz. Der Grund: Der Bildpfad stand im HTML und zeigte aus dem Unterordner «scalez-2» hinaus. Jetzt stehen die Pfade in `design-sand.css`, wie bei den anderen Hintergrundbildern. So laden sie lokal, in der GitHub-Vorschau und später auf der echten Domain. Die Optik ist unverändert.
+### 51. Admin-Bereich: klickbarer Entwurf (noch ohne Server)
+- Neu unter `/admin/`: Übersicht mit vier Karten, Stellen- und Artikelübersicht mit Suche, Filter und Mehrfachauswahl, Vorlagen für Stelle und Artikel, Seite für die Steuerdaten.
+- Eigene Dateien: `assets/css/admin.css`, `assets/js/admin/`. Die öffentlichen Seiten ändern sich dadurch nicht.
+- Alles läuft mit Beispieldaten. Änderungen bleiben im Browserfenster.
+
+### 52. Steuerrechner: Tarife und Kurse aktualisieren sich selbst
+- `tools/steuerdaten.py` holt Quellensteuertarife (ESTV) und Wechselkurse, `.github/workflows/steuerdaten.yml` startet es: Kurse an Werktagen, Tarife am 1. jedes Monats und im Januar täglich.
+- `steuerrechner.js` nimmt das laufende Jahr. Fehlt der Tarif eines Kantons, rechnet es mit dem Vorjahr und sagt es im Hinweis.
+- Wechselkurse kommen aus `assets/data/steuerrechner/kurse.json`, nicht mehr direkt von frankfurter.dev.
+
+### 53. Abschluss auf dem Handy zentriert
+Profilbild, Titel und Text im Abschluss-Block (contact-hero-end) stehen auf dem Handy mittig, auf allen Seiten mit diesem Block. Die Knöpfe bleiben gleich. `design-sand.css`, Punkt 33.
+
+### 54. Stellen- und Artikelseite: lange Wörter brechen um
+Sehr lange Wörter ohne Leerzeichen ziehen die Karten nicht mehr breiter, sie brechen auf die nächste Zeile um. Gilt am Computer und auf dem Handy. `design-sand.css`, Punkt 34.
+
+### 55. Stellen und Artikel entstehen aus einer Quelle
+- Texte: `content/jobs/` und `content/blog/`. Aussehen: `vorlagen/stelle.html` und `vorlagen/artikel.html`. **Einzelne Stellen- und Artikelseiten nicht mehr von Hand ändern**, sonst überschreibt sie der nächste Lauf.
+- Nach einer Änderung: `node tools/build.mjs --hier`. Für die Veröffentlichung: `node tools/build.mjs` (Ordner `dist/`).
+- Menü und Fusszeile dieser Seiten kommen aus `jobs/index.html` und `blog/index.html`.
+- Das Aussehen ist gleich geblieben. Nur die Tags folgen jetzt der Branche, zum Beispiel «Bau & Infrastruktur» statt «Immobilien».
+- Die Angabe `directApply` ist aus den Stellen entfernt, bis das Bewerbungsformular funktioniert.

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Neue Stelle | ScaleZ Admin</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+  <script src="../../assets/js/admin/beispieldaten.js" defer></script>
+  <script src="../../assets/js/admin/gemeinsam.js" defer></script>
+  <script src="../../assets/js/admin/vorlage.js" defer></script>
+  <script src="../../assets/js/admin/stelle.js" defer></script>
+</head>
+<body class="admin" data-wurzel="../../" data-aktiv="jobs">
+  <main class="admin-inhalt" id="inhalt">
+    <a class="admin-zurueck" href="../jobs/"><i data-icon="zurueck"></i>Alle Stellen</a>
+    <div class="admin-titelzeile">
+      <h1 id="seitentitel">Neue Stelle</h1><span id="status"></span>
+      <div class="admin-mehr" id="mehr" hidden>
+        <button type="button" class="admin-leise" id="loeschen"><i data-icon="papierkorb"></i>Löschen</button>
+      </div>
+    </div>
+
+    <div class="admin-vorlage">
+      <form id="vorlage" novalidate autocomplete="off">
+        <fieldset class="admin-teil"><legend>Die Stelle</legend>
+          <div class="admin-feld"><label class="admin-feld__name" for="f-titel">Jobtitel <span class="admin-ebene">H1</span></label><input class="admin-feld__eingabe" id="f-titel" type="text" placeholder="Projektleiter Heizung (m/w/d)" aria-describedby="f-titel-hilfe"><p class="admin-klein" id="f-titel-hilfe">Nur der Beruf. Ort, Pensum und Lohn haben eigene Felder. <span id="titel-zahl"></span></p></div>
+          <p class="admin-klein admin-adresse">Adresse: <span id="adresse"></span></p>
+          <div class="admin-feld admin-feld--halb"><label class="admin-feld__name" for="f-branche">Branche</label><select class="admin-feld__eingabe" id="f-branche"><option value="">Bitte wählen</option></select></div>
+          <div class="admin-feld admin-feld--halb"><label class="admin-feld__name" for="f-start">Stellenantritt</label><input class="admin-feld__eingabe" id="f-start" type="text"></div>
+        </fieldset>
+        <fieldset class="admin-teil"><legend>Arbeitsort</legend>
+          <div class="admin-feld admin-feld--halb"><label class="admin-feld__name" for="f-ort">Gemeinde</label><input class="admin-feld__eingabe" id="f-ort" type="text" placeholder="Winterthur" aria-describedby="f-ort-hilfe"><p class="admin-klein" id="f-ort-hilfe">Wo wirklich gearbeitet wird. Google zeigt die Stelle in dieser Region.</p></div>
+          <div class="admin-feld admin-feld--viertel"><label class="admin-feld__name" for="f-kanton">Kanton</label><select class="admin-feld__eingabe" id="f-kanton"><option value="">Wählen</option></select></div>
+          <div class="admin-feld"><label class="admin-feld__name" for="f-region">Region auf der Website</label><input class="admin-feld__eingabe" id="f-region" type="text" placeholder="Kanton Zürich"></div>
+        </fieldset>
+        <fieldset class="admin-teil"><legend>Pensum und Lohn</legend>
+          <div class="admin-feld admin-feld--viertel"><label class="admin-feld__name" for="f-pensum-von">Pensum von, in %</label><input class="admin-feld__eingabe" id="f-pensum-von" type="number" min="10" max="100" step="10"></div>
+          <div class="admin-feld admin-feld--viertel"><label class="admin-feld__name" for="f-pensum-bis">Pensum bis, in %</label><input class="admin-feld__eingabe" id="f-pensum-bis" type="number" min="10" max="100" step="10"></div>
+          <div class="admin-feld admin-feld--viertel"><label class="admin-feld__name" for="f-lohn-von">Lohn von, in CHF</label><input class="admin-feld__eingabe" id="f-lohn-von" type="number" min="0" step="1000"></div>
+          <div class="admin-feld admin-feld--viertel"><label class="admin-feld__name" for="f-lohn-bis">Lohn bis, in CHF</label><input class="admin-feld__eingabe" id="f-lohn-bis" type="number" min="0" step="1000"></div>
+          <div class="admin-feld admin-feld--viertel"><label class="admin-feld__name" for="f-einheit">Pro</label><select class="admin-feld__eingabe" id="f-einheit"><option>Jahr</option><option>Monat</option><option>Stunde</option></select></div>
+          <div class="admin-feld admin-feld--dreiviertel"><label class="admin-feld__name" for="f-zusatz">Zusatz zum Lohn</label><input class="admin-feld__eingabe" id="f-zusatz" type="text" placeholder="plus Bonus"></div>
+          <label class="admin-haken" for="f-lohn-ok"><input type="checkbox" id="f-lohn-ok"><span>Der Auftraggeber hat diesen Lohn bestätigt<small>Nur dann geht der Lohn an Google. Schätzungen sind dort nicht erlaubt.</small></span></label>
+        </fieldset>
+        <fieldset class="admin-teil"><legend>Texte</legend>
+          <p class="admin-klein">H1 ist der Haupttitel der Seite, H2 sind die Zwischentitel. Die Website setzt sie automatisch über deine Texte.</p>
+          <div class="admin-feld"><label class="admin-feld__name" for="f-teaser">Kurzbeschrieb</label><textarea class="admin-feld__eingabe admin-feld__eingabe--gross" id="f-teaser" rows="3" aria-describedby="f-teaser-hilfe"></textarea><p class="admin-klein" id="f-teaser-hilfe">Ein bis zwei Sätze. Steht auf der Übersicht und oben auf der Stellenseite.</p></div>
+          <div class="admin-feld"><label class="admin-feld__name" for="f-aufgaben">Aufgaben <span class="admin-ebene">H2</span></label><textarea class="admin-feld__eingabe admin-feld__eingabe--gross" id="f-aufgaben" rows="9" placeholder="- Projekte planen und leiten&#10;- Kunden beraten&#10;- Offerten erstellen" aria-describedby="f-aufgaben-hilfe"></textarea><p class="admin-klein" id="f-aufgaben-hilfe">Eine Zeile pro Punkt. Kopierte Aufzählungszeichen entfernen wir automatisch.</p></div>
+          <div class="admin-feld"><label class="admin-feld__name" for="f-anforderungen">Anforderungen <span class="admin-ebene">H2</span></label><textarea class="admin-feld__eingabe admin-feld__eingabe--gross" id="f-anforderungen" rows="6"></textarea></div>
+          <div class="admin-feld"><label class="admin-feld__name" for="f-benefits">Das bieten wir <span class="admin-ebene">H2</span></label><textarea class="admin-feld__eingabe admin-feld__eingabe--gross" id="f-benefits" rows="5"></textarea></div>
+          <div class="admin-feld"><label class="admin-feld__name" for="f-weiter">So geht es weiter <span class="admin-ebene">H2</span></label><textarea class="admin-feld__eingabe admin-feld__eingabe--gross" id="f-weiter" rows="4" aria-describedby="f-weiter-hilfe"></textarea><p class="admin-klein" id="f-weiter-hilfe">Leerzeile für einen neuen Absatz.</p></div>
+        </fieldset>
+        <fieldset class="admin-teil"><legend>Bei Google</legend>
+          <div class="admin-feld"><label class="admin-feld__name" for="f-google">Google-Beschreibung</label><textarea class="admin-feld__eingabe" id="f-google" rows="3" aria-describedby="f-google-hilfe"></textarea><p class="admin-klein" id="f-google-hilfe">Steht nur bei Google unter dem Titel. Leer gelassen gilt der Kurzbeschrieb. <span id="text-zahl"></span></p></div>
+          <div class="admin-google" role="group" aria-label="Vorschau des Google-Treffers">
+            <p class="admin-google__seite"><span class="admin-google__zeichen" aria-hidden="true">S</span><span>ScaleZ<small id="google-pfad"></small></span></p>
+            <p class="admin-google__titel" id="google-titel"></p>
+            <p class="admin-google__text" id="google-text"></p>
+          </div>
+          <p class="admin-klein">So kann der Treffer aussehen. Google wählt den Text manchmal selbst.</p>
+        </fieldset>
+        <fieldset class="admin-teil"><legend>Frist</legend>
+          <div class="admin-feld admin-feld--halb"><label class="admin-feld__name" for="f-frist">Bewerbungsfrist</label><input class="admin-feld__eingabe" id="f-frist" type="date" aria-describedby="f-frist-hilfe"><p class="admin-klein" id="f-frist-hilfe">Danach verschwindet die Stelle automatisch von der Website.</p></div>
+          <div class="admin-feld admin-feld--halb"><span class="admin-feld__name">Publiziert am</span><p class="admin-fest" id="publiziert"></p></div>
+          <label class="admin-haken" for="f-auto"><input type="checkbox" id="f-auto"><span>Automatisch verlängern<small>Kurz vor Ablauf kommen 30 Tage dazu. Alle 60 Tage fragen wir nach, ob die Stelle noch offen ist.</small></span></label>
+          <label class="admin-haken" id="neu-zeile" for="f-neu"><input type="checkbox" id="f-neu"><span>Als neu ausschreiben<small>Setzt das Publikationsdatum auf heute. Das geht nur, wenn sich Ort, Pensum, Lohn, Aufgaben oder Anforderungen geändert haben. So verlangt es Google.</small></span></label>
+        </fieldset>
+      </form>
+
+      <div class="admin-spalte">
+        <aside class="admin-seite" id="pruef-karte" aria-labelledby="pruef-titel">
+          <h2 id="pruef-titel">Google-Prüfung</h2>
+          <p class="admin-pruef-stand" id="pruef-stand" role="status"></p>
+          <ul id="pruefung"></ul>
+        </aside>
+        <button type="button" class="button button--secondary admin-knopf" id="vorschau-knopf" aria-haspopup="dialog"><i data-icon="auge"></i>Vorschau</button>
+      </div>
+    </div>
+
+    <div class="admin-abschluss">
+      <button type="button" class="button button--primary admin-knopf" id="veroeffentlichen">Veröffentlichen</button>
+      <button type="button" class="button button--secondary admin-knopf" id="entwurf-speichern">Als Entwurf speichern</button>
+    </div>
+  </main>
+
+  <dialog class="admin-vorschau" id="vorschau" aria-label="Vorschau">
+    <div class="admin-vorschau__kopf">
+      <button type="button" class="admin-leise" id="vorschau-zu"><i data-icon="zurueck"></i><span>Zurück<span class="admin-vorschau__lang"> zum Bearbeiten</span></span></button>
+      <div class="admin-vorschau__wahl" role="group" aria-label="Ansicht">
+        <button type="button" class="admin-chip" data-ansicht="computer" aria-pressed="true">Computer</button>
+        <button type="button" class="admin-chip" data-ansicht="handy" aria-pressed="false">Handy</button>
+      </div>
+    </div>
+    <div class="admin-vorschau__buehne" id="vorschau-buehne">
+      <p class="admin-klein" id="vorschau-fehlt" hidden>Die Vorschau braucht den lokalen Server. Per Doppelklick geöffnet lässt der Browser sie nicht zu.</p>
+      <iframe id="vorschau-rahmen" title="So sieht die Seite auf der Website aus" data-src="../../jobs/projektleiter-gebaeudeautomation/"></iframe>
+    </div>
+  </dialog>
+  <noscript><p class="admin-entwurf">Der Admin-Bereich braucht JavaScript.</p></noscript>
+</body>
+</html>

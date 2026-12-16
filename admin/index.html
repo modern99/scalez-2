@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Übersicht | ScaleZ Admin</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+  <script src="../assets/js/admin/beispieldaten.js" defer></script>
+  <script src="../assets/js/admin/gemeinsam.js" defer></script>
+  <script src="../assets/js/admin/uebersicht.js" defer></script>
+</head>
+<body class="admin" data-wurzel="../" data-aktiv="start">
+  <main class="admin-inhalt" id="inhalt">
+    <div class="admin-gruss">
+      <h1 id="gruss">Hallo.</h1>
+      <p class="admin-lede">Was möchtest du machen?</p>
+    </div>
+
+    <div class="admin-start">
+      <section aria-label="Jobs">
+        <a class="admin-karte admin-karte--neu" href="jobs-vorlage/">
+          <span class="admin-karte__icon" data-icon="plus"></span>
+          <span class="admin-karte__text"><strong>Neue Stelle</strong><span>Ausfüllen, prüfen, veröffentlichen</span></span>
+          <span class="admin-karte__pfeil" data-icon="pfeil"></span>
+        </a>
+        <a class="admin-karte" href="jobs/">
+          <span class="admin-karte__icon" data-icon="koffer"></span>
+          <span class="admin-karte__text"><strong>Stellen bearbeiten</strong><span id="jobs-stand"></span></span>
+          <span class="admin-karte__pfeil" data-icon="pfeil"></span>
+        </a>
+      </section>
+      <section aria-label="Blog">
+        <a class="admin-karte admin-karte--neu" href="blog-vorlage/">
+          <span class="admin-karte__icon" data-icon="plus"></span>
+          <span class="admin-karte__text"><strong>Neuer Blogartikel</strong><span>Schreiben, prüfen, veröffentlichen</span></span>
+          <span class="admin-karte__pfeil" data-icon="pfeil"></span>
+        </a>
+        <a class="admin-karte" href="blog/">
+          <span class="admin-karte__icon" data-icon="artikel"></span>
+          <span class="admin-karte__text"><strong>Artikel bearbeiten</strong><span id="blog-stand"></span></span>
+          <span class="admin-karte__pfeil" data-icon="pfeil"></span>
+        </a>
+      </section>
+    </div>
+
+    <section class="admin-hinweise" id="hinweise" aria-label="Zu erledigen" hidden><ul></ul></section>
+  </main>
+  <noscript><p class="admin-entwurf">Der Admin-Bereich braucht JavaScript.</p></noscript>
+</body>
+</html>

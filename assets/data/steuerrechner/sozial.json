@@ -1,0 +1,18 @@
+{
+  "2026": {
+    "ahvIvEo": 0.053,
+    "ahvFreibetragRente": 16800,
+    "alv": 0.011,
+    "versichertMax": 148200,
+    "nbu": 0.012,
+    "bvg": { "eintritt": 22680, "koordination": 26460, "obergrenze": 90720, "minKoordiniert": 3780, "anteil": 0.5 }
+  },
+  "2027": {
+    "ahvIvEo": 0.053,
+    "ahvFreibetragRente": 16800,
+    "alv": 0.011,
+    "versichertMax": 148200,
+    "nbu": 0.012,
+    "bvg": { "eintritt": 23040, "koordination": 26880, "obergrenze": 92160, "minKoordiniert": 3840, "anteil": 0.5 }
+  }
+}

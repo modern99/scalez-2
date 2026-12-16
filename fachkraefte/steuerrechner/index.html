@@ -367,7 +367,7 @@
 
     <!-- Hero: dunkle Vollbreite -->
     <!-- Hero-Standard (E75, Vorlage vorlagen/hero-vorlage.html, STYLEGUIDE.md 3.7). Rollo 10.12.2026: im Hero nur Titel links (3 Zeilen) und der Rechner rechts, kein Text, keine Knöpfe; das Modul «Rechner» als eigene Sektion entfällt.
-         Rechner: Formular unten (data-strh), Skript assets/js/steuerrechner.js, Tarifdaten assets/data/steuerrechner/2026/<kanton>.json. CSS: Block STEUERRECHNER-HERO am Ende von styles.css. -->
+         Rechner: Formular unten (data-strh), Skript assets/js/steuerrechner.js, Tarifdaten assets/data/steuerrechner/<jahr>/<kanton>.json (aktuell gehalten von tools/steuerdaten.py). CSS: Block STEUERRECHNER-HERO am Ende von styles.css. -->
     <section class="page-section page-section--highlight hero hero--standard" aria-labelledby="seitentitel">
       <div class="page-section__inner">
         <nav class="breadcrumb" aria-label="Brotkrumen">
@@ -385,7 +385,7 @@
           <li>Mit offiziellen Steuerdaten</li>
         </ul>
 
-        <form class="strh" id="rechner" data-strh data-daten="../../assets/data/steuerrechner/2026/" aria-labelledby="strh-titel" novalidate>
+        <form class="strh" id="rechner" data-strh data-daten="../../assets/data/steuerrechner/" aria-labelledby="strh-titel" novalidate>
           <p class="strh__title" id="strh-titel">Deine Angaben</p>
           <div class="strh__grid">
             <div class="form-field">
@@ -517,7 +517,7 @@
               </div>
             </div>
             <p class="strh__kurs" id="strh-kurs" hidden></p>
-            <p class="strh__note" id="strh-hinweis">Schätzung nach dem Quellensteuertarif 2026 des Wohnkantons (ESTV). <a class="text-link" href="#berechnung">So rechnen wir</a>. Unverbindlich, keine Steuerberatung.</p>
+            <p class="strh__note" id="strh-hinweis">Schätzung nach dem Quellensteuertarif <span data-f="jahr">2026</span> des Wohnkantons (ESTV). <span data-f="jahr-hinweis"></span> <a class="text-link" href="#berechnung">So rechnen wir</a>. Unverbindlich, keine Steuerberatung.</p>
           </div>
         </form>
       </div>

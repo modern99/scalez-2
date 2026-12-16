@@ -28,63 +28,66 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "@id": "https://www.scale-z.ch/blog/lohn-nach-vereinbarung/#beitrag",
-    "headline": "«Lohn nach Vereinbarung» - und dann wundert man sich",
-    "description": "Fünf Jahre Erfahrung, drei Sprachen, Teamplayer - und ganz am Ende: Lohn nach Vereinbarung. Warum schlechte Stelleninserate die besten Kandidaten kosten.",
-    "inLanguage": "de-CH",
-    "datePublished": "2026-06-25",
-    "dateModified": "2026-06-25",
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": "https://www.scale-z.ch/blog/lohn-nach-vereinbarung/"
-    },
-    "url": "https://www.scale-z.ch/blog/lohn-nach-vereinbarung/",
-    "articleSection": "Für Unternehmen",
-    "wordCount": 206,
-    "timeRequired": "PT3M",
-    "author": {
-      "@type": "Person",
-      "name": "Max Schönpflug",
-      "jobTitle": "Founder",
-      "image": "https://www.scale-z.ch/assets/images/max-schoenpflug-portrait-450.webp",
-      "worksFor": {
-        "@id": "https://www.scale-z.ch/#organization"
-      }
-    },
-    "publisher": {
-      "@id": "https://www.scale-z.ch/#organization"
-    },
-    "isPartOf": {
-      "@type": "Blog",
-      "@id": "https://www.scale-z.ch/blog/#blog",
-      "name": "ScaleZ Blog",
-      "url": "https://www.scale-z.ch/blog/"
-    }
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
+    "@graph": [
       {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Start",
-        "item": "https://www.scale-z.ch/"
+        "@type": "BlogPosting",
+        "@id": "https://www.scale-z.ch/blog/lohn-nach-vereinbarung/#beitrag",
+        "headline": "«Lohn nach Vereinbarung» - und dann wundert man sich",
+        "description": "Fünf Jahre Erfahrung, drei Sprachen, Teamplayer - und ganz am Ende: Lohn nach Vereinbarung. Warum schlechte Stelleninserate die besten Kandidaten kosten.",
+        "inLanguage": "de-CH",
+        "datePublished": "2026-06-25",
+        "dateModified": "2026-06-25",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://www.scale-z.ch/blog/lohn-nach-vereinbarung/"
+        },
+        "url": "https://www.scale-z.ch/blog/lohn-nach-vereinbarung/",
+        "articleSection": "Für Unternehmen",
+        "wordCount": 206,
+        "timeRequired": "PT3M",
+        "author": {
+          "@type": "Person",
+          "name": "Max Schönpflug",
+          "url": "https://www.scale-z.ch/ueber-uns/",
+          "jobTitle": "Founder",
+          "image": "https://www.scale-z.ch/assets/images/max-schoenpflug-portrait-450.webp",
+          "worksFor": {
+            "@id": "https://www.scale-z.ch/#organization"
+          }
+        },
+        "publisher": {
+          "@id": "https://www.scale-z.ch/#organization"
+        },
+        "isPartOf": {
+          "@type": "Blog",
+          "@id": "https://www.scale-z.ch/blog/#blog",
+          "name": "ScaleZ Blog",
+          "url": "https://www.scale-z.ch/blog/"
+        }
       },
       {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Blog",
-        "item": "https://www.scale-z.ch/blog/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "«Lohn nach Vereinbarung» - und dann wundert man sich",
-        "item": "https://www.scale-z.ch/blog/lohn-nach-vereinbarung/"
+        "@type": "BreadcrumbList",
+        "@id": "https://www.scale-z.ch/blog/lohn-nach-vereinbarung/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Start",
+            "item": "https://www.scale-z.ch/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog",
+            "item": "https://www.scale-z.ch/blog/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "«Lohn nach Vereinbarung» - und dann wundert man sich",
+            "item": "https://www.scale-z.ch/blog/lohn-nach-vereinbarung/"
+          }
+        ]
       }
     ]
   }
@@ -292,8 +295,7 @@
   <!-- HEADER:END -->
 
   <main class="page-content" id="hauptinhalt">
-    <!-- ===== INHALT: Blogbeitrag ««Lohn nach Vereinbarung» - und dann wundert man sich» (erzeugt von tools/blog_artikel_bauen.py aus content/blog/lohn-nach-vereinbarung.html).
-         Hintergrundfolge: D M W D (Hero, Text auf Mud Green, weitere Beiträge, Abschluss). Alles im HTML, keine Animation, kein JavaScript nötig. ===== -->
+    <!-- ===== INHALT: Blogbeitrag, erzeugt mit tools/build.mjs aus content/blog/lohn-nach-vereinbarung.json und vorlagen/artikel.html. Nicht von Hand ändern. ===== -->
     <article class="blog-artikel">
       <!-- Artikel-Hero: bewusst kein hero--standard (lange Titel in normaler Schreibweise brauchen mehr Platz als die Bildschirm-Vorlage, Titelgrösse in BLOG-ARTIKEL begrenzt) -->
       <section class="page-section page-section--highlight blog-artikel-hero" aria-labelledby="seitentitel">
@@ -325,6 +327,7 @@
 <h2 id="das-inserat-das-schon-beim-lesen-anstrengt">Das Inserat, das schon beim Lesen anstrengt</h2><p>Kein Wunder, dass sich kaum jemand meldet. Die guten Leute haben längst einen Job. Sie haben keine Lust, sich für ein Inserat zu bewerben, das schon beim Lesen anstrengend ist. Sie scrollen weiter - oder sie kommen gar nicht erst auf die Idee zu suchen, weil sie niemand direkt anspricht.</p><p>Wer heute jemanden will, muss konkret werden. Was macht man wirklich den ganzen Tag? Was verdient man? Und warum sollte man ausgerechnet hier anfangen?</p>
 <h2 id="lohn-nach-vereinbarung-ist-kein-geheimnis-es-ist">«Lohn nach Vereinbarung» ist kein Geheimnis - es ist ein Signal</h2><p>Unternehmen, die den Lohn nicht nennen, senden damit eine klare Botschaft: Wir verhandeln gern zu unseren Gunsten. Qualifizierte Kandidaten lesen das genau so. Sie bewerben sich lieber dort, wo man ihnen auf Augenhöhe begegnet.</p><p>Wer Transparenz scheut, verliert die Kandidaten, die Optionen haben - also genau die, die man eigentlich will.</p>
 <h2 id="was-heute-wirklich-funktioniert">Was heute wirklich funktioniert</h2><p>Konkrete Angaben. Ein ehrliches Bild des Alltags. Ein Lohnband, das zeigt, dass man es ernst meint. Das reicht schon, um aus der Masse herauszustechen - weil die Messlatte so tief liegt.</p><p>Alles andere ist Zeitverschwendung. Für beide Seiten. Und genau deshalb suchen wir bei ScaleZ nicht über Inserate - wir sprechen direkt mit den Leuten, die wirklich passen könnten.</p>
+
               <aside class="blog-artikel__autorbox" aria-label="Autor">
                 <img class="blog-artikel__autor-bild" src="../../assets/images/max-schoenpflug-portrait-450.webp" alt="Max Schönpflug" width="72" height="72" loading="lazy">
                 <p class="blog-artikel__autorbox-text"><span class="blog-artikel__autor">Max Schönpflug</span><br>Founder von ScaleZ<br><span class="blog-artikel__autorbox-datum">Veröffentlicht am <time datetime="2026-06-25">25.06.2026</time></span></p>
@@ -361,13 +364,12 @@
             <article class="blog-card blog-card--paper">
               <p class="blog-card__pill">Löhne nach Beruf</p>
               <h3 class="blog-card__title"><a class="blog-card__link" href="../tiefbau-zuerich-karriere-lohn-2026/" data-blog-titel>Tiefbau Zürich 2026 Lohn und Karriere als Bauleiter</a></h3>
-              <p class="blog-card__text" data-blog-text>Bauleiter im Tiefbau verdienen in Zürich meist CHF 90&#x27;000 bis 115&#x27;000, Projektleiter CHF 95&#x27;000 bis 135&#x27;000. Die Stufen und was den Sprung ausmacht.</p>
+              <p class="blog-card__text" data-blog-text>Bauleiter im Tiefbau verdienen in Zürich meist CHF 90'000 bis 115'000, Projektleiter CHF 95'000 bis 135'000. Die Stufen und was den Sprung ausmacht.</p>
               <p class="blog-card__date"><time datetime="2026-11-09">09.11.2026</time></p>
             </article>
           </li>
         </ul>
         <p class="blog-mehr__alle"><a class="button button--secondary" href="../">Alle Beiträge ansehen</a></p>
-        <!-- AUTORENZEILE:START autor="max" datum="2026-06-25" -->
         <div class="page-autorenzeile">
           <img class="page-autorenzeile__bild" src="../../assets/images/autor-max-160.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
           <p class="page-autorenzeile__text">
@@ -375,7 +377,6 @@
             <span class="page-autorenzeile__datum">Zuletzt aktualisiert <time datetime="2026-06-25">25.06.2026</time></span>
           </p>
         </div>
-        <!-- AUTORENZEILE:END -->
       </div>
     </section>
 

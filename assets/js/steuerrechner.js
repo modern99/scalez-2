@@ -1,6 +1,11 @@
 /* steuerrechner.js: Netto-Rechner im Hero von /fachkraefte/steuerrechner/ (Rollo 10.12.2026).
-   Rechenweg und Tarifdaten wie auf der Netlify-Vorlage (Quellensteuertarife 2026 der ESTV, Sozialabzüge Stand 2026).
-   Tarifdaten: public/assets/data/steuerrechner/2026/<kanton>.json (eine Datei pro Kanton, wird erst beim Wählen geladen).
+   Rechenweg und Tarifdaten wie auf der Netlify-Vorlage (Quellensteuertarife der ESTV, Sozialabzüge).
+   Daten unter assets/data/steuerrechner/, aktuell gehalten von tools/steuerdaten.py:
+     <jahr>/<kanton>.json  Tarif, wird erst beim Wählen geladen
+     stand.json            welche Kantone für welches Jahr schon da sind
+     sozial.json           AHV, ALV, NBU, BVG je Jahr (von Hand gepflegt)
+     kurse.json            Wechselkurse EUR und USD
+   Gerechnet wird mit dem laufenden Jahr. Fehlt es noch, gilt das letzte vorhandene Jahr und im Hinweis steht es.
    Läuft nur im Browser, es wird nichts gespeichert oder gesendet. Ohne JavaScript bleibt das Formular leer.
    Startzustand (14.12.2026): Bruttolohn 0, Wohnort und Alter «Keine Angabe» (value="", abgeblendet); rechts steht der Starthinweis aus dem HTML (#strh-leer),
    solange der Lohn 0 ist oder Wohnort/Alter fehlen. Die Texte stehen im HTML, hier nur die Meldungen für fehlende Angaben. */
@@ -10,15 +15,8 @@
   var form = document.querySelector('[data-strh]');
   if (!form) return;
 
-  var JAHR = 2026;
-  var SOZIAL = {
-    ahvIvEo: 0.053,
-    ahvFreibetragRente: 16800,
-    alv: 0.011,
-    versichertMax: 148200,
-    nbu: 0.012,
-    bvg: { eintritt: 22680, koordination: 26460, obergrenze: 90720, minKoordiniert: 3780, anteil: 0.5 }
-  };
+  var JAHR = new Date().getFullYear();
+  var SOZIAL = null; /* kommt aus sozial.json, siehe grundlagen() */
   var ALTER_GUTSCHRIFT = { '18-24': 0, '25-34': 0.07, '35-44': 0.1, '45-54': 0.15, '55-64': 0.18, '65+': 0 };
   var MAX_KINDER = 5;
   var KANTONE = {
@@ -114,11 +112,34 @@
 
   /* ---------- Tarifdaten laden ---------- */
   var cache = {};
+  function holeJson(datei) {
+    return fetch(datenPfad + datei).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+  /* jüngstes Jahr bis und mit heute, für das es Daten gibt */
+  function letztesJahr(jahre) {
+    var da = jahre.map(Number).filter(function (j) { return j <= JAHR; });
+    if (!da.length) throw new Error('Keine Daten bis ' + JAHR);
+    return Math.max.apply(null, da);
+  }
+  var grundlagenAnfrage = null;
+  function grundlagen() {
+    if (!grundlagenAnfrage) {
+      grundlagenAnfrage = Promise.all([holeJson('stand.json'), holeJson('sozial.json')]).then(function (d) {
+        SOZIAL = d[1][letztesJahr(Object.keys(d[1]))];
+        return d[0].tarife;
+      });
+      grundlagenAnfrage.catch(function () { grundlagenAnfrage = null; });
+    }
+    return grundlagenAnfrage;
+  }
   function laden(kanton) {
     if (!cache[kanton]) {
-      cache[kanton] = fetch(datenPfad + kanton.toLowerCase() + '.json').then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
+      cache[kanton] = grundlagen().then(function (tarife) {
+        var jahr = letztesJahr(Object.keys(tarife).filter(function (j) { return kanton in tarife[j]; }));
+        return holeJson(jahr + '/' + kanton.toLowerCase() + '.json');
       });
       cache[kanton].catch(function () { delete cache[kanton]; });
     }
@@ -139,20 +160,16 @@
   function minus(n) { return n > 0 ? '- ' + fmt(n * faktor) : '0'; }
 
   /* ---------- Währung (CHF/EUR/USD) ----------
-     Tageskurs wird erst beim Wählen von EUR oder USD geholt (frankfurter.dev, Referenzkurse von Zentralbanken),
-     ohne Auswahl geht kein Aufruf an Dritte. Gerechnet wird in CHF, Eingabe und Anzeige in der gewählten Währung. */
-  var KURS_URL = 'https://api.frankfurter.dev/v1/latest?base=CHF&symbols=EUR,USD';
+     Der Kurs steht in kurse.json auf unserer Website (einmal am Tag von frankfurter.dev geholt, Referenzkurse der EZB).
+     Der Browser ruft keine Dritten auf. Gerechnet wird in CHF, Eingabe und Anzeige in der gewählten Währung. */
   var kurse = null, kursDatum = '', kursAnfrage = null;
   var aktuelleWaehrung = 'CHF';
   function kursHolen() {
     if (!kursAnfrage) {
-      kursAnfrage = fetch(KURS_URL).then(function (r) {
-        if (!r.ok) throw new Error('Kurs ' + r.status);
-        return r.json();
-      }).then(function (d) {
-        if (!d || !d.rates || !(d.rates.EUR > 0) || !(d.rates.USD > 0)) throw new Error('Kurs unvollständig');
-        kurse = { CHF: 1, EUR: d.rates.EUR, USD: d.rates.USD };
-        kursDatum = d.date || '';
+      kursAnfrage = holeJson('kurse.json').then(function (d) {
+        if (!d || !(d.EUR > 0) || !(d.USD > 0)) throw new Error('Kurs unvollständig');
+        kurse = { CHF: 1, EUR: d.EUR, USD: d.USD };
+        kursDatum = d.datum || '';
         return kurse;
       });
       kursAnfrage.catch(function () { kursAnfrage = null; });
@@ -232,6 +249,10 @@
       var brutto = eingabe && eingabe > 0 ? eingabe / faktor : eingabe;
       zeigeKurs(cur);
       kircheSteuern(daten, kanton);
+      if (daten) {
+        setze('jahr', String(daten.year));
+        setze('jahr-hinweis', daten.year < JAHR ? 'Der Tarif ' + JAHR + ' ist für ' + KANTONE[kanton] + ' noch nicht verfügbar, wir rechnen mit ' + daten.year + '. ' : '');
+      }
       if (!(brutto && brutto > 0)) {
         zeigeLeer(ungueltig ? 'Bitte gib einen gültigen Betrag ein.' : START_HINWEIS);
         return;

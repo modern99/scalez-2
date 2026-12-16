@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Steuerrechner | ScaleZ Admin</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+  <script src="../../assets/js/admin/beispieldaten.js" defer></script>
+  <script src="../../assets/js/admin/gemeinsam.js" defer></script>
+  <script src="../../assets/js/admin/steuerrechner.js" defer></script>
+</head>
+<body class="admin" data-wurzel="../../" data-aktiv="steuer">
+  <main class="admin-inhalt" id="inhalt">
+    <div class="admin-titelzeile"><h1>Steuerrechner</h1></div>
+    <p class="admin-lede">Steuertarife und Wechselkurse aktualisieren sich von selbst, du musst nichts freigeben. Nur die Abzüge vom Lohn kontrollierst du einmal im Jahr.</p>
+
+    <div class="admin-steuer">
+      <section aria-labelledby="tarife">
+        <h2 id="tarife">Steuertarife</h2>
+        <p id="tarif-stand"></p>
+        <ul class="admin-kantone" id="kantone"></ul>
+        <p class="admin-klein">Quelle: Eidgenössische Steuerverwaltung. Das Skript schaut am 1. jedes Monats nach neuen Dateien, im Januar täglich. Besteht eine Datei die Prüfung nicht, bleibt der alte Tarif aktiv und du siehst es hier.</p>
+      </section>
+      <section aria-labelledby="kurse">
+        <h2 id="kurse">Wechselkurse</h2>
+        <dl class="admin-eckdaten"><div><dt>1 CHF in Euro</dt><dd>1.0728</dd></div><div><dt>1 CHF in US-Dollar</dt><dd>1.1515</dd></div><div><dt>Stand</dt><dd>15.12.2026</dd></div></dl>
+        <p class="admin-klein">Quelle: Europäische Zentralbank über frankfurter.dev, neu an jedem Werktag.</p>
+      </section>
+    </div>
+
+    <form id="abzuege">
+        <fieldset class="admin-teil"><legend>Abzüge vom Lohn</legend>
+          <div class="admin-feld admin-feld--halb"><label class="admin-feld__name" for="jahr">Jahr</label><select class="admin-feld__eingabe" id="jahr"><option>2026</option><option>2027</option></select></div>
+          <p class="admin-klein" id="jahr-hinweis" role="status"></p>
+          <p class="admin-klein">Die Werte ändern sich meist auf den 1. Januar. Ab Dezember erinnert dich die Übersicht, wenn das neue Jahr noch fehlt.</p>
+          <div class="admin-feld admin-feld--viertel"><label class="admin-feld__name" for="ahv">AHV, IV, EO in %</label><input class="admin-feld__eingabe" id="ahv" type="number" min="0" step="any" required></div>
+          <div class="admin-feld admin-feld--viertel"><label class="admin-feld__name" for="alv">ALV in %</label><input class="admin-feld__eingabe" id="alv" type="number" min="0" step="any" required></div>
+          <div class="admin-feld admin-feld--viertel"><label class="admin-feld__name" for="nbu">NBU in %</label><input class="admin-feld__eingabe" id="nbu" type="number" min="0" step="any" required></div>
+          <div class="admin-feld admin-feld--viertel"><label class="admin-feld__name" for="max">Höchstlohn ALV, NBU in CHF</label><input class="admin-feld__eingabe" id="max" type="number" min="0" step="any" required></div>
+          <div class="admin-feld admin-feld--viertel"><label class="admin-feld__name" for="eintritt">BVG Eintrittsschwelle in CHF</label><input class="admin-feld__eingabe" id="eintritt" type="number" min="0" step="any" required></div>
+          <div class="admin-feld admin-feld--viertel"><label class="admin-feld__name" for="koordination">BVG Koordinationsabzug in CHF</label><input class="admin-feld__eingabe" id="koordination" type="number" min="0" step="any" required></div>
+          <div class="admin-feld admin-feld--viertel"><label class="admin-feld__name" for="obergrenze">BVG Obergrenze in CHF</label><input class="admin-feld__eingabe" id="obergrenze" type="number" min="0" step="any" required></div>
+          <div class="admin-feld admin-feld--viertel"><label class="admin-feld__name" for="minimum">BVG kleinster versicherter Lohn</label><input class="admin-feld__eingabe" id="minimum" type="number" min="0" step="any" required></div>
+          <div><button type="submit" class="button button--secondary admin-knopf">Abzüge speichern</button></div>
+        </fieldset>
+    </form>
+  </main>
+  <noscript><p class="admin-entwurf">Der Admin-Bereich braucht JavaScript.</p></noscript>
+</body>
+</html>

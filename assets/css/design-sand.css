@@ -1907,3 +1907,17 @@ html body .review-controls__button:hover, html body .review-controls__button:foc
 .fk-berufe__sparte--tiefbau     { --sparte-bild: url("../images/berufe-sparte-tiefbau-1200.webp"); }
 .fk-berufe__sparte--architektur { --sparte-bild: url("../images/berufe-sparte-architektur-1200.webp"); }
 .fk-berufe__sparte--immobilien  { --sparte-bild: url("../images/berufe-sparte-immobilien-1200.webp"); }
+
+/* 33. Abschluss (contact-hero-end) auf dem Handy zentriert (Q, 16.12.2026): Profilbild, Titel und Text mittig.
+   Gilt unter 40 em auf allen Seiten mit dem Block. Knöpfe bleiben unverändert. Zurücknehmen: Block löschen. */
+@media (max-width: 39.99em) {
+  .mb2-contact.mb2-contact--kevin .mb2-contact__intro { justify-items: center; text-align: center; }
+  .mb2-contact.mb2-contact--kevin .mb2-contact__intro :is(.mb2-contact__title, .mb2-contact__text) { margin-inline: auto; text-align: center; hyphens: manual; text-wrap: balance; }
+}
+
+/* 34. Stellen- und Artikelseite: sehr lange Wörter brechen um, statt die Karten breiter zu ziehen (Q, 16.12.2026)
+   «anywhere» statt «break-word», weil nur damit auch die Mindestbreite im Raster schrumpft. Tabellen behalten ihre Spaltenbreiten. */
+@media (max-width: 63.99em) { .job-detail { grid-template-columns: minmax(0, 1fr); } }
+.job-detail-section .page-section__inner,
+.job-detail-section .page-section__inner :is(h1, h2, p, li, dd, span, a),
+.blog-artikel .page-section__inner :is(h1, h2, h3, h4, p, li, a, span):not(table *) { overflow-wrap: anywhere; min-width: 0; }
