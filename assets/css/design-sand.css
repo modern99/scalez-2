@@ -1907,3 +1907,4 @@ html body .review-controls__button:hover, html body .review-controls__button:foc
 .fk-berufe__sparte--tiefbau     { --sparte-bild: url("../images/berufe-sparte-tiefbau-1200.webp"); }
 .fk-berufe__sparte--architektur { --sparte-bild: url("../images/berufe-sparte-architektur-1200.webp"); }
 .fk-berufe__sparte--immobilien  { --sparte-bild: url("../images/berufe-sparte-immobilien-1200.webp"); }
+.fk-berufe__sparte--gebaeudeautomation { --sparte-bild: url("../images/berufe-sparte-gebaeudeautomation-1200.webp"); }
