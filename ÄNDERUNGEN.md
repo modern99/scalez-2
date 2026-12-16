@@ -291,3 +291,12 @@ Die Berufe im Bauwesen zeigen jetzt die Stellen, die ScaleZ wirklich besetzt. Im
 - **Reihenfolge:** Innerhalb jeder Sparte zuerst Fachausweis und Diplom, dann HF und FH, zuletzt Kader.
 - **Bilder:** Jede Sparte hat oben ein passendes Foto mit dunklem Verlauf und weisser Schrift. Hochbau zeigt einen Rohbau mit Kran, Tiefbau einen Vermesser vor dem Bagger, Planung einen Architekturentwurf und Immobilien Schlüssel mit Hausmodellen. Die Fotos sind die bisherigen Berufe-Bilder (`berufe-*-800.webp`).
 - Die Einleitung lautet neu «Vom Polier bis zur Bereichsleitung» und nennt auch Bauherren.
+
+### 33. Bauwesen: neue Fotos für die Berufe-Sparten
+Die vier Sparten-Karten haben neue Fotos, die der Kunde ausgewählt hat. Alle stammen von Pexels (frei nutzbar, keine Namensnennung nötig).
+- Hochbau: Bauarbeiter am Gerüst (Pexels 37352217).
+- Tiefbau: Brückenbau aus der Luft (Pexels 11701517).
+- Planung und Architektur: moderne Wohnüberbauung (Pexels 33320791).
+- Immobilien: Schlüssel mit Hausmodellen (Pexels 31424880).
+- Die Fotos liegen als `assets/images/berufe-sparte-{hochbau,tiefbau,architektur,immobilien}-1200.webp` im Projekt, je 35 bis 130 KB.
+- Der dunkle Verlauf ist oben heller, damit die Fotos besser wirken. Hinter der Schrift bleibt er dunkel, auf dem Handy etwas kräftiger.
