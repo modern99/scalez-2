@@ -3744,3 +3744,12 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 .ba2 .blog-artikel__text figure.blog-artikel__titelbild, .ba2 .blog-artikel__text figure:has(> img) { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; overflow: visible !important; }
 .ba2 .blog-artikel__text figure.blog-artikel__titelbild::before, .ba2 .blog-artikel__text figure:has(> img)::before { content: none !important; }
 .ba2 .blog-artikel__text figure.blog-artikel__titelbild { margin-top: 0 !important; }
+
+/* 69. Einheitlicher Flattersatz (16.12.2026, Wunsch Max «cleanes Gesamtbild»): Fast alle Texte waren schon linksbündig,
+   33 Absätze standen noch im Blocksatz (Fachkräfte-Ablauf, Fachbereich-Heros und Fussnoten, Steuerrechner). Jetzt überall linksbündig,
+   ohne automatische Silbentrennung; zentrierte Texte bleiben zentriert. Zurücknehmen: Block löschen. */
+main :where(p, dd, li) { text-align: start; }
+main li, main dd { text-align: start; }
+main :is(.lede, .lede--strich, .hero__lede, .page-section__footnote, .fk-bw-hero__eyebrow, .mb2-contact__text, .fka-disk__text, .mb3-stair__du p, .mb3-stair__cols p) {
+  text-align: left !important; text-justify: auto; -webkit-hyphens: manual !important; hyphens: manual !important;
+}
