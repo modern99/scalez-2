@@ -2452,3 +2452,130 @@ html body .review-controls__button:hover, html body .review-controls__button:foc
 .fk2 .rg2-hero__punkte .fka2-haken { width: 1.2rem; height: 1.2rem; background: rgb(255 80 5 / 0.16); border: 1px solid rgb(255 80 5 / 0.45); color: rgb(255 170 130); font-size: 0.62rem; }
 main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 .fk2 .fk2-hero .rg2-hero__punkte { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+
+
+/* ==========================================================================
+   42. Unternehmen › Leistungen (/unternehmen/leistungen/): komplett neu (16.12.2026). Klasse .ul2 am <main> (dazu .fk-fb-neu).
+   Gleiche Bausteine wie die neuen Fachkräfte-Seiten: Hero mit Bild, Dachzeile mit orangem Strich, weisse Tafeln, Zeitstrahl (35), FAQ-Zeilen (40), Abschluss .fk-schritt.
+   Zurücknehmen: Block löschen, HTML und Bild hero-un-leistungen-* aus Git.
+   ========================================================================== */
+.ul2 .rg2-eyebrow { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.9rem !important; color: var(--color-core-black) !important; font-size: 0.75rem !important; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.ul2 .rg2-eyebrow::before { content: ""; width: 2rem; height: 2px; background: var(--color-accent); }
+.ul2 :is(.lede, p, li, span, td, th, h4) { text-align: left !important; hyphens: manual !important; }
+.ul2 h2 { margin-bottom: 1.25rem; }
+.ul2 .lede { max-width: 62ch; }
+.ul2 .fq2-frage__titel { margin: 0 !important; color: var(--color-core-black) !important; font-size: clamp(1rem, 1.4vw, 1.12rem) !important; font-weight: 600 !important; line-height: 1.4 !important; letter-spacing: 0 !important; }
+.ul2 .fq2-frage__antwort p { margin: 0 !important; max-width: 62ch; color: #4a463f !important; font-size: 0.97rem !important; line-height: 1.65 !important; }
+.ul2 .ul2-faq .page-autorenzeile { margin-top: clamp(3rem, 6vw, 4.5rem); }
+
+/* Hero */
+.ul2 .ul2-hero { --hero-bild-2000: url("../images/hero-un-leistungen-2000.webp"); --hero-bild-1000: url("../images/hero-un-leistungen-1000.webp"); background-position: 55% 35% !important; }
+.ul2 .ul2-hero__titel { font-size: clamp(2.5rem, 5.6vw, 4.75rem) !important; line-height: 1.03 !important; max-width: 17ch; }
+.ul2 .ul2-hero__ledes { display: grid; gap: 0.75rem; max-width: 46rem; }
+.ul2 .ul2-hero__ledes .hero__lede { margin: 0 !important; }
+.ul2 .rg2-hero__punkte { gap: 0.6rem 1.5rem; margin: 1.75rem 0 clamp(1.5rem, 3vw, 2.5rem); }
+.ul2 .rg2-hero__punkte li { gap: 0.5rem; color: rgb(255 255 255 / 0.82); font-size: 0.88rem; font-weight: 500; }
+.ul2 .rg2-hero__punkte .fka2-haken { width: 1.2rem; height: 1.2rem; background: rgb(255 80 5 / 0.16); border: 1px solid rgb(255 80 5 / 0.45); color: rgb(255 170 130); font-size: 0.62rem; }
+
+/* Das Wichtigste in Kürze: eine Tafel, fünf Zellen */
+.ul2-kurz__liste { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 2rem 0 0; padding: 0; list-style: none; border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); overflow: hidden; }
+.ul2-kurz__liste li { display: flex; flex-direction: column; gap: 0.9rem; padding: 1.6rem 1.4rem 1.7rem; color: var(--color-core-black); font-size: 1rem; font-weight: 500; line-height: 1.45; }
+.ul2-kurz__liste li + li { border-left: 1px solid rgba(36, 33, 29, 0.1); }
+.ul2-kurz__nr { color: var(--color-accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; }
+.ul2-kurz__nr::after { content: ""; display: block; width: 1.75rem; height: 2px; margin-top: 0.6rem; background: var(--color-accent); }
+
+/* Modelle: Suchmandat dunkel, Erfolgsbasis weiss, darunter Entscheidungshilfe */
+.ul2-modelle__raster { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1rem; margin-top: 2.25rem; align-items: stretch; }
+.ul2-modell { position: relative; display: flex; flex-direction: column; gap: 1.5rem; padding: clamp(1.75rem, 3vw, 2.5rem); border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); overflow: hidden; }
+.ul2-modell::before { content: ""; position: absolute; left: clamp(1.75rem, 3vw, 2.5rem); top: 0; width: 3rem; height: 3px; background: var(--color-accent); }
+.ul2-modell--dunkel { background: var(--color-core-black); border-color: var(--color-core-black); }
+.ul2 .ul2-modell__tag { margin: 0 !important; color: var(--color-accent) !important; font-size: 0.75rem !important; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.ul2 .ul2-modell__name { margin: -1rem 0 0 !important; color: var(--color-core-black); font-size: clamp(1.75rem, 3vw, 2.4rem) !important; line-height: 1.1 !important; letter-spacing: -0.02em; }
+.ul2-modell__block { padding-top: 1.25rem; border-top: 1px solid rgba(36, 33, 29, 0.1); }
+.ul2 .ul2-modell__block h4 { margin: 0 0 0.6rem !important; color: var(--color-core-black); font-size: 1.05rem !important; font-weight: 700; line-height: 1.35; }
+.ul2 .ul2-modell__block p { margin: 0 0 0.75rem !important; color: #4a463f; font-size: 0.97rem; line-height: 1.65; }
+.ul2 .ul2-modell__block p:last-child { margin-bottom: 0 !important; }
+.ul2 .ul2-modell--dunkel .ul2-modell__name, .ul2 .ul2-modell--dunkel h4 { color: var(--color-pure-white) !important; }
+.ul2 .ul2-modell--dunkel .ul2-modell__block { border-top-color: rgb(255 255 255 / 0.14); }
+.ul2 .ul2-modell--dunkel .ul2-modell__block p { color: rgb(255 255 255 / 0.78) !important; }
+.ul2 .ul2-modell--dunkel .text-link { color: var(--color-pure-white) !important; }
+.ul2-wahl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); margin-top: 1rem; padding: clamp(1.75rem, 3vw, 2.5rem); border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); }
+.ul2 .ul2-wahl h3 { margin: 0 0 0.75rem !important; font-size: clamp(1.3rem, 2vw, 1.6rem) !important; line-height: 1.2 !important; }
+.ul2 .ul2-wahl__text p { margin: 0 0 0.75rem !important; color: #4a463f; font-size: 0.97rem; line-height: 1.65; }
+.ul2-wahl__kriterien { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.ul2 .ul2-wahl__kriterien li { padding: 1.1rem 1.25rem 1.15rem 1.35rem; border-left: 3px solid var(--color-accent); border-radius: 0 0.75rem 0.75rem 0; background: #f7f3ee; color: #4a463f; font-size: 0.95rem; line-height: 1.6; }
+.ul2 .ul2-wahl__kriterien strong { display: block; margin-bottom: 0.2rem; color: var(--color-core-black); font-size: 1rem; }
+
+/* Vergleich: Tabelle in weisser Tafel, Spalte Suchmandat betont */
+.ul2-tabelle { margin-top: 2rem; border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); overflow-x: auto; }
+.ul2-tabelle table { width: 100%; min-width: 40rem; border-collapse: collapse; }
+.ul2 .ul2-tabelle th, .ul2 .ul2-tabelle td { padding: 1.05rem 1.4rem; border-top: 1px solid rgba(36, 33, 29, 0.08); vertical-align: top; color: #4a463f; font-size: 0.95rem; line-height: 1.55; }
+.ul2 .ul2-tabelle thead th { position: relative; border-top: 0; padding-top: 1.5rem; padding-bottom: 1.2rem; color: var(--color-core-black); font-size: 1.1rem; font-weight: 700; }
+.ul2 .ul2-tabelle tbody th { width: 18%; color: var(--color-core-black); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.ul2 .ul2-tabelle td:nth-child(2), .ul2 .ul2-tabelle .ul2-tabelle__fokus { background: #f7f3ee; color: var(--color-core-black); }
+.ul2 .ul2-tabelle .ul2-tabelle__fokus::before { content: ""; position: absolute; left: 1.4rem; top: 0; width: 3rem; height: 3px; background: var(--color-accent); }
+.ul2 .ul2-tabelle tbody tr:hover td, .ul2 .ul2-tabelle tbody tr:hover th { background-color: #f3ede6; }
+
+/* Leistungsumfang: Zeitstrahl wie Ablauf, Foto von Max hochkant */
+.ul2 .ul2-umfang__bild img { aspect-ratio: 4 / 5; object-position: 50% 20%; }
+.ul2 .ul2-umfang .fka2-ablauf__seite { position: sticky; top: 7rem; }
+.ul2 .fka2-schritt__karte h3 { margin: 0 0 0.4rem !important; font-size: 1.15rem !important; }
+.ul2 .fka2-schritt__karte p { margin: 0 !important; color: #4a463f; font-size: 0.97rem; line-height: 1.6; }
+
+/* Markteinschätzung: dunkel */
+.ul2 .ul2-markt { background: var(--color-core-black) !important; }
+.ul2-markt__raster { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.ul2 .ul2-markt h2 { color: var(--color-pure-white) !important; }
+.ul2 .ul2-markt .lede { margin-bottom: 2rem !important; color: rgb(255 255 255 / 0.78) !important; }
+.ul2 .ul2-markt .rg2-eyebrow { color: var(--color-pure-white) !important; }
+.ul2 .ul2-markt__reports-titel { margin: 0 0 0.75rem !important; color: rgb(255 255 255 / 0.6) !important; font-size: 0.75rem !important; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.ul2-markt__reports ul { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.ul2-report { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1.1rem; padding: 1.2rem 1.4rem; border-radius: 1rem; border: 1px solid rgb(255 255 255 / 0.12); background: rgb(255 255 255 / 0.04); color: var(--color-pure-white) !important; text-decoration: none !important; transition: border-color 0.2s, background 0.2s; }
+.ul2-report:hover, .ul2-report:focus-visible { border-color: var(--color-accent); background: rgb(255 255 255 / 0.07); }
+.ul2 .ul2-report__nr { color: var(--color-accent) !important; font-size: 0.8rem; font-weight: 700; }
+.ul2 .ul2-report__titel { color: var(--color-pure-white) !important; font-size: 1.02rem; font-weight: 600; line-height: 1.4; }
+.ul2 .ul2-report__pfeil { color: var(--color-accent) !important; font-size: 1.2rem; transition: transform 0.2s; }
+.ul2-report:hover .ul2-report__pfeil { transform: translateX(0.25rem); }
+
+/* Kosten und Bewilligung: zwei weisse Karten */
+.ul2-kosten__raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.ul2-kosten__karte { position: relative; padding: clamp(1.75rem, 3vw, 2.5rem); border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); }
+.ul2 .ul2-kosten__karte h2 { font-size: clamp(1.5rem, 2.4vw, 2rem) !important; line-height: 1.15 !important; }
+.ul2 .ul2-kosten__karte p { margin: 0 0 0.75rem !important; color: #4a463f; font-size: 0.97rem; line-height: 1.65; }
+
+@media (max-width: 74.99em) {
+  .ul2-kurz__liste { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ul2-kurz__liste li:nth-child(4) { border-left: 0; }
+  .ul2-kurz__liste li:nth-child(n+4) { border-top: 1px solid rgba(36, 33, 29, 0.1); }
+}
+@media (max-width: 59.99em) {
+  .ul2-modelle__raster, .ul2-wahl, .ul2-markt__raster, .ul2-kosten__raster { grid-template-columns: minmax(0, 1fr); }
+  .ul2 .ul2-umfang .fka2-ablauf__seite { position: static; }
+}
+@media (max-width: 37.49em) {
+  .ul2-kurz__liste { grid-template-columns: minmax(0, 1fr); }
+  .ul2-kurz__liste li { flex-direction: row; align-items: baseline; gap: 1rem; padding: 1.1rem 1.25rem; border-left: 0 !important; }
+  .ul2-kurz__liste li + li { border-top: 1px solid rgba(36, 33, 29, 0.1); }
+  .ul2-kurz__nr::after { display: none; }
+  .ul2 .ul2-hero__titel { font-size: clamp(2.2rem, 10vw, 2.75rem) !important; }
+  .ul2-report { padding: 1rem 1.1rem; gap: 0.8rem; }
+}
+.ul2 .ul2-wahl__hinweis { margin: 0 0 0.75rem !important; color: var(--color-core-black) !important; font-size: 0.9rem; font-weight: 600; }
+@media (max-width: 37.49em) {
+  /* Titel: «Festanstellungen» passt ohne Trennung in die Zeile */
+  .ul2 .ul2-hero__titel { font-size: clamp(1.9rem, 8.4vw, 2.3rem) !important; }
+  /* Vergleichstabelle auf dem Handy: jede Zeile als Block, beide Modelle untereinander mit Bezeichnung, kein seitliches Scrollen */
+  .ul2-tabelle { overflow: hidden; }
+  .ul2-tabelle table, .ul2-tabelle tbody, .ul2-tabelle tr, .ul2 .ul2-tabelle th, .ul2 .ul2-tabelle td { display: block; width: auto !important; min-width: 0; }
+  .ul2-tabelle thead { display: none; }
+  .ul2-tabelle tbody tr { padding: 1.1rem 1.25rem 1.2rem; border-top: 1px solid rgba(36, 33, 29, 0.1); }
+  .ul2-tabelle tbody tr:first-child { border-top: 0; }
+  .ul2 .ul2-tabelle tbody th { padding: 0 0 0.6rem; border: 0; color: var(--color-accent); background: none !important; }
+  .ul2 .ul2-tabelle tbody td { padding: 0.55rem 0 0; border: 0; background: none !important; }
+  .ul2 .ul2-tabelle tbody td::before { content: attr(data-modell); display: block; margin-bottom: 0.1rem; color: var(--color-core-black); font-size: 0.8rem; font-weight: 700; }
+}
+/* Titelgrösse gezielt (die allgemeine Hero-Regel ist spezifischer) */
+.ul2 .fk-bw-hero .hero__title.ul2-hero__titel { font-size: clamp(2.5rem, 5.6vw, 4.75rem) !important; line-height: 1.03 !important; }
+.ul2 .fk-bw-hero .ul2-hero__ledes .hero__lede.fk-bw-hero__lede { margin: 0 !important; }
+.ul2 .ul2-hero__ledes { margin-bottom: 2.25rem; }
+@media (max-width: 37.49em) { .ul2 .fk-bw-hero .hero__title.ul2-hero__titel { font-size: clamp(1.9rem, 8.4vw, 2.3rem) !important; } }

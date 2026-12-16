@@ -567,3 +567,16 @@ Seite `/fachkraefte/`, die Einstiegsseite für Fachkräfte. Sie fügt die besten
 - **Reihenfolge:** Hero → Was macht ScaleZ für dich? → Alles, was du für deinen Jobwechsel brauchst → Fachbereiche → Ablauf → Aktuelle Jobs → «Lieber gleich mit einem Menschen reden?» → Häufige Fragen (jetzt ganz unten, mit Autorenzeile).
 - **Leistung und Wechsel einheitlich:** Beide Bereiche stehen direkt untereinander, ohne Trennlinie dazwischen. Beide sind jetzt je eine weisse Tafel mit Zellen und feinen Trennlinien, statt vieler Einzelkarten. Oben stehen die vier Zahlen, darunter die acht Links. Beim Darüberfahren wird die Link-Zelle leicht sandfarben und der Pfeil orange. Auf dem Handy stehen die Zellen untereinander in derselben Tafel.
 - **Haken im Hero dezenter:** Die drei Haken (Kostenlos für dich, Dein Chef erfährt nichts, Rückmeldung innert 2 Arbeitstagen) sind kleiner. Der Kreis ist nur noch blass orange mit feiner Kontur statt voll orange, der Text etwas leiser. Unten hat der Hero mehr Luft.
+
+### 73. Unternehmen › Leistungen: komplett neu gestaltet
+Seite `/unternehmen/leistungen/`. Sie hat jetzt denselben Stil wie die neuen Fachkräfte-Seiten: Hero mit Bild, orange Striche vor jeder Dachzeile, weisse Tafeln und derselbe Abschluss. Alle Texte sind 1:1 übernommen (Ansprache «Sie»), ebenso das JSON-LD. Neu formuliert sind nur die Dachzeilen, die drei Haken im Hero, die Bezeichnungen auf den Modell-Karten und ein Satz im Abschluss (aus dem Text zur Markteinschätzung).
+- **Hero:** Neues Foto (Beratungsgespräch im Büro, Pexels 8730006), abgedunkelt. Dachzeile «Leistungen für Unternehmen», gleicher Titel und Text. Knöpfe «Kostenlose Markteinschätzung» und «Modelle vergleichen» (springt zur Tabelle). Dazu drei dezente Haken: Nur Festanstellungen, 1 bis 3 geprüfte Kandidaten, Bewilligt vom AWA Kanton Zürich. Das Laufband entfällt.
+- **Das Wichtigste in Kürze:** Die fünf Punkte stehen nummeriert in einer weissen Tafel.
+- **Welche Modelle bietet ScaleZ an?:** Zwei Karten nebeneinander: links «Suchmandat» dunkel als Schwerpunkt, rechts «Vermittlung auf Erfolgsbasis» weiss. Darunter «Welches Modell passt zu Ihrer Stelle?», rechts die beiden Kriterien mit orangem Rand.
+- **Die beiden Modelle auf einen Blick:** Die Tabelle steht in einer weissen Tafel, die Spalte Suchmandat ist leicht getönt und hat einen orangen Strich. Auf dem Handy wird jede Zeile ein Block mit beiden Modellen untereinander, ohne seitliches Scrollen.
+- **Was ist in jeder Suche enthalten?:** Die sechs Leistungen stehen als Zeitstrahl mit oranger Linie wie beim Ablauf für Fachkräfte. Links ist ein Foto von Max, das beim Scrollen stehen bleibt.
+- **Kostenlose Markteinschätzung:** Dunkler Bereich mit Knopf «Markteinschätzung anfordern», rechts die drei Lohnreports als Zeilen mit orangem Pfeil.
+- **Kosten und Bewilligung:** Zwei weisse Karten nebeneinander.
+- **Abschluss:** «Kostenlose Markteinschätzung anfordern» mit Max, gleicher Block wie auf allen neuen Seiten. Er steht jetzt vor den Fragen.
+- **FAQ:** Ganz unten, im Stil der FAQ-Seite (links Titel, rechts die drei Fragen). Die Texte sind unverändert.
+- **Zurücknehmen:** Abschnitt 42 in `design-sand.css` löschen, `unternehmen/leistungen/index.html` aus Git zurückholen, `hero-un-leistungen-*.webp` löschen.
