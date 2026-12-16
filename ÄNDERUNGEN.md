@@ -929,3 +929,14 @@ Quentin und wir haben parallel auf `design/startseite` gearbeitet. Beide Stände
 - Wunsch Max: Auf dem Desktop steht der Text jetzt links und das Foto rechts. Auf dem Handy bleibt die Reihenfolge gleich: Text, Karten, Knopf, Foto.
 - «Max Schönpflug und Kevin Kigle» im Text ist kein Link mehr und nicht mehr orange unterstrichen. Zu «Über uns» führt der Knopf «Mehr über ScaleZ».
 - Das Namensschild im Foto bleibt reiner Text, ohne Knopf.
+
+### 121. Über uns: neuer Bereich «Unsere Vision»
+- Wunsch Max: ein neuer, dunkler Bereich zwischen «Wofür wir stehen» und dem Team. Er unterbricht die hellen Abschnitte und fällt dadurch auf.
+- **Kopf:** Dachzeile «Unsere Vision», Titel «Recruiting, dem man wieder **vertraut.**» (letztes Wort orange). Daneben ein kurzer Text: Fachkräfte und Unternehmen sollen bei Recruiting nicht mehr an Massenmails und leere Versprechen denken, sondern an einen Menschen, der zuhört, ehrlich ist und die richtigen Leute zusammenbringt.
+- **Drei Karten:** Jede Karte stellt «Heute oft» (grau) und «Unser Ziel» (weiss, orange Marke) gegenüber.
+  1. **Für Fachkräfte:** Anrufe ohne Plan → ein Ansprechpartner, der den Markt kennt und sich nur meldet, wenn es passt.
+  2. **Für Unternehmen:** Stapel ungelesener Dossiers → wenige, passende Kandidaten, ehrlich eingeschätzt, schnell besetzt.
+  3. **Für die Branche:** Personalabteilung, Fachabteilung und Berater reden aneinander vorbei → alle am selben Tisch, mit Klartext.
+- **Schlusszeile:** «Vier Fachbereiche. Die ganze Deutschschweiz. Eine Besetzung nach der anderen.»
+- **Texte:** Neu geschrieben und abgeleitet aus Aussagen, die schon auf der Website stehen (Haltung, Werte, Texte von Max und Kevin im Team). Keine neuen Zahlen oder Versprechen. **Bitte von Max bestätigen.**
+- **CSS:** Abschnitt 66.
