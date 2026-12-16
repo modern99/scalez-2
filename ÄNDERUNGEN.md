@@ -668,3 +668,9 @@ Die Seite `/ueber-uns/` hat jetzt dieselbe Linie wie die übrigen neuen Seiten. 
 - **Die Köpfe dahinter.:** Max und Kevin haben je ein grosses Foto (Max im Büro, Kevin vor dem Büro), Rolle, Name, ein Kärtchen mit ihren Fachbereichen und ihren Text. Die Anordnung wechselt (Bild links, Bild rechts). Kevins Satz «Mit ScaleZ möchte ich das ändern und Klartext reden!» ist mit orangem Strich hervorgehoben. Die Sprungmarken #max-schoenpflug und #kevin-kigle bleiben.
 - **Abschluss:** Derselbe Block mit Max wie überall, Titel, Text und Knöpfe wie bisher.
 - **Zurücknehmen:** Abschnitt 48 in `design-sand.css` löschen, HTML aus Git zurückholen.
+
+### 84. Über uns: Team-Fotos angepasst (Wunsch Max)
+- **Max:** Dasselbe Foto im Büro, aber anders zugeschnitten. Max steht jetzt mittiger im Bild, mit weniger Luft über dem Kopf.
+- **Kevin:** Statt des Fotos vor dem Haus steht jetzt das Foto mit Bürohintergrund.
+- **Fachbereich-Kärtchen** unter den Namen entfernt.
+- **Hero:** Damit kein Foto doppelt vorkommt, zeigt der Hero jetzt die beiden Anzug-Porträts von Max und Kevin. Sie passen gut zum dunklen Hintergrund.

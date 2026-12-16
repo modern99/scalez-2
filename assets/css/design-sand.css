@@ -3010,3 +3010,9 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 .uu2 .uu2-hero .breadcrumb__link, .uu2 .uu2-hero .breadcrumb__item { color: rgb(255 255 255 / 0.7) !important; }
 .uu2 .uu2-hero .button--secondary { border: 1px solid rgb(255 255 255 / 0.45) !important; color: var(--color-pure-white) !important; background: transparent !important; }
 .uu2 .uu2-hero .button--secondary:hover { border-color: var(--color-pure-white) !important; }
+/* 48b (16.12.2026, Max): Max im Bild mittiger (weniger Luft oben), Kevin mit Bürohintergrund; Hero mit den Anzug-Porträts. */
+#max-schoenpflug .uu2-person__bild img { object-position: 50% 80%; }
+#kevin-kigle .uu2-person__bild img { object-position: 50% 35%; }
+.uu2 .uu2-person__text h3 { margin-bottom: 1.5rem !important; }
+.uu2-hero__bild { object-position: 50% 15%; }
+.uu2-hero__bild--2 { object-position: 50% 0%; }
