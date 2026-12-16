@@ -436,3 +436,6 @@ Sehr lange Wörter ohne Leerzeichen ziehen die Karten nicht mehr breiter, sie br
 - Menü und Fusszeile dieser Seiten kommen aus `jobs/index.html` und `blog/index.html`.
 - Das Aussehen ist gleich geblieben. Nur die Tags folgen jetzt der Branche, zum Beispiel «Bau & Infrastruktur» statt «Immobilien».
 - Die Angabe `directApply` ist aus den Stellen entfernt, bis das Bewerbungsformular funktioniert.
+
+### 56. Blogartikel: mittlere Autorenzeile entfernt
+Der Autorenkasten direkt unter dem Artikeltext ist weg. Es bleiben die Zeile oben beim Titel und die Autorenzeile vor dem Abschluss. Geändert in `vorlagen/artikel.html`, gilt für alle 17 Artikel und die Vorschau im Admin.

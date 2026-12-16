@@ -157,10 +157,11 @@
       q('.blog-artikel-hero__lede').textContent = e.einleitung || 'Hier steht die Einleitung.';
       d.querySelectorAll('.blog-artikel__autor-bild').forEach(function (b) { if (b.getAttribute('src') !== person[0]) b.src = person[0]; });
       q('.blog-artikel__meta-text').innerHTML = '<span class="blog-artikel__autor">' + esc(A.AUTOREN[e.autor]) + '</span>, ' + person[1] + '<br>' + A.datumDe(tag) + ' · ' + A.mehrzahl(minuten(e.html), 'Minute', 'Minuten') + ' Lesezeit';
-      q('.blog-artikel__autorbox-text').innerHTML = '<span class="blog-artikel__autor">' + esc(A.AUTOREN[e.autor]) + '</span><br>' + person[1] + '<br><span class="blog-artikel__autorbox-datum">Veröffentlicht am ' + A.datumDe(tag) + '</span>';
-      var feld = q('.blog-artikel__text'), box = q('.blog-artikel__autorbox');
-      while (feld.firstChild !== box) feld.firstChild.remove();
-      box.insertAdjacentHTML('beforebegin', e.html || '<p>Hier steht der Text.</p>'); /* e.html ist gefiltert, siehe saeubern() */
+      q('.page-autorenzeile__bild').src = '../../assets/images/autor-' + (e.autor === 'kevin' ? 'kevin' : 'max') + '-160.webp';
+      q('.page-autorenzeile__name').innerHTML = 'Autor: <a class="text-link" href="#">' + esc(A.AUTOREN[e.autor]) + '</a>, ' + (e.autor === 'kevin' ? 'Partner' : 'Gründer') + ' und Headhunter bei ScaleZ';
+      q('.page-autorenzeile__datum').textContent = 'Zuletzt aktualisiert ' + A.datumDe(tag);
+      var feld = q('.blog-artikel__text');
+      feld.innerHTML = e.html || '<p>Hier steht der Text.</p>'; /* e.html ist gefiltert, siehe saeubern() */
       var inhalt = Array.prototype.map.call(feld.querySelectorAll('h2'), function (h) { return '<li><a href="#">' + esc(h.textContent) + '</a></li>'; });
       q('.blog-toc').hidden = !inhalt.length;
       q('.blog-toc__list').innerHTML = inhalt.join('');
