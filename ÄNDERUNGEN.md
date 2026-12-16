@@ -900,3 +900,8 @@ Quentin und wir haben parallel auf `design/startseite` gearbeitet. Beide Stände
 - Der Hinweis erinnert ausserdem daran, den eigenen Wert im Rechner zu prüfen.
 - Screenreader lesen «Platz 22 von 26 Bern» vor.
 - Ersetzt die Nummerierung aus Nr. 115.
+
+### 117. Steuerrechner › Kantone: Hinweis zum Platz unter die Liste verschoben
+- Wunsch Max: Der Hinweis «Die Zahl im Kreis ist der Platz unter allen 26 Kantonen der Schweiz …» steht jetzt nicht mehr oben in der Karte. Er steht unter der Liste, direkt über der Quellenangabe («Steuern von Bund, Kanton und Gemeinde …»).
+- Er ist als eigener weisser Kasten mit oranger Linie links hervorgehoben, damit man ihn sieht. Der Text ist unverändert.
+- CSS: Abschnitt 63.

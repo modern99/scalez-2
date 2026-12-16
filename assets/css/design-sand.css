@@ -3644,3 +3644,8 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 .st2 .st2-kanton--tief .st2-kanton__platz { background: var(--color-accent); color: var(--color-core-black); }
 .st2 .st2-kanton--hoch .st2-kanton__platz { background: #1b1a18; color: var(--color-pure-white); }
 @media (max-width: 62.5em) { .st2 .st2-kanton { grid-template-columns: minmax(0, 1fr) auto; } }
+
+/* 63. Steuerrechner › Kantone: Hinweis zum Platz unter der Liste, über der Quelle, markiert (orange Linie links), 16.12.2026 */
+.st2 .st2-vergleich__titel { margin-bottom: 1.25rem !important; }
+.st2 .st2-platz-hinweis { margin: 1.25rem 0 0 !important; padding: 0.9rem 1.1rem !important; border-left: 3px solid var(--color-accent); border-radius: 0 0.75rem 0.75rem 0; background: var(--color-pure-white); color: var(--color-core-black) !important; font-size: 0.9rem !important; font-weight: 400 !important; line-height: 1.55 !important; }
+.st2 .st2-platz-hinweis strong { font-weight: 700; }
