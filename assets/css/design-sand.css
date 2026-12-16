@@ -2243,3 +2243,4 @@ html body .review-controls__button:hover, html body .review-controls__button:foc
   .bw2-note { min-width: 0; max-width: 22rem; }
 }
 .bw2 .bw2-karte__zitat p + p { margin-top: 0.75rem !important; }
+.bw2 .bw2-karte__hinweis { margin: 0 !important; color: #5d5850 !important; font-size: 0.93rem !important; font-style: italic; }

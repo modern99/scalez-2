@@ -533,3 +533,6 @@ Seite `/fachkraefte/bewertungen/`, gleiche Bausteine wie Ablauf und Ratgeber (or
 - **Anzahl:** Die Kachel heisst jetzt «13 Bewertungen auf Google, alle mit fünf Sternen». Vorher stand «12 Bewertungen auf dieser Seite».
 - **Fabi Sch:** Die Bewertung steht jetzt im ganzen Wortlaut, in drei Absätzen. «Ganz auf Google lesen» entfällt bei dieser Karte.
 - **Offen:** Auf der Seite stehen weiterhin 12 Bewertungen. Der Text der 13. Bewertung fehlt noch.
+
+### 68. Bewertungen: 13. Bewertung (SPF) ergänzt
+- Neue Karte für SPF: fünf Sterne, ohne Text, mit dem Hinweis «Fünf Sterne, ohne Text.». Damit stehen alle 13 Google-Bewertungen auf der Seite.
