@@ -1012,3 +1012,17 @@ Wunsch Max: Im Admin-Bereich sollen sich bei Blogbeiträgen Bilder hochladen las
 - Auf dem Handy schliesst sich dabei die Tastatur.
 - Wer im Betriebssystem «weniger Bewegung» eingestellt hat, springt ohne Animation.
 - Technik: `zuDenTreffern()` in `assets/js/job-search.js`, aufgerufen in `submit()`. Das gilt auch, wenn ein Ort aus den Vorschlägen gewählt wird.
+
+### 128. Ganze Website: einheitlich linksbündige Absätze (kein Blocksatz mehr)
+- Wunsch Max: Die Textblöcke sollen überall gleich aussehen, damit ein cleanes Gesamtbild entsteht.
+- **Vorher:** Auf allen 73 Seiten waren 1301 längere Absätze linksbündig, 33 standen noch im Blocksatz, mit unregelmässigen Wortabständen und Silbentrennung. Betroffen waren:
+  - die Einleitung und die Listen in «So läuft's» (Fachkräfte-Ablauf)
+  - der Text im Hero und die Fussnoten der vier Fachkräfte-Fachbereiche
+  - die Werte im Steuerrechner
+- **Jetzt:** Alle Absätze, Listen und Werte sind linksbündig (Flattersatz), ohne automatische Silbentrennung. Die Prüfung über alle Seiten zeigt 0 Absätze im Blocksatz. Was bewusst zentriert ist, bleibt zentriert.
+- **Technik:** CSS Abschnitt 69 in `design-sand.css` überschreibt die globale Blocksatz-Regel aus `styles.css` (`main :where(p, dd, li)`) und die einzelnen Bauteile mit Blocksatz. Zurücknehmen: Abschnitt löschen.
+
+### 129. Über uns: professionellere Hauptüberschrift
+- Wunsch Max: Die Überschrift soll professioneller klingen.
+- **Vorher:** «Jung. Hungrig. Verdammt gut.»
+- **Jetzt:** «Spezialisiert. Persönlich. Verlässlich.» Der gleiche Dreiklang, das letzte Wort wie bisher in Orange. Die drei Wörter stehen für die Fachbereiche, den direkten Ansprechpartner und langfristige Beziehungen, passend zur neuen Mission und Ausrichtung.
