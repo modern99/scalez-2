@@ -365,3 +365,8 @@ In der Zeile «Autor: Kevin Kigle» war ein kleiner Ausschnitt aus dem Foto vor 
 Gilt für alle vier Fachbereiche.
 - **Reihenfolge:** Hero, Berufe, Karriere, Lohn, Arbeitsmarkt, Ratgeber, Aktuelle Jobs, Warum ScaleZ, Bewertungen, Ablauf, Unsere Leistung, «Bereit für deinen nächsten Schritt», FAQ. Der Ablauf steht jetzt direkt über «Unsere Leistung», der Ratgeber direkt unter dem Arbeitsmarkt.
 - **Autorenfoto:** Kevins Foto in der Autorenzeile ist enger auf sein Gesicht zugeschnitten. Wie bei einem Porträt sind Kopf und Gesicht mittig, oben bleibt etwas Luft, unten ist der Kragen angeschnitten. So ist das Gesicht auch im kleinen Kreis gut erkennbar. Das gilt für alle Seiten mit Autorenzeile, weil alle dieselbe Datei verwenden.
+
+### 43. «Warum ScaleZ»: richtiges Foto von Kevin
+Im Bereich «Warum ScaleZ» stand unter «Kevin Kigle» ein Porträt im Anzug. Laut Kunde ist das nicht Kevin. Jetzt steht dort das Frontal-Foto von Kevin im schwarzen Pullover (`team-kevin-frontal-720.webp`, auf dem Handy die 480er-Version).
+- Gilt für die vier Fachbereiche und die Seite Fachkräfte › Ablauf.
+- Offen für Quentin: Auf «Über uns» wird das Anzug-Porträt (`kevin-kigle-portrait-gross-900.webp`) weiterhin als Kevin Kigle gezeigt. Diese Seite ist noch nicht geändert.
