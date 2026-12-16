@@ -3443,3 +3443,70 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 .jb2 .job-detail__panel-title { text-transform: uppercase !important; letter-spacing: 0.14em !important; font-size: 0.75rem !important; }
 @media (max-width: 63.99em) { .jb2 .job-detail__aside { order: -1; } }
 @media (max-width: 62.5em) { .jb2 .jb2-hero, .jb2 .jb2-hero > .page-section__inner { min-height: 0 !important; } }
+
+/* ==========================================================================
+   54. Bewerben (/fachkraefte/bewerben/): neu (16.12.2026). Klassen .ul2 .bv2 am <main>, Texte unverändert.
+   Hero mit Bild, Formular direkt darunter (links Haken, rechts Formular wie auf /kontakt/), Ablauf-Karten, dunkle Kosten-Sektion, Abschluss, FAQ.
+   ZURÜCKNEHMEN: Abschnitt löschen, HTML aus Git zurückholen.
+   ========================================================================== */
+.bv2 .bv2-hero { --hero-bild-2000: url("../images/hero-fk-ratgeber-2000.webp"); --hero-bild-1000: url("../images/hero-fk-ratgeber-1000.webp"); background-position: 50% 45% !important; }
+.bv2 .bv2-hero .fk-bw-hero__eyebrow { display: flex; align-items: center; gap: 0.75rem; }
+.bv2 .bv2-hero .fk-bw-hero__eyebrow::before { content: ""; width: 2rem; height: 2px; background: var(--color-accent); }
+.bv2 .bv2-hero__titel { margin: 0 0 1.25rem !important; max-width: 16ch; color: var(--color-pure-white) !important; font-size: clamp(2.5rem, 5.4vw, 4.5rem) !important; line-height: 1.03 !important; letter-spacing: -0.03em; }
+.bv2 .bv2-hero__titel span { display: block; color: var(--color-accent); }
+.bv2 .bv2-hero__lede { max-width: 44rem; color: rgb(255 255 255 / 0.88) !important; }
+.bv2 .bv2-hero .action-row { margin-top: 1.75rem; }
+.bv2 .bv2-hero .button--secondary { border-color: rgb(255 255 255 / 0.7) !important; background: transparent !important; color: var(--color-pure-white) !important; }
+.bv2 .bv2-hero .button--secondary:hover { background: var(--color-pure-white) !important; color: var(--color-core-black) !important; }
+@media (max-width: 62.5em) { .bv2 .bv2-hero, .bv2 .bv2-hero > .page-section__inner { min-height: 0 !important; } }
+
+/* Formular */
+.bv2 .bv2-formular__raster { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.bv2 .bv2-formular__intro { position: sticky; top: 6rem; }
+.bv2 .bv2-formular__intro h2 { margin-bottom: 1.25rem !important; font-size: clamp(1.7rem, 2.8vw, 2.3rem) !important; line-height: 1.1 !important; }
+.bv2 .bv2-haken { display: grid; gap: 0.7rem; margin: 0; padding: 0; list-style: none; }
+.bv2 .bv2-haken li { display: flex; align-items: center; gap: 0.65rem; color: var(--color-core-black); font-size: 0.95rem; font-weight: 600; }
+.bv2 .bv2-form .contact-switch__panel { display: block !important; visibility: visible !important; }
+.bv2 .bv2-form .contact-form-card { position: relative; gap: 1.1rem !important; padding: 1.5rem 1.75rem 1.6rem !important; border: 1px solid rgb(36 33 29 / 0.08) !important; border-radius: 1.5rem !important; background: var(--color-pure-white) !important; box-shadow: 0 1.5rem 3.5rem rgb(36 33 29 / 0.08) !important; overflow: hidden; }
+.bv2 .bv2-form .contact-form-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--color-accent); }
+.bv2 .bv2-form .contact-group + .contact-group { margin-top: 0 !important; padding-top: 1.1rem !important; border-top: 1px solid rgb(36 33 29 / 0.1) !important; }
+.bv2 .bv2-form .contact-group__title { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.75rem !important; font-size: 1.02rem !important; font-weight: 700; }
+.bv2 .bv2-form .contact-group__number { display: grid !important; place-items: center; width: 1.55rem !important; height: 1.55rem !important; border-radius: 50%; background: var(--color-accent) !important; color: var(--color-pure-white) !important; font-size: 0.75rem !important; }
+.bv2 .bv2-form .contact-group__fields { gap: 0.7rem 1rem !important; }
+.bv2 .bv2-form .form-field { gap: 0.3rem !important; }
+.bv2 .bv2-form .form-field__label { color: var(--color-core-black) !important; font-size: 0.8rem !important; font-weight: 600; }
+.bv2 .bv2-form .form-field__input { min-height: 2.6rem !important; padding: 0.45rem 0.85rem !important; border-radius: 0.75rem !important; border-color: #d9d2ca !important; background: #faf8f5 !important; font-size: 0.95rem; }
+.bv2 .bv2-form .form-field__input:focus-visible { outline: 2px solid var(--color-accent) !important; outline-offset: 1px; background: var(--color-pure-white) !important; }
+.bv2 .bv2-form .form-field__input--file { padding: 0.3rem 0.4rem !important; font-size: 0.85rem !important; border-style: dashed !important; }
+.bv2 .bv2-form .form-field__input--file::file-selector-button { min-height: 1.85rem !important; margin-right: 0.6rem; padding: 0 0.8rem; font-size: 0.82rem; }
+.bv2 .bv2-form .form-field__help { color: #6a655f !important; font-size: 0.72rem !important; line-height: 1.35; }
+.bv2 .bv2-form .form-field__input--multiline { min-height: 4.75rem !important; }
+.bv2 .bv2-form .contact-form-card__footer { margin-top: 0 !important; padding-top: 1.1rem !important; border-top: 1px solid rgb(36 33 29 / 0.1) !important; }
+.bv2 .bv2-form .contact-form-card__required { margin: 0 0 0.6rem !important; color: #6a655f !important; font-size: 0.72rem !important; }
+.bv2 .bv2-form .form-consent { margin-top: 0 !important; }
+.bv2 .bv2-form .form-consent__title { font-size: 0.9rem !important; }
+.bv2 .bv2-form .form-consent__text { color: #4a463f !important; font-size: 0.76rem !important; line-height: 1.45; }
+.bv2 .bv2-form .contact-form-card__submit { min-height: 2.75rem !important; min-width: 11rem !important; }
+
+/* Ablauf */
+.bv2 .bv2-karten { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.bv2 .bv2-karte { position: relative; display: flex; flex-direction: column; gap: 0.6rem; padding: 1.6rem 1.4rem 1.7rem; border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgb(36 33 29 / 0.08); }
+.bv2 .bv2-karte::before { content: ""; position: absolute; top: 0; left: 1.4rem; width: 2.5rem; height: 3px; background: var(--color-accent); }
+.bv2 .bv2-karte__nr { color: #b33c06; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; }
+.bv2 .bv2-karte h3 { margin: 0 !important; font-size: 1.12rem !important; line-height: 1.25 !important; }
+.bv2 .bv2-karte p { margin: 0 !important; color: #4a463f !important; font-size: 0.95rem !important; line-height: 1.6 !important; }
+.bv2 .bv2-ablauf__knopf { margin-top: 2rem; }
+
+/* Kosten dunkel */
+.bv2 .bv2-dunkel-karten { display: grid; gap: 1rem; }
+.bv2 .bv2-dunkel-karte { position: relative; padding: 1.5rem 1.5rem 1.6rem; border: 1px solid rgb(255 255 255 / 0.14); border-radius: 1.25rem; background: rgb(255 255 255 / 0.04); }
+.bv2 .bv2-dunkel-karte::before { content: ""; position: absolute; top: 0; left: 1.5rem; width: 2.5rem; height: 3px; background: var(--color-accent); }
+.bv2 .bv2-dunkel-karte h3 { margin: 0 0 0.6rem !important; color: var(--color-pure-white) !important; font-size: 1.15rem !important; }
+.bv2 .bv2-dunkel-karte p { margin: 0 !important; color: rgb(255 255 255 / 0.82) !important; font-size: 0.96rem !important; line-height: 1.6 !important; }
+
+@media (max-width: 62.5em) {
+  .bv2 .bv2-formular__raster { grid-template-columns: minmax(0, 1fr); }
+  .bv2 .bv2-formular__intro { position: static; }
+  .bv2 .bv2-karten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 37.5em) { .bv2 .bv2-karten { grid-template-columns: minmax(0, 1fr); } .bv2 .bv2-form .contact-form-card { padding: 1.25rem 1.1rem 1.35rem !important; } }

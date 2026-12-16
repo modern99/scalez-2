@@ -766,3 +766,12 @@ Texte, Eckdaten, Links und strukturierte Daten (JobPosting) sind unverändert. G
 - **Abschluss:** Derselbe Block wie überall, mit Kevin. Titel, Text und Knöpfe sind wie bisher.
 - **Hinweis für Quentin:** Die Seiten wurden laut Kommentar mit `tools/jobs_erzeugen.py` erzeugt. Dieses Werkzeug liegt nicht im Projekt. Wird es neu ausgeführt, muss die Vorlage gleich angepasst werden, sonst geht das neue Design verloren.
 - **Zurücknehmen:** Abschnitt 53 in `design-sand.css` löschen, HTML aus Git zurückholen.
+
+### 96. Seite «Bewerben» (/fachkraefte/bewerben/) neu gestaltet
+- **Fehler behoben:** Das Formular am Seitenende war unsichtbar, es fehlte der Umschalter, an dem die Anzeige hing. Statt des Formulars erschien eine grosse leere Fläche. Jetzt steht es direkt unter dem Hero und ist immer sichtbar.
+- **Hero mit Bild** (Händedruck über Unterlagen): Titel weiss mit orangem Teil, Einleitung und Knöpfe unverändert.
+- **Formular:** Gleicher Aufbau und Look wie das Fachkraft-Formular auf /kontakt/: Name * | Position (optional), Telefon | E-Mail *, Lebenslauf | Weitere Unterlagen, «Was suchst du?». Links stehen die drei Punkte aus dem früheren Laufband als Haken. Telefon und Lebenslauf bleiben hier freiwillig, wie es die FAQ dieser Seite sagt («Kann ich mich auch ohne Lebenslauf melden? Ja»). Das Pflichtfeld «Dein Fachbereich» ist weg, wie auf /kontakt/.
+- **Nach deiner Bewerbung:** Vier Karten mit Nummer und orangem Strich.
+- **Kosten und Diskretion:** Dunkle Sektion mit zwei Karten.
+- **Abschluss «Lieber erst reden?»:** Wie überall, mit Kevin. Die FAQ steht ganz unten.
+- **Zurücknehmen:** Abschnitt 54 in `design-sand.css` löschen, HTML aus Git zurückholen.
