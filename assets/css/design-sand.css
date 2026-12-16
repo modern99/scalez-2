@@ -3625,3 +3625,12 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
   .ub2:not(.jb3) .ub2-hero { --hero-bild-1000: url("../images/hero-blog-schreibmaschine-hoch-1000.webp") !important; background-position: 50% 50% !important; }
   .ba2 .blog-artikel-hero::before { background-image: url("../images/hero-blog-schreibmaschine-hoch-1000.webp") !important; background-position: 50% 50% !important; }
 }
+
+/* 61. Über uns › Team: Kontakt-Knöpfe unter jeder Person (E-Mail, Telefon, LinkedIn), 16.12.2026 */
+.uu2 .uu2-kontakt { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 0 !important; padding: 0 !important; list-style: none; }
+.uu2 .uu2-kontakt li { margin: 0 !important; padding: 0 !important; }
+.uu2 .uu2-kontakt li::before { content: none !important; }
+.uu2 .uu2-kontakt__knopf { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0.45rem 1rem 0.45rem 0.8rem; border: 1px solid rgb(36 33 29 / 0.14); border-radius: 999px; background: var(--color-pure-white); color: var(--color-core-black) !important; font-size: 0.85rem; font-weight: 600; text-decoration: none !important; transition: border-color 0.2s, background-color 0.2s, color 0.2s; }
+.uu2 .uu2-kontakt__knopf svg { flex: none; color: var(--color-accent); }
+.uu2 .uu2-kontakt__knopf:hover { border-color: var(--color-core-black); background: var(--color-core-black); color: var(--color-pure-white) !important; }
+.uu2 .uu2-kontakt__knopf:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }

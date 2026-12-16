@@ -870,3 +870,11 @@ Quentin und wir haben parallel auf `design/startseite` gearbeitet. Beide Stände
 - **Handy:** Das Foto steht in voller Breite mitten im Hero, oben und unten weich ausgeblendet.
 - **Gilt für:** Jobs-Übersicht, Blog-Übersicht und den Kopf aller 17 Blogartikel.
 - **Dateien:** `hero-jobs-weit-2600/1400.webp`, `hero-jobs-hoch-1000.webp`, `hero-blog-schreibmaschine-weit-2600/1400.webp`, `hero-blog-schreibmaschine-hoch-1000.webp`. Sie sind erzeugt aus den Pexels-Originalen, CSS Abschnitt 60.
+
+### 113. Über uns › Team: Kontakt-Knöpfe unter Max und Kevin
+- Unter dem Text jeder Person steht jetzt eine Reihe kleiner, weisser Knöpfe mit orangem Symbol: E-Mail, Telefon und LinkedIn. Beim Darüberfahren werden sie schwarz.
+  - **Max Schönpflug:** m.schoenpflug@scale-z.ch · +41 79 704 60 00 · [LinkedIn](https://www.linkedin.com/in/max-sch%C3%B6npflug-78478a20a/)
+  - **Kevin Kigle:** k.kigle@scale-z.ch · +41 76 391 03 35 · [LinkedIn](https://www.linkedin.com/in/kevin-kigle/)
+- Ein Klick auf E-Mail öffnet das Mailprogramm, auf Telefon ruft das Handy direkt an, LinkedIn öffnet sich in einem neuen Tab.
+- In den strukturierten Daten von Max (Person) steht das LinkedIn-Profil als `sameAs`.
+- CSS: Abschnitt 61 in `design-sand.css`.
