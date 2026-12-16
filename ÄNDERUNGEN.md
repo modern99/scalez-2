@@ -527,3 +527,9 @@ Seite `/fachkraefte/bewertungen/`, gleiche Bausteine wie Ablauf und Ratgeber (or
 - **Wie kommen die Bewertungen zustande?:** Links stehen Erklärung, drei Haken und die Knöpfe «Eigene Bewertung schreiben» und «Mehr zum Ablauf». Rechts sind die Fotos von Kevin und Max, denn Max wird in vielen Bewertungen genannt.
 - **Abschluss:** «Willst du die nächste Geschichte sein?» bleibt als Titel, im gleichen Block wie auf Ablauf, Ratgeber und Fachbereichen: dunkle Karte mit Kevin, «Termin buchen» und «Lebenslauf hochladen».
 - **Zurücknehmen:** Abschnitt 39 in `design-sand.css` löschen, `fachkraefte/bewertungen/index.html` aus Git zurückholen.
+
+### 67. Bewertungen: neues Hero-Bild, 13 Bewertungen, Volltext Fabi Sch
+- **Hero-Bild:** Neues Foto mit einem Team, das am Besprechungstisch jubelt (Pexels 7988237). Es ist abgedunkelt, Schrift weiss.
+- **Anzahl:** Die Kachel heisst jetzt «13 Bewertungen auf Google, alle mit fünf Sternen». Vorher stand «12 Bewertungen auf dieser Seite».
+- **Fabi Sch:** Die Bewertung steht jetzt im ganzen Wortlaut, in drei Absätzen. «Ganz auf Google lesen» entfällt bei dieser Karte.
+- **Offen:** Auf der Seite stehen weiterhin 12 Bewertungen. Der Text der 13. Bewertung fehlt noch.
