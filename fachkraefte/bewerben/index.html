@@ -389,7 +389,7 @@
               <li><span class="fka2-haken" aria-hidden="true">✓</span>Rückmeldung innert 2 Arbeitstagen</li>
             </ul>
           </div>
-          <div class="bewerben-form contact-switch bv2-form">
+          <div class="bewerben-form contact-switch bv2-form" id="bewerbung">
             <div class="contact-switch__panel contact-switch__panel--fachkraefte">
         <form class="contact-form-card" method="post" action="/api/contact" enctype="multipart/form-data" data-contact-form aria-label="Dein Profil an ScaleZ">
         <input type="hidden" name="variant" value="fachkraefte">
@@ -404,6 +404,7 @@
             <div class="form-field">
               <label class="form-field__label" for="kf-position">Position <span class="form-field__optional">(optional)</span></label>
               <input class="form-field__input" id="kf-position" name="position" type="text" maxlength="150" autocomplete="organization-title">
+              <p class="form-field__help" id="kf-position-hinweis" hidden>Übernommen aus der Stellenanzeige. Du kannst es ändern.</p>
             </div>
             <div class="form-field">
               <label class="form-field__label" for="kf-telefon">Telefon <span class="form-field__optional">(für einen schnellen Rückruf)</span></label>
@@ -592,6 +593,7 @@
       </div>
     </section>
     <script src="../../assets/js/contact-form.js" defer></script>
+    <script src="../../assets/js/stelle-vorauswahl.js" defer></script>
     <!-- ===== ENDE INHALT ===== -->
   </main>
 

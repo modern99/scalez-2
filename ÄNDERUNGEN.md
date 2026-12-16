@@ -780,3 +780,7 @@ Texte, Eckdaten, Links und strukturierte Daten (JobPosting) sind unverändert. G
 - **Hero mit dem Kontakt-Bild:** Ein oranger Haken, «Nachricht gesendet. Wir melden uns!» und die Knöpfe zur Startseite und zur Jobbörse.
 - **Dankestext ersetzt den Platzhalter.** Es ist ein **Vorschlag**, bitte mit dem Kunden bestätigen: «Danke für deine Nachricht. Ein Berater von ScaleZ in Zürich meldet sich persönlich bei dir, in der Regel innert 2 Arbeitstagen.» Er stützt sich auf Aussagen, die schon auf der Website stehen.
 - **Neu «Bis dahin»:** Drei Karten zu Offene Stellen, Steuerrechner und Blog.
+
+### 98. «Jetzt bewerben» füllt die Stelle aus, Steuerrechner-Karte auf 2026
+- **Job-Detailseiten:** «Jetzt bewerben» und «Lebenslauf hochladen» führen jetzt direkt zum Formular auf /fachkraefte/bewerben/ (Anker `#bewerbung`), nicht an den Seitenanfang. Der Stellentitel geht im Link mit (`?stelle=Projektleiter%20Gebäudeautomation`). Das neue Skript `assets/js/stelle-vorauswahl.js` trägt ihn ins Feld «Position» ein, mit dem Hinweis «Übernommen aus der Stellenanzeige. Du kannst es ändern.» Ohne JavaScript bleibt das Feld leer, das Formular funktioniert trotzdem. Es gilt für alle 28 Stellen.
+- **Steuerrechner, «Das Wichtigste in Kürze», Karte «Kantone»:** Sie nannte noch Werte aus dem Steuerjahr 2024 (Zug CHF 5'630, Neuenburg CHF 18'210). Jetzt stehen dort die Werte aus dem Quellensteuertarif 2026, gleich wie in der Kantonsliste und im Rechner: Zug rund CHF 4'430, Solothurn rund CHF 14'800.

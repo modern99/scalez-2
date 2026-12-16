@@ -3533,3 +3533,7 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 .dk2 .dk2-karte > span:not(.dk2-karte__nr):not(.dk2-karte__pfeil) { color: #4a463f; font-size: 0.95rem; line-height: 1.55; }
 .dk2 .dk2-karte__pfeil { display: grid; place-items: center; width: 2rem; height: 2rem; margin-top: auto; border-radius: 50%; background: var(--color-accent); color: var(--color-pure-white); font-weight: 700; }
 @media (max-width: 62.5em) { .dk2 .dk2-hero, .dk2 .dk2-hero > .page-section__inner { min-height: 0 !important; } .dk2 .dk2-karten { grid-template-columns: minmax(0, 1fr); } }
+/* 54b: Sprung von «Jetzt bewerben» direkt zum Formular, unter der festen Navigation */
+.bv2 #kontakt-formular { scroll-margin-top: 4.5rem; }
+.bv2 .bv2-form [hidden] { display: none !important; }
+.bv2 #bewerbung { scroll-margin-top: 5.5rem; }
