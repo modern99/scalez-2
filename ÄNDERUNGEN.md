@@ -905,3 +905,10 @@ Quentin und wir haben parallel auf `design/startseite` gearbeitet. Beide Stände
 - Wunsch Max: Der Hinweis «Die Zahl im Kreis ist der Platz unter allen 26 Kantonen der Schweiz …» steht jetzt nicht mehr oben in der Karte. Er steht unter der Liste, direkt über der Quellenangabe («Steuern von Bund, Kanton und Gemeinde …»).
 - Er ist als eigener weisser Kasten mit oranger Linie links hervorgehoben, damit man ihn sieht. Der Text ist unverändert.
 - CSS: Abschnitt 63.
+
+### 118. Über uns › Hero: Foto von Max und Kevin nebeneinander
+- Wunsch Max: Oben bei «Jung. Hungrig. Verdammt gut.» standen zwei alte Porträts im Anzug, je eins von Max und von Kevin. Jetzt steht dort ein Foto, auf dem beide nebeneinander im Büro stehen, in schwarzen Pullovern.
+- Desktop: rechts neben dem Titel. Handy: unter den Knöpfen, in voller Breite.
+- Dateien: `assets/images/team-max-kevin-1100.webp` und `-700.webp`, aus dem Foto von Max. Das Bild hat eine Beschreibung für Screenreader.
+- Die alten Anzug-Porträts bleiben im Ordner, weil sie noch auf anderen Seiten verwendet werden.
+- CSS: Abschnitt 64.

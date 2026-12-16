@@ -3649,3 +3649,8 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 .st2 .st2-vergleich__titel { margin-bottom: 1.25rem !important; }
 .st2 .st2-platz-hinweis { margin: 1.25rem 0 0 !important; padding: 0.9rem 1.1rem !important; border-left: 3px solid var(--color-accent); border-radius: 0 0.75rem 0.75rem 0; background: var(--color-pure-white); color: var(--color-core-black) !important; font-size: 0.9rem !important; font-weight: 400 !important; line-height: 1.55 !important; }
 .st2 .st2-platz-hinweis strong { font-weight: 700; }
+
+/* 64. Über uns › Hero: ein Foto von Max und Kevin nebeneinander statt zwei Anzug-Porträts, 16.12.2026 */
+.uu2 .uu2-hero__bilder--duo { display: block; margin: 0 !important; }
+.uu2 .uu2-hero__bild--duo { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 30%; margin: 0 !important; border-radius: 1.25rem; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08); }
+@media (max-width: 62.5em) { .uu2 .uu2-hero__bild--duo { aspect-ratio: 4 / 4.2; object-position: 50% 25%; } }
