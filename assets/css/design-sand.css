@@ -3357,3 +3357,5 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 .ko2 .ko2-hero { --hero-bild-2000: url("../images/hero-fk-faq-2000.webp"); --hero-bild-1000: url("../images/hero-fk-faq-1000.webp"); }
 .st2 .st2-hero { --hero-bild-2000: url("../images/hero-steuerrechner-buero-2000.webp"); --hero-bild-1000: url("../images/hero-steuerrechner-buero-1000.webp"); }
 @media (max-width: 62.5em) { .ko2 .ko2-hero, .ko2 .ko2-hero > .page-section__inner { min-height: 0 !important; } .ko2 .ko2-hero > .page-section__inner { padding-bottom: 3.5rem !important; } }
+/* 52b (16.12.2026, Wunsch Max): eigenes Kontakt-Bild, Team mit Headsets (Pexels 5453808) */
+.ko2 .ko2-hero { --hero-bild-2000: url("../images/hero-kontakt-team-2000.webp"); --hero-bild-1000: url("../images/hero-kontakt-team-1000.webp"); background-position: 50% 40% !important; }

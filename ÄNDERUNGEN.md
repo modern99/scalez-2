@@ -735,3 +735,6 @@ Die Seite `/blog/` hat jetzt dieselbe Linie wie die übrigen neuen Seiten. Alle 
 - **Formular:** Weisse Tafel mit orangem Strich oben. Der Umschalter «Ich bin Fachkraft / Ich suche Fachkräfte» ist eine Pille, die Schritt-Nummern sind orange, die Felder haben weiche Ecken und einen orangen Fokus. Der Senden-Knopf ist orange.
 - **Technisch:** Die Hero-Bilder von Kontakt und Steuerrechner stehen jetzt in `design-sand.css` statt im HTML, damit der Bildpfad überall stimmt.
 - **Zurücknehmen:** Abschnitt 52 in `design-sand.css` löschen, HTML aus Git zurückholen.
+
+### 92. Kontakt: eigenes Hero-Bild
+- Das Bild oben zeigt jetzt ein Team mit Headsets an Bildschirmen (Pexels 5453808, `assets/images/hero-kontakt-team-1000/2000.webp`), abgedunkelt wie die übrigen Hero-Bilder. Es ersetzt das Bild der Fachkräfte-FAQ, das nur vorübergehend genutzt wurde.
