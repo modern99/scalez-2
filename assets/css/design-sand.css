@@ -1724,3 +1724,16 @@ a.ablauf-un-link:not(.button):is(:hover, :focus-visible) {
 .fk-berufe__sparte--bild .fk-berufe__kopf::before { background: linear-gradient(180deg, rgba(20, 18, 16, 0.35) 0%, rgba(20, 18, 16, 0.62) 45%, rgba(20, 18, 16, 0.9) 100%); }
 .fk-berufe__sparte--bild .fk-berufe__kopf::before { background: linear-gradient(180deg, rgba(20, 18, 16, 0.05) 0%, rgba(20, 18, 16, 0.3) 40%, rgba(20, 18, 16, 0.86) 100%); }
 @media (max-width: 37.49em) { .fk-berufe__sparte--bild .fk-berufe__kopf::before { background: linear-gradient(180deg, rgba(20, 18, 16, 0.45) 0%, rgba(20, 18, 16, 0.6) 40%, rgba(20, 18, 16, 0.88) 100%); } }
+
+/* 24. Schwarze Knöpfe: Hover einheitlich (16.12.2026)
+   Beim Drüberfahren wird nur der Rand orange. Hintergrund bleibt schwarz, Schrift und Icons bleiben weiss. */
+html body .button--secondary:hover, html body .button--secondary:focus-visible,
+html body .button--black:hover, html body .button--black:focus-visible,
+html body .button--outline:hover, html body .button--outline:focus-visible,
+html body .mb2-action:not(.mb2-action--primary):hover, html body .mb2-action:not(.mb2-action--primary):focus-visible {
+  color: #fff !important; border-color: var(--color-accent, #ff4d05) !important;
+}
+html body :is(.button--secondary, .button--black, .button--outline):is(:hover, :focus-visible) *,
+html body .mb2-action:not(.mb2-action--primary):hover *, html body .mb2-action:not(.mb2-action--primary):focus-visible * { color: #fff !important; }
+html body .button--secondary:hover, html body .button--secondary:focus-visible { background-color: #252422 !important; }
+html body .review-controls__button:hover, html body .review-controls__button:focus-visible { color: #fff !important; box-shadow: inset 0 0 0 2px var(--color-accent, #ff4d05) !important; }

@@ -317,3 +317,9 @@ Die vier Sparten-Karten haben neue Fotos, die der Kunde ausgewählt hat. Alle st
 - **Hochbau und Tiefbau:** Bauführer und Bauleiter stehen in einer Zeile, zum Beispiel «Bauführer und Bauleiter Hochbau». Die Marke lautet «Diplom, HF oder FH». Der Bauführer hat ein eidg. Diplom, der Bauleiter kommt über eine Höhere Fachschule oder ein Studium.
 - **Planung und Architektur:** Die beiden Zeichner sind zusammengefasst zu «Zeichner Architektur / Ingenieurbau» (EFZ). Der Architekt heisst jetzt «Architekt (Entwurf und Ausführung)».
 - Neue Anzahl auf den Karten: 8, 8, 10 und 6 Berufe.
+
+### 37. Schwarze Knöpfe: einheitlicher Hover auf der ganzen Webseite
+Bisher wurde bei den meisten schwarzen Knöpfen beim Drüberfahren mit der Maus die Schrift orange. Jetzt verhalten sich alle schwarzen Knöpfe gleich: Nur der Rand wird orange, Hintergrund und Schrift bleiben schwarz und weiss. Das gilt auch für Icons im Knopf und für die Tastatur-Bedienung (Fokus).
+- Betroffen sind zum Beispiel «Mehr über ScaleZ», «Jetzt bewerben», «Termin buchen» (schwarze Variante), «Profil senden», die Hero-Knöpfe der Fachbereiche und die Pfeile bei den Bewertungen.
+- Orange Knöpfe und die hellen Knöpfe im Seitenwechsler der Jobs bleiben unverändert.
+- Technisch: eine Regel am Ende von `assets/css/design-sand.css` (Abschnitt 24). Die internen Modul-Bibliotheken laden diese Datei nicht und sind nicht betroffen.
