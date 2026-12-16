@@ -727,3 +727,11 @@ Die Seite `/blog/` hat jetzt dieselbe Linie wie die übrigen neuen Seiten. Alle 
 - **Bild im Hero:** Mann rechnet am Schreibtisch (Pexels 8297126, `assets/images/hero-steuerrechner-buero-1000/2000.webp`). Das Taschenrechner-Bild aus Nr. 89 ist entfernt.
 - **Drei Schritte** («Bruttolohn eintragen · Wohnort und Alter wählen · Sofort sehen, was dir bleibt») stehen nicht mehr rechts im Hero, sondern klein im Rechner unter «Ja, wenn du Mitglied einer Landeskirche bist», mit kleinen orangen Nummern.
 - **Beispiel-Hinweis** steht jetzt ganz unten im Ergebnis, zusammen mit «Schätzung nach dem Quellensteuertarif 2026 …». Beide sind kleiner, durch eine feine Linie abgetrennt, und das Kärtchen «Beispiel» ist weiss mit orangem Rand.
+
+### 91. Kontaktseite neu gestaltet
+`/kontakt/` hat jetzt den gleichen Stil wie die übrigen neuen Seiten. Beide Formulare, alle Felder, Pflichtangaben und die Versandlogik sind unverändert.
+- **Hero mit Bild:** Mann mit Headset am Telefon, abgedunkelt. «Let's Talk» weiss mit orangem «Talk», Einleitung unverändert. Neu sind zwei Knöpfe direkt im Hero: Telefon (orange) und E-Mail (weiss umrandet).
+- **«Lieber direkt?»** (links, bleibt beim Scrollen stehen): Telefon, E-Mail, Standort, LinkedIn und Google als eine weisse Liste mit orangen Symbolen und orangen Pfeilkreisen. Auf dem Handy steht sie unter dem Formular.
+- **Formular:** Weisse Tafel mit orangem Strich oben. Der Umschalter «Ich bin Fachkraft / Ich suche Fachkräfte» ist eine Pille, die Schritt-Nummern sind orange, die Felder haben weiche Ecken und einen orangen Fokus. Der Senden-Knopf ist orange.
+- **Technisch:** Die Hero-Bilder von Kontakt und Steuerrechner stehen jetzt in `design-sand.css` statt im HTML, damit der Bildpfad überall stimmt.
+- **Zurücknehmen:** Abschnitt 52 in `design-sand.css` löschen, HTML aus Git zurückholen.

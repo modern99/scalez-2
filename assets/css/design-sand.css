@@ -3297,3 +3297,63 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 .st2 .st2-ergebnis__fuss .st2-ergebnis__beispiel::before { flex: none; margin: 0; padding: 0.05rem 0.45rem; border: 1px solid var(--color-accent); border-radius: 999px; background: var(--color-pure-white); color: #b33c06; font-size: 0.62rem; }
 .st2 .st2-rechner__ergebnis .st2-ergebnis__fuss .strh__note { margin: 0 !important; color: #6a655f !important; font-size: 0.72rem !important; line-height: 1.45; }
 @media (max-width: 37.5em) { .st2 .st2-rechner .st2-schritte { display: grid; gap: 0.5rem; } }
+
+/* ==========================================================================
+   52. Kontakt (/kontakt/): neu (16.12.2026). Klassen .ul2 .ko2 am <main>. Formulare, Felder und Skripte unverändert.
+   Hero mit Bild und Knöpfen für Telefon und E-Mail, links «Lieber direkt?» als Liste mit orangen Pfeilkreisen,
+   rechts das Formular als weisse Tafel mit orangem Strich, Umschalter als Pille, orange Nummern, oranger Senden-Knopf.
+   ZURÜCKNEHMEN: Abschnitt löschen, HTML aus Git zurückholen.
+   ========================================================================== */
+.ko2 .ko2-hero { background-position: 50% 35% !important; }
+.ko2 .ko2-hero .fk-bw-hero__eyebrow { display: flex; align-items: center; gap: 0.75rem; }
+.ko2 .ko2-hero .fk-bw-hero__eyebrow::before { content: ""; width: 2rem; height: 2px; background: var(--color-accent); }
+.ko2 .ko2-hero__titel { margin: 0 0 1.25rem !important; color: var(--color-pure-white) !important; font-size: clamp(3.25rem, 8vw, 6.5rem) !important; line-height: 1 !important; letter-spacing: -0.03em; }
+.ko2 .ko2-hero__titel span { color: var(--color-accent); }
+.ko2 .ko2-hero__lede { max-width: 34rem; color: rgb(255 255 255 / 0.88) !important; font-size: clamp(1.05rem, 1.6vw, 1.25rem) !important; }
+.ko2 .ko2-hero__knoepfe { margin-top: 2rem; }
+.ko2 .ko2-hero .button--secondary { border-color: rgb(255 255 255 / 0.7) !important; background: transparent !important; color: var(--color-pure-white) !important; }
+.ko2 .ko2-hero .button--secondary:hover { background: var(--color-pure-white) !important; color: var(--color-core-black) !important; }
+
+.ko2 .contact-page-form > .page-section__inner { padding-top: clamp(3rem, 6vw, 5rem) !important; }
+.ko2 .contact-layout { display: grid !important; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr) !important; gap: clamp(1.5rem, 4vw, 3.5rem) !important; align-items: start; }
+
+/* Direkt */
+.ko2 .contact-direct { position: sticky; top: 6rem; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+.ko2 .ko2-direkt__titel { margin: 0 0 1.25rem !important; font-size: clamp(1.6rem, 2.6vw, 2.1rem) !important; line-height: 1.1 !important; }
+.ko2 .contact-direct__list { display: block !important; margin: 0; padding: 0; list-style: none; border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgb(36 33 29 / 0.08); overflow: hidden; }
+.ko2 .contact-direct__item + .contact-direct__item { border-top: 1px solid rgb(36 33 29 / 0.1); }
+.ko2 .contact-direct__link { display: flex !important; align-items: center; gap: 0.9rem; padding: 1rem 1.15rem !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; color: var(--color-core-black) !important; text-decoration: none; transition: background 0.2s; }
+.ko2 .contact-direct__link:hover { background: #faf8f5 !important; }
+.ko2 .contact-direct__icon { flex: none; display: grid; place-items: center; width: 2.4rem !important; height: 2.4rem !important; border-radius: 50% !important; background: rgb(255 80 5 / 0.1) !important; color: var(--color-accent) !important; }
+.ko2 .contact-direct__icon-image { width: 1.1rem; height: 1.1rem; }
+.ko2 .contact-direct__text { display: grid; flex: 1; min-width: 0; gap: 0.1rem; }
+.ko2 .contact-direct__label { color: #6a655f !important; font-size: 0.72rem !important; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.ko2 .contact-direct__value { color: var(--color-core-black) !important; font-size: 0.98rem !important; font-weight: 600; overflow-wrap: anywhere; }
+.ko2 .contact-direct__arrow { flex: none; width: 1.75rem !important; height: 1.75rem !important; padding: 0.4rem; border-radius: 50%; background: var(--color-accent); color: var(--color-pure-white) !important; transition: transform 0.2s; }
+.ko2 .contact-direct__link:hover .contact-direct__arrow { transform: translate(2px, -2px); }
+
+/* Formular */
+.ko2 .contact-switch__tabs { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0.3rem; margin: 0 0 1rem !important; padding: 0.3rem !important; border: 1px solid rgb(36 33 29 / 0.08) !important; border-radius: 999px !important; background: var(--color-pure-white) !important; }
+.ko2 .contact-switch__tab { padding: 0.8rem 1rem !important; border-radius: 999px !important; font-size: 0.95rem !important; font-weight: 600 !important; text-align: center; }
+.ko2 .contact-form-card { position: relative; padding: clamp(1.5rem, 3.5vw, 2.75rem) !important; border: 1px solid rgb(36 33 29 / 0.08) !important; border-radius: 1.5rem !important; background: var(--color-pure-white) !important; box-shadow: 0 1.5rem 3.5rem rgb(36 33 29 / 0.08) !important; overflow: hidden; }
+.ko2 .contact-form-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--color-accent); }
+.ko2 .contact-group + .contact-group { margin-top: 2rem !important; padding-top: 2rem !important; border-top: 1px solid rgb(36 33 29 / 0.1) !important; }
+.ko2 .contact-group__title { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 1.25rem !important; font-size: 1.2rem !important; font-weight: 700; }
+.ko2 .contact-group__number { display: grid !important; place-items: center; width: 1.9rem !important; height: 1.9rem !important; border-radius: 50%; background: var(--color-accent) !important; color: var(--color-pure-white) !important; font-size: 0.85rem !important; }
+.ko2 .contact-form-card .form-field__label { color: var(--color-core-black) !important; font-size: 0.85rem !important; font-weight: 600; }
+.ko2 .contact-form-card .form-field__input { border-radius: 0.75rem !important; border-color: #d9d2ca !important; background: #faf8f5 !important; }
+.ko2 .contact-form-card .form-field__input:focus-visible { outline: 2px solid var(--color-accent) !important; outline-offset: 1px; background: var(--color-pure-white) !important; }
+.ko2 .contact-form-card .form-field__help { color: #6a655f !important; font-size: 0.78rem !important; }
+.ko2 .contact-form-card__footer { margin-top: 2rem !important; padding-top: 1.5rem !important; border-top: 1px solid rgb(36 33 29 / 0.1) !important; }
+.ko2 .contact-form-card__required { color: #6a655f !important; font-size: 0.78rem !important; }
+.ko2 .form-consent__text { color: #4a463f !important; font-size: 0.85rem !important; }
+.ko2 .contact-form-card__submit { min-width: 12rem; }
+
+@media (max-width: 62.5em) {
+  .ko2 .contact-layout { grid-template-columns: minmax(0, 1fr) !important; }
+  .ko2 .contact-direct { position: static; order: 2; }
+  .ko2 .contact-switch { order: 1; }
+}
+.ko2 .ko2-hero { --hero-bild-2000: url("../images/hero-fk-faq-2000.webp"); --hero-bild-1000: url("../images/hero-fk-faq-1000.webp"); }
+.st2 .st2-hero { --hero-bild-2000: url("../images/hero-steuerrechner-buero-2000.webp"); --hero-bild-1000: url("../images/hero-steuerrechner-buero-1000.webp"); }
+@media (max-width: 62.5em) { .ko2 .ko2-hero, .ko2 .ko2-hero > .page-section__inner { min-height: 0 !important; } .ko2 .ko2-hero > .page-section__inner { padding-bottom: 3.5rem !important; } }

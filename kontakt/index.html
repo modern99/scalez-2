@@ -250,11 +250,12 @@
   </header>
   <!-- HEADER:END -->
 
-  <main class="page-content" id="hauptinhalt">
+  <main class="page-content fk-fb-neu ul2 ko2" id="hauptinhalt">
     <!-- ===== INHALT: universelle Kontaktseite (06.12.2026). Header-Button «Kontakt» führt hierher.
          Links «Direkt»-Kacheln, rechts Umschalter Unternehmen / Fachkräfte (reines CSS, Radio-Buttons, beide Formulare im HTML).
          Felder wie in partials/kontakt-unternehmen.html und partials/kontakt-fachkraefte.html (IDs mit ku-/kf- eindeutig gemacht, Skript contact-form.js). -->
-    <section class="page-section page-section--highlight hero contact-page-hero" aria-labelledby="seitentitel">
+    <!-- Hero (16.12.2026, Design «Alles Sand», Klasse .ko2): Bild wie die übrigen neuen Seiten, Titel und Einleitung unverändert, Telefon und E-Mail direkt als Knöpfe -->
+    <section class="page-section page-section--highlight hero hero--standard hero--bild fk-bw-hero ko2-hero" aria-labelledby="seitentitel">
       <div class="page-section__inner">
         <nav class="breadcrumb" aria-label="Brotkrumen">
           <ol class="breadcrumb__list">
@@ -262,9 +263,12 @@
             <li class="breadcrumb__item" aria-current="page">Kontakt</li>
           </ol>
         </nav>
-        <div class="hero__content contact-hero">
-          <h1 class="hero__title contact-hero__title" id="seitentitel">Let&rsquo;s <span class="contact-hero__accent">Talk</span></h1>
-          <p class="hero__lede">Kein Kontaktformular-Friedhof. Wir antworten. Schnell. Versprochen.</p>
+        <p class="fk-bw-hero__eyebrow">Kontakt</p>
+        <h1 class="hero__title ko2-hero__titel" id="seitentitel">Let&rsquo;s <span>Talk</span></h1>
+        <p class="hero__lede ko2-hero__lede">Kein Kontaktformular-Friedhof. Wir antworten. Schnell. Versprochen.</p>
+        <div class="action-row ko2-hero__knoepfe">
+          <a class="button button--primary button--large" href="tel:+41797046000">+41 79 704 60 00</a>
+          <a class="button button--secondary button--large" href="mailto:info@scale-z.ch">info@scale-z.ch</a>
         </div>
       </div>
     </section>
@@ -273,7 +277,8 @@
       <div class="page-section__inner">
         <div class="contact-layout">
           <section class="contact-direct" aria-labelledby="kontakt-direkt">
-            <h2 class="contact-direct__title eyebrow" id="kontakt-direkt">Direkt</h2>
+            <p class="rg2-eyebrow">Direkt</p>
+            <h2 class="ko2-direkt__titel" id="kontakt-direkt">Lieber direkt?</h2>
             <ul class="contact-direct__list">
             <li class="contact-direct__item">
               <a class="contact-direct__link" href="tel:+41797046000">
@@ -391,7 +396,7 @@
             <p class="form-consent__text">ScaleZ darf meine Angaben zur Bearbeitung nutzen. Details in der <a class="text-link" href="../datenschutz/">Datenschutzerklärung</a>.</p>
           </div>
         </div>
-            <button class="button button--secondary button--large contact-form-card__submit" type="submit">Anfrage senden</button>
+            <button class="button button--primary button--large contact-form-card__submit" type="submit">Anfrage senden</button>
           </div>
         </div>
 
@@ -466,7 +471,7 @@
             <p class="form-consent__text">ScaleZ darf meine Angaben und meinen Lebenslauf zur Bearbeitung nutzen. Details in der <a class="text-link" href="../datenschutz/">Datenschutzerklärung</a>.</p>
           </div>
         </div>
-            <button class="button button--secondary button--large contact-form-card__submit" type="submit">Profil senden</button>
+            <button class="button button--primary button--large contact-form-card__submit" type="submit">Profil senden</button>
           </div>
         </div>
 
