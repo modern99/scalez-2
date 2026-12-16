@@ -136,7 +136,7 @@
             "name": "Kann ich mich auch ohne Lebenslauf melden?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Ja. Der Upload ist freiwillig. Schreib uns im Formular kurz, was du suchst, und wir melden uns bei dir."
+              "text": "Für die Bewerbung brauchen wir deinen Lebenslauf. Hast du gerade keinen aktuellen, ruf uns an oder buche einen Termin. Ein erstes Gespräch geht auch ohne Unterlagen."
             }
           },
           {
@@ -355,7 +355,7 @@
   <main class="page-content page-content--bewerben fk-fb-neu ul2 bv2" id="hauptinhalt">
     <!-- ===== INHALT: neu gestaltet am 16.12.2026 (Design «Alles Sand», gleiche Linie wie die übrigen neuen Seiten, Klasse .bv2). Texte 1:1 aus der Vorversion.
          Neu: Bild im Hero, Formular direkt unter dem Hero (war vorher wegen fehlendem Umschalter unsichtbar), gleicher Aufbau wie das Fachkraft-Formular auf /kontakt/
-         (Telefon und Lebenslauf bleiben hier freiwillig, siehe FAQ). Reihenfolge: Hero · Formular · Nach deiner Bewerbung · Kosten und Diskretion · Gespräch · FAQ. Vorversion: Git-Verlauf. -->
+         (seit 16.12.2026 gleiche Pflichtfelder wie auf /kontakt/ und der Startseite: Name, Telefon, E-Mail, Lebenslauf, Datenschutz). Reihenfolge: Hero · Formular · Nach deiner Bewerbung · Kosten und Diskretion · Gespräch · FAQ. Vorversion: Git-Verlauf. -->
 
     <section class="page-section page-section--highlight hero hero--standard hero--bild fk-bw-hero bv2-hero" aria-labelledby="seitentitel">
       <div class="page-section__inner">
@@ -407,8 +407,8 @@
               <p class="form-field__help" id="kf-position-hinweis" hidden>Übernommen aus der Stellenanzeige. Du kannst es ändern.</p>
             </div>
             <div class="form-field">
-              <label class="form-field__label" for="kf-telefon">Telefon <span class="form-field__optional">(für einen schnellen Rückruf)</span></label>
-              <input class="form-field__input" id="kf-telefon" name="telefon" type="tel" maxlength="40" autocomplete="tel">
+              <label class="form-field__label" for="kf-telefon">Telefon *</label>
+              <input class="form-field__input" id="kf-telefon" name="telefon" type="tel" required maxlength="40" autocomplete="tel">
             </div>
             <div class="form-field">
               <label class="form-field__label" for="kf-email">E-Mail *</label>
@@ -420,8 +420,8 @@
           <p class="contact-group__title" id="gruppe-4"><span class="contact-group__number" aria-hidden="true">2</span>Dein Profil</p>
           <div class="contact-group__fields contact-group__fields--2">
             <div class="form-field">
-              <label class="form-field__label" for="kf-lebenslauf">Lebenslauf hochladen <span class="form-field__optional">(optional)</span></label>
-              <input class="form-field__input form-field__input--file" id="kf-lebenslauf" name="lebenslauf" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="kf-lebenslauf-hinweis">
+              <label class="form-field__label" for="kf-lebenslauf">Lebenslauf hochladen *</label>
+              <input class="form-field__input form-field__input--file" id="kf-lebenslauf" name="lebenslauf" type="file" required accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="kf-lebenslauf-hinweis">
               <p class="form-field__help" id="kf-lebenslauf-hinweis">PDF oder Word, maximal 10 MB. Ohne Login und ohne Anschreiben.</p>
             </div>
             <div class="form-field">
@@ -573,7 +573,7 @@
             </details>
             <details class="fq2-frage" name="faq-bewerben">
               <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Kann ich mich auch ohne Lebenslauf melden?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
-              <div class="fq2-frage__antwort"><p>Ja. Der Upload ist freiwillig. Schreib uns im Formular kurz, was du suchst, und wir melden uns bei dir.</p></div>
+              <div class="fq2-frage__antwort"><p>Für die Bewerbung brauchen wir deinen Lebenslauf. Hast du gerade keinen aktuellen, ruf uns an oder buche einen Termin. Ein erstes Gespräch geht auch ohne Unterlagen.</p></div>
             </details>
             <details class="fq2-frage" name="faq-bewerben">
               <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Kann ich mich auf eine bestimmte Stelle bewerben?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>

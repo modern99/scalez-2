@@ -808,3 +808,8 @@ Jeder Fachbereich hat jetzt auf der ganzen Website dasselbe Bild:
 
 **Geprüft:** Auf keiner der 73 Seiten wird noch ein altes Bild geladen, weder am Desktop noch auf dem Handy. Es fehlt kein Bild. Die alten Bilddateien liegen noch im Ordner und können später gelöscht werden. Nicht geändert sind die Bilder der Ratgeber-Artikel und der Berufe-Kacheln, weil sie zum jeweiligen Artikel oder Beruf gehören.
 **Zurücknehmen:** Abschnitt 56 in `design-sand.css` löschen, `unternehmen/index.html` aus Git zurückholen.
+
+### 101. Bewerben-Formular: gleiche Pflichtfelder wie überall
+- Auf /fachkraefte/bewerben/ sind **Telefon** und **Lebenslauf** jetzt Pflicht (*). Der Zusatz «(für einen schnellen Rückruf)» beim Telefon ist weg.
+- Damit ist das Fachkraft-Formular auf allen drei Seiten (Bewerben, Kontakt, Startseite) gleich: Name *, Position (optional, wird von «Jetzt bewerben» ausgefüllt), Telefon *, E-Mail *, Lebenslauf *, Weitere Unterlagen (optional), Was suchst du? (optional), Datenschutz bestätigen *.
+- **FAQ angepasst**, damit sie nicht mehr widerspricht. «Kann ich mich auch ohne Lebenslauf melden?» hat jetzt die Antwort: «Für die Bewerbung brauchen wir deinen Lebenslauf. Hast du gerade keinen aktuellen, ruf uns an oder buche einen Termin. Ein erstes Gespräch geht auch ohne Unterlagen.» Die Antwort ist auf der Seite und in den strukturierten Daten (FAQPage) gleich.
