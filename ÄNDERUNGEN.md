@@ -587,3 +587,7 @@ Seite `/unternehmen/leistungen/`. Sie hat jetzt denselben Stil wie die neuen Fac
 - **Welches Modell passt zu Ihrer Stelle?:** Nicht mehr in einer weissen Box. Oben stehen Titel und Text nebeneinander, darunter zwei Karten im Stil der Modellkarten: «Suchmandat» dunkel, «Erfolgsbasis» weiss, mit den Kriterien (Wortlaut unverändert).
 - **Die beiden Modelle auf einen Blick:** Neue Tabelle. Die Merkmale stehen links auf Sand, die Spalte Suchmandat ist dunkel wie die Modellkarte und die Spalte Erfolgsbasis weiss. Beide Spalten sind gleich breit und haben oben die Kurzbezeichnungen («Unser Schwerpunkt», «Nur bei Erfolg»). Auf dem Handy steht je Merkmal ein Block, Suchmandat darin als dunkles Feld.
 - **Was ist in jeder Suche enthalten?:** Der Titel steht über die volle Breite. Das Foto von Max ist enger zugeschnitten (weniger Decke, Max im Mittelpunkt), grösser und steht mittig neben dem Zeitstrahl.
+
+### 75. Unternehmen › Leistungen: Fluchtung im «Wichtigsten in Kürze», Empfehlung nach unten
+- **Das Wichtigste in Kürze:** Die rechte Tafel mit den fünf Punkten beginnt genau auf Höhe des orangen Strichs der Dachzeile und endet genau mit dem letzten Text links. Der Einleitungstext ist etwas grösser, die Zeilen der Tafel sind kompakter.
+- **Welches Modell passt zu Ihrer Stelle?:** Oben steht nur noch der Titel, darunter die beiden Karten. Der Text «Für die meisten Positionen empfehlen wir das Suchmandat …» steht jetzt ganz unten unter den Karten, mit orangem Strich links.

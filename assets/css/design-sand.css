@@ -2653,3 +2653,21 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
   .ul2 .ul2-tabelle tbody tr td:nth-child(2)::before { color: var(--color-accent); }
   .ul2 .ul2-tabelle tbody tr td:nth-child(3) { padding: 0.8rem 1rem 0 !important; background: none !important; }
 }
+
+/* 42c (16.12.2026, Q): Leistungen – «Das Wichtigste in Kürze»: rechte Tafel bündig mit dem Strich der Dachzeile oben und dem letzten Text unten.
+   «Welches Modell passt»: Titel allein oben, Empfehlungstext ganz unten unter den Karten. */
+.ul2 .ul2-kurz__raster { align-items: stretch; }
+.ul2 .ul2-kurz__text { display: flex; flex-direction: column; }
+.ul2 .ul2-kurz__raster .ul2-kurz__liste { grid-auto-rows: 1fr; }
+.ul2 .ul2-kurz__raster .ul2-kurz__liste li { align-items: center; }
+.ul2 .ul2-kurz__text .rg2-eyebrow { margin-top: 0 !important; }
+.ul2 .ul2-wahl__kopf { display: block; }
+.ul2 .ul2-wahl__empfehlung { max-width: 62ch; margin: 1.5rem 0 0 !important; padding-left: 1rem; border-left: 2px solid var(--color-accent); color: #4a463f !important; font-size: 0.97rem; line-height: 1.65; }
+.ul2 .ul2-kurz__text .ul2-kurz__zusatz { margin-top: auto !important; }
+.ul2 .ul2-kurz__text .lede { margin-bottom: 1.5rem !important; }
+@media (max-width: 59.99em) { .ul2 .ul2-kurz__raster .ul2-kurz__liste { grid-auto-rows: auto; } .ul2 .ul2-kurz__text .ul2-kurz__zusatz { margin-top: 0 !important; } }
+.ul2 .ul2-kurz__raster .ul2-kurz__liste { grid-auto-rows: auto; }
+.ul2 .ul2-kurz__raster .ul2-kurz__liste li { padding: 0.95rem 1.5rem; }
+.ul2 .ul2-kurz__text .lede { font-size: 1.15rem !important; line-height: 1.6 !important; }
+.ul2 .ul2-wahl__empfehlung { max-width: calc(50% - 0.5rem); }
+@media (max-width: 59.99em) { .ul2 .ul2-wahl__empfehlung { max-width: none; } }
