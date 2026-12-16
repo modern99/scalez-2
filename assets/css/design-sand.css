@@ -3745,11 +3745,20 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 .ba2 .blog-artikel__text figure.blog-artikel__titelbild::before, .ba2 .blog-artikel__text figure:has(> img)::before { content: none !important; }
 .ba2 .blog-artikel__text figure.blog-artikel__titelbild { margin-top: 0 !important; }
 
-/* 69. Einheitlicher Flattersatz (16.12.2026, Wunsch Max «cleanes Gesamtbild»): Fast alle Texte waren schon linksbündig,
-   33 Absätze standen noch im Blocksatz (Fachkräfte-Ablauf, Fachbereich-Heros und Fussnoten, Steuerrechner). Jetzt überall linksbündig,
-   ohne automatische Silbentrennung; zentrierte Texte bleiben zentriert. Zurücknehmen: Block löschen. */
-main :where(p, dd, li) { text-align: start; }
-main li, main dd { text-align: start; }
-main :is(.lede, .lede--strich, .hero__lede, .page-section__footnote, .fk-bw-hero__eyebrow, .mb2-contact__text, .fka-disk__text, .mb3-stair__du p, .mb3-stair__cols p) {
-  text-align: left !important; text-justify: auto; -webkit-hyphens: manual !important; hyphens: manual !important;
+/* 69. Einheitlicher Blocksatz (16.12.2026, Wunsch Max): Auf jeder Seite stehen alle Fliesstexte im Blocksatz, also Absätze, Listen,
+   Werte, Bildunterschriften, Karten- und Teamtexte und die Heros. Silbentrennung (lang="de") verhindert grosse Wortlücken.
+   Die letzte Zeile bleibt linksbündig, einzeilige Texte sehen also aus wie bisher. Bewusst zentrierte Texte bleiben zentriert
+   (leere Trefferliste, Hinweis und Kontakt im Stellen-Seitenkasten).
+   In einer Cascade Layer, weil wichtige (!important) Angaben in einer Layer alle !important-Angaben ausserhalb schlagen, egal wie
+   spezifisch. So gilt die Regel auch gegen die vielen älteren «text-align: left !important». Zurücknehmen: Block löschen. */
+@layer blocksatz {
+  main :is(p, li, dd, figcaption, blockquote):not(.fk-bw-leer__text, .job-detail__note, .job-detail__contact) {
+    text-align: justify !important;
+    text-justify: inter-word;
+    -webkit-hyphens: auto !important;
+    hyphens: auto !important;
+    hyphenate-limit-chars: 8 3 3;
+    -webkit-hyphenate-limit-before: 3;
+    -webkit-hyphenate-limit-after: 3;
+  }
 }

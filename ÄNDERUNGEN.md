@@ -1013,14 +1013,15 @@ Wunsch Max: Im Admin-Bereich sollen sich bei Blogbeiträgen Bilder hochladen las
 - Wer im Betriebssystem «weniger Bewegung» eingestellt hat, springt ohne Animation.
 - Technik: `zuDenTreffern()` in `assets/js/job-search.js`, aufgerufen in `submit()`. Das gilt auch, wenn ein Ort aus den Vorschlägen gewählt wird.
 
-### 128. Ganze Website: einheitlich linksbündige Absätze (kein Blocksatz mehr)
-- Wunsch Max: Die Textblöcke sollen überall gleich aussehen, damit ein cleanes Gesamtbild entsteht.
-- **Vorher:** Auf allen 73 Seiten waren 1301 längere Absätze linksbündig, 33 standen noch im Blocksatz, mit unregelmässigen Wortabständen und Silbentrennung. Betroffen waren:
-  - die Einleitung und die Listen in «So läuft's» (Fachkräfte-Ablauf)
-  - der Text im Hero und die Fussnoten der vier Fachkräfte-Fachbereiche
-  - die Werte im Steuerrechner
-- **Jetzt:** Alle Absätze, Listen und Werte sind linksbündig (Flattersatz), ohne automatische Silbentrennung. Die Prüfung über alle Seiten zeigt 0 Absätze im Blocksatz. Was bewusst zentriert ist, bleibt zentriert.
-- **Technik:** CSS Abschnitt 69 in `design-sand.css` überschreibt die globale Blocksatz-Regel aus `styles.css` (`main :where(p, dd, li)`) und die einzelnen Bauteile mit Blocksatz. Zurücknehmen: Abschnitt löschen.
+### 128. Ganze Website: alle Texte einheitlich im Blocksatz
+- Wunsch Max: Überall, auf jeder Seite und Unterseite, sollen die Texte im Blocksatz stehen. Das sind Absätze, Listen, Kartentexte, Teamtexte, Zeitstrahl, Mission und Vision, Heros, Blogartikel, Stellen und Steuerrechner. So entsteht ein cleanes, einheitliches Bild.
+- **Vorher:** ein Mix. Die meisten Texte waren linksbündig, ein paar standen im Blocksatz, etwa der Fachkräfte-Ablauf und die Fachbereich-Heros.
+- **Jetzt:** Die Prüfung über alle 73 Seiten zählt 1334 längere Texte im Blocksatz und 0 linksbündige.
+  - Die automatische Silbentrennung (Deutsch) hält die Wortabstände klein.
+  - Die letzte Zeile eines Absatzes bleibt linksbündig.
+  - Drei bewusst zentrierte Hinweise bleiben zentriert: leere Trefferliste, sowie Hinweis und Kontakt im Seitenkasten der Stellen.
+- **Hinweis:** In sehr schmalen Spalten auf dem Handy entstehen im Blocksatz gelegentlich etwas grössere Wortabstände. Das ist bei Blocksatz normal.
+- **Technik:** CSS Abschnitt 69 in `design-sand.css`, in einer eigenen Cascade Layer `blocksatz`. Wichtige Angaben (`!important`) in einer Layer schlagen alle älteren `text-align: left !important` ausserhalb, ohne dass man jede Regel einzeln anfassen muss. Zurücknehmen: Abschnitt löschen.
 
 ### 129. Über uns: professionellere Hauptüberschrift
 - Wunsch Max: Die Überschrift soll professioneller klingen.
