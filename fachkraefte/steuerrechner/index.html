@@ -363,8 +363,8 @@
          Prüfbericht: docs/GEO-PRUEFUNG-STEUERRECHNER.md, Faktenhinweise: docs/KUNDENABSTIMMUNG-STEUERRECHNER.md, offene Punkte: docs/STEUERRECHNER-OFFENE-PUNKTE.md.
          Rechner: assets/js/steuerrechner.js, Tarifdaten assets/data/steuerrechner/2026/<kanton>.json. Vorversion: Git-Verlauf. -->
 
-    <!-- 1 Hero mit Rechner: dunkel, oben Titel und drei Schritte, darunter der Rechner als weisse Tafel (links Angaben, rechts Ergebnis) -->
-    <section class="page-section page-section--highlight hero hero--standard st2-hero" aria-labelledby="seitentitel">
+    <!-- 1 Hero mit Bild (Pexels 36488453, Taschenrechner und Notizblock, Wunsch Max 16.12.2026): Titel und drei Schritte; der Rechner steht direkt darunter und ragt in den Hero hinein -->
+    <section class="page-section page-section--highlight hero hero--standard hero--bild fk-bw-hero st2-hero" style="--hero-bild-2000: url('../../assets/images/hero-steuerrechner-2000.webp'); --hero-bild-1000: url('../../assets/images/hero-steuerrechner-1000.webp');" aria-labelledby="seitentitel">
       <div class="page-section__inner">
         <nav class="breadcrumb" aria-label="Brotkrumen">
           <ol class="breadcrumb__list">
@@ -389,6 +389,12 @@
             <li><span class="st2-schritte__nr" aria-hidden="true">3</span>Sofort sehen, was dir bleibt</li>
           </ol>
         </div>
+      </div>
+    </section>
+
+    <!-- 1b Rechner: weisse Tafel (links Angaben, rechts Ergebnis), nach oben in den Hero gezogen -->
+    <section class="page-section page-section--highlight st2-rechner-bereich" aria-label="Steuerrechner">
+      <div class="page-section__inner">
         <form class="strh st2-rechner" id="rechner" data-strh data-daten="../../assets/data/steuerrechner/2026/" aria-labelledby="strh-titel" novalidate>
           <div class="st2-rechner__eingabe">
             <p class="strh__title" id="strh-titel">Deine Angaben</p>

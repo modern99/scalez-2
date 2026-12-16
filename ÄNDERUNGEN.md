@@ -716,3 +716,9 @@ Die Seite `/blog/` hat jetzt dieselbe Linie wie die übrigen neuen Seiten. Alle 
 - **Kantone:** Neu stehen alle 19 Kantone der Deutschschweiz in der Liste, mit Betrag und Prozent vom Lohn. Die Werte sind gleich gerechnet wie der Rechner oben (Quellensteuertarif 2026 der ESTV, Tarif A0, ledig, ohne Kinder, ohne Kirchensteuer, CHF 100'000). Sie ersetzen die 9 Kantonshauptorte aus dem Steuerjahr 2024. Einleitung und Quellenhinweis sind entsprechend angepasst: Zug zahlt weniger als einen Drittel von Solothurn.
 - **Job in einem anderen Kanton:** Der Satz «Ein neuer Job allein ändert deine Steuern nicht …» steht jetzt unter den drei Kacheln Pendeln, Umziehen, Gesamtpaket.
 - **So rechnen wir:** «Schweizer Pass oder» und «Bewilligung C» stehen auf zwei Zeilen.
+
+### 89. Steuerrechner: Hero mit Bild, Farben wieder wie überall
+- **Bild im Hero:** Taschenrechner mit Notizblock (Pexels 36488453, `assets/images/hero-steuerrechner-1000/2000.webp`), abgedunkelt wie die Hero-Bilder der anderen Seiten. Titel weiss mit orangem Teil, rechts die drei Schritte als dunkle, halbtransparente Kärtchen.
+- **Rechner** steht direkt unter dem Bild und ragt nach oben in den Hero hinein.
+- **Farben zurückgenommen:** Der helle Sand-Hero, das dunklere Orange im Titel und das orange Nettofeld aus Nr. 88 sind entfernt. Es gelten wieder das Orange und der Sand der übrigen Seiten, der Nettobetrag steht auf Dunkel.
+- Kantonsliste, Wechsel-Text unter den Kacheln und der Zeilenumbruch bei «Bewilligung C» bleiben wie in Nr. 88.
