@@ -372,3 +372,6 @@ Im Bereich «Warum ScaleZ» stand unter «Kevin Kigle» ein Porträt im Anzug. L
 
 ### 44. Über uns: richtiges Foto von Kevin im Team
 Im Team-Bereich auf «Über uns» stand unter Kevin Kigle noch das Anzug-Porträt. Jetzt steht dort das Frontal-Foto von Kevin, quadratisch zugeschnitten wie das Foto von Max (`assets/images/kevin-kigle-frontal-quadrat-720.webp`). Das Anzug-Porträt `kevin-kigle-portrait-gross-900.webp` wird auf keiner Seite des neuen Designs mehr verwendet.
+
+### 45. Autorenfoto von Kevin: wieder weiter gefasst
+Der enge Zuschnitt aus Eintrag 42 war zu nah und wurde dabei vergrössert, dadurch wirkte er unscharf. Jetzt ist es ein klassischer Porträt-Ausschnitt: ganzer Kopf mit etwas Luft darüber, Schultern und Kragen sichtbar, Gesicht mittig. Das Bild wird nur verkleinert, nie vergrössert, und bleibt dadurch scharf. Gilt für alle Autorenzeilen mit Kevin (`autor-kevin-frontal-320.webp`).
