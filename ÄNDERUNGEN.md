@@ -859,3 +859,7 @@ Quentin und wir haben parallel auf `design/startseite` gearbeitet. Beide Stände
 
 ### 110. Jobs-Übersicht: eigenes Bild im Hero
 - Das Bild im Hero von /jobs/ ist jetzt der Händedruck über Laptop und Bewerbungsunterlagen (Pexels 5673488, Wunsch Max). Die Dateien heissen `assets/images/hero-jobs-2000.webp` und `-1000.webp`. Vorher stand dort das Bild von Unternehmen › Leistungen.
+
+### 111. Blog: neues Bild im Hero
+- Neues Bild (Pexels 9572413, Wunsch Max): ein Mann an der Schreibmaschine, von oben, abgedunkelt. Es steht im Hero der Blog-Übersicht und, wie bisher das alte Bild, im Kopf aller 17 Blogartikel. Die Dateien heissen `assets/images/hero-blog-schreibmaschine-2000.webp` und `-1000.webp`.
+- Die alten Dateien `hero-blog-2000/1000.webp` werden nicht mehr verwendet und können gelöscht werden.

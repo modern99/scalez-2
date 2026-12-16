@@ -3022,7 +3022,7 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
    49. Blog-Übersicht (/blog/): neu (16.12.2026). Klassen .ul2 .ub2 am <main>. Suche und Seiten: assets/js/blog.js.
    Zurücknehmen: Block löschen, HTML, blog.js und hero-blog-* aus Git.
    ========================================================================== */
-.ub2 .ub2-hero { --hero-bild-2000: url("../images/hero-blog-2000.webp"); --hero-bild-1000: url("../images/hero-blog-1000.webp"); background-position: 50% 50% !important; }
+.ub2 .ub2-hero { --hero-bild-2000: url("../images/hero-blog-schreibmaschine-2000.webp"); --hero-bild-1000: url("../images/hero-blog-schreibmaschine-1000.webp"); background-position: 50% 40% !important; }
 .ub2 .fk-bw-hero .hero__title.ub2-hero__titel { max-width: 16em; }
 .ub2 .ub2-hero__titel span { display: block; color: var(--color-accent); }
 /* Suche im Hero: helle Leiste auf dunklem Bild */
@@ -3085,9 +3085,9 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
    ========================================================================== */
 /* Hero */
 .ba2 .blog-artikel-hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(2rem, 4vw, 3rem) clamp(3.5rem, 7vw, 6rem) !important; background: var(--color-core-black) !important; color: var(--color-pure-white); }
-.ba2 .blog-artikel-hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("../images/hero-blog-2000.webp") 50% 50% / cover no-repeat; }
+.ba2 .blog-artikel-hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("../images/hero-blog-schreibmaschine-2000.webp") 50% 50% / cover no-repeat; }
 .ba2 .blog-artikel-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(20 18 16 / 0.92) 0%, rgb(20 18 16 / 0.82) 55%, rgb(20 18 16 / 0.6) 100%); }
-@media (max-width: 59.99em) { .ba2 .blog-artikel-hero::before { background-image: url("../images/hero-blog-1000.webp"); } }
+@media (max-width: 59.99em) { .ba2 .blog-artikel-hero::before { background-image: url("../images/hero-blog-schreibmaschine-1000.webp"); } }
 .ba2 .blog-artikel-hero .breadcrumb__link, .ba2 .blog-artikel-hero .breadcrumb__item { color: rgb(255 255 255 / 0.72) !important; }
 .ba2 .blog-artikel-hero__text { max-width: 52rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
 .ba2 .blog-artikel__pills { margin: 0 0 1.1rem !important; }
