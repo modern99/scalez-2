@@ -10,6 +10,8 @@
    - Enter oder «Suchen» filtert die Karten, leeres Feld setzt zurück.
    - Pillar-Boxen und Chips filtern nach Kategorie. Parameter q, bereich, kategorie werden beim Laden gelesen.
    - Tastatur: Pfeiltasten, Enter, Esc. Screenreader: combobox/listbox, Treffer-Anzahl in role="status".
+   - Seiten (16.12.2026, wie Jobs): 15 Beiträge pro Seite, Seitenwahl unter der Liste (gleiche Knöpfe .job-pager).
+     Neuer Filter oder neue Suche springt auf Seite 1. Ohne JavaScript bleiben alle Beiträge sichtbar.
    Markup-Vertrag: siehe public/blog/index.html (data-blog-*).
    ========================================================================== */
 (function () {
@@ -70,6 +72,46 @@
 
   var state = { q: "", bereich: "beides", kat: "", id: "" };
 
+  // ------------------------------------------------------------------------
+  // Seiten (15 pro Seite)
+
+  var PRO_SEITE = 15;
+  var seite = 1;
+  var pager = document.createElement("nav");
+  pager.className = "job-pager blog-pager";
+  pager.setAttribute("aria-label", "Seiten der Beiträge");
+  pager.hidden = true;
+  grid.parentNode.insertBefore(pager, grid.nextSibling);
+
+  function pagerButton(label, target, opts) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "job-pager__btn" + (opts && opts.cls ? " " + opts.cls : "");
+    b.innerHTML = label;
+    if (opts && opts.aria) b.setAttribute("aria-label", opts.aria);
+    if (opts && opts.current) b.setAttribute("aria-current", "page");
+    if (opts && opts.disabled) b.disabled = true;
+    b.addEventListener("click", function () {
+      seite = target;
+      apply(true, true);
+    });
+    return b;
+  }
+
+  function renderPager(seiten) {
+    pager.innerHTML = "";
+    pager.hidden = seiten <= 1;
+    if (seiten <= 1) return;
+    pager.appendChild(pagerButton('<span aria-hidden="true">←</span> Zurück', seite - 1, { cls: "job-pager__btn--pfeil", disabled: seite === 1, aria: "Vorherige Seite" }));
+    var liste = document.createElement("span");
+    liste.className = "job-pager__seiten";
+    for (var i = 1; i <= seiten; i++) {
+      liste.appendChild(pagerButton(String(i), i, { current: i === seite, aria: "Seite " + i }));
+    }
+    pager.appendChild(liste);
+    pager.appendChild(pagerButton('Weiter <span aria-hidden="true">→</span>', seite + 1, { cls: "job-pager__btn--pfeil", disabled: seite === seiten, aria: "Nächste Seite" }));
+  }
+
   function bereich() {
     var r = form.querySelector("input[name='bereich']:checked");
     return r ? r.value : "beides";
@@ -90,15 +132,23 @@
 
   var BEREICH_NAME = { beides: "Titel und Text", titel: "Titel", text: "Text" };
 
-  function apply(scroll) {
+  function apply(scroll, keepPage) {
+    if (keepPage !== true) seite = 1;
     var sichtbar = 0;
+    var treffer = [];
     cards.forEach(function (c) {
       var ok = (!state.kat || c.kat === state.kat) &&
                (!state.id || c.id === state.id) &&
                (state.id || trifft(c, state.q, state.bereich));
       c.el.hidden = !ok;
-      if (ok) sichtbar += 1;
+      if (ok) { sichtbar += 1; treffer.push(c); }
     });
+    var seiten = Math.max(1, Math.ceil(sichtbar / PRO_SEITE));
+    if (seite > seiten) seite = seiten;
+    treffer.forEach(function (c, i) {
+      if (i < (seite - 1) * PRO_SEITE || i >= seite * PRO_SEITE) c.el.hidden = true;
+    });
+    renderPager(seiten);
     if (empty) empty.hidden = sichtbar !== 0;
     grid.hidden = sichtbar === 0;
 
@@ -119,7 +169,9 @@
         if (chip) teile.push("Kategorie «" + chip.textContent.trim() + "»");
       }
       var anzahl = sichtbar + (sichtbar === 1 ? " Beitrag" : " Beiträge");
-      status.textContent = teile.length ? anzahl + " " + teile.join(", ") : anzahl;
+      var text = teile.length ? anzahl + " " + teile.join(", ") : anzahl;
+      if (seiten > 1) text += " · Seite " + seite + " von " + seiten;
+      status.textContent = text;
     }
     if (resetInline) resetInline.hidden = !(state.q || state.kat || state.id);
 
@@ -363,6 +415,6 @@
       input.value = q;
       state.q = q;
     }
-    if (q || state.kat) apply(false);
   } catch (err) { /* ältere Browser: ohne Adressparameter */ }
+  apply(false);
 })();

@@ -20,7 +20,6 @@
   <link rel="stylesheet" href="../assets/css/modul-bibliothek-sand.css">
   <!-- Seiteneigene Skripte im head (nicht zwischen den FOOTER-Markierungen, dort überschreibt partials_einsetzen.py) -->
   <script src="../assets/js/blog.js" defer></script>
-  <script src="../assets/js/abschluss-voll.js" defer></script>
 
   <!-- Strukturierte Daten: BreadcrumbList (= sichtbare Breadcrumbs) -->
   <script type="application/ld+json">
@@ -459,12 +458,15 @@
   </header>
   <!-- HEADER:END -->
 
-  <main class="page-content" id="hauptinhalt">
+  <main class="page-content fk-fb-neu ul2 ub2" id="hauptinhalt">
     <!-- ===== INHALT: Blog (11.12.2026, Thread BLOG, Rollo). Hintergrundfolge: D S D (Hero, Beiträge auf Sand, Abschluss; Modul Themen am 14.12.2026 entfernt).
          Echte Beiträge aus content/blog/ (erzeugt von tools/blog_artikel_bauen.py). Suche und Filter: assets/js/blog.js (im head), Styles: Blöcke BLOG-SEITE und BLOG-ARTIKEL am Ende von styles.css. ===== -->
 
-    <!-- Hero seit 15.12.2026 Mud Green (kein hero--standard mehr), zentriert: Titel, Beschreibung, Suchfeld, darunter die Pillen in einer Reihe (Wunsch Rollo) -->
-    <section class="page-section page-section--highlight hero hero-mitte" aria-labelledby="seitentitel">
+    <!-- ===== Neu gestaltet am 16.12.2026 (Design «Alles Sand», gleiche Linie wie die übrigen neuen Seiten, Klasse .ub2). Texte und Suche unverändert (assets/js/blog.js),
+         neu: Bild im Hero, Dachzeilen, Kartenfuss mit Pfeil, Seiten mit 15 Beiträgen (wie Jobs). Vorversion: Git-Verlauf. -->
+
+    <!-- Hero mit Bild (Pexels 4065876, Laptop und Notizbuch, abgedunkelt): Titel, Einleitung, Suche -->
+    <section class="page-section page-section--highlight hero hero--standard hero--bild fk-bw-hero ub2-hero" aria-labelledby="seitentitel">
       <div class="page-section__inner">
         <nav class="breadcrumb" aria-label="Brotkrumen">
           <ol class="breadcrumb__list">
@@ -472,11 +474,40 @@
             <li class="breadcrumb__item" aria-current="page">Blog</li>
           </ol>
         </nav>
-        <div class="hero-mitte__head">
-          <h1 class="hero__title" id="seitentitel">Der ScaleZ Blog. <span class="hero__title-accent">Headhunting und Karriere.</span></h1>
-          <p class="hero__lede">Praxiswissen aus Headhunting und Personalvermittlung für Fachkräfte und Unternehmen: von Lohn und Arbeitsmarkt über die Bewerbung bis zur Besetzung offener Stellen.</p>
+        <p class="fk-bw-hero__eyebrow">Blog</p>
+        <h1 class="hero__title fk-bw-hero__titel ub2-hero__titel" id="seitentitel">Der ScaleZ Blog. <span>Headhunting und Karriere.</span></h1>
+        <p class="hero__lede fk-bw-hero__lede">Praxiswissen aus Headhunting und Personalvermittlung für Fachkräfte und Unternehmen: von Lohn und Arbeitsmarkt über die Bewerbung bis zur Besetzung offener Stellen.</p>
+        <div class="ub2-suche">
+          <form class="blog-search blog-search--bar" role="search" action="./" method="get" data-blog-search>
+            <div class="blog-search__field">
+              <label class="blog-search__label visually-hidden" for="blog-suche">Beiträge durchsuchen</label>
+              <div class="blog-search__box">
+                <svg class="blog-search__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input class="blog-search__input" id="blog-suche" name="q" type="search" placeholder="Lohn oder Bewerbung" autocomplete="off" maxlength="80" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="blog-vorschlaege" aria-describedby="blog-such-hinweis">
+                <button class="button button--primary blog-search__submit" type="submit">Suchen</button>
+              </div>
+              <ul class="blog-search__list" id="blog-vorschlaege" role="listbox" aria-label="Passende Beiträge" hidden></ul>
+            </div>
+            <fieldset class="blog-search__scope">
+              <legend class="blog-search__legend visually-hidden">Suchen in</legend>
+              <label class="blog-search__option"><input type="radio" name="bereich" value="beides" checked><span>Titel und Text</span></label>
+              <label class="blog-search__option"><input type="radio" name="bereich" value="titel"><span>Nur Titel</span></label>
+              <label class="blog-search__option"><input type="radio" name="bereich" value="text"><span>Nur Text</span></label>
+            </fieldset>
+            <p class="blog-search__hint" id="blog-such-hinweis">Vorschläge erscheinen ab 3 Buchstaben.</p>
+          </form>
         </div>
-        <div class="blog-toolbar">
+      </div>
+    </section>
+
+    <!-- Beiträge: Themen-Chips oben rechts, Karten 3 pro Reihe mit orangem Strich, 15 pro Seite (Seitenwahl erzeugt blog.js unter der Liste; ohne JavaScript alle sichtbar). -->
+    <section class="page-section page-section--highlight blog-beitraege" id="beitraege" aria-labelledby="beitraege-titel">
+      <div class="page-section__inner">
+        <div class="ub2-kopf">
+          <div>
+            <p class="rg2-eyebrow">Beiträge</p>
+            <h2 id="beitraege-titel">Alle Beiträge.</h2>
+          </div>
           <nav class="blog-filter" aria-label="Kategorien der Beiträge">
             <ul class="blog-filter__list">
               <li><button class="blog-chip" type="button" data-blog-chip="" aria-pressed="true">Alle</button></li>
@@ -488,32 +519,7 @@
               <li><button class="blog-chip" type="button" data-blog-chip="headhunting" aria-pressed="false">Headhunting bei ScaleZ</button></li>
             </ul>
           </nav>
-            <form class="blog-search blog-search--bar" role="search" action="./" method="get" data-blog-search>
-              <div class="blog-search__field">
-                <label class="blog-search__label visually-hidden" for="blog-suche">Beiträge durchsuchen</label>
-                <div class="blog-search__box">
-                  <svg class="blog-search__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                  <input class="blog-search__input" id="blog-suche" name="q" type="search" placeholder="Lohn oder Bewerbung" autocomplete="off" maxlength="80" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="blog-vorschlaege" aria-describedby="blog-such-hinweis">
-                  <button class="button button--primary blog-search__submit" type="submit">Suchen</button>
-                </div>
-                <ul class="blog-search__list" id="blog-vorschlaege" role="listbox" aria-label="Passende Beiträge" hidden></ul>
-              </div>
-              <fieldset class="blog-search__scope">
-                <legend class="blog-search__legend visually-hidden">Suchen in</legend>
-                <label class="blog-search__option"><input type="radio" name="bereich" value="beides" checked><span>Titel und Text</span></label>
-                <label class="blog-search__option"><input type="radio" name="bereich" value="titel"><span>Nur Titel</span></label>
-                <label class="blog-search__option"><input type="radio" name="bereich" value="text"><span>Nur Text</span></label>
-              </fieldset>
-              <p class="blog-search__hint" id="blog-such-hinweis">Vorschläge erscheinen ab 3 Buchstaben.</p>
-            </form>
         </div>
-      </div>
-    </section>
-
-    <!-- Beiträge: Karten, 3 pro Reihe, auf Sand (erstes Modul nach dem Hero, E145). Kategorie-Pillen unter dem Titel. Jede Karte verlinkt auf die Artikelseite. -->
-    <section class="page-section page-section--highlight blog-beitraege" id="beitraege" aria-labelledby="beitraege-titel">
-      <div class="page-section__inner">
-        <h2 class="visually-hidden" id="beitraege-titel">Alle Beiträge.</h2>
         <div class="blog-statusbar">
           <p class="blog-status" role="status" aria-live="polite" data-blog-status>17 Beiträge</p>
           <button class="blog-statusbar__reset" type="button" data-blog-reset-inline hidden>Filter zurücksetzen</button>
@@ -524,7 +530,7 @@
               <p class="blog-card__pill">Löhne nach Beruf</p>
               <h3 class="blog-card__title"><a class="blog-card__link" href="tiefbau-zuerich-karriere-lohn-2026/" data-blog-titel>Tiefbau Zürich 2026 Lohn und Karriere als Bauleiter</a></h3>
               <p class="blog-card__text" data-blog-text>Bauleiter im Tiefbau verdienen in Zürich meist CHF 90&#x27;000 bis 115&#x27;000, Projektleiter CHF 95&#x27;000 bis 135&#x27;000. Die Stufen und was den Sprung ausmacht.</p>
-              <p class="blog-card__date"><time datetime="2026-11-09">09.11.2026</time></p>
+              <div class="ub2-karte__fuss"><p class="blog-card__date"><time datetime="2026-11-09">09.11.2026</time></p><span class="ub2-karte__lesen" aria-hidden="true">Lesen <span class="ub2-karte__pfeil">→</span></span></div>
             </article>
           </li>
           <li class="blog-grid__item" data-blog-card data-kategorie="lohn-verhandlung" data-id="gehalt-verhandeln-schweiz">
@@ -532,7 +538,7 @@
               <p class="blog-card__pill">Lohn und Verhandlung</p>
               <h3 class="blog-card__title"><a class="blog-card__link" href="gehalt-verhandeln-schweiz/" data-blog-titel>Lohnverhandlung Schweiz so verhandelst du deinen Lohn richtig</a></h3>
               <p class="blog-card__text" data-blog-text>So bereitest du deine Lohnverhandlung in der Schweiz vor, nennst die richtige Zahl und holst mehr heraus als nur den Grundlohn. Ehrlich und konkret.</p>
-              <p class="blog-card__date"><time datetime="2026-11-09">09.11.2026</time></p>
+              <div class="ub2-karte__fuss"><p class="blog-card__date"><time datetime="2026-11-09">09.11.2026</time></p><span class="ub2-karte__lesen" aria-hidden="true">Lesen <span class="ub2-karte__pfeil">→</span></span></div>
             </article>
           </li>
           <li class="blog-grid__item" data-blog-card data-kategorie="loehne-beruf" data-id="lohn-projektleiter-gebaeudeautomation-schweiz">
@@ -540,7 +546,7 @@
               <p class="blog-card__pill">Löhne nach Beruf</p>
               <h3 class="blog-card__title"><a class="blog-card__link" href="lohn-projektleiter-gebaeudeautomation-schweiz/" data-blog-titel>Lohn Projektleiter Gebäudeautomation Schweiz 2026</a></h3>
               <p class="blog-card__text" data-blog-text>Projektleiter Gebäudeautomation verdienen in der Schweiz meist CHF 90&#x27;000 bis 125&#x27;000, in Senior- und Leitungsrollen bis über 160&#x27;000. Mit Quellen.</p>
-              <p class="blog-card__date"><time datetime="2026-11-09">09.11.2026</time></p>
+              <div class="ub2-karte__fuss"><p class="blog-card__date"><time datetime="2026-11-09">09.11.2026</time></p><span class="ub2-karte__lesen" aria-hidden="true">Lesen <span class="ub2-karte__pfeil">→</span></span></div>
             </article>
           </li>
           <li class="blog-grid__item" data-blog-card data-kategorie="loehne-beruf" data-id="loehne-elektrobranche-schweiz-2026">
@@ -548,7 +554,7 @@
               <p class="blog-card__pill">Löhne nach Beruf</p>
               <h3 class="blog-card__title"><a class="blog-card__link" href="loehne-elektrobranche-schweiz-2026/" data-blog-titel>Lohn Elektroinstallateur und Elektroplaner Schweiz 2026</a></h3>
               <p class="blog-card__text" data-blog-text>Als Elektroinstallateur EFZ verdienst du meist CHF 64&#x27;000 bis 88&#x27;000 im Jahr. Dazu alle Löhne 2026 für Elektroplaner, Projektleiter und Sicherheitsberater.</p>
-              <p class="blog-card__date"><time datetime="2026-10-28">28.10.2026</time></p>
+              <div class="ub2-karte__fuss"><p class="blog-card__date"><time datetime="2026-10-28">28.10.2026</time></p><span class="ub2-karte__lesen" aria-hidden="true">Lesen <span class="ub2-karte__pfeil">→</span></span></div>
             </article>
           </li>
           <li class="blog-grid__item" data-blog-card data-kategorie="arbeitsmarkt" data-id="fachkraeftemangel-schweiz-2026-berufe">
@@ -556,7 +562,7 @@
               <p class="blog-card__pill">Arbeitsmarkt</p>
               <h3 class="blog-card__title"><a class="blog-card__link" href="fachkraeftemangel-schweiz-2026-berufe/" data-blog-titel>Fachkräftemangel Schweiz 2026 welche Berufe wirklich gesucht sind</a></h3>
               <p class="blog-card__text" data-blog-text>Gesundheit, Bauführung, Technik und Elektro bleiben 2026 Mangelberufe. Im Büro und in der IT gibt es mehr Bewerbende als Stellen. Was das für dich heisst.</p>
-              <p class="blog-card__date"><time datetime="2026-10-28">28.10.2026</time></p>
+              <div class="ub2-karte__fuss"><p class="blog-card__date"><time datetime="2026-10-28">28.10.2026</time></p><span class="ub2-karte__lesen" aria-hidden="true">Lesen <span class="ub2-karte__pfeil">→</span></span></div>
             </article>
           </li>
           <li class="blog-grid__item" data-blog-card data-kategorie="loehne-beruf" data-id="gav-elektrobranche-2026-2029">
@@ -564,7 +570,7 @@
               <p class="blog-card__pill">Löhne nach Beruf</p>
               <h3 class="blog-card__title"><a class="blog-card__link" href="gav-elektrobranche-2026-2029/" data-blog-titel>GAV Elektro 2026 Mindestlöhne bis 2029 im Überblick</a></h3>
               <p class="blog-card__text" data-blog-text>Elektroinstallateur EFZ ab CHF 4&#x27;500, nach einem Branchenjahr CHF 5&#x27;000. Alle GAV Mindestlöhne 2026 bis 2029, Spesen, Ferien und wer nicht unterstellt ist.</p>
-              <p class="blog-card__date"><time datetime="2026-10-28">28.10.2026</time></p>
+              <div class="ub2-karte__fuss"><p class="blog-card__date"><time datetime="2026-10-28">28.10.2026</time></p><span class="ub2-karte__lesen" aria-hidden="true">Lesen <span class="ub2-karte__pfeil">→</span></span></div>
             </article>
           </li>
           <li class="blog-grid__item" data-blog-card data-kategorie="unternehmen" data-id="warum-sollten-wir-ausgerechnet-dich-einstellen">
@@ -572,7 +578,7 @@
               <p class="blog-card__pill">Für Unternehmen</p>
               <h3 class="blog-card__title"><a class="blog-card__link" href="warum-sollten-wir-ausgerechnet-dich-einstellen/" data-blog-titel>Warum sollten wir ausgerechnet Dich einstellen?</a></h3>
               <p class="blog-card__text" data-blog-text>Warum sollten wir ausgerechnet Dich einstellen? Das ist die überheblichste Frage, die man in einem Bewerbungsgespräch stellen kann.</p>
-              <p class="blog-card__date"><time datetime="2026-08-06">06.08.2026</time></p>
+              <div class="ub2-karte__fuss"><p class="blog-card__date"><time datetime="2026-08-06">06.08.2026</time></p><span class="ub2-karte__lesen" aria-hidden="true">Lesen <span class="ub2-karte__pfeil">→</span></span></div>
             </article>
           </li>
           <li class="blog-grid__item" data-blog-card data-kategorie="unternehmen" data-id="12-jahre-erfahrung-aber-nicht-ueber-29">
@@ -580,7 +586,7 @@
               <p class="blog-card__pill">Für Unternehmen</p>
               <h3 class="blog-card__title"><a class="blog-card__link" href="12-jahre-erfahrung-aber-nicht-ueber-29/" data-blog-titel>12 Jahre Erfahrung. Aber bitte nicht über 29.</a></h3>
               <p class="blog-card__text" data-blog-text>Ein Unternehmen sucht jemanden mit 12 Jahren Erfahrung - Bedingung: nicht älter als 29. Vier Sprachen, vier Programme, sofort einsatzbereit, günstig. Und wundert sich, warum die Stelle seit einem halben Jahr offen ist.</p>
-              <p class="blog-card__date"><time datetime="2026-07-30">30.07.2026</time></p>
+              <div class="ub2-karte__fuss"><p class="blog-card__date"><time datetime="2026-07-30">30.07.2026</time></p><span class="ub2-karte__lesen" aria-hidden="true">Lesen <span class="ub2-karte__pfeil">→</span></span></div>
             </article>
           </li>
           <li class="blog-grid__item" data-blog-card data-kategorie="headhunting" data-id="es-hat-gematcht">
@@ -588,7 +594,7 @@
               <p class="blog-card__pill">Headhunting bei ScaleZ</p>
               <h3 class="blog-card__title"><a class="blog-card__link" href="es-hat-gematcht/" data-blog-titel>Es hat gematcht. Nein, das hier ist keine Dating-App.</a></h3>
               <p class="blog-card__text" data-blog-text>Eine Fachkraft, die seit Monaten unterfordert war. Eine Firma, die seit Monaten die falsche Person gesucht hat. Beide wussten nichts voneinander - bis wir sie verbunden haben.</p>
-              <p class="blog-card__date"><time datetime="2026-07-28">28.07.2026</time></p>
+              <div class="ub2-karte__fuss"><p class="blog-card__date"><time datetime="2026-07-28">28.07.2026</time></p><span class="ub2-karte__lesen" aria-hidden="true">Lesen <span class="ub2-karte__pfeil">→</span></span></div>
             </article>
           </li>
           <li class="blog-grid__item" data-blog-card data-kategorie="arbeitsmarkt" data-id="lohnjahr-2025-baugewerbe-realitaetscheck">
@@ -596,7 +602,7 @@
               <p class="blog-card__pill">Arbeitsmarkt</p>
               <h3 class="blog-card__title"><a class="blog-card__link" href="lohnjahr-2025-baugewerbe-realitaetscheck/" data-blog-titel>2025 war das beste Lohnjahr seit 2009 - zumindest auf dem Papier.</a></h3>
               <p class="blog-card__text" data-blog-text>Reallohnplus von 1,6 Prozent, der stärkste Anstieg seit 16 Jahren - die Schlagzeilen feiern das historische Lohnjahr. Am Bau kommt davon fast nichts an.</p>
-              <p class="blog-card__date"><time datetime="2026-07-22">22.07.2026</time></p>
+              <div class="ub2-karte__fuss"><p class="blog-card__date"><time datetime="2026-07-22">22.07.2026</time></p><span class="ub2-karte__lesen" aria-hidden="true">Lesen <span class="ub2-karte__pfeil">→</span></span></div>
             </article>
           </li>
           <li class="blog-grid__item" data-blog-card data-kategorie="arbeitsmarkt" data-id="arbeitslosenquote-sinkt-realitaetscheck">
@@ -604,7 +610,7 @@
               <p class="blog-card__pill">Arbeitsmarkt</p>
               <h3 class="blog-card__title"><a class="blog-card__link" href="arbeitslosenquote-sinkt-realitaetscheck/" data-blog-titel>2,9 Prozent Arbeitslosigkeit - klingt gut. Ist aber keine gute Nachricht.</a></h3>
               <p class="blog-card__text" data-blog-text>Die Arbeitslosenquote sinkt auf 2,9 Prozent - die Schlagzeile klingt nach Entspannung. Die SECO-Zahlen vom 6. Juli erzählen darunter eine ganz andere Geschichte.</p>
-              <p class="blog-card__date"><time datetime="2026-07-14">14.07.2026</time></p>
+              <div class="ub2-karte__fuss"><p class="blog-card__date"><time datetime="2026-07-14">14.07.2026</time></p><span class="ub2-karte__lesen" aria-hidden="true">Lesen <span class="ub2-karte__pfeil">→</span></span></div>
             </article>
           </li>
           <li class="blog-grid__item" data-blog-card data-kategorie="bewerbung" data-id="die-frage-vor-der-arbeitgeber-angst-haben">
@@ -612,7 +618,7 @@
               <p class="blog-card__pill">Bewerbung und Gespräch</p>
               <h3 class="blog-card__title"><a class="blog-card__link" href="die-frage-vor-der-arbeitgeber-angst-haben/" data-blog-titel>Die eine Frage, vor der Arbeitgeber wirklich Angst haben</a></h3>
               <p class="blog-card__text" data-blog-text>Am Ende eines Gesprächs fragen die meisten nach Ferientagen oder Homeoffice. Es gibt eine Frage, die viel mehr über einen Arbeitgeber verrät - und fast niemand stellt sie.</p>
-              <p class="blog-card__date"><time datetime="2026-07-09">09.07.2026</time></p>
+              <div class="ub2-karte__fuss"><p class="blog-card__date"><time datetime="2026-07-09">09.07.2026</time></p><span class="ub2-karte__lesen" aria-hidden="true">Lesen <span class="ub2-karte__pfeil">→</span></span></div>
             </article>
           </li>
           <li class="blog-grid__item" data-blog-card data-kategorie="bewerbung" data-id="immer-schneller-immer-besser-druck-im-bewerbungsprozess">
@@ -620,7 +626,7 @@
               <p class="blog-card__pill">Bewerbung und Gespräch</p>
               <h3 class="blog-card__title"><a class="blog-card__link" href="immer-schneller-immer-besser-druck-im-bewerbungsprozess/" data-blog-titel>Immer schneller, immer besser, immer erreichbar. Und am Ende reicht es trotzdem nie.</a></h3>
               <p class="blog-card__text" data-blog-text>Unternehmen, die sich wochenlang nicht melden. Kandidaten, die sich gewissenhaft vorbereiten und trotzdem in einer Endlosschleife aus Gesprächsrunden landen. Warum gute Prozesse nicht durch mehr Druck entstehen.</p>
-              <p class="blog-card__date"><time datetime="2026-07-07">07.07.2026</time></p>
+              <div class="ub2-karte__fuss"><p class="blog-card__date"><time datetime="2026-07-07">07.07.2026</time></p><span class="ub2-karte__lesen" aria-hidden="true">Lesen <span class="ub2-karte__pfeil">→</span></span></div>
             </article>
           </li>
           <li class="blog-grid__item" data-blog-card data-kategorie="bewerbung" data-id="drei-zeichen-schlechter-arbeitgeber-bewerbungsgespraech">
@@ -628,7 +634,7 @@
               <p class="blog-card__pill">Bewerbung und Gespräch</p>
               <h3 class="blog-card__title"><a class="blog-card__link" href="drei-zeichen-schlechter-arbeitgeber-bewerbungsgespraech/" data-blog-titel>Drei Dinge, an denen du einen schlechten Arbeitgeber schon im Bewerbungsgespräch erkennst</a></h3>
               <p class="blog-card__text" data-blog-text>Keines dieser Warnsignale steht im Inserat - trotzdem sagen sie mehr über den Job als jede Stellenbeschreibung. Drei Dinge, auf die du im nächsten Gespräch achten solltest.</p>
-              <p class="blog-card__date"><time datetime="2026-06-30">30.06.2026</time></p>
+              <div class="ub2-karte__fuss"><p class="blog-card__date"><time datetime="2026-06-30">30.06.2026</time></p><span class="ub2-karte__lesen" aria-hidden="true">Lesen <span class="ub2-karte__pfeil">→</span></span></div>
             </article>
           </li>
           <li class="blog-grid__item" data-blog-card data-kategorie="lohn-verhandlung" data-id="realitaetscheck-baulohn-schweiz">
@@ -636,7 +642,7 @@
               <p class="blog-card__pill">Lohn und Verhandlung</p>
               <h3 class="blog-card__title"><a class="blog-card__link" href="realitaetscheck-baulohn-schweiz/" data-blog-titel>Kleiner Realitätscheck für alle am Bau 👷</a></h3>
               <p class="blog-card__text" data-blog-text>Der Medianlohn im Schweizer Baugewerbe liegt 400 Franken unter dem nationalen Median - jeden Monat. Was das bedeutet und warum der Wechsel fast immer der grösste Lohnhebel ist.</p>
-              <p class="blog-card__date"><time datetime="2026-06-26">26.06.2026</time></p>
+              <div class="ub2-karte__fuss"><p class="blog-card__date"><time datetime="2026-06-26">26.06.2026</time></p><span class="ub2-karte__lesen" aria-hidden="true">Lesen <span class="ub2-karte__pfeil">→</span></span></div>
             </article>
           </li>
           <li class="blog-grid__item" data-blog-card data-kategorie="unternehmen" data-id="lohn-nach-vereinbarung">
@@ -644,7 +650,7 @@
               <p class="blog-card__pill">Für Unternehmen</p>
               <h3 class="blog-card__title"><a class="blog-card__link" href="lohn-nach-vereinbarung/" data-blog-titel>«Lohn nach Vereinbarung» - und dann wundert man sich</a></h3>
               <p class="blog-card__text" data-blog-text>Fünf Jahre Erfahrung, drei Sprachen, Teamplayer - und ganz am Ende: Lohn nach Vereinbarung. Warum schlechte Stelleninserate die besten Kandidaten kosten.</p>
-              <p class="blog-card__date"><time datetime="2026-06-25">25.06.2026</time></p>
+              <div class="ub2-karte__fuss"><p class="blog-card__date"><time datetime="2026-06-25">25.06.2026</time></p><span class="ub2-karte__lesen" aria-hidden="true">Lesen <span class="ub2-karte__pfeil">→</span></span></div>
             </article>
           </li>
           <li class="blog-grid__item" data-blog-card data-kategorie="headhunting" data-id="benzin-wird-scho-wieder-tueurer">
@@ -652,7 +658,7 @@
               <p class="blog-card__pill">Headhunting bei ScaleZ</p>
               <h3 class="blog-card__title"><a class="blog-card__link" href="benzin-wird-scho-wieder-tueurer/" data-blog-titel>«Benzin wird scho wieder tüürer!» ⛽</a></h3>
               <p class="blog-card__text" data-blog-text>Der Schweizer Markt für Bauwesen und Engineering dreht sich rasend schnell - qualifizierte Fachkräfte haben traumhafte Optionen, während Firmen händeringend nach guten Dossiers suchen.</p>
-              <p class="blog-card__date"><time datetime="2026-05-16">16.05.2026</time></p>
+              <div class="ub2-karte__fuss"><p class="blog-card__date"><time datetime="2026-05-16">16.05.2026</time></p><span class="ub2-karte__lesen" aria-hidden="true">Lesen <span class="ub2-karte__pfeil">→</span></span></div>
             </article>
           </li>
         </ul>
@@ -672,18 +678,22 @@
       </div>
     </section>
 
-    <!-- Abschluss · Partial «contact-hero-end» (partials/contact-hero-end.html, Core Black, Bildschirmhöhe, Inhalt mittig), abschluss-voll.js steht im head -->
-    <section class="page-section page-section--highlight page-section--finale-voll mb2 mb2-kontakt" data-finale-bildschirm aria-labelledby="abschluss-titel">
+    <!-- ABSCHLUSS (16.12.2026): gleicher Block wie auf allen neuen Seiten (.fk-schritt), mit Kevin; Titel, Text und Knöpfe wie bisher -->
+    <section class="page-section page-section--highlight fk-schritt-bereich" aria-labelledby="abschluss-titel">
       <div class="page-section__inner">
-        <div class="mb2-contact mb2-contact--kevin">
-          <div class="mb2-contact__intro">
-            <figure class="mb2-contact__kevin" data-mb2-anim="scale">
-              <img class="mb2-contact__kevin-bild" src="../assets/images/kevin-telefon-icon-450.webp" alt="Kevin Kigle, Partner bei ScaleZ" width="450" height="450" loading="lazy" decoding="async">
-              <figcaption class="mb2-contact__kevin-name"><strong>Kevin Kigle</strong>Partner und Headhunter</figcaption>
-            </figure>
-            <div><h2 class="mb2-contact__title" id="abschluss-titel">Bereit für den nächsten Schritt?</h2><p class="mb2-contact__text">15 Minuten mit Kevin oder Max. Kostenlos, diskret und unverbindlich.</p></div>
+        <div class="fk-schritt">
+          <figure class="fk-schritt__person">
+            <img src="../assets/images/kevin-telefon-icon-450.webp" alt="Kevin Kigle, Partner bei ScaleZ" width="450" height="450" loading="lazy" decoding="async">
+            <figcaption><strong>Kevin Kigle</strong>Partner und Headhunter</figcaption>
+          </figure>
+          <div class="fk-schritt__text">
+            <h2 id="abschluss-titel">Bereit für den nächsten Schritt?</h2>
+            <p>15 Minuten mit Kevin oder Max. Kostenlos, diskret und unverbindlich.</p>
           </div>
-          <div class="mb2-contact__actions"><a class="mb2-action mb2-action--primary" data-mb2-anim="right" href="../kontakt/">Termin buchen</a><a class="mb2-action" data-mb2-anim="right" href="../fachkraefte/bewerben/">Lebenslauf hochladen</a></div>
+          <div class="fk-schritt__knoepfe">
+            <a class="button button--primary button--large" href="../kontakt/">Termin buchen</a>
+            <a class="button button--secondary button--large" href="../fachkraefte/bewerben/">Lebenslauf hochladen</a>
+          </div>
         </div>
       </div>
     </section>

@@ -674,3 +674,12 @@ Die Seite `/ueber-uns/` hat jetzt dieselbe Linie wie die übrigen neuen Seiten. 
 - **Kevin:** Statt des Fotos vor dem Haus steht jetzt das Foto mit Bürohintergrund.
 - **Fachbereich-Kärtchen** unter den Namen entfernt.
 - **Hero:** Damit kein Foto doppelt vorkommt, zeigt der Hero jetzt die beiden Anzug-Porträts von Max und Kevin. Sie passen gut zum dunklen Hintergrund.
+
+### 85. Blog-Übersicht: neu gestaltet, 15 Beiträge pro Seite
+Die Seite `/blog/` hat jetzt dieselbe Linie wie die übrigen neuen Seiten. Alle Beiträge und Texte sind unverändert, die Suche funktioniert wie bisher.
+- **Hero:** Neues Foto (Laptop und Notizbuch, Pexels 4065876), abgedunkelt. Darüber stehen der Titel «Der ScaleZ Blog. Headhunting und Karriere.» mit der zweiten Zeile in Orange, die Einleitung mit orangem Strich und die Suchleiste (weiss, rund) mit «Titel und Text / Nur Titel / Nur Text».
+- **Alle Beiträge.:** Dachzeile und sichtbarer Titel, daneben die Themen als weisse Chips. Auf dem Handy lassen sich die Chips seitlich wischen statt sechs Zeilen zu füllen.
+- **Karten:** Weiss mit orangem Strich, die Kategorie als orange Dachzeile, Titel und Text. Unten stehen Datum und «Lesen» mit orangem Pfeilkreis. Die ganze Karte ist klickbar und hebt sich beim Darüberfahren leicht an.
+- **Seiten wie bei den Jobs:** 15 Beiträge pro Seite, darunter «← Zurück · 1 · 2 · Weiter →». Die Anzeige oben sagt z. B. «17 Beiträge · Seite 1 von 2». Ein Thema oder eine Suche springt auf Seite 1. Ohne JavaScript sind alle Beiträge sichtbar.
+- **Abschluss:** Derselbe Block wie überall, mit Kevin. Titel, Text und Knöpfe sind wie bisher.
+- **Zurücknehmen:** Abschnitt 49 in `design-sand.css` löschen, `blog/index.html` und `assets/js/blog.js` aus Git zurückholen, `hero-blog-*.webp` löschen.

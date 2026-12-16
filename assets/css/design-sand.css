@@ -3016,3 +3016,63 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 .uu2 .uu2-person__text h3 { margin-bottom: 1.5rem !important; }
 .uu2-hero__bild { object-position: 50% 15%; }
 .uu2-hero__bild--2 { object-position: 50% 0%; }
+
+
+/* ==========================================================================
+   49. Blog-Übersicht (/blog/): neu (16.12.2026). Klassen .ul2 .ub2 am <main>. Suche und Seiten: assets/js/blog.js.
+   Zurücknehmen: Block löschen, HTML, blog.js und hero-blog-* aus Git.
+   ========================================================================== */
+.ub2 .ub2-hero { --hero-bild-2000: url("../images/hero-blog-2000.webp"); --hero-bild-1000: url("../images/hero-blog-1000.webp"); background-position: 50% 50% !important; }
+.ub2 .fk-bw-hero .hero__title.ub2-hero__titel { max-width: 16em; }
+.ub2 .ub2-hero__titel span { display: block; color: var(--color-accent); }
+/* Suche im Hero: helle Leiste auf dunklem Bild */
+.ub2-suche { max-width: 44rem; margin-top: 2rem; }
+.ub2 .ub2-suche .blog-search { margin: 0; text-align: left; }
+.ub2 .ub2-suche .blog-search__box { border: 0; border-radius: 999px; background: var(--color-pure-white); box-shadow: 0 10px 30px rgb(0 0 0 / 0.25); }
+.ub2 .ub2-suche .blog-search__scope { justify-content: flex-start; margin-top: 0.9rem; }
+.ub2 .ub2-suche .blog-search__option span { border: 1px solid rgb(255 255 255 / 0.4); background: transparent; color: var(--color-pure-white); }
+.ub2 .ub2-suche .blog-search__option:hover span { border-color: var(--color-pure-white); }
+.ub2 .ub2-suche .blog-search__option input:checked + span { border-color: var(--color-pure-white); background: var(--color-pure-white); color: var(--color-core-black); }
+.ub2 .ub2-suche .blog-search__hint { color: rgb(255 255 255 / 0.75) !important; text-align: left; }
+/* Kopf der Beiträge: Titel links, Themen rechts */
+.ub2-kopf { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 2rem; }
+.ub2 .ub2-kopf h2 { margin: 0 !important; }
+.ub2 .ub2-kopf .blog-filter__list { justify-content: flex-end; margin: 0; }
+.ub2 .ub2-kopf .blog-chip { border: 1px solid rgba(36, 33, 29, 0.12); background: var(--color-pure-white); color: var(--color-core-black); }
+.ub2 .ub2-kopf .blog-chip:hover { border-color: var(--color-accent); }
+.ub2 .ub2-kopf .blog-chip[aria-pressed="true"] { border-color: var(--color-core-black); background: var(--color-core-black); color: var(--color-pure-white); }
+.ub2 .blog-statusbar { margin: 2rem 0 1.25rem; padding-top: 1.25rem; border-top: 1px solid rgba(36, 33, 29, 0.12); }
+.ub2 .blog-status { color: #5d5850; font-size: 0.9rem; }
+/* Karten: weiss, oranger Strich, Kategorie als Dachzeile, Fuss mit Datum und Pfeil */
+.ub2 .blog-grid { gap: 1rem; }
+.ub2 .blog-card { position: relative; gap: 0.75rem; padding: 1.75rem 1.6rem 1.5rem; border: 1px solid rgba(36, 33, 29, 0.08); border-radius: 1.25rem; background: var(--color-pure-white); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.ub2 .blog-card::before { content: ""; position: absolute; left: 1.6rem; top: 0; width: 3rem; height: 3px; background: var(--color-accent); }
+.ub2 .blog-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgb(36 33 29 / 0.08); }
+.ub2 .blog-card__pill { margin: 0 !important; padding: 0 !important; border-radius: 0 !important; background: none !important; color: #b33c06 !important; font-size: 0.7rem !important; font-weight: 700; letter-spacing: 0.12em; }
+.ub2 .blog-card__pill::before { display: none !important; }
+.ub2 .blog-card__title { margin: 0 !important; font-size: clamp(1.1rem, 1.35vw, 1.25rem) !important; line-height: 1.3 !important; }
+.ub2 .page-section .blog-card:hover a.blog-card__link:not(.button), .ub2 .blog-card:hover a.blog-card__link { text-decoration: none !important; }
+.ub2 .blog-card__text { color: #4a463f !important; font-size: 0.93rem; line-height: 1.6; text-align: left !important; hyphens: auto; }
+.ub2-karte__fuss { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.5rem; padding-top: 1rem; border-top: 1px solid rgba(36, 33, 29, 0.1); }
+.ub2 .ub2-karte__fuss .blog-card__date { margin: 0 !important; padding: 0 !important; border: 0 !important; color: #5d5850 !important; font-size: 0.82rem; }
+.ub2-karte__lesen { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--color-core-black); font-size: 0.85rem; font-weight: 700; }
+.ub2-karte__pfeil { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--color-accent); color: var(--color-pure-white); transition: transform 0.25s ease; }
+.ub2 .blog-card:hover .ub2-karte__pfeil { transform: translateX(3px); }
+.ub2 .blog-card:focus-within { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+/* Seiten */
+.ub2 .blog-pager { margin-top: 2.5rem; }
+@media (max-width: 59.99em) {
+  .ub2-kopf { align-items: flex-start; }
+  .ub2 .ub2-kopf .blog-filter__list { justify-content: flex-start; }
+}
+.ub2 .ub2-karte__fuss .blog-card__date::after { content: none !important; display: none !important; }
+.ub2 .ub2-hero { overflow: hidden; }
+.ub2 .ub2-suche { position: relative; }
+.ub2 .ub2-suche .blog-search__legend { left: 0; top: 0; }
+.ub2 .fk-bw-hero .hero__title.ub2-hero__titel { font-size: clamp(2.4rem, 5.6vw, 4.6rem) !important; line-height: 1.02 !important; }
+.ub2 .ub2-suche .blog-search { padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+@media (max-width: 59.99em) {
+  .ub2 .ub2-kopf nav { width: 100%; margin: 0 calc(var(--page-gutter, 1.25rem) * -1); padding: 0 var(--page-gutter, 1.25rem); overflow-x: auto; scrollbar-width: none; }
+  .ub2 .ub2-kopf .blog-filter__list { flex-wrap: nowrap; }
+  .ub2 .ub2-kopf .blog-chip { white-space: nowrap; }
+}
