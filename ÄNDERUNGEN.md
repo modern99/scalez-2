@@ -580,3 +580,10 @@ Seite `/unternehmen/leistungen/`. Sie hat jetzt denselben Stil wie die neuen Fac
 - **Abschluss:** «Kostenlose Markteinschätzung anfordern» mit Max, gleicher Block wie auf allen neuen Seiten. Er steht jetzt vor den Fragen.
 - **FAQ:** Ganz unten, im Stil der FAQ-Seite (links Titel, rechts die drei Fragen). Die Texte sind unverändert.
 - **Zurücknehmen:** Abschnitt 42 in `design-sand.css` löschen, `unternehmen/leistungen/index.html` aus Git zurückholen, `hero-un-leistungen-*.webp` löschen.
+
+### 74. Unternehmen › Leistungen: weniger Text oben, Entscheidungshilfe, Tabelle und Bild überarbeitet
+- **Hero:** Nur noch Titel, Knöpfe und die drei Haken. Die beiden Einleitungstexte stehen jetzt in «Das Wichtigste in Kürze».
+- **Das Wichtigste in Kürze:** Links stehen Titel und Einleitung (der Satz «Keine Temporärstellen …» mit orangem Rand hervorgehoben), rechts die fünf Punkte untereinander in einer Tafel.
+- **Welches Modell passt zu Ihrer Stelle?:** Nicht mehr in einer weissen Box. Oben stehen Titel und Text nebeneinander, darunter zwei Karten im Stil der Modellkarten: «Suchmandat» dunkel, «Erfolgsbasis» weiss, mit den Kriterien (Wortlaut unverändert).
+- **Die beiden Modelle auf einen Blick:** Neue Tabelle. Die Merkmale stehen links auf Sand, die Spalte Suchmandat ist dunkel wie die Modellkarte und die Spalte Erfolgsbasis weiss. Beide Spalten sind gleich breit und haben oben die Kurzbezeichnungen («Unser Schwerpunkt», «Nur bei Erfolg»). Auf dem Handy steht je Merkmal ein Block, Suchmandat darin als dunkles Feld.
+- **Was ist in jeder Suche enthalten?:** Der Titel steht über die volle Breite. Das Foto von Max ist enger zugeschnitten (weniger Decke, Max im Mittelpunkt), grösser und steht mittig neben dem Zeitstrahl.

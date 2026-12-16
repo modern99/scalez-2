@@ -2579,3 +2579,77 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 .ul2 .fk-bw-hero .ul2-hero__ledes .hero__lede.fk-bw-hero__lede { margin: 0 !important; }
 .ul2 .ul2-hero__ledes { margin-bottom: 2.25rem; }
 @media (max-width: 37.49em) { .ul2 .fk-bw-hero .hero__title.ul2-hero__titel { font-size: clamp(1.9rem, 8.4vw, 2.3rem) !important; } }
+
+/* 42b (16.12.2026, Q): Leistungen – weniger Text im Hero, Einleitung ins «Wichtigste in Kürze», Entscheidungshilfe, Tabelle und Bild von Max neu */
+.ul2 .ul2-hero .action-row { margin-top: 0.5rem; }
+.ul2-kurz__raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.ul2 .ul2-kurz__text .lede { margin: 0 0 1rem !important; color: #4a463f !important; font-size: 1.05rem !important; line-height: 1.65 !important; }
+.ul2 .ul2-kurz__zusatz { margin: 0 !important; padding-left: 1rem; border-left: 2px solid var(--color-accent); color: var(--color-core-black) !important; font-size: 0.97rem; font-weight: 500; line-height: 1.6; }
+.ul2 .ul2-kurz__raster .ul2-kurz__liste { grid-template-columns: minmax(0, 1fr); margin: 0; }
+.ul2 .ul2-kurz__raster .ul2-kurz__liste li { flex-direction: row; align-items: baseline; gap: 1.1rem; padding: 1.15rem 1.5rem; border-left: 0 !important; border-top: 1px solid rgba(36, 33, 29, 0.1); }
+.ul2 .ul2-kurz__raster .ul2-kurz__liste li:first-child { border-top: 0; }
+.ul2 .ul2-kurz__raster .ul2-kurz__nr::after { display: none; }
+
+/* Entscheidungshilfe: offen auf Sand, zwei Karten im Stil der Modellkarten */
+.ul2 .ul2-wahl { display: block; margin-top: clamp(3rem, 6vw, 4.5rem); padding: 0; border: 0; background: none; }
+.ul2-wahl__kopf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4rem); align-items: start; padding-top: 2rem; border-top: 1px solid rgba(36, 33, 29, 0.12); }
+.ul2 .ul2-wahl__kopf h3 { margin: 0 !important; font-size: clamp(1.5rem, 2.4vw, 2rem) !important; line-height: 1.15 !important; letter-spacing: -0.02em; }
+.ul2 .ul2-wahl__kopf p { margin: 0 !important; color: #4a463f; font-size: 0.97rem; line-height: 1.65; }
+.ul2 .ul2-wahl .ul2-wahl__hinweis { margin: 2rem 0 0.9rem !important; color: #5d5850 !important; font-size: 0.75rem !important; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.ul2-wahl__karten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.ul2 .ul2-wahl__karte { position: relative; padding: 1.6rem 1.75rem 1.7rem; border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); }
+.ul2-wahl__karte::before { content: ""; position: absolute; left: 1.75rem; top: 0; width: 3rem; height: 3px; background: var(--color-accent); }
+.ul2 .ul2-wahl__wenn { margin: 0 0 0.6rem !important; color: var(--color-core-black) !important; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; }
+.ul2 .ul2-wahl__bedingung { margin: 0 !important; color: #4a463f !important; font-size: 0.97rem; line-height: 1.6; }
+.ul2 .ul2-wahl__karte--dunkel { background: var(--color-core-black); border-color: var(--color-core-black); }
+.ul2 .ul2-wahl__karte--dunkel .ul2-wahl__wenn { color: var(--color-pure-white) !important; }
+.ul2 .ul2-wahl__karte--dunkel .ul2-wahl__bedingung { color: rgb(255 255 255 / 0.78) !important; }
+
+/* Vergleich: offene Tabelle, Spalte Suchmandat dunkel, Erfolgsbasis weiss, Merkmale auf Sand */
+.ul2 .ul2-tabelle { margin-top: 2.25rem; border: 0; border-radius: 0; background: none; overflow-x: auto; }
+.ul2 .ul2-tabelle table { border-collapse: separate; border-spacing: 0.75rem 0; margin: 0 -0.75rem; width: calc(100% + 1.5rem); min-width: 46rem; }
+.ul2 .ul2-tabelle th, .ul2 .ul2-tabelle td { padding: 1rem 1.5rem; border-top: 1px solid rgba(36, 33, 29, 0.1); background: none; font-size: 0.95rem; line-height: 1.55; }
+.ul2 .ul2-tabelle tbody th { width: 16%; padding-left: 0; padding-right: 0.5rem; color: var(--color-core-black); font-size: 0.75rem; letter-spacing: 0.12em; }
+.ul2 .ul2-tabelle thead th { border-top: 0; padding: 1.75rem 1.5rem 1.25rem; font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.2; vertical-align: bottom; }
+.ul2 .ul2-tabelle thead th:first-child { background: none; }
+.ul2 .ul2-tabelle .ul2-tabelle__tag { display: block; margin-bottom: 0.45rem; color: var(--color-accent); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.ul2 .ul2-tabelle td:nth-child(2), .ul2 .ul2-tabelle .ul2-tabelle__fokus { background: var(--color-core-black) !important; color: rgb(255 255 255 / 0.85) !important; border-top-color: rgb(255 255 255 / 0.1); }
+.ul2 .ul2-tabelle .ul2-tabelle__fokus { color: var(--color-pure-white) !important; border-radius: 1.25rem 1.25rem 0 0; }
+.ul2 .ul2-tabelle .ul2-tabelle__fokus::before { left: 1.5rem; }
+.ul2 .ul2-tabelle td:nth-child(3), .ul2 .ul2-tabelle .ul2-tabelle__zweit { background: var(--color-pure-white) !important; color: #4a463f; }
+.ul2 .ul2-tabelle .ul2-tabelle__zweit { position: relative; color: var(--color-core-black); border-radius: 1.25rem 1.25rem 0 0; }
+.ul2 .ul2-tabelle tbody tr:last-child td { padding-bottom: 1.75rem; }
+.ul2 .ul2-tabelle tbody tr:last-child td:nth-child(2), .ul2 .ul2-tabelle tbody tr:last-child td:nth-child(3) { border-radius: 0 0 1.25rem 1.25rem; }
+.ul2 .ul2-tabelle tbody tr:hover td, .ul2 .ul2-tabelle tbody tr:hover th { background-color: inherit; }
+.ul2 .ul2-tabelle tbody tr:hover th { color: var(--color-accent); }
+
+/* Leistungsumfang: Kopf volle Breite, Bild enger zugeschnitten (Max statt Decke) und mittig zum Zeitstrahl */
+.ul2-umfang__kopf { margin-bottom: clamp(2rem, 4vw, 3rem); }
+.ul2 .ul2-umfang__raster { align-items: center; }
+.ul2 .ul2-umfang .fka2-ablauf__seite { position: static; }
+.ul2 .ul2-umfang__bild { margin: 0; max-width: 26rem; }
+.ul2 .ul2-umfang__bild img { aspect-ratio: 4 / 5; object-position: 50% 82%; }
+
+@media (max-width: 59.99em) {
+  .ul2-kurz__raster, .ul2-wahl__kopf, .ul2-wahl__karten { grid-template-columns: minmax(0, 1fr); }
+  .ul2 .ul2-wahl__kopf { gap: 1rem; }
+}
+@media (max-width: 37.49em) {
+  .ul2 .ul2-tabelle { border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); }
+  .ul2 .ul2-tabelle table { margin: 0; width: auto !important; min-width: 0; border-spacing: 0; }
+  .ul2 .ul2-tabelle tbody tr { padding: 1.1rem 1.25rem 1.2rem; }
+  .ul2 .ul2-tabelle tbody th { padding: 0 0 0.6rem !important; border: 0; color: var(--color-accent); }
+  .ul2 .ul2-tabelle tbody td, .ul2 .ul2-tabelle tbody tr:last-child td { padding: 0.55rem 0 0 !important; border: 0; border-radius: 0 !important; background: none !important; color: #4a463f !important; }
+  .ul2 .ul2-kurz__raster .ul2-kurz__liste li { padding: 1.05rem 1.25rem; }
+}
+/* Tabelle: Merkmale bündig mit dem Titel (nichts abgeschnitten), beide Modell-Spalten gleich breit */
+.ul2 .ul2-tabelle { margin-left: -0.75rem; margin-right: -0.75rem; }
+.ul2 .ul2-tabelle table { margin: 0; width: 100%; table-layout: fixed; }
+.ul2 .ul2-tabelle thead th:first-child { width: 15%; }
+@media (max-width: 37.49em) { .ul2 .ul2-tabelle { margin-left: 0; margin-right: 0; } .ul2 .ul2-tabelle table { table-layout: auto; } }
+@media (max-width: 37.49em) {
+  /* Handy: Suchmandat als dunkles Feld mit oranger Bezeichnung, Erfolgsbasis darunter offen */
+  .ul2 .ul2-tabelle tbody tr td:nth-child(2) { margin-top: 0.2rem; padding: 0.85rem 1rem 0.95rem !important; border-radius: 0.85rem !important; background: var(--color-core-black) !important; color: rgb(255 255 255 / 0.88) !important; }
+  .ul2 .ul2-tabelle tbody tr td:nth-child(2)::before { color: var(--color-accent); }
+  .ul2 .ul2-tabelle tbody tr td:nth-child(3) { padding: 0.8rem 1rem 0 !important; background: none !important; }
+}
