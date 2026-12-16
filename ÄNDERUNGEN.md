@@ -354,3 +354,9 @@ Gilt für alle vier Fachbereiche.
   - Die Texte sind die bisherigen, nur gekürzt und neu geordnet. Die VOR-LIVEGANG-Kommentare A5 und A6 im Bauwesen bleiben erhalten.
 - **«Bereit für deinen nächsten Schritt», neu gestaltet:** Statt einer bildschirmfüllenden Fläche gibt es ein kompaktes schwarzes Band mit kleinem Foto von Kevin, Titel, kurzem Text und den Knöpfen «Termin buchen» und «Lebenslauf hochladen». Auf dem Handy stehen die Elemente untereinander.
 - Technisch: neue Klassen `.fk-markt…` und `.fk-schritt…`, CSS in `assets/css/design-sand.css` Abschnitt 26 und 27.
+
+### 41. Autorenzeile: neues Foto von Kevin Kigle
+In der Zeile «Autor: Kevin Kigle» war ein kleiner Ausschnitt aus dem Foto vor der Brennerei zu sehen. Jetzt steht dort ein schärferer Ausschnitt aus dem Frontal-Foto von Kevin (`team-kevin-frontal-720.webp`), gespeichert als `assets/images/autor-kevin-frontal-320.webp` in doppelter Auflösung für scharfe Bildschirme.
+- Gilt auf allen 12 Fachkräfte-Seiten mit Autorenzeile, auch in den Daten für Suchmaschinen.
+- Das Telefon-Foto bleibt im Band «Bereit für deinen nächsten Schritt».
+- Die alte Datei `autor-kevin-160.webp` wird nicht mehr verwendet.
