@@ -3537,3 +3537,18 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 .bv2 #kontakt-formular { scroll-margin-top: 4.5rem; }
 .bv2 .bv2-form [hidden] { display: none !important; }
 .bv2 #bewerbung { scroll-margin-top: 5.5rem; }
+
+/* ==========================================================================
+   56. Ein Bild je Fachbereich, überall gleich (16.12.2026, Wunsch Max).
+   Bauwesen = hero-fk-bauwesen-kraene, Gebäudetechnik = hero-gebaeudetechnik-tiefgarage,
+   Industrie & Technik = hero-industrie-technik-schaltanlage, Finance = hero-finanzwesen-handelsbildschirm.
+   Ersetzt: hero-bauwesen-baukraene (Unternehmen › Bauwesen), hero-gebaeudetechnik-klimageraete (Unternehmen › Gebäudetechnik, Job-Seiten),
+   fachbereich-foto-* (Startseite «Unsere Spezialisierungen»). Die alten Dateien bleiben vorerst im Ordner.
+   ========================================================================== */
+.start-fachbereiche .info-card--fb-bauwesen          { --fb-foto: url("../images/hero-fk-bauwesen-kraene-1000.webp"); }
+.start-fachbereiche .info-card--fb-gebaeudetechnik   { --fb-foto: url("../images/hero-gebaeudetechnik-tiefgarage-1000.webp"); }
+.start-fachbereiche .info-card--fb-industrie-technik { --fb-foto: url("../images/hero-industrie-technik-schaltanlage-1000.webp"); }
+.start-fachbereiche .info-card--fb-finance           { --fb-foto: url("../images/hero-finanzwesen-handelsbildschirm-1000.webp"); }
+.fu2--bauwesen .fu2-hero { --hero-bild-2000: url("../images/hero-fk-bauwesen-kraene-2000.webp") !important; --hero-bild-1000: url("../images/hero-fk-bauwesen-kraene-1000.webp") !important; --hero-bild-position: 60% 45% !important; }
+.fu2--gebaeudetechnik .fu2-hero { --hero-bild-2000: url("../images/hero-gebaeudetechnik-tiefgarage-2000.webp") !important; --hero-bild-1000: url("../images/hero-gebaeudetechnik-tiefgarage-1000.webp") !important; --hero-bild-position: 55% 50% !important; }
+.jb2 .jb2-hero--gt { --hero-bild-2000: url("../images/hero-gebaeudetechnik-tiefgarage-2000.webp"); --hero-bild-1000: url("../images/hero-gebaeudetechnik-tiefgarage-1000.webp"); }

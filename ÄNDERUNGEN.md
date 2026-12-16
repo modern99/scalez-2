@@ -793,3 +793,18 @@ Texte, Eckdaten, Links und strukturierte Daten (JobPosting) sind unverändert. G
   2. BVG-Werte anpassen (Bundesrat 2.10.2026, laut Fachseiten, bitte auf Fedlex bestätigen): Eintrittsschwelle 23'040 (bisher 22'680), Koordinationsabzug 26'880 (26'460), oberer Grenzbetrag 92'160 (90'720), minimaler koordinierter Lohn neu 1/8 der Maximalrente.
   3. AHV/IV/EO- und ALV-Sätze für 2027 beim BSV prüfen.
   4. Kantonsliste und Karte «Kantone» neu rechnen und alle «2026» auf der Seite auf «2027» setzen.
+
+### 100. Ein Bild pro Fachbereich, überall gleich
+Jeder Fachbereich hat jetzt auf der ganzen Website dasselbe Bild:
+- **Bauwesen:** Baustelle mit Kränen zwischen Bäumen (`hero-fk-bauwesen-kraene`)
+- **Gebäudetechnik:** Technikraum in der Tiefgarage (`hero-gebaeudetechnik-tiefgarage`)
+- **Industrie & Technik:** Techniker an der Schaltanlage (`hero-industrie-technik-schaltanlage`)
+- **Finance:** Handelsbildschirm (`hero-finanzwesen-handelsbildschirm`)
+
+**Ersetzt wurden:**
+- Bei Gebäudetechnik die alten Klimageräte vor hellblauem Himmel: auf der Unternehmen-Seite «Gebäudetechnik», in der Fachbereichs-Kachel auf /unternehmen/ und auf allen 17 Job-Seiten aus der Gebäudetechnik.
+- Bei Bauwesen die Kräne vor blauem Himmel: auf der Unternehmen-Seite «Bauwesen» und in der Kachel auf /unternehmen/.
+- Auf der Startseite in «Unsere Spezialisierungen» die vier eigenen Fotos (Sicherungskasten, Luftbild, Taschenrechner, Laserschneider). Dort stehen jetzt dieselben vier Bilder.
+
+**Geprüft:** Auf keiner der 73 Seiten wird noch ein altes Bild geladen, weder am Desktop noch auf dem Handy. Es fehlt kein Bild. Die alten Bilddateien liegen noch im Ordner und können später gelöscht werden. Nicht geändert sind die Bilder der Ratgeber-Artikel und der Berufe-Kacheln, weil sie zum jeweiligen Artikel oder Beruf gehören.
+**Zurücknehmen:** Abschnitt 56 in `design-sand.css` löschen, `unternehmen/index.html` aus Git zurückholen.
