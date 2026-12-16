@@ -2078,3 +2078,10 @@ html body .review-controls__button:hover, html body .review-controls__button:foc
     align-items: center !important; padding-top: 2rem !important; padding-bottom: 2rem !important;
   }
 }
+/* 37c (16.12.2026, Q): Flucht – der orange Strich über dem Titel und der orange Strich oben an der Suchkarte stehen exakt auf derselben Höhe.
+   Titel und Karte beginnen oben bündig (align-items: start), die Zeile als Ganzes bleibt mittig im Bild (align-content: center). */
+@media (min-width: 64em) {
+  #legacy-startseite section.relative.z-10:first-child > div.relative > div.container > div.flex.flex-col { align-items: start !important; align-content: center !important; }
+  #legacy-startseite section.relative.z-10:first-child div.mt-8 > div.rounded-\[28px\]::before { top: 0; }
+  #legacy-startseite section.relative.z-10:first-child h1 { margin-top: 0 !important; }
+}

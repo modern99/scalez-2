@@ -497,3 +497,7 @@ Das Hauptbild der Seite «Ablauf mit ScaleZ» ist jetzt das von der Geschäftsle
 ### 62. Startseite: Titel und Suchkarte in der Mitte des Bildes
 - Titel und Suchkarte sitzen auf dem Desktop jetzt vertikal mittig im Anfangsbild statt unten am Rand. Titel und Karte stehen auf gleicher Höhe zueinander. Handy unverändert.
 - **Zurücknehmen:** Block «37b» in `design-sand.css` löschen.
+
+### 63. Startseite: orange Striche auf einer Flucht
+- Der orange Strich über dem Titel und der orange Strich oben an der Suchkarte stehen jetzt exakt auf derselben Höhe. Titel und Karte beginnen oben bündig, beide zusammen bleiben mittig im Bild. Geprüft bei 1024, 1280, 1440 und 1920 px Breite: kein Pixel Versatz. Handy unverändert.
+- **Zurücknehmen:** Block «37c» in `design-sand.css` löschen.
