@@ -385,3 +385,17 @@ Gilt für alle vier Fachbereiche.
 - Die Leiste mit den Erklärungen stand über den Karten. Jetzt steht sie als eigenes, helles Feld ganz unten unter allen Sparten, mit dem Titel «Abschlüsse».
 - Sie erklärt nur noch die fünf Abschlüsse: EFZ (Lehre), Fachausweis und Diplom (eidgenössisch), HF (Höhere Fachschule) und FH (Fachhochschule oder Uni). «Erfahrung», «HF oder FH» und «Kader» erklären sich selbst und sind aus der Legende entfernt. Die Marken an den Berufen bleiben unverändert.
 - Auf dem Handy stehen die Einträge untereinander.
+
+### 48. Lohn: leichte orange Akzente und neue Tipp-Karte
+Gilt für alle vier Fachbereiche.
+- **Marktlohn nach Funktion:** Es gibt jetzt ganz leichte orange Akzente:
+  - Der Median-Punkt ist orange, auch in der Legende.
+  - Vor jeder Lohnklasse («Mit Lehre», «Mit Weiterbildung» usw.) steht ein kurzer oranger Strich, unter dem Titel ein feiner oranger Strich.
+  - Beim Drüberfahren mit der Maus bekommt eine Zeile einen kaum sichtbaren Orange-Ton.
+  - Zahlen, Balken und Texte sind unverändert.
+- **«Was bewegt deinen Lohn am stärksten?» und «Wie hilft dir ScaleZ beim Lohn?»:**
+  - Statt zwei ungleicher Kästen (hell und schwarz) gibt es eine weisse Karte mit zwei gleich gebauten Spalten.
+  - Jede Spalte hat eine kleine orange Überzeile («01 · Gut zu wissen», «02 · Unsere Hilfe»), einen Titel und einen Text.
+  - Darunter liegt über die ganze Breite ein heller Fuss mit dem Satz «Wir sagen dir, was für dich realistisch ist.» und dem Knopf «Termin buchen».
+  - Auf dem Handy stehen die Spalten untereinander, und der Knopf ist breit.
+  - Die Texte sind unverändert.

@@ -1837,3 +1837,31 @@ html body .review-controls__button:hover, html body .review-controls__button:foc
 .fk-berufe .fk-berufe__legende ul { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; margin: 0; padding: 0; list-style: none; }
 .fk-berufe .fk-berufe__legende li { display: inline-flex; align-items: center; gap: 0.45rem; white-space: nowrap; }
 @media (max-width: 37.49em) { .fk-berufe .fk-berufe__legende { flex-direction: column; align-items: flex-start; } .fk-berufe .fk-berufe__legende ul { flex-direction: column; gap: 0.5rem; } }
+
+/* 29. Lohn: leichte orange Akzente und neue Tipp-Karte (16.12.2026) */
+/* Marktlohn-Tabelle: Median-Punkt, Klassen-Titel und Zeilen-Hover ganz leicht orange */
+.lohn-neu__median { background: var(--color-accent) !important; box-shadow: 0 0 0 2px var(--color-pure-white) !important; }
+.lohn-neu__legende .lg-median { background: var(--color-accent) !important; }
+.lohn-neu__klasse { display: flex !important; align-items: center; gap: 0.5rem; }
+.lohn-neu__klasse::before { content: ""; flex: none; width: 0.9rem; height: 2px; background: var(--color-accent); }
+.lohn-neu__zeile { transition: background-color 0.2s ease; }
+.lohn-neu__zeile:hover { background-color: rgba(255, 77, 5, 0.035); }
+.lohn-neu__titel::after { content: ""; display: block; width: 1.75rem; height: 2px; margin-top: 0.55rem; background: var(--color-accent); }
+
+/* Tipp und Hilfe: eine Karte, zwei gleich gebaute Spalten, gemeinsamer Fuss mit Knopf */
+.lohn-tipps { margin-top: 1rem; border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.1); overflow: hidden; }
+.lohn-tipps__spalten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lohn-tipps__spalte { padding: clamp(1.4rem, 3vw, 2.25rem); }
+.lohn-tipps__spalte + .lohn-tipps__spalte { border-left: 1px solid rgba(36, 33, 29, 0.1); }
+.lohn-neu .lohn-tipps__nr { margin: 0 0 0.9rem !important; color: var(--color-accent) !important; font-size: 0.72rem !important; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-align: left !important; }
+.lohn-neu .lohn-tipps__spalte h3 { margin: 0 0 0.6rem !important; color: var(--color-core-black) !important; font-size: clamp(1.15rem, 1.8vw, 1.35rem) !important; line-height: 1.25 !important; text-align: left !important; }
+.lohn-neu .lohn-tipps__spalte p:not(.lohn-tipps__nr) { margin: 0 !important; color: #5d5850 !important; font-size: 0.95rem !important; line-height: 1.6 !important; text-align: left !important; hyphens: manual !important; }
+.lohn-tipps__fuss { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; padding: 1.1rem clamp(1.4rem, 3vw, 2.25rem); background: #f5f1ec; border-top: 1px solid rgba(36, 33, 29, 0.08); }
+.lohn-neu .lohn-tipps__fuss p { margin: 0 !important; color: var(--color-core-black) !important; font-size: 0.98rem !important; font-weight: 600; text-align: left !important; }
+.lohn-tipps__fuss .button { flex: none; }
+@media (max-width: 47.99em) {
+  .lohn-tipps__spalten { grid-template-columns: minmax(0, 1fr); }
+  .lohn-tipps__spalte + .lohn-tipps__spalte { border-left: 0; border-top: 1px solid rgba(36, 33, 29, 0.1); }
+  .lohn-tipps__fuss { flex-direction: column; align-items: stretch; }
+  .lohn-tipps__fuss .button { justify-content: center; text-align: center; }
+}
