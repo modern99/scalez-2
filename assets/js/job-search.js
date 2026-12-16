@@ -711,11 +711,23 @@
       seite = s >= 1 && s <= 99 ? Math.floor(s) : 1;
     }
 
+    // Nach der Suche zu den Treffern scrollen (16.12.2026, Wunsch Max): Enter im Suchfeld oder «Jobs anzeigen»
+    // schickt das Formular ab; die Seite gleitet zur Stellenliste, statt oben stehen zu bleiben. Ohne Bewegung bei «weniger Bewegung».
+    function zuDenTreffern() {
+      var kopf = document.querySelector(".site-header");
+      var abstand = (kopf ? Math.max(0, kopf.getBoundingClientRect().bottom) : 0) + 16;
+      var top = section.getBoundingClientRect().top + window.pageYOffset - abstand;
+      var ruhig = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: Math.max(0, top), behavior: ruhig ? "auto" : "smooth" });
+    }
+
     function submit() {
       state.q = qInput.value;
       state.ort = ortInput.value.trim();
       state.umkreis = radiusSelect.value;
       resolveOrt();
+      if (document.activeElement && form.contains(document.activeElement)) { document.activeElement.blur(); } // Handy: Tastatur schliessen
+      zuDenTreffern();
     }
 
     qInput.addEventListener("input", function () { state.q = qInput.value; apply(); });

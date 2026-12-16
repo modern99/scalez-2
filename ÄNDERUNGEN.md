@@ -1004,3 +1004,11 @@ Wunsch Max: Im Admin-Bereich sollen sich bei Blogbeiträgen Bilder hochladen las
   - `tools/build.mjs` prüft das: Ein Bild muss unter `assets/images/blog/` liegen, es muss die Datei geben, und es braucht eine Beschreibung. `data:`-Adressen lässt der Build nicht durch.
   - Die Vorlage `vorlagen/artikel.html` hat dafür die neuen Blöcke `{{#hatBild}}`. Den Ordner `assets/images/blog/` gibt es jetzt, er ist noch leer.
 - Getestet mit Playwright: Upload, Bild im Text, Vorschau, Speichern und neu Laden, keine Fehler in der Konsole. Der Build mit einem Testbild läuft durch, das Testbild ist wieder entfernt. Build `--vergleich` und Tests 9/9 sind ok.
+
+### 127. Jobs: Suche mit Enter und automatisches Scrollen zu den Treffern
+- Wunsch Max: Wer im Jobs-Suchfeld zum Beispiel «Projektleiter» eingibt und Enter drückt oder auf «Jobs anzeigen» klickt, soll die Treffer sofort sehen.
+- **Vorher:** Die Suche lief zwar, aber die Treffer lagen unterhalb des sichtbaren Bereichs. Die Seite blieb oben beim Bild stehen, und es sah aus, als sei nichts passiert.
+- **Jetzt:** Nach Enter oder Klick gleitet die Seite sanft zur Stellenliste mit «Alle Jobs.», den Filtern und der Trefferzahl, knapp unter der Kopfleiste.
+- Auf dem Handy schliesst sich dabei die Tastatur.
+- Wer im Betriebssystem «weniger Bewegung» eingestellt hat, springt ohne Animation.
+- Technik: `zuDenTreffern()` in `assets/js/job-search.js`, aufgerufen in `submit()`. Das gilt auch, wenn ein Ort aus den Vorschlägen gewählt wird.
