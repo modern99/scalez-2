@@ -422,3 +422,11 @@ Nur auf der Seite Gebäudetechnik, nach Vorgabe der Geschäftsleitung.
 - **Gebäudeautomation und Sicherheit (7):** Gebäudetechnikplaner Heizung, Lüftung, Klima oder Sanitär, Servicetechniker Inbetriebnahme und Brandmeldeanlagen, Gebäudetechniker HF, Projektleiter Planung Gebäudetechnik, Projektleiter Gebäudeautomation, Team-, Abteilungs- und Bereichsleiter, Leiter Gebäudeautomation. Diese Karte hat jetzt ein Hintergrundbild (Pexels 19701594, vernetzte Smart-Home-Geräte).
 - **Verkauf (6):** Heisst nicht mehr «Planung und Verkauf». Ingenieur Gebäudetechnik entfällt. Die Planungsberufe sind in die passenden Sparten verteilt (Elektroplaner → Elektro, Energieberater → HLKS, Gebäudetechniker HF und Projektleitung Planung → Gebäudeautomation). Neuer Karriereweg im Verkauf: Technischer Innendienst, Technischer Berater Aussendienst, Verkaufsingenieur, Key Account Manager, Team-, Abteilungs- und Bereichsleiter, Verkaufsleiter.
 - Die Einleitung sagt jetzt «Vom Installateur bis zur Bereichsleitung» und nennt die vierte Sparte «Verkauf».
+
+### 52. Gebäudetechnik: Bilder für alle Sparten und neues Hauptbild
+- **Berufe:** Alle vier Karten haben jetzt ein Hintergrundbild wie bei Bauwesen.
+  - Heizung, Lüftung, Klima, Sanitär: Monteur an einer Heizung (Pexels 7859953)
+  - Elektro: Elektroverteilung (Pexels 257736)
+  - Gebäudeautomation und Sicherheit: vernetzte Smart-Home-Geräte (Pexels 18136105). Es ersetzt das Bild aus Eintrag 51.
+  - Verkauf: Handschlag nach einem Gespräch am Tisch (Pexels 7691709). Dieses Bild hat Claude selbst ausgewählt.
+- **Hauptbild oben:** Gebäudetechnik zeigt jetzt einen Technikraum in einer Tiefgarage mit Lüftungskanälen und Klimagerät (Pexels 31462219). Es ersetzt die Klimageräte. Die alten Bilddateien bleiben im Ordner, werden aber nicht mehr verwendet.
