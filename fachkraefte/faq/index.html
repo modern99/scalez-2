@@ -43,7 +43,7 @@
         "breadcrumb": {
           "@id": "https://www.scale-z.ch/fachkraefte/faq/#breadcrumb"
         },
-        "dateModified": "2026-12-14",
+        "dateModified": "2026-12-16",
         "mainEntity": [
           {
             "@type": "Question",
@@ -212,7 +212,6 @@
     ]
   }
   </script>
-  <script src="../../assets/js/abschluss-voll.js" defer></script>
   <!-- FAQ: Platz für die grösste Antwort unter jeder Liste reservieren (Q 14.12.2026, /fachkraefte/faq/). Im Head, nie zwischen den Partial-Markierungen (tools/partials_einsetzen.py überschreibt sie). Zusatz: ohne JavaScript fehlt nur der Leerraum. -->
 <link rel="stylesheet" href="../../assets/css/design-sand.css">
 </head>
@@ -414,256 +413,286 @@
   </header>
   <!-- HEADER:END -->
 
-  <main class="page-content page-content--fk-faq" id="hauptinhalt">
-    <!-- ===== INHALT: übernommen aus info/info-faq.html (06.12.2026).
-         Prüfbericht: docs/GEO-PRUEFUNG-FAQ.md, Faktenhinweise: docs/KUNDENABSTIMMUNG-FAQ.md, offene Punkte: docs/FAQ-OFFENE-PUNKTE.md.
-         Text bleibt 1:1 (E36). FAQ aufklappbar ohne JavaScript (<details>), Antworten stehen im HTML, wortgleich im JSON-LD (FAQPage).
-         Hintergrundfolge D W M W S W D (Modul-Umbau 08.12.2026, alle Themen im Stil Modul 1 seit 10.12.2026, kein JS, keine Animation, docs/HINTERGRUNDFOLGEN.md). -->
+  <main class="page-content page-content--fk-faq fk-fb-neu fq2" id="hauptinhalt">
+    <!-- ===== INHALT: komplett neu gestaltet am 16.12.2026 (Design «Alles Sand», gleiche Bausteine wie Ablauf, Ratgeber und Bewertungen, Klasse .fq2).
+         Aufbau: Hero mit Bild · Welche Fragen hast du? (5 Themen-Kacheln) · Alle Fragen (links Themen-Navigation, rechts die Fragen je Thema) · Abschluss.
+         Fragen und Antworten 1:1 aus der Vorversion (E36), wortgleich im JSON-LD (FAQPage) im head. Aufklappbar ohne JavaScript (<details>), Antworten stehen im HTML.
+         Prüfbericht: docs/GEO-PRUEFUNG-FAQ.md, Faktenhinweise: docs/KUNDENABSTIMMUNG-FAQ.md, offene Punkte: docs/FAQ-OFFENE-PUNKTE.md. Vorversion: Git-Verlauf. -->
 
-    <!-- Hero: dunkle Vollbreite, ohne Bild -->
-    <!-- Hero-Standard (E75, Vorlage vorlagen/hero-vorlage.html, STYLEGUIDE.md 3.7): Bildschirmhöhe minus Streifen mit Dachzeile und Titel der zweiten Sektion. -->
-    <section class="page-section page-section--highlight hero hero--standard hero--standard-titel" aria-labelledby="seitentitel">
+    <!-- 0 Hero mit Bild (Foto Pexels 8867431, abgedunkelt) -->
+    <section class="page-section page-section--highlight hero hero--standard hero--bild fk-bw-hero fq2-hero" aria-labelledby="seitentitel">
       <div class="page-section__inner">
-        <nav class="breadcrumb" aria-label="Brotkrumen">
+        <nav aria-label="Brotkrumen" class="breadcrumb">
           <ol class="breadcrumb__list">
             <li class="breadcrumb__item"><a class="breadcrumb__link" href="../../">Start</a></li>
             <li class="breadcrumb__item"><a class="breadcrumb__link" href="../">Fachkräfte</a></li>
-            <li class="breadcrumb__item" aria-current="page">FAQ</li>
+            <li aria-current="page" class="breadcrumb__item">FAQ</li>
           </ol>
         </nav>
-        <h1 class="hero__title mb2-hero-mega__title" id="seitentitel">Häufige Fragen von Fachkräften. <span class="hero__title-accent">Kosten, Diskretion, Ablauf und Lohn.</span></h1>
-        <div class="mb2-hero-mega__row">
-          <p class="hero__lede">Hier findest du Antworten auf die Fragen, die uns Fachkräfte am häufigsten stellen. Deine Frage ist nicht dabei? Buch einen Termin und frag uns direkt.</p>
-          <div class="action-row"> <a class="button button--primary button--large" href="../../kontakt/">Termin buchen</a> </div>
-        </div>
-        <!-- Laufband: die zweite Hälfte der Liste ist nur die Wiederholung für die Endlosschleife (aria-hidden). -->
-        <div class="mb2-marquee">
-          <ul class="mb2-marquee__track mb2-list-reset">
-            <li class="mb2-marquee__item">16 Antworten auf einen Blick</li>
-            <li class="mb2-marquee__item">Mit Quellen zu Recht und Lohn</li>
-            <li class="mb2-marquee__item">16 Antworten auf einen Blick</li>
-            <li class="mb2-marquee__item">Mit Quellen zu Recht und Lohn</li>
-            <li class="mb2-marquee__item" aria-hidden="true">16 Antworten auf einen Blick</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Mit Quellen zu Recht und Lohn</li>
-            <li class="mb2-marquee__item" aria-hidden="true">16 Antworten auf einen Blick</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Mit Quellen zu Recht und Lohn</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Auswahl der Themen (Q 14.12.2026): eigener Block über allen Fragen mit Überschrift, darunter die fünf Kategorien als Sprungmarken. Mud Green (Hero dunkel, danach Sand). -->
-    <section class="page-section page-section--highlight mb2 faq-topic faq-auswahl" id="fragen-auswahl" aria-labelledby="fragen-auswahl-titel">
-      <div class="page-section__inner">
-        <div class="faq-topic__head">
-          <h2 id="fragen-auswahl-titel">Welche Fragen hast du?</h2>
-        </div>
-        <!-- Sprungmarken zu den fünf Themen (Quelle: Chips ohne Link) -->
-        <nav class="related-links related-links--jump" aria-label="Themen">
-          <ul class="related-links__list">
-            <li><a class="related-links__link" href="#fragen-kosten">Kosten</a></li>
-            <li><a class="related-links__link" href="#fragen-diskretion">Diskretion</a></li>
-            <li><a class="related-links__link" href="#fragen-ablauf">Ablauf</a></li>
-            <li><a class="related-links__link" href="#fragen-lohn">Lohn</a></li>
-            <li><a class="related-links__link" href="#fragen-kuendigung">Kündigung</a></li>
-          </ul>
-        </nav>
-      </div>
-    </section>
-
-    <!-- Thema 1 · Fragen zu Kosten: weiss, nummerierte Zeilen (Pfeil im orangen Kreis, immer nur eine Antwort offen), Modul B2 10A ohne Animation. Alle fünf Themen nutzen dieses Modul (Rollo 10.12.2026). -->
-    <section class="page-section page-section--highlight mb2 faq-topic" id="fragen-kosten" aria-labelledby="fragen-kosten-titel">
-      <div class="page-section__inner">
-        <div class="faq-topic__head">
-          <h2 id="fragen-kosten-titel">Fragen zu Kosten</h2>
-        </div>
-        <div class="mb2-faq">
-          <details class="mb2-faq__row" name="faq-kosten">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Kostet mich ScaleZ etwas?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Nein. Für Fachkräfte ist unser Service komplett kostenlos. Das gilt für Gespräche, Vorstellungen und die Begleitung bis zum Vertrag.</p>
-            </div>
-          </details>
-          <details class="mb2-faq__row" name="faq-kosten">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Wer bezahlt ScaleZ?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Die Firma, die uns mit der Suche beauftragt. Dein Lohn wird dadurch nicht kleiner.</p>
-            </div>
-          </details>
-          <details class="mb2-faq__row" name="faq-kosten">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Gehe ich eine Verpflichtung ein?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Nein. Du kannst jederzeit sagen, dass du nicht mehr suchst. Dann melden wir uns nicht mehr.</p>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- Thema 2 · Fragen zu Diskretion: Mud Green, nummerierte Zeilen wie Thema 1 (Modul B2 10A) -->
-    <section class="page-section page-section--highlight mb2 faq-topic" id="fragen-diskretion" aria-labelledby="fragen-diskretion-titel">
-      <div class="page-section__inner">
-        <div class="faq-topic__head">
-          <h2 id="fragen-diskretion-titel">Fragen zu Diskretion</h2>
-        </div>
-        <div class="mb2-faq">
-          <details class="mb2-faq__row" name="faq-diskretion">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Erfährt mein Chef davon?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Nein. Wir stellen dein Profil nur Firmen vor, denen du vorher zugestimmt hast. Auf Wunsch schicken wir es zuerst ohne Namen.</p>
-            </div>
-          </details>
-          <details class="mb2-faq__row" name="faq-diskretion">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Was passiert mit meinen Daten?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Wir nutzen <a class="text-link" href="../../datenschutz/">deine Daten</a> nur für deine Jobsuche und geben sie nur mit deinem Einverständnis weiter. Auf Wunsch löschen wir sie vollständig.</p>
-            </div>
-          </details>
-          <details class="mb2-faq__row" name="faq-diskretion">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Kann ich anonym bleiben?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Ja. Bis du einer Vorstellung zustimmst, kennt keine Firma deinen Namen.</p>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- Thema 3 · Fragen zu Ablauf: weiss, nummerierte Zeilen wie Thema 1 (Modul B2 10A) -->
-    <section class="page-section page-section--highlight mb2 faq-topic" id="fragen-ablauf" aria-labelledby="fragen-ablauf-titel">
-      <div class="page-section__inner">
-        <div class="faq-topic__head">
-          <h2 id="fragen-ablauf-titel">Fragen zu Ablauf</h2>
-        </div>
-        <div class="mb2-faq">
-          <details class="mb2-faq__row" name="faq-ablauf">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Wie schnell bekomme ich eine Rückmeldung?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Auf jede Anfrage bekommst du innert 2 Arbeitstagen eine Antwort, auch wenn sie Nein lautet.</p>
-            </div>
-          </details>
-          <details class="mb2-faq__row" name="faq-ablauf">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Brauche ich ein Motivationsschreiben?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Nein. <a class="text-link" href="../bewerben/">Ein Lebenslauf reicht</a>. Für das erste Gespräch genügt auch dein LinkedIn-Profil.</p>
-            </div>
-          </details>
-          <details class="mb2-faq__row" name="faq-ablauf">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Wie lange dauert ein Jobwechsel?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Das hängt vor allem von deiner Kündigungsfrist ab. Nach dem ersten Dienstjahr sind es meist zwei Monate auf Ende Monat. Dazu kommt die Zeit für Gespräche und Entscheid.</p>
-            </div>
-          </details>
-          <details class="mb2-faq__row" name="faq-ablauf">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Was passiert, wenn mir keine Stelle passt?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Dann passiert nichts. Du bist zu nichts verpflichtet. Wir melden uns wieder, wenn eine passende Stelle frei wird, aber nur wenn du das möchtest.</p>
-            </div>
-          </details>
-        </div>
-        <p class="faq-topic__more"><a class="text-link" href="../ablauf/">Mehr zum Ablauf mit ScaleZ</a></p>
-      </div>
-    </section>
-
-    <!-- Thema 4 · Fragen zu Lohn: Slate Grey, nummerierte Zeilen wie Thema 1 (Modul B2 10A) -->
-    <section class="page-section page-section--highlight mb2 faq-topic" id="fragen-lohn" aria-labelledby="fragen-lohn-titel">
-      <div class="page-section__inner">
-        <div class="faq-topic__head">
-          <h2 id="fragen-lohn-titel">Fragen zu Lohn</h2>
-        </div>
-        <div class="mb2-faq">
-          <details class="mb2-faq__row" name="faq-lohn">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Wie finde ich heraus, was ich wert bin?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Im Gespräch sagen wir dir, was für deinen Beruf üblich ist und wo du innerhalb dieser Spanne stehst.</p>
-            </div>
-          </details>
-          <details class="mb2-faq__row" name="faq-lohn">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Hilft ScaleZ bei der Lohnverhandlung?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Ja. Wir kennen den Markt in deinem Fachbereich und verhandeln Lohn, Pensum, Ferien und Startdatum mit.</p>
-            </div>
-          </details>
-          <details class="mb2-faq__row" name="faq-lohn">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Wie viel bleibt mir netto?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Das hängt von deinem Wohnort ab. Im <a class="text-link" href="../steuerrechner/">Steuerrechner</a> siehst du, was nach Sozialabzügen und Steuern bleibt.</p>
-            </div>
-          </details>
-        </div>
-        <nav class="related-links" aria-label="Löhne nach Fachbereich">
-          <p class="related-links__title">Löhne nach Fachbereich</p>
-          <ul class="related-links__list">
-            <li><a class="related-links__link" href="../fachbereiche/bauwesen/">Bauwesen</a></li>
-            <li><a class="related-links__link" href="../fachbereiche/gebaeudetechnik/">Gebäudetechnik</a></li>
-            <li><a class="related-links__link" href="../fachbereiche/industrie-technik/">Industrie &amp; Technik</a></li>
-            <li><a class="related-links__link" href="../fachbereiche/finance/">Finance</a></li>
-          </ul>
-        </nav>
-      </div>
-    </section>
-
-    <!-- Thema 5 · Fragen zu Kündigung: weiss, nummerierte Zeilen wie Thema 1 (Modul B2 10A), mit Prüfer-Zeile -->
-    <section class="page-section page-section--highlight mb2 faq-topic" id="fragen-kuendigung" aria-labelledby="fragen-kuendigung-titel">
-      <div class="page-section__inner">
-        <!-- VOR LIVEGANG DRINGEND (Kundenabstimmung A1): «jeweils auf Ende Monat» stimmt für die Probezeit nicht (Art. 335b Abs. 1 OR: 7 Tage jederzeit, nicht auf Monatsende). Text bleibt 1:1 (E36). -->
-        <div class="faq-topic__head">
-          <h2 id="fragen-kuendigung-titel">Fragen zu Kündigung</h2>
-        </div>
-        <div class="mb2-faq">
-          <details class="mb2-faq__row" name="faq-kuendigung">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Welche Kündigungsfrist habe ich?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Ohne andere Regel im Vertrag sind es in der Probezeit 7 Tage, im ersten Dienstjahr 1 Monat, vom 2. bis 9. Dienstjahr 2 Monate und danach 3 Monate, jeweils auf Ende Monat. Quelle <a class="text-link" href="https://www.seco.admin.ch/de/faq-kuendigung">SECO</a>.</p>
-            </div>
-          </details>
-          <details class="mb2-faq__row" name="faq-kuendigung">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Muss ich schriftlich kündigen?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Nicht zwingend, ausser dein Vertrag verlangt es. Wir empfehlen trotzdem einen eingeschriebenen Brief, damit du die Kündigung beweisen kannst.</p>
-            </div>
-          </details>
-          <details class="mb2-faq__row" name="faq-kuendigung">
-            <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Darf ich während der Kündigungsfrist zu Vorstellungsgesprächen?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer">
-              <p>Ja. Nach der Kündigung muss dir dein Arbeitgeber die Zeit geben, die du für die Stellensuche brauchst. So steht es in <a class="text-link" href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329">Art. 329 OR</a>.</p>
-            </div>
-          </details>
-        </div>
+        <p class="fk-bw-hero__eyebrow">FAQ für Fachkräfte</p>
+        <h1 class="hero__title fk-bw-hero__titel fq2-hero__titel" id="seitentitel">Häufige Fragen von Fachkräften.</h1>
+        <p class="hero__lede fk-bw-hero__lede">Hier findest du Antworten auf die Fragen, die uns Fachkräfte am häufigsten stellen. Deine Frage ist nicht dabei? Buch einen Termin und frag uns direkt.</p>
         <div class="action-row">
-          <a class="button button--primary button--large" href="../../kontakt/">Termin buchen</a>
-          <span class="action-row__note">Deine Frage war nicht dabei? 15 Minuten, kostenlos und unverbindlich.</span>
+          <a class="button button--primary button--large" href="#fragen-auswahl">Zu den Fragen</a>
+          <a class="button button--secondary button--large" href="../../kontakt/">Termin buchen</a>
         </div>
+        <ul class="rg2-hero__punkte">
+          <li><span class="fka2-haken" aria-hidden="true">✓</span>16 Antworten auf einen Blick</li>
+          <li><span class="fka2-haken" aria-hidden="true">✓</span>Kosten, Diskretion, Ablauf, Lohn und Kündigung</li>
+          <li><span class="fka2-haken" aria-hidden="true">✓</span>Mit Quellen zu Recht und Lohn</li>
+        </ul>
+      </div>
+    </section>
 
-        <!-- AUTORENZEILE:START autor="kevin" datum="2026-12-14" -->
+    <!-- 1 Übersicht: fünf Themen als Kacheln (Sprungmarken) -->
+    <section class="page-section page-section--highlight fq2-uebersicht" id="fragen-auswahl" aria-labelledby="fragen-auswahl-titel">
+      <div class="page-section__inner">
+        <p class="rg2-eyebrow">Übersicht</p>
+        <h2 id="fragen-auswahl-titel">Welche Fragen hast du?</h2>
+        <p class="lede">Wähle ein Thema. Wir bringen dich direkt zu den passenden Antworten.</p>
+        <ul class="fq2-themen">
+          <li>
+            <a class="fq2-thema" href="#fragen-kosten">
+              <span class="fq2-thema__nr" aria-hidden="true">01</span>
+              <span class="fq2-thema__name">Kosten</span>
+              <span class="fq2-thema__text">Was kostet dich die Jobsuche mit uns?</span>
+              <span class="fq2-thema__fuss">3 Fragen <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="fq2-thema" href="#fragen-diskretion">
+              <span class="fq2-thema__nr" aria-hidden="true">02</span>
+              <span class="fq2-thema__name">Diskretion</span>
+              <span class="fq2-thema__text">Wie wir dein Profil und deine Daten schützen.</span>
+              <span class="fq2-thema__fuss">3 Fragen <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="fq2-thema" href="#fragen-ablauf">
+              <span class="fq2-thema__nr" aria-hidden="true">03</span>
+              <span class="fq2-thema__name">Ablauf</span>
+              <span class="fq2-thema__text">Vom ersten Kontakt bis zum neuen Job.</span>
+              <span class="fq2-thema__fuss">4 Fragen <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="fq2-thema" href="#fragen-lohn">
+              <span class="fq2-thema__nr" aria-hidden="true">04</span>
+              <span class="fq2-thema__name">Lohn</span>
+              <span class="fq2-thema__text">Marktwert, Verhandlung und was netto bleibt.</span>
+              <span class="fq2-thema__fuss">3 Fragen <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="fq2-thema" href="#fragen-kuendigung">
+              <span class="fq2-thema__nr" aria-hidden="true">05</span>
+              <span class="fq2-thema__name">Kündigung</span>
+              <span class="fq2-thema__text">Fristen, Form und Vorstellungsgespräche.</span>
+              <span class="fq2-thema__fuss">3 Fragen <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2 Alle Fragen: links Themen-Navigation (bleibt beim Scrollen stehen), rechts die fünf Themen-Blöcke -->
+    <section class="page-section page-section--highlight fq2-fragen" aria-label="Alle Fragen">
+      <div class="page-section__inner">
+        <div class="fq2-raster">
+          <nav class="fq2-nav" aria-label="Themen">
+            <p class="rg2-eyebrow">Themen</p>
+            <ul>
+              <li><a href="#fragen-kosten"><span aria-hidden="true">01</span>Kosten</a></li>
+              <li><a href="#fragen-diskretion"><span aria-hidden="true">02</span>Diskretion</a></li>
+              <li><a href="#fragen-ablauf"><span aria-hidden="true">03</span>Ablauf</a></li>
+              <li><a href="#fragen-lohn"><span aria-hidden="true">04</span>Lohn</a></li>
+              <li><a href="#fragen-kuendigung"><span aria-hidden="true">05</span>Kündigung</a></li>
+            </ul>
+            <a class="fq2-nav__termin" href="../../kontakt/">Frage nicht dabei? <strong>Termin buchen <span aria-hidden="true">→</span></strong></a>
+          </nav>
+          <div class="fq2-bloecke">
+        <section class="fq2-block" id="fragen-kosten" aria-labelledby="fragen-kosten-titel">
+          <div class="fq2-block__kopf">
+            <span class="fq2-block__nr" aria-hidden="true">01</span>
+            <h2 id="fragen-kosten-titel">Fragen zu Kosten</h2>
+            <span class="fq2-block__zahl">3 Fragen</span>
+          </div>
+          <div class="fq2-liste">
+            <details class="fq2-frage" name="faq-kosten">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Kostet mich ScaleZ etwas?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Nein. Für Fachkräfte ist unser Service komplett kostenlos. Das gilt für Gespräche, Vorstellungen und die Begleitung bis zum Vertrag.</p>
+              </div>
+            </details>
+            <details class="fq2-frage" name="faq-kosten">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Wer bezahlt ScaleZ?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Die Firma, die uns mit der Suche beauftragt. Dein Lohn wird dadurch nicht kleiner.</p>
+              </div>
+            </details>
+            <details class="fq2-frage" name="faq-kosten">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Gehe ich eine Verpflichtung ein?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Nein. Du kannst jederzeit sagen, dass du nicht mehr suchst. Dann melden wir uns nicht mehr.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="fq2-block" id="fragen-diskretion" aria-labelledby="fragen-diskretion-titel">
+          <div class="fq2-block__kopf">
+            <span class="fq2-block__nr" aria-hidden="true">02</span>
+            <h2 id="fragen-diskretion-titel">Fragen zu Diskretion</h2>
+            <span class="fq2-block__zahl">3 Fragen</span>
+          </div>
+          <div class="fq2-liste">
+            <details class="fq2-frage" name="faq-diskretion">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Erfährt mein Chef davon?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Nein. Wir stellen dein Profil nur Firmen vor, denen du vorher zugestimmt hast. Auf Wunsch schicken wir es zuerst ohne Namen.</p>
+              </div>
+            </details>
+            <details class="fq2-frage" name="faq-diskretion">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Was passiert mit meinen Daten?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Wir nutzen <a class="text-link" href="../../datenschutz/">deine Daten</a> nur für deine Jobsuche und geben sie nur mit deinem Einverständnis weiter. Auf Wunsch löschen wir sie vollständig.</p>
+              </div>
+            </details>
+            <details class="fq2-frage" name="faq-diskretion">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Kann ich anonym bleiben?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Ja. Bis du einer Vorstellung zustimmst, kennt keine Firma deinen Namen.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="fq2-block" id="fragen-ablauf" aria-labelledby="fragen-ablauf-titel">
+          <div class="fq2-block__kopf">
+            <span class="fq2-block__nr" aria-hidden="true">03</span>
+            <h2 id="fragen-ablauf-titel">Fragen zu Ablauf</h2>
+            <span class="fq2-block__zahl">4 Fragen</span>
+          </div>
+          <div class="fq2-liste">
+            <details class="fq2-frage" name="faq-ablauf">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Wie schnell bekomme ich eine Rückmeldung?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Auf jede Anfrage bekommst du innert 2 Arbeitstagen eine Antwort, auch wenn sie Nein lautet.</p>
+              </div>
+            </details>
+            <details class="fq2-frage" name="faq-ablauf">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Brauche ich ein Motivationsschreiben?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Nein. <a class="text-link" href="../bewerben/">Ein Lebenslauf reicht</a>. Für das erste Gespräch genügt auch dein LinkedIn-Profil.</p>
+              </div>
+            </details>
+            <details class="fq2-frage" name="faq-ablauf">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Wie lange dauert ein Jobwechsel?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Das hängt vor allem von deiner Kündigungsfrist ab. Nach dem ersten Dienstjahr sind es meist zwei Monate auf Ende Monat. Dazu kommt die Zeit für Gespräche und Entscheid.</p>
+              </div>
+            </details>
+            <details class="fq2-frage" name="faq-ablauf">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Was passiert, wenn mir keine Stelle passt?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Dann passiert nichts. Du bist zu nichts verpflichtet. Wir melden uns wieder, wenn eine passende Stelle frei wird, aber nur wenn du das möchtest.</p>
+              </div>
+            </details>
+          </div>
+          <p class="fq2-block__mehr"><a class="text-link" href="../ablauf/">Mehr zum Ablauf mit ScaleZ</a></p>
+        </section>
+
+        <section class="fq2-block" id="fragen-lohn" aria-labelledby="fragen-lohn-titel">
+          <div class="fq2-block__kopf">
+            <span class="fq2-block__nr" aria-hidden="true">04</span>
+            <h2 id="fragen-lohn-titel">Fragen zu Lohn</h2>
+            <span class="fq2-block__zahl">3 Fragen</span>
+          </div>
+          <div class="fq2-liste">
+            <details class="fq2-frage" name="faq-lohn">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Wie finde ich heraus, was ich wert bin?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Im Gespräch sagen wir dir, was für deinen Beruf üblich ist und wo du innerhalb dieser Spanne stehst.</p>
+              </div>
+            </details>
+            <details class="fq2-frage" name="faq-lohn">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Hilft ScaleZ bei der Lohnverhandlung?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Ja. Wir kennen den Markt in deinem Fachbereich und verhandeln Lohn, Pensum, Ferien und Startdatum mit.</p>
+              </div>
+            </details>
+            <details class="fq2-frage" name="faq-lohn">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Wie viel bleibt mir netto?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Das hängt von deinem Wohnort ab. Im <a class="text-link" href="../steuerrechner/">Steuerrechner</a> siehst du, was nach Sozialabzügen und Steuern bleibt.</p>
+              </div>
+            </details>
+          </div>
+          <div class="fq2-block__links"><p>Löhne nach Fachbereich</p><ul><li><a href="../fachbereiche/bauwesen/">Bauwesen <span aria-hidden="true">→</span></a></li><li><a href="../fachbereiche/gebaeudetechnik/">Gebäudetechnik <span aria-hidden="true">→</span></a></li><li><a href="../fachbereiche/industrie-technik/">Industrie &amp; Technik <span aria-hidden="true">→</span></a></li><li><a href="../fachbereiche/finance/">Finance <span aria-hidden="true">→</span></a></li></ul></div>
+        </section>
+
+        <section class="fq2-block" id="fragen-kuendigung" aria-labelledby="fragen-kuendigung-titel">
+          <!-- VOR LIVEGANG DRINGEND (Kundenabstimmung A1): «jeweils auf Ende Monat» stimmt für die Probezeit nicht (Art. 335b Abs. 1 OR: 7 Tage jederzeit, nicht auf Monatsende). Text bleibt 1:1 (E36). -->
+          <div class="fq2-block__kopf">
+            <span class="fq2-block__nr" aria-hidden="true">05</span>
+            <h2 id="fragen-kuendigung-titel">Fragen zu Kündigung</h2>
+            <span class="fq2-block__zahl">3 Fragen</span>
+          </div>
+          <div class="fq2-liste">
+            <details class="fq2-frage" name="faq-kuendigung">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Welche Kündigungsfrist habe ich?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Ohne andere Regel im Vertrag sind es in der Probezeit 7 Tage, im ersten Dienstjahr 1 Monat, vom 2. bis 9. Dienstjahr 2 Monate und danach 3 Monate, jeweils auf Ende Monat. Quelle <a class="text-link" href="https://www.seco.admin.ch/de/faq-kuendigung">SECO</a>.</p>
+              </div>
+            </details>
+            <details class="fq2-frage" name="faq-kuendigung">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Muss ich schriftlich kündigen?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Nicht zwingend, ausser dein Vertrag verlangt es. Wir empfehlen trotzdem einen eingeschriebenen Brief, damit du die Kündigung beweisen kannst.</p>
+              </div>
+            </details>
+            <details class="fq2-frage" name="faq-kuendigung">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Darf ich während der Kündigungsfrist zu Vorstellungsgesprächen?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort">
+                <p>Ja. Nach der Kündigung muss dir dein Arbeitgeber die Zeit geben, die du für die Stellensuche brauchst. So steht es in <a class="text-link" href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_329">Art. 329 OR</a>.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+          </div>
+        </div>
+        <!-- AUTORENZEILE:START autor="kevin" datum="2026-12-16" -->
         <div class="page-autorenzeile">
           <img class="page-autorenzeile__bild" src="../../assets/images/autor-kevin-frontal-320.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
           <p class="page-autorenzeile__text">
             <span class="page-autorenzeile__name">Autor: <a class="text-link" href="../../ueber-uns/" rel="author">Kevin Kigle</a>, Partner und Headhunter bei ScaleZ</span>
-            <span class="page-autorenzeile__datum">Zuletzt aktualisiert <time datetime="2026-12-14">14. Dezember 2026</time></span>
+            <span class="page-autorenzeile__datum">Zuletzt aktualisiert <time datetime="2026-12-16">16. Dezember 2026</time></span>
           </p>
         </div>
         <!-- AUTORENZEILE:END -->
       </div>
     </section>
 
-    <!-- FK-ABSCHLUSS:START titel="Noch Fragen? Frag uns direkt." bg="mud" person="kevin" -->
-    <section class="page-section page-section--highlight page-section--finale-voll mb2 mb2-kontakt" data-finale-bildschirm aria-labelledby="abschluss-titel">
+    <!-- FK-ABSCHLUSS:START titel="Noch Fragen? Frag uns direkt." bg="highlight" person="kevin" (16.12.2026: gleicher Abschluss wie Ablauf, Ratgeber, Bewertungen und Fachbereiche) -->
+    <section class="page-section page-section--highlight fk-schritt-bereich" aria-labelledby="abschluss-titel">
       <div class="page-section__inner">
-        <div class="mb2-contact mb2-contact--kevin">
-          <div class="mb2-contact__intro">
-            <figure class="mb2-contact__kevin" data-mb2-anim="scale">
-              <img class="mb2-contact__kevin-bild" src="../../assets/images/kevin-telefon-icon-450.webp" alt="Kevin Kigle, Partner bei ScaleZ" width="450" height="450" loading="lazy" decoding="async">
-              <figcaption class="mb2-contact__kevin-name"><strong>Kevin Kigle</strong>Partner und Headhunter</figcaption>
-            </figure>
-            <div><h2 class="mb2-contact__title" id="abschluss-titel">Noch Fragen? Frag uns direkt.</h2><p class="mb2-contact__text">15 Minuten mit Kevin - kostenlos, diskret und unverbindlich.</p></div>
+        <div class="fk-schritt">
+          <figure class="fk-schritt__person">
+            <img src="../../assets/images/kevin-telefon-icon-450.webp" alt="Kevin Kigle, Partner bei ScaleZ" width="450" height="450" loading="lazy" decoding="async">
+            <figcaption><strong>Kevin Kigle</strong>Partner und Headhunter</figcaption>
+          </figure>
+          <div class="fk-schritt__text">
+            <h2 id="abschluss-titel">Noch Fragen? Frag uns direkt.</h2>
+            <p>15 Minuten mit Kevin, kostenlos, diskret und unverbindlich. Oder lade deinen Lebenslauf hoch, wir melden uns persönlich bei dir.</p>
           </div>
-          <div class="mb2-contact__actions"><a class="mb2-action mb2-action--primary" data-mb2-anim="right" href="../../kontakt/">Termin buchen</a><a class="mb2-action" data-mb2-anim="right" href="../bewerben/">Lebenslauf hochladen</a></div>
+          <div class="fk-schritt__knoepfe">
+            <a class="button button--primary button--large" href="../../kontakt/">Termin buchen</a>
+            <a class="button button--secondary button--large" href="../bewerben/">Lebenslauf hochladen</a>
+          </div>
         </div>
       </div>
     </section>
     <!-- FK-ABSCHLUSS:END -->
-
     <!-- ===== ENDE INHALT ===== -->
 
     <!-- KONTAKT-FACHKRAEFTE:START -->

@@ -539,3 +539,14 @@ Seite `/fachkraefte/bewertungen/`, gleiche Bausteine wie Ablauf und Ratgeber (or
 
 ### 69. Bewertungen: anderes Hero-Bild
 - Das Hero-Bild ist jetzt ein Team mit Daumen hoch am Laptop (Pexels 3931870). Es ist abgedunkelt, Schrift weiss. Der Bildausschnitt sitzt so, dass die Gesichter sichtbar sind.
+
+### 70. FAQ für Fachkräfte: komplett neu gestaltet
+Seite `/fachkraefte/faq/`, gleiche Bausteine wie Ablauf, Ratgeber und Bewertungen. Der rote Faden ist ein kurzer oranger Strich vor jeder Dachzeile, an jeder Kachel und unter jedem Thema.
+- **Hero:** Neues Foto (Berater mit Headset am Telefon, Pexels 8867431), abgedunkelt. Dachzeile «FAQ für Fachkräfte», Titel «Häufige Fragen von Fachkräften.», Knöpfe «Zu den Fragen» und «Termin buchen». Statt des Laufbands stehen drei Haken da: 16 Antworten, die fünf Themen, Quellen zu Recht und Lohn.
+- **Übersicht «Welche Fragen hast du?»:** Fünf nummerierte Kacheln (Kosten, Diskretion, Ablauf, Lohn, Kündigung) mit kurzer Beschreibung und Anzahl Fragen. Ein Klick springt zum Thema. Auf dem Handy sind es kompakte Zeilen.
+- **Alle Fragen:** Links steht die Themen-Navigation, sie bleibt beim Scrollen stehen. Darunter steht eine dunkle Karte «Frage nicht dabei? Termin buchen». Rechts folgen die fünf Themen nacheinander, jedes mit Nummer, Titel, Anzahl Fragen und einer Linie mit orangem Anfang.
+- **Fragen:** Jede Frage ist eine weisse Zeile mit Plus-Kreis. Geöffnet wird der Kreis orange (×), und links erscheint ein oranger Strich. Es ist immer nur eine Antwort pro Thema offen. «Mehr zum Ablauf» und «Löhne nach Fachbereich» (als Pillen) bleiben.
+- **Entfernt:** Die Zeile «Deine Frage war nicht dabei?» unter den Fragen, weil der Abschluss das übernimmt.
+- **Abschluss:** «Noch Fragen? Frag uns direkt.» im gleichen Block wie auf den anderen Seiten: dunkle Karte mit Kevin, «Termin buchen» und «Lebenslauf hochladen».
+- **Unverändert:** Alle Fragen und Antworten (1:1, auch im JSON-LD), Quellen, Sprungmarken (`#fragen-kosten` usw.).
+- **Zurücknehmen:** Abschnitt 40 in `design-sand.css` löschen, `fachkraefte/faq/index.html` aus Git zurückholen.
