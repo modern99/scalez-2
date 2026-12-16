@@ -3361,3 +3361,31 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 .ko2 .ko2-hero { --hero-bild-2000: url("../images/hero-kontakt-team-2000.webp"); --hero-bild-1000: url("../images/hero-kontakt-team-1000.webp"); background-position: 50% 40% !important; }
 /* 52c (16.12.2026, Wunsch Max): «(optional)» bei Formularfeldern zurückhaltend grau, gilt auf Kontakt und Startseite */
 .form-field__optional { margin-left: 0.15rem; color: #7a756e; font-weight: 400; }
+/* 52d (16.12.2026, Wunsch Max): Formulare schlanker – weniger Innenabstand, niedrigere Felder, kleinere Lücken, kein Leerraum vor dem Abschluss */
+:is(.ko2, .start-contact) .contact-switch { align-self: start; }
+:is(.ko2, .start-contact) .contact-switch__tabs { margin: 0 0 0.75rem !important; padding: 0.25rem !important; }
+:is(.ko2, .start-contact) .contact-switch__tab { min-height: 2.5rem !important; padding: 0.45rem 0.9rem !important; font-size: 0.9rem !important; }
+:is(.ko2, .start-contact) .contact-switch__panel .contact-form-card { gap: 1.1rem !important; padding: 1.5rem 1.75rem 1.6rem !important; }
+:is(.ko2, .start-contact) .contact-group + .contact-group { margin-top: 0 !important; padding-top: 1.1rem !important; }
+:is(.ko2, .start-contact) .contact-group__title { margin: 0 0 0.75rem !important; font-size: 1.02rem !important; }
+:is(.ko2, .start-contact) .contact-group__number { width: 1.55rem !important; height: 1.55rem !important; font-size: 0.75rem !important; }
+:is(.ko2, .start-contact) .contact-group__fields { gap: 0.7rem 1rem !important; }
+:is(.ko2, .start-contact) .contact-switch .form-field { gap: 0.3rem !important; }
+:is(.ko2, .start-contact) .contact-form-card .form-field__label { font-size: 0.8rem !important; }
+:is(.ko2, .start-contact) .contact-form-card .form-field__input { min-height: 2.6rem !important; padding: 0.45rem 0.85rem !important; font-size: 0.95rem; }
+:is(.ko2, .start-contact) .contact-switch .form-field__input--file { min-height: 2.6rem !important; padding: 0.3rem 0.4rem !important; font-size: 0.85rem !important; }
+:is(.ko2, .start-contact) .contact-switch .form-field__input--file::file-selector-button { min-height: 1.85rem !important; margin-right: 0.6rem; padding: 0 0.8rem; font-size: 0.82rem; }
+:is(.ko2, .start-contact) .contact-form-card .form-field__help { font-size: 0.72rem !important; line-height: 1.35; }
+:is(.ko2, .start-contact) .contact-form-card .form-field__input--multiline { min-height: 4.75rem !important; }
+:is(.ko2, .start-contact) .contact-form-card__footer { margin-top: 0 !important; padding-top: 1.1rem !important; }
+:is(.ko2, .start-contact) .contact-switch__panel .contact-form-card__required { margin: 0 0 0.6rem !important; font-size: 0.72rem !important; }
+:is(.ko2, .start-contact) .contact-form-card .form-consent { margin-top: 0 !important; }
+:is(.ko2, .start-contact) .form-consent__title { font-size: 0.9rem !important; }
+:is(.ko2, .start-contact) .form-consent__text { font-size: 0.76rem !important; line-height: 1.45; }
+:is(.ko2, .start-contact) .contact-switch__panel .contact-form-card__submit { min-height: 2.75rem !important; min-width: 11rem !important; }
+@media (max-width: 37.5em) { :is(.ko2, .start-contact) .contact-switch__panel .contact-form-card { padding: 1.25rem 1.1rem 1.35rem !important; } }
+@media (min-width: 60em) {
+  /* gleiche Höhe beider Formulare bleibt: bei Fachkraft wächst «Was suchst du?» in den freien Platz statt einer Lücke vor dem Abschluss (2 Reihen statt 3 seit Nr. 93) */
+  :is(.ko2, .start-contact) .contact-switch__panel--fachkraefte .contact-group + .contact-group > .contact-group__fields { grid-template-rows: auto minmax(0, 1fr) !important; }
+  :is(.ko2, .start-contact) .contact-switch .contact-switch__panel--fachkraefte .form-field__input--multiline { min-height: 4.75rem !important; height: 100%; }
+}

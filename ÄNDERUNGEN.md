@@ -751,3 +751,8 @@ Die Seite `/blog/` hat jetzt dieselbe Linie wie die übrigen neuen Seiten. Alle 
 - «(optional)» steht jetzt grau und in normaler Schrift hinter der Beschriftung statt fett schwarz.
 - Das Formular am Ende der Startseite ist identisch aufgebaut und hat jetzt auch den neuen Look (orange Linie oben, orange Nummern, weiche Felder, oranger Senden-Knopf).
 - **Für Quentin:** Das Backend `/api/contact` muss die neuen Felder `position` (Fachkraft) und `weitere_infos` (Unternehmen) übernehmen. Das Feld `fachbereich` kommt bei Fachkräften nicht mehr.
+
+### 94. Kontaktformulare schlanker (Kontaktseite und Startseite)
+- Weniger Innenabstand in der Formular-Tafel, niedrigere Felder, kleinere Abstände zwischen Feldern und Abschnitten, kleinere Hinweistexte und ein kleinerer Umschalter.
+- Die Lücke vor «Felder mit * sind Pflicht» beim Fachkraft-Formular ist weg. Beide Formulare bleiben auf dem Desktop gleich hoch (Wunsch Q vom 09.12.), das Feld «Was suchst du?» füllt den Platz.
+- Felder, Reihenfolge und Texte sind unverändert.
