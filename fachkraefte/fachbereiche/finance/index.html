@@ -399,45 +399,6 @@
       </div>
     </section>
 
-    <!-- 8 · Ablauf (B2 8A, Pfeilband) -->
-    <section class="page-section page-section--highlight mb2 mb2-ablauf mb2-kompakt" aria-labelledby="ablauf-titel">
-      <div class="page-section__inner">
-        <div class="preview-head">
-          <div>
-            <h2 id="ablauf-titel">Ablauf</h2>
-            <p class="lede lede--strich">Wie läuft ein Wechsel mit ScaleZ ab? Du brauchst kein Motivationsschreiben und kein perfektes Dossier. Dein Lebenslauf oder dein LinkedIn-Profil reicht für den Start. Ohne dein Okay geht deine Bewerbung an keine Firma.</p>
-          </div>
-          <a class="button button--secondary button--large preview-head__action" href="../../ablauf/">Mehr zum Ablauf mit ScaleZ</a>
-        </div>
-        <ol class="start-ablauf fk-bw-ablauf">
-          <li class="start-ablauf__schritt">
-            <span class="start-ablauf__nr" aria-hidden="true">01</span>
-            <h3 class="start-ablauf__titel">Kennenlernen</h3>
-            <p class="start-ablauf__text">Ein Gespräch von 15 bis 30 Minuten, am Telefon oder per Video. Wir klären, was du suchst und was du nicht mehr willst.</p>
-          </li>
-          <li class="start-ablauf__schritt">
-            <span class="start-ablauf__nr" aria-hidden="true">02</span>
-            <h3 class="start-ablauf__titel">Passende Stellen</h3>
-            <p class="start-ablauf__text">Du bekommst nur Jobs, die zu dir passen. Zu jeder Stelle erfährst du mehr über die Firma, das Team und die Aufgaben, als im Inserat steht.</p>
-          </li>
-          <li class="start-ablauf__schritt">
-            <span class="start-ablauf__nr" aria-hidden="true">03</span>
-            <h3 class="start-ablauf__titel">Gespräche</h3>
-            <p class="start-ablauf__text">Wir bereiten dich auf jedes Gespräch vor. Danach holen wir das Feedback der Firma ein und sagen dir ehrlich, wie es steht.</p>
-          </li>
-          <li class="start-ablauf__schritt">
-            <span class="start-ablauf__nr" aria-hidden="true">04</span>
-            <h3 class="start-ablauf__titel">Vertrag und Start</h3>
-            <p class="start-ablauf__text">Wir verhandeln den Lohn mit dir zusammen. Auch nach deinem Start bleiben wir erreichbar.</p>
-          </li>
-        </ol>
-        <div class="action-row">
-          <a class="button button--primary button--large" href="../../../kontakt/">Termin buchen</a>
-          <span class="action-row__note">15 Minuten, kostenlos und unverbindlich</span>
-        </div>
-      </div>
-    </section>
-
     <!-- 3 · Berufe (B2 3B, Karten; Tag = Bereich der Vorversion) -->
     <section class="page-section page-section--highlight fk-berufe" aria-labelledby="berufe-titel">
       <div class="page-section__inner">
@@ -627,6 +588,32 @@
       </div>
     </section>
 
+    <!-- 11 · Ratgeber (B2 11C): Artikel gibt es noch nicht, Einträge zeigen vorerst auf die Ratgeber-Übersicht -->
+    <section class="page-section page-section--highlight mb2 mb2-ratgeber-c" aria-labelledby="ratgeber-titel">
+      <div class="page-section__inner">
+        <div class="preview-head">
+          <div>
+            <h2 id="ratgeber-titel">Ratgeber</h2>
+        <p class="lede">Weiterlesen.</p>
+          </div>
+        </div>
+        <ul class="mb2-sweep mb2-list-reset">
+          <li class="mb2-sweep__item" data-mb2-anim="up"><p class="tag">Lohn</p><h3><a class="mb2-sweep__link" href="../../ratgeber/">Lohnverhandlung in der Schweiz</a></h3><p>Wie du deinen Marktwert kennst und ihn im Gespräch nennst.</p></li>
+          <li class="mb2-sweep__item" data-mb2-anim="up"><p class="tag">Karriere</p><h3><a class="mb2-sweep__link" href="../../ratgeber/">Fachausweis Finanz- und Rechnungswesen</a></h3><p>Aufwand, Kosten und was er für deinen Lohn bringt.</p></li>
+          <li class="mb2-sweep__item" data-mb2-anim="up"><p class="tag">Bewerbung</p><h3><a class="mb2-sweep__link" href="../../ratgeber/">Kündigen in der Schweiz</a></h3><p>Fristen, Probezeit und was du beim Arbeitszeugnis beachten solltest.</p></li>
+        </ul>
+        <!-- AUTORENZEILE:START autor="kevin" datum="2026-12-14" -->
+        <div class="page-autorenzeile">
+          <img class="page-autorenzeile__bild" src="../../../assets/images/autor-kevin-frontal-320.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
+          <p class="page-autorenzeile__text">
+            <span class="page-autorenzeile__name">Autor: <a class="text-link" href="../../../ueber-uns/" rel="author">Kevin Kigle</a>, Partner und Headhunter bei ScaleZ</span>
+            <span class="page-autorenzeile__datum">Zuletzt aktualisiert <time datetime="2026-12-14">14. Dezember 2026</time></span>
+          </p>
+        </div>
+        <!-- AUTORENZEILE:END -->
+      </div>
+    </section>
+
     <!-- 7 · Offene Stellen (B2 7B, Lohn-Zeilen). Wunsch Kunde: Titel und Beschreibung stehen links, der Geldbetrag rechts (CSS im Block FINANCE-KUNDENLISTE in styles.css, Markup unten).
          PLATZHALTER Jobliste (Marker «Automatisch»): später serverseitig aus der Jobbörse ins HTML, je Stelle ein <li class="mb2-payrow"> in <ul class="mb2-payrows mb2-list-reset">, nicht per JavaScript nachladen (CLAUDE.md 4.5, PLAN F10):
            <li class="mb2-payrow"><div class="mb2-payrow__info"><p class="tag">Bereich</p><h3><a class="mb2-link" href="…">Titel</a></h3><p class="mb2-payrow__meta">Ort · Pensum · Besonderheit</p></div><p class="mb2-payrow__salary">CHF … - …</p><span class="mb2-payrow__arrow" aria-hidden="true">→</span></li>
@@ -716,6 +703,45 @@
       </div>
     </section>
 
+    <!-- 8 · Ablauf (B2 8A, Pfeilband) -->
+    <section class="page-section page-section--highlight mb2 mb2-ablauf mb2-kompakt" aria-labelledby="ablauf-titel">
+      <div class="page-section__inner">
+        <div class="preview-head">
+          <div>
+            <h2 id="ablauf-titel">Ablauf</h2>
+            <p class="lede lede--strich">Wie läuft ein Wechsel mit ScaleZ ab? Du brauchst kein Motivationsschreiben und kein perfektes Dossier. Dein Lebenslauf oder dein LinkedIn-Profil reicht für den Start. Ohne dein Okay geht deine Bewerbung an keine Firma.</p>
+          </div>
+          <a class="button button--secondary button--large preview-head__action" href="../../ablauf/">Mehr zum Ablauf mit ScaleZ</a>
+        </div>
+        <ol class="start-ablauf fk-bw-ablauf">
+          <li class="start-ablauf__schritt">
+            <span class="start-ablauf__nr" aria-hidden="true">01</span>
+            <h3 class="start-ablauf__titel">Kennenlernen</h3>
+            <p class="start-ablauf__text">Ein Gespräch von 15 bis 30 Minuten, am Telefon oder per Video. Wir klären, was du suchst und was du nicht mehr willst.</p>
+          </li>
+          <li class="start-ablauf__schritt">
+            <span class="start-ablauf__nr" aria-hidden="true">02</span>
+            <h3 class="start-ablauf__titel">Passende Stellen</h3>
+            <p class="start-ablauf__text">Du bekommst nur Jobs, die zu dir passen. Zu jeder Stelle erfährst du mehr über die Firma, das Team und die Aufgaben, als im Inserat steht.</p>
+          </li>
+          <li class="start-ablauf__schritt">
+            <span class="start-ablauf__nr" aria-hidden="true">03</span>
+            <h3 class="start-ablauf__titel">Gespräche</h3>
+            <p class="start-ablauf__text">Wir bereiten dich auf jedes Gespräch vor. Danach holen wir das Feedback der Firma ein und sagen dir ehrlich, wie es steht.</p>
+          </li>
+          <li class="start-ablauf__schritt">
+            <span class="start-ablauf__nr" aria-hidden="true">04</span>
+            <h3 class="start-ablauf__titel">Vertrag und Start</h3>
+            <p class="start-ablauf__text">Wir verhandeln den Lohn mit dir zusammen. Auch nach deinem Start bleiben wir erreichbar.</p>
+          </li>
+        </ol>
+        <div class="action-row">
+          <a class="button button--primary button--large" href="../../../kontakt/">Termin buchen</a>
+          <span class="action-row__note">15 Minuten, kostenlos und unverbindlich</span>
+        </div>
+      </div>
+    </section>
+
     <!-- 1 · Leistung (B2 1A, Bento-Kacheln) -->
     <section class="page-section page-section--highlight fk-leistung" aria-labelledby="leistung-titel">
       <div class="page-section__inner">
@@ -738,32 +764,6 @@
           </ol>
           <div class="fk-leistung__fuss"><p>Erzähl uns in einem kurzen Gespräch, was du suchst. Den Rest übernehmen wir.</p><a class="button button--primary button--large" href="../../../kontakt/">Termin buchen</a></div>
         </div>
-      </div>
-    </section>
-
-    <!-- 11 · Ratgeber (B2 11C): Artikel gibt es noch nicht, Einträge zeigen vorerst auf die Ratgeber-Übersicht -->
-    <section class="page-section page-section--highlight mb2 mb2-ratgeber-c" aria-labelledby="ratgeber-titel">
-      <div class="page-section__inner">
-        <div class="preview-head">
-          <div>
-            <h2 id="ratgeber-titel">Ratgeber</h2>
-        <p class="lede">Weiterlesen.</p>
-          </div>
-        </div>
-        <ul class="mb2-sweep mb2-list-reset">
-          <li class="mb2-sweep__item" data-mb2-anim="up"><p class="tag">Lohn</p><h3><a class="mb2-sweep__link" href="../../ratgeber/">Lohnverhandlung in der Schweiz</a></h3><p>Wie du deinen Marktwert kennst und ihn im Gespräch nennst.</p></li>
-          <li class="mb2-sweep__item" data-mb2-anim="up"><p class="tag">Karriere</p><h3><a class="mb2-sweep__link" href="../../ratgeber/">Fachausweis Finanz- und Rechnungswesen</a></h3><p>Aufwand, Kosten und was er für deinen Lohn bringt.</p></li>
-          <li class="mb2-sweep__item" data-mb2-anim="up"><p class="tag">Bewerbung</p><h3><a class="mb2-sweep__link" href="../../ratgeber/">Kündigen in der Schweiz</a></h3><p>Fristen, Probezeit und was du beim Arbeitszeugnis beachten solltest.</p></li>
-        </ul>
-        <!-- AUTORENZEILE:START autor="kevin" datum="2026-12-14" -->
-        <div class="page-autorenzeile">
-          <img class="page-autorenzeile__bild" src="../../../assets/images/autor-kevin-frontal-320.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
-          <p class="page-autorenzeile__text">
-            <span class="page-autorenzeile__name">Autor: <a class="text-link" href="../../../ueber-uns/" rel="author">Kevin Kigle</a>, Partner und Headhunter bei ScaleZ</span>
-            <span class="page-autorenzeile__datum">Zuletzt aktualisiert <time datetime="2026-12-14">14. Dezember 2026</time></span>
-          </p>
-        </div>
-        <!-- AUTORENZEILE:END -->
       </div>
     </section>
 

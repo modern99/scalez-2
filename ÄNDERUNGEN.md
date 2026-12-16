@@ -360,3 +360,8 @@ In der Zeile «Autor: Kevin Kigle» war ein kleiner Ausschnitt aus dem Foto vor 
 - Gilt auf allen 12 Fachkräfte-Seiten mit Autorenzeile, auch in den Daten für Suchmaschinen.
 - Das Telefon-Foto bleibt im Band «Bereit für deinen nächsten Schritt».
 - Die alte Datei `autor-kevin-160.webp` wird nicht mehr verwendet.
+
+### 42. Fachbereiche: Reihenfolge angepasst, Autorenfoto enger
+Gilt für alle vier Fachbereiche.
+- **Reihenfolge:** Hero, Berufe, Karriere, Lohn, Arbeitsmarkt, Ratgeber, Aktuelle Jobs, Warum ScaleZ, Bewertungen, Ablauf, Unsere Leistung, «Bereit für deinen nächsten Schritt», FAQ. Der Ablauf steht jetzt direkt über «Unsere Leistung», der Ratgeber direkt unter dem Arbeitsmarkt.
+- **Autorenfoto:** Kevins Foto in der Autorenzeile ist enger auf sein Gesicht zugeschnitten. Wie bei einem Porträt sind Kopf und Gesicht mittig, oben bleibt etwas Luft, unten ist der Kragen angeschnitten. So ist das Gesicht auch im kleinen Kreis gut erkennbar. Das gilt für alle Seiten mit Autorenzeile, weil alle dieselbe Datei verwenden.
