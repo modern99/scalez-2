@@ -2408,3 +2408,47 @@ html body .review-controls__button:hover, html body .review-controls__button:foc
 .fk2 .mb2-jobs-b .mb2-payrow { padding: 1.1rem 1.4rem !important; border: 1px solid rgba(36, 33, 29, 0.08) !important; border-radius: 1rem; background: var(--color-pure-white) !important; transition: border-color 0.2s; }
 .fk2 .mb2-jobs-b .mb2-payrow:hover { border-color: var(--color-accent) !important; }
 .fk2 .mb2-jobs-b .mb2-payrow__arrow { color: var(--color-accent) !important; }
+
+/* 41b (16.12.2026, Q): Fachkräfte-Übersicht – «Was macht ScaleZ für dich?» und «Alles, was du für deinen Jobwechsel brauchst» stehen jetzt direkt
+   untereinander. Beide als EINE weisse Tafel mit Zellen und feinen Trennlinien (statt vieler Einzelkarten): ruhiger und einheitlich.
+   Oben die vier Zahlen, darunter die acht Links (Hover: Zelle wird sandfarben, Pfeil wird orange). Abstand zwischen den beiden Sektionen verkleinert. */
+.fk2 .fk2-leistung .fka2-blick__liste,
+.fk2 .fk2-wechsel__liste { gap: 0 !important; border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); overflow: hidden; }
+.fk2 .fk2-leistung .fka2-blick__liste li { padding: 1.75rem 1.6rem 1.8rem; border: 0; border-radius: 0; background: transparent; }
+.fk2 .fk2-leistung .fka2-blick__liste li + li { border-left: 1px solid rgba(36, 33, 29, 0.1); }
+.fk2 .fk2-leistung .fka2-blick__liste strong { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.fk2 .fk2-wechsel__liste li { border-top: 1px solid rgba(36, 33, 29, 0.1); }
+.fk2 .fk2-wechsel__liste li:nth-child(-n+4) { border-top: 0; }
+.fk2 .fk2-wechsel__liste li:not(:nth-child(4n+1)) { border-left: 1px solid rgba(36, 33, 29, 0.1); }
+.fk2 .fk2-link { gap: 0.4rem; padding: 1.4rem 1.5rem 1.35rem; border: 0 !important; border-radius: 0; background: transparent; box-shadow: none !important; transform: none !important; }
+.fk2 .fk2-link .rg2-schnell__nr::after { display: none; }
+.fk2 .fk2-link .rg2-schnell__nr { font-size: 0.75rem; }
+.fk2 .fk2-link .rg2-schnell__situation { font-size: 1.1rem; }
+.fk2 .fk2-link .rg2-schnell__ziel { margin-top: 0; padding-top: 0; border-top: 0; font-size: 0.88rem; }
+.fk2 .fk2-link .rg2-schnell__ziel > span { color: var(--color-core-black); transition: color 0.2s, margin 0.2s; }
+.fk2 .fk2-link:hover, .fk2 .fk2-link:focus-visible { background: #f7f3ee; }
+.fk2 .fk2-link:hover .rg2-schnell__ziel > span, .fk2 .fk2-link:focus-visible .rg2-schnell__ziel > span { color: var(--color-accent); margin-left: 0.2rem; }
+.fk2 .fk2-leistung { padding-bottom: clamp(1.5rem, 3vw, 2.5rem) !important; border-bottom: 0 !important; }
+.fk2 .fk2-wechsel { padding-top: clamp(1.5rem, 3vw, 2.5rem) !important; border-top: 0 !important; }
+@media (max-width: 59.99em) {
+  .fk2 .fk2-leistung .fka2-blick__liste li:nth-child(3) { border-left: 0; }
+  .fk2 .fk2-leistung .fka2-blick__liste li:nth-child(n+3) { border-top: 1px solid rgba(36, 33, 29, 0.1); }
+  .fk2 .fk2-wechsel__liste li:nth-child(-n+4) { border-top: 1px solid rgba(36, 33, 29, 0.1); }
+  .fk2 .fk2-wechsel__liste li:nth-child(-n+2) { border-top: 0; }
+  .fk2 .fk2-wechsel__liste li:not(:nth-child(4n+1)) { border-left: 0; }
+  .fk2 .fk2-wechsel__liste li:nth-child(2n) { border-left: 1px solid rgba(36, 33, 29, 0.1); }
+}
+@media (max-width: 37.49em) {
+  .fk2 .fk2-leistung .fka2-blick__liste li { border-left: 0 !important; }
+  .fk2 .fk2-leistung .fka2-blick__liste li + li { border-top: 1px solid rgba(36, 33, 29, 0.1); }
+  .fk2 .fk2-wechsel__liste li { border-left: 0 !important; border-top: 1px solid rgba(36, 33, 29, 0.1) !important; }
+  .fk2 .fk2-wechsel__liste li:first-child { border-top: 0 !important; }
+  .fk2 .fk2-link { padding: 1.1rem 1.25rem; }
+}
+
+/* 41c (16.12.2026, Q): Haken im Hero der Fachkräfte-Übersicht dezenter – kleiner, Kreis nur als blasse orange Kontur, Text etwas zurückgenommen */
+.fk2 .rg2-hero__punkte { gap: 0.6rem 1.5rem; margin-top: 1.75rem; }
+.fk2 .rg2-hero__punkte li { gap: 0.5rem; color: rgb(255 255 255 / 0.82); font-size: 0.88rem; font-weight: 500; }
+.fk2 .rg2-hero__punkte .fka2-haken { width: 1.2rem; height: 1.2rem; background: rgb(255 80 5 / 0.16); border: 1px solid rgb(255 80 5 / 0.45); color: rgb(255 170 130); font-size: 0.62rem; }
+main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
+.fk2 .fk2-hero .rg2-hero__punkte { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }

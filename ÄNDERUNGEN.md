@@ -562,3 +562,8 @@ Seite `/fachkraefte/`, die Einstiegsseite für Fachkräfte. Sie fügt die besten
 - **FAQ:** Links Titel und Knopf «Alle Fragen und Antworten», rechts die vier Fragen im Stil der neuen FAQ-Seite. Die Texte sind unverändert.
 - **Abschluss:** «Lieber gleich mit einem Menschen reden?» im gleichen Block wie auf allen anderen Seiten.
 - **Zurücknehmen:** Abschnitt 41 in `design-sand.css` löschen, `fachkraefte/index.html` aus Git zurückholen.
+
+### 72. Fachkräfte-Übersicht: neue Reihenfolge, einheitliche Tafeln, dezentere Haken
+- **Reihenfolge:** Hero → Was macht ScaleZ für dich? → Alles, was du für deinen Jobwechsel brauchst → Fachbereiche → Ablauf → Aktuelle Jobs → «Lieber gleich mit einem Menschen reden?» → Häufige Fragen (jetzt ganz unten, mit Autorenzeile).
+- **Leistung und Wechsel einheitlich:** Beide Bereiche stehen direkt untereinander, ohne Trennlinie dazwischen. Beide sind jetzt je eine weisse Tafel mit Zellen und feinen Trennlinien, statt vieler Einzelkarten. Oben stehen die vier Zahlen, darunter die acht Links. Beim Darüberfahren wird die Link-Zelle leicht sandfarben und der Pfeil orange. Auf dem Handy stehen die Zellen untereinander in derselben Tafel.
+- **Haken im Hero dezenter:** Die drei Haken (Kostenlos für dich, Dein Chef erfährt nichts, Rückmeldung innert 2 Arbeitstagen) sind kleiner. Der Kreis ist nur noch blass orange mit feiner Kontur statt voll orange, der Text etwas leiser. Unten hat der Hero mehr Luft.

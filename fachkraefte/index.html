@@ -328,7 +328,7 @@
 
   <main class="page-content fk-fb-neu fk2" id="hauptinhalt">
     <!-- ===== INHALT: Einstiegsseite Fachkräfte, komplett neu gestaltet am 16.12.2026 (Design «Alles Sand», Bausteine aus Ablauf, Ratgeber, Bewertungen und FAQ, Klasse .fk2).
-         Roter Faden der Seite: Was wir für dich tun → In welchen Feldern → Wie es abläuft → Welche Jobs gerade offen sind → Alles rund um den Wechsel → Fragen → Gespräch.
+         Roter Faden der Seite (Reihenfolge 16.12.2026, Q): Was wir für dich tun → Alles rund um den Wechsel → In welchen Feldern → Wie es abläuft → Welche Jobs gerade offen sind → Gespräch → Fragen (ganz unten).
          Texte aus den bestehenden Seiten (Fachbereiche, Ablauf, FAQ, Mega-Menü, Jobs). FAQ-Texte wortgleich wie im JSON-LD (FAQPage). Vorversion: Git-Verlauf. -->
 
     <!-- 0 Hero mit Bild (Foto Pexels 5439381, abgedunkelt) -->
@@ -365,6 +365,72 @@
           <li><strong>2 Tage</strong><span>Antwort auf jede Anfrage innert 2 Arbeitstagen, auch wenn sie Nein lautet.</span></li>
           <li><strong>4 Fachbereiche</strong><span>Bauwesen, Gebäudetechnik, Industrie &amp; Technik und Finance.</span></li>
           <li><strong>5 Schritte</strong><span>Vom ersten Gespräch bis nach deinem Start. Ohne dein Okay geht dein Profil an keine Firma.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5 Rund um deinen Wechsel: acht Kacheln wie «Schnell finden» (Ratgeber), Texte aus dem Mega-Menü -->
+    <section class="page-section page-section--highlight fk2-wechsel" aria-labelledby="wechsel-titel">
+      <div class="page-section__inner">
+        <p class="rg2-eyebrow">Rund um deinen Wechsel</p>
+        <h2 id="wechsel-titel">Alles, was du für deinen Jobwechsel brauchst.</h2>
+        <ul class="rg2-schnell__liste fk2-wechsel__liste">
+          <li>
+            <a class="rg2-schnell__karte fk2-link" href="../jobs/">
+              <span class="rg2-schnell__nr" aria-hidden="true">01</span>
+              <span class="rg2-schnell__situation">Jobbörse</span>
+              <span class="rg2-schnell__ziel">Alle offenen Stellen auf einen Blick <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="rg2-schnell__karte fk2-link" href="bewerben/">
+              <span class="rg2-schnell__nr" aria-hidden="true">02</span>
+              <span class="rg2-schnell__situation">Lebenslauf hochladen</span>
+              <span class="rg2-schnell__ziel">Ohne Login und ohne Motivationsschreiben <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="rg2-schnell__karte fk2-link" href="ablauf/">
+              <span class="rg2-schnell__nr" aria-hidden="true">03</span>
+              <span class="rg2-schnell__situation">Ablauf mit ScaleZ</span>
+              <span class="rg2-schnell__ziel">Vom ersten Anruf bis zum Vertrag <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="rg2-schnell__karte fk2-link" href="bewertungen/">
+              <span class="rg2-schnell__nr" aria-hidden="true">04</span>
+              <span class="rg2-schnell__situation">Bewertungen</span>
+              <span class="rg2-schnell__ziel">Was Fachkräfte über uns sagen <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="rg2-schnell__karte fk2-link" href="steuerrechner/">
+              <span class="rg2-schnell__nr" aria-hidden="true">05</span>
+              <span class="rg2-schnell__situation">Steuerrechner</span>
+              <span class="rg2-schnell__ziel">Was bleibt dir netto, je nach Kanton? <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="rg2-schnell__karte fk2-link" href="ratgeber/">
+              <span class="rg2-schnell__nr" aria-hidden="true">06</span>
+              <span class="rg2-schnell__situation">Ratgeber</span>
+              <span class="rg2-schnell__ziel">Lohn, Bewerbung, Kündigung und Karriere <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="rg2-schnell__karte fk2-link" href="../blog/">
+              <span class="rg2-schnell__nr" aria-hidden="true">07</span>
+              <span class="rg2-schnell__situation">Blog</span>
+              <span class="rg2-schnell__ziel">Neues von ScaleZ <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="rg2-schnell__karte fk2-link" href="faq/">
+              <span class="rg2-schnell__nr" aria-hidden="true">08</span>
+              <span class="rg2-schnell__situation">FAQ</span>
+              <span class="rg2-schnell__ziel">Kosten, Diskretion und alle anderen Fragen <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
         </ul>
       </div>
     </section>
@@ -498,71 +564,26 @@
     </section>
     <!-- JOBS-STELLEN:END -->
 
-    <!-- 5 Rund um deinen Wechsel: acht Kacheln wie «Schnell finden» (Ratgeber), Texte aus dem Mega-Menü -->
-    <section class="page-section page-section--highlight fk2-wechsel" aria-labelledby="wechsel-titel">
+    <!-- FK-ABSCHLUSS:START titel="Lieber gleich mit einem Menschen reden?" bg="highlight" person="kevin" (16.12.2026: gleicher Abschluss wie Ablauf, Ratgeber, Bewertungen, FAQ und Fachbereiche) -->
+    <section class="page-section page-section--highlight fk-schritt-bereich" aria-labelledby="abschluss-titel">
       <div class="page-section__inner">
-        <p class="rg2-eyebrow">Rund um deinen Wechsel</p>
-        <h2 id="wechsel-titel">Alles, was du für deinen Jobwechsel brauchst.</h2>
-        <ul class="rg2-schnell__liste fk2-wechsel__liste">
-          <li>
-            <a class="rg2-schnell__karte fk2-link" href="../jobs/">
-              <span class="rg2-schnell__nr" aria-hidden="true">01</span>
-              <span class="rg2-schnell__situation">Jobbörse</span>
-              <span class="rg2-schnell__ziel">Alle offenen Stellen auf einen Blick <span aria-hidden="true">→</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="rg2-schnell__karte fk2-link" href="bewerben/">
-              <span class="rg2-schnell__nr" aria-hidden="true">02</span>
-              <span class="rg2-schnell__situation">Lebenslauf hochladen</span>
-              <span class="rg2-schnell__ziel">Ohne Login und ohne Motivationsschreiben <span aria-hidden="true">→</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="rg2-schnell__karte fk2-link" href="ablauf/">
-              <span class="rg2-schnell__nr" aria-hidden="true">03</span>
-              <span class="rg2-schnell__situation">Ablauf mit ScaleZ</span>
-              <span class="rg2-schnell__ziel">Vom ersten Anruf bis zum Vertrag <span aria-hidden="true">→</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="rg2-schnell__karte fk2-link" href="bewertungen/">
-              <span class="rg2-schnell__nr" aria-hidden="true">04</span>
-              <span class="rg2-schnell__situation">Bewertungen</span>
-              <span class="rg2-schnell__ziel">Was Fachkräfte über uns sagen <span aria-hidden="true">→</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="rg2-schnell__karte fk2-link" href="steuerrechner/">
-              <span class="rg2-schnell__nr" aria-hidden="true">05</span>
-              <span class="rg2-schnell__situation">Steuerrechner</span>
-              <span class="rg2-schnell__ziel">Was bleibt dir netto, je nach Kanton? <span aria-hidden="true">→</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="rg2-schnell__karte fk2-link" href="ratgeber/">
-              <span class="rg2-schnell__nr" aria-hidden="true">06</span>
-              <span class="rg2-schnell__situation">Ratgeber</span>
-              <span class="rg2-schnell__ziel">Lohn, Bewerbung, Kündigung und Karriere <span aria-hidden="true">→</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="rg2-schnell__karte fk2-link" href="../blog/">
-              <span class="rg2-schnell__nr" aria-hidden="true">07</span>
-              <span class="rg2-schnell__situation">Blog</span>
-              <span class="rg2-schnell__ziel">Neues von ScaleZ <span aria-hidden="true">→</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="rg2-schnell__karte fk2-link" href="faq/">
-              <span class="rg2-schnell__nr" aria-hidden="true">08</span>
-              <span class="rg2-schnell__situation">FAQ</span>
-              <span class="rg2-schnell__ziel">Kosten, Diskretion und alle anderen Fragen <span aria-hidden="true">→</span></span>
-            </a>
-          </li>
-        </ul>
+        <div class="fk-schritt">
+          <figure class="fk-schritt__person">
+            <img src="../assets/images/kevin-telefon-icon-450.webp" alt="Kevin Kigle, Partner bei ScaleZ" width="450" height="450" loading="lazy" decoding="async">
+            <figcaption><strong>Kevin Kigle</strong>Partner und Headhunter</figcaption>
+          </figure>
+          <div class="fk-schritt__text">
+            <h2 id="abschluss-titel">Lieber gleich mit einem Menschen reden?</h2>
+            <p>15 Minuten mit Kevin, kostenlos, diskret und unverbindlich. Oder lade deinen Lebenslauf hoch, wir melden uns persönlich bei dir.</p>
+          </div>
+          <div class="fk-schritt__knoepfe">
+            <a class="button button--primary button--large" href="../kontakt/">Termin buchen</a>
+            <a class="button button--secondary button--large" href="bewerben/">Lebenslauf hochladen</a>
+          </div>
+        </div>
       </div>
     </section>
+    <!-- FK-ABSCHLUSS:END -->
 
     <!-- 6 FAQ: vier Fragen von /fachkraefte/faq/, Stil wie die FAQ-Seite, Texte wortgleich im JSON-LD -->
     <section class="page-section page-section--highlight fk2-faq" aria-labelledby="faq-titel">
@@ -613,26 +634,6 @@
       </div>
     </section>
 
-    <!-- FK-ABSCHLUSS:START titel="Lieber gleich mit einem Menschen reden?" bg="highlight" person="kevin" (16.12.2026: gleicher Abschluss wie Ablauf, Ratgeber, Bewertungen, FAQ und Fachbereiche) -->
-    <section class="page-section page-section--highlight fk-schritt-bereich" aria-labelledby="abschluss-titel">
-      <div class="page-section__inner">
-        <div class="fk-schritt">
-          <figure class="fk-schritt__person">
-            <img src="../assets/images/kevin-telefon-icon-450.webp" alt="Kevin Kigle, Partner bei ScaleZ" width="450" height="450" loading="lazy" decoding="async">
-            <figcaption><strong>Kevin Kigle</strong>Partner und Headhunter</figcaption>
-          </figure>
-          <div class="fk-schritt__text">
-            <h2 id="abschluss-titel">Lieber gleich mit einem Menschen reden?</h2>
-            <p>15 Minuten mit Kevin, kostenlos, diskret und unverbindlich. Oder lade deinen Lebenslauf hoch, wir melden uns persönlich bei dir.</p>
-          </div>
-          <div class="fk-schritt__knoepfe">
-            <a class="button button--primary button--large" href="../kontakt/">Termin buchen</a>
-            <a class="button button--secondary button--large" href="bewerben/">Lebenslauf hochladen</a>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- FK-ABSCHLUSS:END -->
     <!-- ===== ENDE INHALT ===== -->
 
     <!-- KONTAKT-FACHKRAEFTE:START -->
