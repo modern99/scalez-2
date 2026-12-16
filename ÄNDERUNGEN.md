@@ -1042,3 +1042,11 @@ Wunsch Max: Im Admin-Bereich sollen sich bei Blogbeiträgen Bilder hochladen las
 - **Blocksatz:** Die kurzen Zellen der Vergleichstabelle bleiben linksbündig, denn im Blocksatz rissen sie grosse Lücken. Der Satz darüber steht wie alles andere im Blocksatz.
 - Die Aussagen sind aus dem bisherigen Satz («schnelle Entscheidungen, persönlicher Kontakt, null Bürokratie») und aus Texten der Website abgeleitet. Bitte von Max bestätigen.
 - Technik: CSS Abschnitt 70 in `design-sand.css`, und Abschnitt 69 nimmt `.uu2-vergleich` aus dem Blocksatz aus. Vorlesbar: Jede Zelle sagt «Bei grossen Agenturen:» bzw. «Bei ScaleZ:».
+
+### 131. Über uns › Haltung: Stockfoto statt Foto von Kevin
+- Wunsch Max: Im Bereich «Kein Konzern. Mit Absicht.» soll ein Bild von Pexels stehen, kein Bild von uns.
+- **Neu:** Pexels-Foto 8124251, frei nutzbar nach der Pexels-Lizenz. Zwei Männer stehen locker mit Kaffee am Bürofenster und reden persönlich miteinander, das passt zu «kurze Wege, persönlicher Kontakt».
+  - Auf 4:5 zugeschnitten, als `assets/images/haltung-gespraech-480/720/1100.webp` (20 bis 62 KB).
+  - Das Namensschild «Kevin Kigle» ist entfernt, der Alt-Text ist angepasst.
+  - Auf dem Handy wird das Bild im Querformat gezeigt.
+- Das Foto `team-kevin-brennerei` wird damit auf der Website nicht mehr verwendet. Die Datei bleibt im Ordner.

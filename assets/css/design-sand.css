@@ -3790,7 +3790,7 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 @media (max-width: 62.5em) {
   .uu2 .uu2-haltung--neu .uu2-haltung__raster { grid-template-columns: 1fr; }
   .uu2 .uu2-haltung__bild { order: 2; }
-  .uu2 .uu2-haltung__bild img { aspect-ratio: 4 / 3; object-position: 50% 35%; }
+  .uu2 .uu2-haltung__bild img { aspect-ratio: 4 / 3; object-position: 50% 30%; }
 }
 @media (max-width: 40em) {
   .uu2 .uu2-vergleich { padding: 0.25rem 1.25rem; }
