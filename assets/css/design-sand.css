@@ -1932,3 +1932,71 @@ html body .review-controls__button:hover, html body .review-controls__button:foc
 .fk-berufe__sparte--treuhand       { --sparte-bild: url("../images/berufe-sparte-treuhand-1200.webp"); }
 .fk-berufe__sparte--steuern        { --sparte-bild: url("../images/berufe-sparte-steuern-1200.webp"); }
 .fk-berufe__sparte--controlling    { --sparte-bild: url("../images/berufe-sparte-controlling-1200.webp"); }
+
+/* ==========================================================================
+   35. Fachkräfte › Ablauf: komplett neu (16.12.2026). Klasse .fka2 am <main> (dazu .fk-fb-neu für Hero, Knöpfe, FAQ und Abschluss wie bei den Fachbereichen).
+   ========================================================================== */
+.fka2 .fka2-hero { --hero-bild-2000: url("../images/start-weg-fachkraefte-1400.webp"); --hero-bild-1000: url("../images/start-weg-fachkraefte-800.webp"); background-position: center 40% !important; }
+.fka2 .fka2-hero__titel { font-size: clamp(2.75rem, 6.5vw, 5.5rem) !important; line-height: 1.02 !important; max-width: 14ch; }
+.fka2 h2 { margin-bottom: 1.25rem; }
+
+/* Auf einen Blick: vier gleich grosse weisse Kacheln */
+.fka2-blick__liste { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.fka2-blick__liste li { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.5rem 1.4rem 1.6rem; border-radius: 1.1rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); }
+.fka2-blick__liste strong { color: var(--color-core-black); font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.1; letter-spacing: -0.02em; }
+.fka2-blick__liste strong::after { content: ""; display: block; width: 1.75rem; height: 2px; margin-top: 0.75rem; background: var(--color-accent); }
+.fka2 .fka2-blick__liste span { color: #5d5850; font-size: 0.95rem; line-height: 1.5; text-align: left !important; hyphens: manual !important; }
+
+/* Fünf Schritte: links Titel + Bild (sticky), rechts Zeitstrahl */
+.fka2-ablauf__raster { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.fka2-ablauf__seite { position: sticky; top: 6.5rem; }
+.fka2-ablauf__bild { margin: 2rem 0 0; max-width: 22rem; }
+.fka2-ablauf__bild img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 1.25rem; }
+.fka2-ablauf__bild figcaption { margin-top: 0.85rem; color: #5d5850; font-size: 0.9rem; line-height: 1.5; }
+.fka2-ablauf__bild figcaption strong { display: block; color: var(--color-core-black); }
+.fka2-schritte { position: relative; display: grid; gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
+.fka2-schritte::before { content: ""; position: absolute; left: 1.2rem; top: 1.4rem; bottom: 1.4rem; width: 2px; background: var(--color-accent); transform: translateX(-50%); }
+.fka2-schritt { position: relative; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 1.1rem; }
+.fka2-schritt__nr { position: relative; z-index: 1; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; margin-top: 1.25rem; border-radius: 50%; background: var(--color-accent); color: var(--color-pure-white); font-weight: 700; font-size: 1rem; box-shadow: 0 0 0 5px #efeae5; }
+.fka2-schritt__karte { padding: 1.4rem 1.5rem 1.5rem; border-radius: 1.1rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); }
+.fka2-schritt__kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin-bottom: 1rem; }
+.fka2 .fka2-schritt__kopf h3 { margin: 0 !important; color: var(--color-core-black) !important; font-size: clamp(1.2rem, 1.9vw, 1.4rem) !important; }
+.fka2-schritt__pille { padding: 0.3rem 0.7rem; border-radius: 999px; background: #f5f1ec; color: #5d5850; font-size: 0.75rem; font-weight: 600; }
+.fka2-schritt__spalten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.fka2 .fka2-schritt__spalten p { margin: 0 !important; color: #4a463f !important; font-size: 0.93rem !important; line-height: 1.6 !important; text-align: left !important; hyphens: manual !important; }
+.fka2 .fka2-schritt__wer { margin-bottom: 0.35rem !important; color: var(--color-core-black) !important; font-size: 0.7rem !important; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.fka2-schritt__du { padding-left: 1.25rem; border-left: 2px solid var(--color-accent); }
+
+/* Kosten und Diskretion: zwei gleiche Karten */
+.fka2-kd__karten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+.fka2-kd__karte { display: flex; flex-direction: column; padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: 1.25rem; background: var(--color-core-black); color: rgba(255, 255, 255, 0.78); }
+.fka2 .fka2-kd__karte p { margin: 0 0 1rem !important; color: rgba(255, 255, 255, 0.78) !important; font-size: 0.98rem !important; line-height: 1.6 !important; text-align: left !important; }
+.fka2 .fka2-kd__karte .fka2-kd__frage { margin-bottom: 0.4rem !important; color: var(--color-accent) !important; font-size: 0.75rem !important; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.fka2 .fka2-kd__karte .fka2-kd__antwort { color: var(--color-pure-white) !important; font-size: clamp(2.2rem, 4vw, 3rem) !important; font-weight: 700; line-height: 1.05 !important; letter-spacing: -0.02em; }
+.fka2-kd__punkte { display: grid; gap: 0.6rem; margin: auto 0 0; padding: 1.1rem 0 0; border-top: 1px solid rgba(255, 255, 255, 0.14); list-style: none; }
+.fka2-kd__punkte li { display: flex; align-items: center; gap: 0.65rem; color: var(--color-pure-white); font-size: 0.93rem; }
+.fka2-haken { flex: none; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--color-accent); color: var(--color-pure-white); font-size: 0.8rem; font-weight: 700; }
+
+/* Wer dich begleitet */
+.fka2-team__raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.fka2-team__bilder { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.fka2-team__bilder figure { margin: 0; }
+.fka2-team__bilder img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; border-radius: 1.25rem; }
+.fka2-team__bilder figcaption { margin-top: 0.75rem; color: #5d5850; font-size: 0.88rem; }
+.fka2-team__bilder figcaption strong { display: block; color: var(--color-core-black); font-size: 1rem; }
+
+@media (max-width: 59.99em) {
+  .fka2-blick__liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fka2-ablauf__raster, .fka2-team__raster { grid-template-columns: minmax(0, 1fr); }
+  .fka2-ablauf__seite { position: static; }
+  .fka2-ablauf__bild { display: none; }
+}
+@media (max-width: 37.49em) {
+  .fka2-blick__liste, .fka2-kd__karten { grid-template-columns: minmax(0, 1fr); }
+  .fka2-schritt__spalten { grid-template-columns: minmax(0, 1fr); }
+  .fka2-schritt { grid-template-columns: 2rem minmax(0, 1fr); gap: 0.75rem; }
+  .fka2-schritt__nr { width: 2rem; height: 2rem; font-size: 0.9rem; }
+  .fka2-schritte::before { left: 1rem; }
+  .fka2-schritt__karte { padding: 1.2rem 1.1rem 1.25rem; }
+}
+.fka2 .fka2-kd__punkte li, .fka2 .fka2-ablauf__bild figcaption { text-align: left !important; hyphens: manual !important; }

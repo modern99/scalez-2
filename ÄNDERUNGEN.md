@@ -455,3 +455,15 @@ Für Fachkräfte und für Unternehmen gibt es keine eigene Seite mehr, die alle 
 - Auf «Leistungen» für Unternehmen ist «Fachbereichen» im Einleitungstext kein Link mehr.
 - **Alte Adressen:** `/fachkraefte/fachbereiche/` leitet jetzt auf «Für Fachkräfte» weiter, `/unternehmen/fachbereiche/` auf «Für Unternehmen». So führen alte Links und Lesezeichen nicht ins Leere. Die Seiten sind für Google auf noindex gesetzt.
 - Die Modul-Bibliotheken sind unverändert.
+
+### 56. Fachkräfte › Ablauf mit ScaleZ: komplett neu
+Die Seite ist neu aufgebaut, mit den gleichen Bausteinen wie die Fachbereich-Seiten (roter Faden: oranger Strich vor jeder Einleitung, gleicher Hero, gleiches Abschluss-Band).
+1. **Hero mit Bild:** Zwei Fachkräfte an einer Anlage, abgedunkelt, weisse Schrift. Titel «So läuft dein Jobwechsel mit ScaleZ.», längere Einleitung, Knöpfe «Termin buchen» und «Lebenslauf hochladen».
+2. **Auf einen Blick:** Vier weisse Kacheln: 5 Schritte, CHF 0, 100 % diskret, 2 Arbeitstage bis zur Antwort.
+3. **Fünf Schritte:** Links Titel, Einleitung und Foto von Kevin am Telefon. Das Foto bleibt beim Scrollen stehen und ist auf dem Handy ausgeblendet. Rechts ein Zeitstrahl: Eine orange Linie verbindet die nummerierten Schritte. Jeder Schritt ist eine Karte mit «Das machen wir» und «Das machst du».
+4. **Kosten und Diskretion:** Zwei gleich gebaute dunkle Karten, «Nichts.» und «Nein.», mit je zwei Punkten und orangem ✓.
+5. **Wer dich begleitet:** Text links, Porträts von Kevin und Max rechts.
+6. **FAQ:** Gleiche vier Fragen. Der Knopf «Alle Fragen für Fachkräfte» ist jetzt ein Link in der Einleitung. Die Autorenzeile ist auf den 16.12.2026 datiert.
+7. **Abschluss:** Das gleiche kompakte Band wie auf den Fachbereich-Seiten: «Starte mit Schritt 1.»
+- **Texte:** Sie stammen aus der bisherigen Seite. Ergänzt sind nur Sätze, die schon anderswo auf der Website stehen (z. B. «auch Stellen, die nie ausgeschrieben werden», «kein Motivationsschreiben nötig»).
+- **Entfernt:** Die Animationen der alten Module sind weg (Treppe, Vollbild-Abschluss).
