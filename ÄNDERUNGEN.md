@@ -486,3 +486,10 @@ Das Hauptbild der Seite «Ablauf mit ScaleZ» ist jetzt das von der Geschäftsle
 - **Schrift:** Der Titel ist weiss, «DIE LEUTE,» bleibt orange. Die Suchkarte bleibt weiss.
 - **Titel:** «Wir finden die Leute, die keiner findet.» wird zu «**Wir kennen die Leute, die keiner findet.**», damit «finden» nicht zweimal vorkommt.
 - **Zurücknehmen:** Abschnitt 36 in `design-sand.css` löschen.
+
+### 61. Startseite: Anfangsbereich neu angeordnet
+- **Aufbau Desktop:** Die Suchkarte (Job finden / Fachkräfte finden) steht jetzt rechts. Der Titel steht unten links und ist grösser. Darüber sitzt ein kurzer oranger Strich, wie bei den anderen Seiten (roter Faden).
+- **Suchkarte:** Sie ist jetzt dunkel und leicht durchsichtig (Glas-Effekt) und passt so zum abgedunkelten Bild. Oben links trägt sie einen orangen Strich, aktiv ist ein weisser Schalter. Die Felder sind dunkel mit weisser Schrift, beim Darüberfahren bekommen sie einen orangen Rand. Der Knopf «Jobs anzeigen» bzw. «Fachkräfte anfragen» bleibt orange, «Lebenslauf senden» ist orange unterstrichen.
+- **Auswahllisten (Branche, Umkreis):** Sie sind ebenfalls dunkel. Auf dem Desktop öffnen sie sich links neben der Karte, damit sie nicht aus dem Bildschirm ragen.
+- **Handy:** Titel oben, Karte darunter, im gleichen dunklen Stil.
+- **Zurücknehmen:** Abschnitt 37 in `design-sand.css` löschen.

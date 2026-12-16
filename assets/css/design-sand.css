@@ -2024,3 +2024,51 @@ html body .review-controls__button:hover, html body .review-controls__button:foc
   #legacy-startseite section.relative.z-10:first-child div.bg-gradient-to-r { background-image: linear-gradient(rgb(20 18 16 / 0.62), rgb(20 18 16 / 0.62)) !important; }
   #legacy-startseite section.relative.z-10:first-child > div.relative > div.container { padding-top: 2.5rem; }
 }
+
+/* 37. Startseite: Hero neu angeordnet (16.12.2026)
+   Desktop: Suchkarte rechts, Titel unten links mit orangem Strich (roter Faden wie auf den anderen Seiten).
+   Suchkarte im dunklen Glas-Stil passend zum abgedunkelten Bild, oranger Strich oben links. Zurücknehmen: Block löschen. */
+#legacy-startseite section.relative.z-10:first-child h1::before {
+  content: ""; display: block; width: 3rem; height: 3px; margin-bottom: 1.4rem; background: var(--color-accent);
+}
+@media (min-width: 64em) {
+  #legacy-startseite section.relative.z-10:first-child > div.relative > div.container > div.flex.flex-col {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) 400px; column-gap: clamp(2.5rem, 6vw, 6rem); align-items: end;
+    width: 100% !important; min-height: calc(100svh - 3rem - var(--header-height, 5rem)); padding-top: 3rem !important; padding-bottom: clamp(3rem, 7vh, 5rem) !important;
+  }
+  #legacy-startseite section.relative.z-10:first-child h1 { grid-column: 1; grid-row: 1; font-size: clamp(3rem, 5.4vw, 5.6rem) !important; line-height: 0.95 !important; }
+  #legacy-startseite section.relative.z-10:first-child div.mt-8 { grid-column: 2; grid-row: 1; margin-top: 0 !important; }
+}
+
+/* Suchkarte: dunkles Glas */
+#legacy-startseite section.relative.z-10:first-child div.mt-8 > div.rounded-\[28px\] {
+  position: relative; overflow: visible;
+  background: rgb(22 20 18 / 0.62) !important; color: var(--color-pure-white) !important;
+  border: 1px solid rgb(255 255 255 / 0.14); box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.55) !important;
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+}
+#legacy-startseite section.relative.z-10:first-child div.mt-8 > div.rounded-\[28px\]::before {
+  content: ""; position: absolute; top: -1px; left: 1.75rem; width: 3rem; height: 3px; border-radius: 0 0 3px 3px; background: var(--color-accent);
+}
+#legacy-startseite section.relative.z-10:first-child div.mt-8 [role="group"] { background: rgb(255 255 255 / 0.08) !important; }
+#legacy-startseite section.relative.z-10:first-child div.mt-8 [role="group"] button[aria-pressed="true"] { background: var(--color-pure-white) !important; color: var(--color-core-black) !important; }
+#legacy-startseite section.relative.z-10:first-child div.mt-8 [role="group"] button[aria-pressed="false"] { color: rgb(255 255 255 / 0.72) !important; }
+#legacy-startseite section.relative.z-10:first-child div.mt-8 [role="group"] button[aria-pressed="false"]:hover { color: var(--color-pure-white) !important; }
+#legacy-startseite section.relative.z-10:first-child div.mt-8 form :is(input, button.h-\[52px\]:not(.bg-accent)) {
+  background: rgb(255 255 255 / 0.08) !important; border-color: rgb(255 255 255 / 0.16) !important; color: var(--color-pure-white) !important;
+}
+#legacy-startseite section.relative.z-10:first-child div.mt-8 form :is(input, button.h-\[52px\]:not(.bg-accent)):is(:hover, :focus-visible) { border-color: var(--color-accent) !important; }
+#legacy-startseite section.relative.z-10:first-child div.mt-8 form input::placeholder { color: rgb(255 255 255 / 0.62) !important; }
+#legacy-startseite section.relative.z-10:first-child div.mt-8 form button.h-\[52px\] :is(span, svg) { color: rgb(255 255 255 / 0.9) !important; }
+#legacy-startseite section.relative.z-10:first-child div.mt-8 > div > p { color: rgb(255 255 255 / 0.68) !important; }
+#legacy-startseite section.relative.z-10:first-child div.mt-8 > div > p a { color: var(--color-pure-white) !important; text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 4px; }
+/* Auswahllisten (Branche, Umkreis): dunkel wie die Karte; auf dem Desktop öffnen sie links neben der Karte, weil sie rechts am Bildschirmrand steht */
+#legacy-startseite section.relative.z-10:first-child div.mt-8 form div.absolute.z-40 {
+  background: rgb(22 20 18 / 0.92) !important; border: 1px solid rgb(255 255 255 / 0.14) !important;
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+}
+#legacy-startseite section.relative.z-10:first-child div.mt-8 form div.absolute.z-40 li { background: rgb(255 255 255 / 0.07) !important; border-color: rgb(255 255 255 / 0.1) !important; color: var(--color-pure-white) !important; }
+#legacy-startseite section.relative.z-10:first-child div.mt-8 form div.absolute.z-40 li:is(:hover, :focus-visible, [aria-selected="true"]) { border-color: var(--color-accent) !important; color: var(--color-accent) !important; }
+@media (min-width: 64em) {
+  #legacy-startseite section.relative.z-10:first-child div.mt-8 form div.absolute.z-40 { left: auto !important; right: calc(100% + 0.75rem) !important; }
+}
