@@ -722,3 +722,8 @@ Die Seite `/blog/` hat jetzt dieselbe Linie wie die übrigen neuen Seiten. Alle 
 - **Rechner** steht direkt unter dem Bild und ragt nach oben in den Hero hinein.
 - **Farben zurückgenommen:** Der helle Sand-Hero, das dunklere Orange im Titel und das orange Nettofeld aus Nr. 88 sind entfernt. Es gelten wieder das Orange und der Sand der übrigen Seiten, der Nettobetrag steht auf Dunkel.
 - Kantonsliste, Wechsel-Text unter den Kacheln und der Zeilenumbruch bei «Bewilligung C» bleiben wie in Nr. 88.
+
+### 90. Steuerrechner: neues Bild, Schritte im Rechner, Hinweise unten
+- **Bild im Hero:** Mann rechnet am Schreibtisch (Pexels 8297126, `assets/images/hero-steuerrechner-buero-1000/2000.webp`). Das Taschenrechner-Bild aus Nr. 89 ist entfernt.
+- **Drei Schritte** («Bruttolohn eintragen · Wohnort und Alter wählen · Sofort sehen, was dir bleibt») stehen nicht mehr rechts im Hero, sondern klein im Rechner unter «Ja, wenn du Mitglied einer Landeskirche bist», mit kleinen orangen Nummern.
+- **Beispiel-Hinweis** steht jetzt ganz unten im Ergebnis, zusammen mit «Schätzung nach dem Quellensteuertarif 2026 …». Beide sind kleiner, durch eine feine Linie abgetrennt, und das Kärtchen «Beispiel» ist weiss mit orangem Rand.

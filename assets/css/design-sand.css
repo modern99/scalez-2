@@ -3283,3 +3283,17 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
   .st2 .st2-hero > .page-section__inner { min-height: 0 !important; padding-bottom: 9rem !important; }
   .st2 .st2-rechner-bereich .strh.st2-rechner { margin-top: -6rem !important; }
 }
+/* 51c (16.12.2026, Wunsch Max): neues Bild, Schritte im Rechner unten links, Beispiel und Hinweis klein unten im Ergebnis */
+.st2 .st2-hero { background-position: 50% 60% !important; }
+.st2-hero__kopf { grid-template-columns: minmax(0, 1fr); }
+.st2 .st2-rechner__eingabe { display: flex; flex-direction: column; }
+.st2 .st2-rechner .st2-schritte { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: auto 0 0; padding: 1.25rem 0 0; border-top: 1px solid rgb(36 33 29 / 0.1); }
+.st2 .st2-rechner__eingabe .strh__grid { margin-bottom: 1.5rem; }
+.st2 .st2-rechner .st2-schritte li { gap: 0.5rem; padding: 0; border: 0; border-radius: 0; background: none; backdrop-filter: none; color: #4a463f; font-size: 0.8rem; font-weight: 500; }
+.st2 .st2-rechner .st2-schritte__nr { width: 1.35rem; height: 1.35rem; font-size: 0.7rem; }
+.st2 .st2-ergebnis__fuss { display: grid; gap: 0.5rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid rgb(36 33 29 / 0.12); }
+.st2 .st2-ergebnis__fuss .st2-ergebnis__beispiel { display: flex; align-items: baseline; gap: 0.5rem; margin: 0; padding: 0; background: none; color: #4a463f; font-size: 0.75rem; line-height: 1.45; }
+.st2 .st2-ergebnis__fuss .st2-ergebnis__beispiel[hidden] { display: none; }
+.st2 .st2-ergebnis__fuss .st2-ergebnis__beispiel::before { flex: none; margin: 0; padding: 0.05rem 0.45rem; border: 1px solid var(--color-accent); border-radius: 999px; background: var(--color-pure-white); color: #b33c06; font-size: 0.62rem; }
+.st2 .st2-rechner__ergebnis .st2-ergebnis__fuss .strh__note { margin: 0 !important; color: #6a655f !important; font-size: 0.72rem !important; line-height: 1.45; }
+@media (max-width: 37.5em) { .st2 .st2-rechner .st2-schritte { display: grid; gap: 0.5rem; } }

@@ -363,8 +363,8 @@
          Prüfbericht: docs/GEO-PRUEFUNG-STEUERRECHNER.md, Faktenhinweise: docs/KUNDENABSTIMMUNG-STEUERRECHNER.md, offene Punkte: docs/STEUERRECHNER-OFFENE-PUNKTE.md.
          Rechner: assets/js/steuerrechner.js, Tarifdaten assets/data/steuerrechner/2026/<kanton>.json. Vorversion: Git-Verlauf. -->
 
-    <!-- 1 Hero mit Bild (Pexels 36488453, Taschenrechner und Notizblock, Wunsch Max 16.12.2026): Titel und drei Schritte; der Rechner steht direkt darunter und ragt in den Hero hinein -->
-    <section class="page-section page-section--highlight hero hero--standard hero--bild fk-bw-hero st2-hero" style="--hero-bild-2000: url('../../assets/images/hero-steuerrechner-2000.webp'); --hero-bild-1000: url('../../assets/images/hero-steuerrechner-1000.webp');" aria-labelledby="seitentitel">
+    <!-- 1 Hero mit Bild (Pexels 8297126, Mann rechnet am Schreibtisch, Wunsch Max 16.12.2026): Titel und drei Schritte; der Rechner steht direkt darunter und ragt in den Hero hinein -->
+    <section class="page-section page-section--highlight hero hero--standard hero--bild fk-bw-hero st2-hero" style="--hero-bild-2000: url('../../assets/images/hero-steuerrechner-buero-2000.webp'); --hero-bild-1000: url('../../assets/images/hero-steuerrechner-buero-1000.webp');" aria-labelledby="seitentitel">
       <div class="page-section__inner">
         <nav class="breadcrumb" aria-label="Brotkrumen">
           <ol class="breadcrumb__list">
@@ -383,11 +383,6 @@
               <li><span class="fka2-haken" aria-hidden="true">✓</span>Mit offiziellen Steuerdaten</li>
             </ul>
           </div>
-          <ol class="st2-schritte" aria-label="So funktioniert der Rechner">
-            <li><span class="st2-schritte__nr" aria-hidden="true">1</span>Bruttolohn eintragen</li>
-            <li><span class="st2-schritte__nr" aria-hidden="true">2</span>Wohnort und Alter wählen</li>
-            <li><span class="st2-schritte__nr" aria-hidden="true">3</span>Sofort sehen, was dir bleibt</li>
-          </ol>
         </div>
       </div>
     </section>
@@ -505,10 +500,14 @@
                 </div>
               </div>
             </div>
+            <ol class="st2-schritte" aria-label="So funktioniert der Rechner">
+              <li><span class="st2-schritte__nr" aria-hidden="true">1</span>Bruttolohn eintragen</li>
+              <li><span class="st2-schritte__nr" aria-hidden="true">2</span>Wohnort und Alter wählen</li>
+              <li><span class="st2-schritte__nr" aria-hidden="true">3</span>Sofort sehen, was dir bleibt</li>
+            </ol>
           </div>
           <div class="strh__result st2-rechner__ergebnis" aria-live="polite">
             <p class="st2-ergebnis__titel">Dein Nettolohn 2026</p>
-            <p class="st2-ergebnis__beispiel" id="strh-beispiel" hidden></p>
             <div class="strh__stage">
               <div class="strh__overlay">
                 <p class="strh__leer" id="strh-leer">Probier unseren Steuerrechner aus und trag deinen Lohn ein.</p>
@@ -527,7 +526,10 @@
               </div>
             </div>
             <p class="strh__kurs" id="strh-kurs" hidden></p>
-            <p class="strh__note" id="strh-hinweis">Schätzung nach dem Quellensteuertarif 2026 des Wohnkantons (ESTV). <a class="text-link" href="#berechnung">So rechnen wir</a>. Unverbindlich, keine Steuerberatung.</p>
+            <div class="st2-ergebnis__fuss">
+              <p class="st2-ergebnis__beispiel" id="strh-beispiel" hidden></p>
+              <p class="strh__note" id="strh-hinweis">Schätzung nach dem Quellensteuertarif 2026 des Wohnkantons (ESTV). <a class="text-link" href="#berechnung">So rechnen wir</a>. Unverbindlich, keine Steuerberatung.</p>
+            </div>
           </div>
         </form>
       </div>
