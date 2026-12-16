@@ -1830,3 +1830,10 @@ html body .review-controls__button:hover, html body .review-controls__button:foc
 .fk-schritt-bereich .fk-schritt__person figcaption strong { color: #fff !important; }
 .fk-schritt-bereich .fk-schritt__knoepfe .button--secondary { background-color: transparent !important; border-color: rgba(255, 255, 255, 0.4) !important; color: #fff !important; }
 .fk-schritt-bereich .fk-schritt__knoepfe .button--secondary:hover, .fk-schritt-bereich .fk-schritt__knoepfe .button--secondary:focus-visible { border-color: var(--color-accent) !important; }
+
+/* 28. Berufe: Legende der Abschlüsse unter den Karten (16.12.2026) */
+.fk-berufe .fk-berufe__legende { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin: 1.25rem 0 0 !important; padding: 1rem 1.4rem; border-radius: 1rem; background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(36, 33, 29, 0.08); font-size: 0.82rem !important; color: #5d5850 !important; }
+.fk-berufe .fk-berufe__legende-titel { margin: 0 !important; color: var(--color-core-black) !important; font-size: 0.72rem !important; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.fk-berufe .fk-berufe__legende ul { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; margin: 0; padding: 0; list-style: none; }
+.fk-berufe .fk-berufe__legende li { display: inline-flex; align-items: center; gap: 0.45rem; white-space: nowrap; }
+@media (max-width: 37.49em) { .fk-berufe .fk-berufe__legende { flex-direction: column; align-items: flex-start; } .fk-berufe .fk-berufe__legende ul { flex-direction: column; gap: 0.5rem; } }

@@ -379,3 +379,9 @@ Der enge Zuschnitt aus Eintrag 42 war zu nah und wurde dabei vergrössert, dadur
 ### 46. Autorenfoto von Kevin: ruhiger Sand-Hintergrund
 Im kleinen Foto der Autorenzeile ist Kevin freigestellt. Der Bürohintergrund ist durch eine einheitliche, dunklere Sandfarbe (#cfc6ba) ersetzt, damit das Gesicht besser zur Geltung kommt. Die Freistellung ist mit der Bilderkennung von macOS gemacht, Haare und Kragen sind sauber.
 - Nur dieses Bild ist geändert (`autor-kevin-frontal-320.webp`). Die anderen Fotos von Kevin behalten ihren Hintergrund.
+
+### 47. Berufe: Legende der Abschlüsse ruhiger und unten
+Gilt für alle vier Fachbereiche.
+- Die Leiste mit den Erklärungen stand über den Karten. Jetzt steht sie als eigenes, helles Feld ganz unten unter allen Sparten, mit dem Titel «Abschlüsse».
+- Sie erklärt nur noch die fünf Abschlüsse: EFZ (Lehre), Fachausweis und Diplom (eidgenössisch), HF (Höhere Fachschule) und FH (Fachhochschule oder Uni). «Erfahrung», «HF oder FH» und «Kader» erklären sich selbst und sind aus der Legende entfernt. Die Marken an den Berufen bleiben unverändert.
+- Auf dem Handy stehen die Einträge untereinander.
