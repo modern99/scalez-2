@@ -3332,22 +3332,22 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 .ko2 .contact-direct__arrow { flex: none; width: 1.75rem !important; height: 1.75rem !important; padding: 0.4rem; border-radius: 50%; background: var(--color-accent); color: var(--color-pure-white) !important; transition: transform 0.2s; }
 .ko2 .contact-direct__link:hover .contact-direct__arrow { transform: translate(2px, -2px); }
 
-/* Formular */
-.ko2 .contact-switch__tabs { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0.3rem; margin: 0 0 1rem !important; padding: 0.3rem !important; border: 1px solid rgb(36 33 29 / 0.08) !important; border-radius: 999px !important; background: var(--color-pure-white) !important; }
-.ko2 .contact-switch__tab { padding: 0.8rem 1rem !important; border-radius: 999px !important; font-size: 0.95rem !important; font-weight: 600 !important; text-align: center; }
-.ko2 .contact-form-card { position: relative; padding: clamp(1.5rem, 3.5vw, 2.75rem) !important; border: 1px solid rgb(36 33 29 / 0.08) !important; border-radius: 1.5rem !important; background: var(--color-pure-white) !important; box-shadow: 0 1.5rem 3.5rem rgb(36 33 29 / 0.08) !important; overflow: hidden; }
-.ko2 .contact-form-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--color-accent); }
-.ko2 .contact-group + .contact-group { margin-top: 2rem !important; padding-top: 2rem !important; border-top: 1px solid rgb(36 33 29 / 0.1) !important; }
-.ko2 .contact-group__title { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 1.25rem !important; font-size: 1.2rem !important; font-weight: 700; }
-.ko2 .contact-group__number { display: grid !important; place-items: center; width: 1.9rem !important; height: 1.9rem !important; border-radius: 50%; background: var(--color-accent) !important; color: var(--color-pure-white) !important; font-size: 0.85rem !important; }
-.ko2 .contact-form-card .form-field__label { color: var(--color-core-black) !important; font-size: 0.85rem !important; font-weight: 600; }
-.ko2 .contact-form-card .form-field__input { border-radius: 0.75rem !important; border-color: #d9d2ca !important; background: #faf8f5 !important; }
-.ko2 .contact-form-card .form-field__input:focus-visible { outline: 2px solid var(--color-accent) !important; outline-offset: 1px; background: var(--color-pure-white) !important; }
-.ko2 .contact-form-card .form-field__help { color: #6a655f !important; font-size: 0.78rem !important; }
-.ko2 .contact-form-card__footer { margin-top: 2rem !important; padding-top: 1.5rem !important; border-top: 1px solid rgb(36 33 29 / 0.1) !important; }
-.ko2 .contact-form-card__required { color: #6a655f !important; font-size: 0.78rem !important; }
-.ko2 .form-consent__text { color: #4a463f !important; font-size: 0.85rem !important; }
-.ko2 .contact-form-card__submit { min-width: 12rem; }
+/* Formular (gilt auch für das Formular am Ende der Startseite, .start-contact) */
+:is(.ko2, .start-contact) .contact-switch__tabs { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0.3rem; margin: 0 0 1rem !important; padding: 0.3rem !important; border: 1px solid rgb(36 33 29 / 0.08) !important; border-radius: 999px !important; background: var(--color-pure-white) !important; }
+:is(.ko2, .start-contact) .contact-switch__tab { padding: 0.8rem 1rem !important; border-radius: 999px !important; font-size: 0.95rem !important; font-weight: 600 !important; text-align: center; }
+:is(.ko2, .start-contact) .contact-form-card { position: relative; padding: clamp(1.5rem, 3.5vw, 2.75rem) !important; border: 1px solid rgb(36 33 29 / 0.08) !important; border-radius: 1.5rem !important; background: var(--color-pure-white) !important; box-shadow: 0 1.5rem 3.5rem rgb(36 33 29 / 0.08) !important; overflow: hidden; }
+:is(.ko2, .start-contact) .contact-form-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--color-accent); }
+:is(.ko2, .start-contact) .contact-group + .contact-group { margin-top: 2rem !important; padding-top: 2rem !important; border-top: 1px solid rgb(36 33 29 / 0.1) !important; }
+:is(.ko2, .start-contact) .contact-group__title { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 1.25rem !important; font-size: 1.2rem !important; font-weight: 700; }
+:is(.ko2, .start-contact) .contact-group__number { display: grid !important; place-items: center; width: 1.9rem !important; height: 1.9rem !important; border-radius: 50%; background: var(--color-accent) !important; color: var(--color-pure-white) !important; font-size: 0.85rem !important; }
+:is(.ko2, .start-contact) .contact-form-card .form-field__label { color: var(--color-core-black) !important; font-size: 0.85rem !important; font-weight: 600; }
+:is(.ko2, .start-contact) .contact-form-card .form-field__input { border-radius: 0.75rem !important; border-color: #d9d2ca !important; background: #faf8f5 !important; }
+:is(.ko2, .start-contact) .contact-form-card .form-field__input:focus-visible { outline: 2px solid var(--color-accent) !important; outline-offset: 1px; background: var(--color-pure-white) !important; }
+:is(.ko2, .start-contact) .contact-form-card .form-field__help { color: #6a655f !important; font-size: 0.78rem !important; }
+:is(.ko2, .start-contact) .contact-form-card__footer { margin-top: 2rem !important; padding-top: 1.5rem !important; border-top: 1px solid rgb(36 33 29 / 0.1) !important; }
+:is(.ko2, .start-contact) .contact-form-card__required { color: #6a655f !important; font-size: 0.78rem !important; }
+:is(.ko2, .start-contact) .form-consent__text { color: #4a463f !important; font-size: 0.85rem !important; }
+:is(.ko2, .start-contact) .contact-form-card__submit { min-width: 12rem; }
 
 @media (max-width: 62.5em) {
   .ko2 .contact-layout { grid-template-columns: minmax(0, 1fr) !important; }
@@ -3359,3 +3359,5 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 @media (max-width: 62.5em) { .ko2 .ko2-hero, .ko2 .ko2-hero > .page-section__inner { min-height: 0 !important; } .ko2 .ko2-hero > .page-section__inner { padding-bottom: 3.5rem !important; } }
 /* 52b (16.12.2026, Wunsch Max): eigenes Kontakt-Bild, Team mit Headsets (Pexels 5453808) */
 .ko2 .ko2-hero { --hero-bild-2000: url("../images/hero-kontakt-team-2000.webp"); --hero-bild-1000: url("../images/hero-kontakt-team-1000.webp"); background-position: 50% 40% !important; }
+/* 52c (16.12.2026, Wunsch Max): «(optional)» bei Formularfeldern zurückhaltend grau, gilt auf Kontakt und Startseite */
+.form-field__optional { margin-left: 0.15rem; color: #7a756e; font-weight: 400; }

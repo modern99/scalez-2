@@ -355,34 +355,38 @@
           <p class="contact-group__title" id="gruppe-2"><span class="contact-group__number" aria-hidden="true">2</span>Die Stelle</p>
           <div class="contact-group__fields contact-group__fields--2">
             <div class="form-field">
-            <label class="form-field__label" for="ku-fachbereich">Fachbereich der Stelle (optional)</label>
-            <select class="form-field__input form-field__input--select" id="ku-fachbereich" name="fachbereich">
-              <option value="" selected>Keine Angabe</option>
-              <option value="bauwesen">Bauwesen</option>
-              <option value="gebaeudetechnik">Gebäudetechnik</option>
-              <option value="industrie-technik">Industrie &amp; Technik</option>
-              <option value="finanzwesen">Finanzwesen</option>
-              <option value="anderer-bereich">Anderer Bereich</option>
-            </select>
-          </div>
+              <label class="form-field__label" for="ku-nachricht">Welche Position suchen Sie? *</label>
+              <input class="form-field__input" id="ku-nachricht" name="nachricht" type="text" maxlength="2000" required>
+            </div>
             <div class="form-field">
-            <label class="form-field__label" for="ku-dringlichkeit">Wann soll die Stelle besetzt sein? (optional)</label>
-            <select class="form-field__input form-field__input--select" id="ku-dringlichkeit" name="dringlichkeit">
-              <option value="" selected>Keine Angabe</option>
-              <option value="sofort">So schnell wie möglich</option>
-              <option value="1-3-monate">In 1 bis 3 Monaten</option>
-              <option value="spaeter">Später oder offen</option>
-            </select>
-          </div>
+              <label class="form-field__label" for="ku-fachbereich">Fachbereich der Stelle <span class="form-field__optional">(optional)</span></label>
+              <select class="form-field__input form-field__input--select" id="ku-fachbereich" name="fachbereich">
+                <option value="" selected>Keine Angabe</option>
+                <option value="bauwesen">Bauwesen</option>
+                <option value="gebaeudetechnik">Gebäudetechnik</option>
+                <option value="industrie-technik">Industrie &amp; Technik</option>
+                <option value="finanzwesen">Finanzwesen</option>
+                <option value="anderer-bereich">Anderer Bereich</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="form-field__label" for="ku-stellenbeschrieb">Stellenbeschrieb hochladen <span class="form-field__optional">(optional)</span></label>
+              <input class="form-field__input form-field__input--file" id="ku-stellenbeschrieb" name="stellenbeschrieb" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="ku-stellenbeschrieb-hinweis">
+              <p class="form-field__help" id="ku-stellenbeschrieb-hinweis">PDF oder Word, maximal 10 MB.</p>
+            </div>
+            <div class="form-field">
+              <label class="form-field__label" for="ku-dringlichkeit">Wann soll die Stelle besetzt sein? <span class="form-field__optional">(optional)</span></label>
+              <select class="form-field__input form-field__input--select" id="ku-dringlichkeit" name="dringlichkeit">
+                <option value="" selected>Keine Angabe</option>
+                <option value="sofort">So schnell wie möglich</option>
+                <option value="1-3-monate">In 1 bis 3 Monaten</option>
+                <option value="spaeter">Später oder offen</option>
+              </select>
+            </div>
             <div class="form-field form-field--wide">
-            <label class="form-field__label" for="ku-nachricht">Welche Position suchen Sie? *</label>
-            <input class="form-field__input" id="ku-nachricht" name="nachricht" type="text" maxlength="2000" required>
-          </div>
-            <div class="form-field form-field--wide">
-            <label class="form-field__label" for="ku-stellenbeschrieb">Stellenbeschrieb hochladen (optional)</label>
-            <input class="form-field__input form-field__input--file" id="ku-stellenbeschrieb" name="stellenbeschrieb" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="ku-stellenbeschrieb-hinweis">
-            <p class="form-field__help" id="ku-stellenbeschrieb-hinweis">PDF oder Word, maximal 10 MB.</p>
-          </div>
+              <label class="form-field__label" for="ku-weitere-infos">Weitere Infos <span class="form-field__optional">(optional)</span></label>
+              <textarea class="form-field__input form-field__input--multiline" id="ku-weitere-infos" name="weitere_infos" rows="3" maxlength="2000"></textarea>
+            </div>
           </div>
         </div>
 
@@ -415,49 +419,42 @@
 
                 <div class="contact-group" role="group" aria-labelledby="gruppe-3">
           <p class="contact-group__title" id="gruppe-3"><span class="contact-group__number" aria-hidden="true">1</span>Deine Kontaktdaten</p>
-          <div class="contact-group__fields contact-group__fields--3">
+          <div class="contact-group__fields contact-group__fields--2">
             <div class="form-field">
-            <label class="form-field__label" for="kf-name">Name *</label>
-            <input class="form-field__input" id="kf-name" name="name" type="text" required maxlength="100" autocomplete="name">
-          </div>
+              <label class="form-field__label" for="kf-name">Name *</label>
+              <input class="form-field__input" id="kf-name" name="name" type="text" required maxlength="100" autocomplete="name">
+            </div>
             <div class="form-field">
-            <label class="form-field__label" for="kf-email">E-Mail *</label>
-            <input class="form-field__input" id="kf-email" name="email" type="email" required maxlength="255" autocomplete="email">
-          </div>
+              <label class="form-field__label" for="kf-position">Position <span class="form-field__optional">(optional)</span></label>
+              <input class="form-field__input" id="kf-position" name="position" type="text" maxlength="150" autocomplete="organization-title">
+            </div>
             <div class="form-field">
-            <label class="form-field__label" for="kf-telefon">Telefon *</label>
-            <input class="form-field__input" id="kf-telefon" name="telefon" type="tel" required maxlength="40" autocomplete="tel">
-          </div>
+              <label class="form-field__label" for="kf-telefon">Telefon *</label>
+              <input class="form-field__input" id="kf-telefon" name="telefon" type="tel" required maxlength="40" autocomplete="tel">
+            </div>
+            <div class="form-field">
+              <label class="form-field__label" for="kf-email">E-Mail *</label>
+              <input class="form-field__input" id="kf-email" name="email" type="email" required maxlength="255" autocomplete="email">
+            </div>
           </div>
         </div>
         <div class="contact-group" role="group" aria-labelledby="gruppe-4">
           <p class="contact-group__title" id="gruppe-4"><span class="contact-group__number" aria-hidden="true">2</span>Dein Profil</p>
           <div class="contact-group__fields contact-group__fields--2">
             <div class="form-field">
-            <label class="form-field__label" for="kf-fachbereich">Dein Fachbereich (optional)</label>
-            <select class="form-field__input form-field__input--select" id="kf-fachbereich" name="fachbereich">
-              <option value="" selected>Keine Angabe</option>
-              <option value="bauwesen">Bauwesen</option>
-              <option value="gebaeudetechnik">Gebäudetechnik</option>
-              <option value="industrie-technik">Industrie &amp; Technik</option>
-              <option value="finance">Finance</option>
-              <option value="anderer-bereich">Anderer Bereich</option>
-            </select>
-          </div>
+              <label class="form-field__label" for="kf-lebenslauf">Lebenslauf hochladen *</label>
+              <input class="form-field__input form-field__input--file" id="kf-lebenslauf" name="lebenslauf" type="file" required accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="kf-lebenslauf-hinweis">
+              <p class="form-field__help" id="kf-lebenslauf-hinweis">PDF oder Word, maximal 10 MB. Ohne Login und ohne Anschreiben.</p>
+            </div>
             <div class="form-field">
-            <label class="form-field__label" for="kf-lebenslauf">Lebenslauf hochladen *</label>
-            <input class="form-field__input form-field__input--file" id="kf-lebenslauf" name="lebenslauf" type="file" required accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="kf-lebenslauf-hinweis">
-            <p class="form-field__help" id="kf-lebenslauf-hinweis">PDF oder Word, maximal 10 MB. Ohne Login und ohne Anschreiben.</p>
-          </div>
+              <label class="form-field__label" for="kf-unterlagen">Weitere Unterlagen hochladen <span class="form-field__optional">(optional)</span></label>
+              <input class="form-field__input form-field__input--file" id="kf-unterlagen" name="weitere_unterlagen" type="file" multiple accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="kf-unterlagen-hinweis">
+              <p class="form-field__help" id="kf-unterlagen-hinweis">Zum Beispiel Zeugnisse oder Zertifikate. Mehrere Dateien möglich, PDF oder Word, je Datei maximal 10 MB.</p>
+            </div>
             <div class="form-field form-field--wide">
-            <label class="form-field__label" for="kf-unterlagen">Weitere Unterlagen hochladen (optional)</label>
-            <input class="form-field__input form-field__input--file" id="kf-unterlagen" name="weitere_unterlagen" type="file" multiple accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="kf-unterlagen-hinweis">
-            <p class="form-field__help" id="kf-unterlagen-hinweis">Zum Beispiel Zeugnisse oder Zertifikate. Mehrere Dateien möglich, PDF oder Word, je Datei maximal 10 MB.</p>
-          </div>
-            <div class="form-field form-field--wide">
-            <label class="form-field__label" for="kf-nachricht">Was suchst du? (optional)</label>
-            <textarea class="form-field__input form-field__input--multiline" id="kf-nachricht" name="nachricht" rows="3" maxlength="2000"></textarea>
-          </div>
+              <label class="form-field__label" for="kf-nachricht">Was suchst du? <span class="form-field__optional">(optional)</span></label>
+              <textarea class="form-field__input form-field__input--multiline" id="kf-nachricht" name="nachricht" rows="3" maxlength="2000"></textarea>
+            </div>
           </div>
         </div>
 

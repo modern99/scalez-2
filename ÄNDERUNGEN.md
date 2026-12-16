@@ -738,3 +738,16 @@ Die Seite `/blog/` hat jetzt dieselbe Linie wie die übrigen neuen Seiten. Alle 
 
 ### 92. Kontakt: eigenes Hero-Bild
 - Das Bild oben zeigt jetzt ein Team mit Headsets an Bildschirmen (Pexels 5453808, `assets/images/hero-kontakt-team-1000/2000.webp`), abgedunkelt wie die übrigen Hero-Bilder. Es ersetzt das Bild der Fachkräfte-FAQ, das nur vorübergehend genutzt wurde.
+
+### 93. Kontaktformulare neu geordnet (Kontaktseite und Startseite)
+**«Ich bin Fachkraft»**
+- **1 Deine Kontaktdaten:** Name * | Position (optional, **neues Feld** `position`), darunter Telefon * | E-Mail *.
+- **2 Dein Profil:** Lebenslauf * links | Weitere Unterlagen (optional) rechts, darunter «Was suchst du?» (optional). Das Feld «Dein Fachbereich» ist entfernt.
+
+**«Ich suche Fachkräfte»**
+- **2 Die Stelle:** «Welche Position suchen Sie?» * steht jetzt oben links, daneben Fachbereich der Stelle (optional). Darunter Stellenbeschrieb (optional) | Wann besetzt (optional). Neu ist ganz unten das Textfeld «Weitere Infos» (optional, **neues Feld** `weitere_infos`).
+
+**Für beide Formulare**
+- «(optional)» steht jetzt grau und in normaler Schrift hinter der Beschriftung statt fett schwarz.
+- Das Formular am Ende der Startseite ist identisch aufgebaut und hat jetzt auch den neuen Look (orange Linie oben, orange Nummern, weiche Felder, oranger Senden-Knopf).
+- **Für Quentin:** Das Backend `/api/contact` muss die neuen Felder `position` (Fachkraft) und `weitere_infos` (Unternehmen) übernehmen. Das Feld `fachbereich` kommt bei Fachkräften nicht mehr.
