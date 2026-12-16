@@ -458,23 +458,71 @@
         <p class="rg2-eyebrow">Aktuelle Löhne</p>
         <h2 id="loehne-titel">Welche Löhne sind in der Gebäudetechnik üblich?</h2>
         <p class="lede">Die kostenlose Markteinschätzung zeigt, wie viele passende Fachkräfte es gibt, welcher Lohn realistisch ist und wie lange die Suche voraussichtlich dauert.</p>
-        <div class="fu2-lohn" tabindex="0" role="region" aria-label="Lohntabelle, seitlich scrollbar">
-          <table>
-            <caption class="visually-hidden">Jahreslöhne brutto in der Gebäudetechnik, Stand 2026</caption>
-            <thead><tr><th scope="col">Funktion</th><th scope="col">Jahreslohn brutto</th><th scope="col">Quelle</th></tr></thead>
-            <tbody>
-                <tr><th scope="row">Elektroinstallateur EFZ direkt nach der Lehre</th><td class="fu2-lohn__betrag">ab CHF 58'500</td><td class="fu2-lohn__quelle">GAV Elektro und Telekommunikation, Mindestlohn</td></tr>
-                <tr><th scope="row">Installateur EFZ Gebäudetechnik direkt nach der Lehre</th><td class="fu2-lohn__betrag">ab CHF 59'800</td><td class="fu2-lohn__quelle">GAV Gebäudetechnik, Mindestlohn</td></tr>
-                <tr><th scope="row">Installateur EFZ Gebäudetechnik ab dem 5. Berufsjahr</th><td class="fu2-lohn__betrag">ab CHF 68'900</td><td class="fu2-lohn__quelle">GAV Gebäudetechnik, Mindestlohn</td></tr>
-                <tr><th scope="row">Servicetechnik Heizung und Wärmepumpen</th><td class="fu2-lohn__betrag">CHF 78'000 - 100'000</td><td class="fu2-lohn__quelle">Mandate ScaleZ</td></tr>
-                <tr><th scope="row">Servicetechnik Brandmeldeanlagen, Aarau</th><td class="fu2-lohn__betrag">CHF 80'000 - 100'000</td><td class="fu2-lohn__quelle">Mandat ScaleZ</td></tr>
-                <tr><th scope="row">Gebäudetechnikplanung HLKS</th><td class="fu2-lohn__betrag">CHF 78'000 - 105'000</td><td class="fu2-lohn__quelle">Mandate ScaleZ</td></tr>
-                <tr><th scope="row">Elektroplanung</th><td class="fu2-lohn__betrag">CHF 85'000 - 115'000</td><td class="fu2-lohn__quelle">Mandate ScaleZ</td></tr>
-                <tr><th scope="row">Projektleitung Gebäudeautomation</th><td class="fu2-lohn__betrag">CHF 85'000 - 110'000</td><td class="fu2-lohn__quelle">Mandate ScaleZ</td></tr>
-                <tr><th scope="row">Projektleitung HLK</th><td class="fu2-lohn__betrag">CHF 95'000 - 125'000</td><td class="fu2-lohn__quelle">Mandate ScaleZ</td></tr>
-                <tr><th scope="row">Verkaufsingenieur Gebäudeautomation, Zürich</th><td class="fu2-lohn__betrag">CHF 100'000 - 125'000</td><td class="fu2-lohn__quelle">Mandat ScaleZ</td></tr>
-            </tbody>
-          </table>
+        <!-- Lohnübersicht (16.12.2026, Q: Tabelle neu): Zeilen nach Quelle gruppiert (GAV/LMV, Mandate ScaleZ, Marktdaten), Balken = Lohnspanne auf gemeinsamer Achse
+             (CHF 50000–130000, Jahreslohn), Punkt = Median wo angegeben. Monatslöhne ohne Balken. Beträge und Quellen 1:1. Spaltenköpfe vorher: Funktion / Jahreslohn brutto / Quelle. -->
+        <div class="fu2-l" role="region" aria-label="Jahreslöhne brutto in der Gebäudetechnik, Stand 2026">
+        <div class="fu2-l__gruppe fu2-l__gruppe--gav">
+          <div class="fu2-l__gkopf"><h3>Mindestlohn nach Gesamtarbeitsvertrag</h3><p>Das muss mindestens bezahlt werden, wenn der Vertrag gilt.</p></div>
+          <div class="fu2-l__achse" aria-hidden="true"><span></span><span class="fu2-l__ticks"><span style="left:0.00%">50k</span><span style="left:12.50%">60k</span><span style="left:25.00%">70k</span><span style="left:37.50%">80k</span><span style="left:50.00%">90k</span><span style="left:62.50%">100k</span><span style="left:75.00%">110k</span><span style="left:87.50%">120k</span><span style="left:100.00%">130k</span></span><span></span></div>
+          <ul class="fu2-l__liste">
+            <li class="fu2-l__zeile">
+              <span class="fu2-l__info"><span class="fu2-l__name">Elektroinstallateur EFZ direkt nach der Lehre</span><span class="fu2-l__quelle">GAV Elektro und Telekommunikation, Mindestlohn</span></span>
+              <span class="fu2-l__spur" aria-hidden="true"><span class="fu2-l__balken fu2-l__balken--ab" style="left:10.62%;width:14%"></span></span>
+              <span class="fu2-l__betrag">ab CHF 58'500</span>
+            </li>
+            <li class="fu2-l__zeile">
+              <span class="fu2-l__info"><span class="fu2-l__name">Installateur EFZ Gebäudetechnik direkt nach der Lehre</span><span class="fu2-l__quelle">GAV Gebäudetechnik, Mindestlohn</span></span>
+              <span class="fu2-l__spur" aria-hidden="true"><span class="fu2-l__balken fu2-l__balken--ab" style="left:12.25%;width:14%"></span></span>
+              <span class="fu2-l__betrag">ab CHF 59'800</span>
+            </li>
+            <li class="fu2-l__zeile">
+              <span class="fu2-l__info"><span class="fu2-l__name">Installateur EFZ Gebäudetechnik ab dem 5. Berufsjahr</span><span class="fu2-l__quelle">GAV Gebäudetechnik, Mindestlohn</span></span>
+              <span class="fu2-l__spur" aria-hidden="true"><span class="fu2-l__balken fu2-l__balken--ab" style="left:23.62%;width:14%"></span></span>
+              <span class="fu2-l__betrag">ab CHF 68'900</span>
+            </li>
+          </ul>
+        </div>
+        <div class="fu2-l__gruppe fu2-l__gruppe--mandat">
+          <div class="fu2-l__gkopf"><h3>Aus unseren Mandaten</h3><p>Lohnbänder aus Stellen, die wir besetzt haben oder gerade besetzen.</p></div>
+          <div class="fu2-l__achse" aria-hidden="true"><span></span><span class="fu2-l__ticks"><span style="left:0.00%">50k</span><span style="left:12.50%">60k</span><span style="left:25.00%">70k</span><span style="left:37.50%">80k</span><span style="left:50.00%">90k</span><span style="left:62.50%">100k</span><span style="left:75.00%">110k</span><span style="left:87.50%">120k</span><span style="left:100.00%">130k</span></span><span></span></div>
+          <ul class="fu2-l__liste">
+            <li class="fu2-l__zeile">
+              <span class="fu2-l__info"><span class="fu2-l__name">Servicetechnik Heizung und Wärmepumpen</span><span class="fu2-l__quelle">Mandate ScaleZ</span></span>
+              <span class="fu2-l__spur" aria-hidden="true"><span class="fu2-l__balken" style="left:35.00%;width:27.50%"></span></span>
+              <span class="fu2-l__betrag">CHF 78'000 - 100'000</span>
+            </li>
+            <li class="fu2-l__zeile">
+              <span class="fu2-l__info"><span class="fu2-l__name">Servicetechnik Brandmeldeanlagen, Aarau</span><span class="fu2-l__quelle">Mandat ScaleZ</span></span>
+              <span class="fu2-l__spur" aria-hidden="true"><span class="fu2-l__balken" style="left:37.50%;width:25.00%"></span></span>
+              <span class="fu2-l__betrag">CHF 80'000 - 100'000</span>
+            </li>
+            <li class="fu2-l__zeile">
+              <span class="fu2-l__info"><span class="fu2-l__name">Gebäudetechnikplanung HLKS</span><span class="fu2-l__quelle">Mandate ScaleZ</span></span>
+              <span class="fu2-l__spur" aria-hidden="true"><span class="fu2-l__balken" style="left:35.00%;width:33.75%"></span></span>
+              <span class="fu2-l__betrag">CHF 78'000 - 105'000</span>
+            </li>
+            <li class="fu2-l__zeile">
+              <span class="fu2-l__info"><span class="fu2-l__name">Elektroplanung</span><span class="fu2-l__quelle">Mandate ScaleZ</span></span>
+              <span class="fu2-l__spur" aria-hidden="true"><span class="fu2-l__balken" style="left:43.75%;width:37.50%"></span></span>
+              <span class="fu2-l__betrag">CHF 85'000 - 115'000</span>
+            </li>
+            <li class="fu2-l__zeile">
+              <span class="fu2-l__info"><span class="fu2-l__name">Projektleitung Gebäudeautomation</span><span class="fu2-l__quelle">Mandate ScaleZ</span></span>
+              <span class="fu2-l__spur" aria-hidden="true"><span class="fu2-l__balken" style="left:43.75%;width:31.25%"></span></span>
+              <span class="fu2-l__betrag">CHF 85'000 - 110'000</span>
+            </li>
+            <li class="fu2-l__zeile">
+              <span class="fu2-l__info"><span class="fu2-l__name">Projektleitung HLK</span><span class="fu2-l__quelle">Mandate ScaleZ</span></span>
+              <span class="fu2-l__spur" aria-hidden="true"><span class="fu2-l__balken" style="left:56.25%;width:37.50%"></span></span>
+              <span class="fu2-l__betrag">CHF 95'000 - 125'000</span>
+            </li>
+            <li class="fu2-l__zeile">
+              <span class="fu2-l__info"><span class="fu2-l__name">Verkaufsingenieur Gebäudeautomation, Zürich</span><span class="fu2-l__quelle">Mandat ScaleZ</span></span>
+              <span class="fu2-l__spur" aria-hidden="true"><span class="fu2-l__balken" style="left:62.50%;width:31.25%"></span></span>
+              <span class="fu2-l__betrag">CHF 100'000 - 125'000</span>
+            </li>
+          </ul>
+        </div>
         </div>
         <p class="fu2-lohn__notiz">Stand 2026. Jahreslohn brutto für ein Vollzeitpensum, ohne Spesen und Fahrzeug. EFZ heisst eidgenössisches Fähigkeitszeugnis, also der Lehrabschluss. GAV-Werte gemäss den Lohnvereinbarungen von <a class="text-link" href="https://eit.swiss/fileadmin/user_upload/documents/Branche/GAV/_de/ELEKT_Mindestloehne_2025_DE.pdf">EIT.swiss</a> und <a class="text-link" href="https://suissetec.ch/files/PDFs/Recht/GAV_Salaer/Deutsch/Mindestl%C3%B6hne%202026-d.pdf">suissetec</a>.</p>
         <div class="fu2-reports"><p class="fu2-reports__titel">Lohnreports</p><ul><li><a href="../../../fachkraefte/ratgeber/"><span>Löhne Gebäudetechnik und HLK Schweiz 2026</span><span class="fu2-reports__pfeil" aria-hidden="true">→</span></a></li><li><a href="../../../fachkraefte/ratgeber/"><span>Lohn Elektroinstallateur und Elektroplaner Schweiz 2026</span><span class="fu2-reports__pfeil" aria-hidden="true">→</span></a></li><li><a href="../../../fachkraefte/ratgeber/"><span>Lohn Projektleiter Gebäudeautomation Schweiz 2026</span><span class="fu2-reports__pfeil" aria-hidden="true">→</span></a></li><li><a href="../../../fachkraefte/ratgeber/"><span>GAV Elektro 2026</span><span class="fu2-reports__pfeil" aria-hidden="true">→</span></a></li></ul></div>

@@ -602,3 +602,10 @@ Die vier Fachbereich-Seiten für Unternehmen haben jetzt denselben Aufbau und St
 - **Weiterlesen:** Die drei Ratgeber-Beiträge stehen als Karten. Die Kurztexte sind auf Unternehmen umformuliert (vorher «du»), zum Beispiel «was das für Ihre Rekrutierung bedeutet».
 - **Abschluss:** Gleicher Block wie auf allen neuen Seiten, mit Max. Titel und Text wie bisher, Knöpfe «Kostenlose Markteinschätzung» und «Alle offenen Stellen».
 - **Zurücknehmen:** Abschnitt 43 in `design-sand.css` löschen, die vier `unternehmen/fachbereiche/*/index.html` aus Git zurückholen.
+
+### 77. Unternehmen › Fachbereiche: Lohntabellen neu als Lohnübersicht mit Balken
+Auf Bauwesen, Gebäudetechnik und Finanzwesen ersetzt eine Lohnübersicht die Tabelle. Sie hat dieselbe Bildsprache wie die Lohnbalken auf den Fachkräfte-Seiten und auf Industrie & Technik.
+- **Gruppen nach Quelle:** «Mindestlohn nach Gesamtarbeitsvertrag» (GAV/LMV), «Aus unseren Mandaten» (mit orangem Rahmen hervorgehoben) und «Marktdaten» (Lohnstudien, Portale). Jede Gruppe hat einen kurzen Erklärsatz.
+- **Jede Zeile:** Funktion, darunter klein die Quelle (unverändert), daneben ein Balken für die Lohnspanne auf einer gemeinsamen Achse (z. B. 50k bis 130k) und rechts der Betrag. Wo ein Median angegeben ist (Finanzwesen), markiert ihn ein oranger Punkt. «ab»-Werte laufen nach rechts aus. Monatslöhne (LMV) stehen ohne Balken. Beim Darüberfahren wird der Balken orange.
+- **Handy:** Name, Quelle, Balken und Betrag stehen untereinander, ohne seitliches Scrollen.
+- Beträge, Quellen und Hinweistexte sind 1:1 übernommen.

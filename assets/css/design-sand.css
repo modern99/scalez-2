@@ -2778,3 +2778,45 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
   .fu2 .fu2-lohn tbody th, .fu2 .fu2-lohn tbody td { padding: 0.15rem 0; border: 0; }
   .fu2 .fu2-lohn__betrag { white-space: normal; }
 }
+
+/* 43b (16.12.2026, Q): Lohnübersicht der Unternehmens-Fachbereiche neu – statt Tabelle Gruppen nach Quelle (GAV/LMV, Mandate, Marktdaten),
+   jede Zeile mit Spannen-Balken auf gemeinsamer Achse (gleiche Bildsprache wie die Lohnbalken der Fachkräfte-Seiten). */
+.fu2-l { display: grid; gap: 1rem; margin-top: 2rem; }
+.fu2-l__gruppe { padding: clamp(1.4rem, 2.6vw, 2rem); border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); }
+.fu2-l__gkopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; margin-bottom: 1rem; }
+.fu2 .fu2-l__gkopf h3 { display: flex; align-items: center; gap: 0.6rem; margin: 0 !important; font-size: 1.15rem !important; line-height: 1.3; }
+.fu2 .fu2-l__gkopf h3::before { content: ""; width: 1.5rem; height: 2px; background: var(--color-accent); }
+.fu2 .fu2-l__gkopf p { margin: 0 !important; color: #5d5850 !important; font-size: 0.88rem; }
+.fu2-l__achse, .fu2-l__zeile { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 11.5rem; align-items: center; gap: 1.5rem; }
+.fu2-l__ticks { position: relative; height: 1rem; }
+.fu2 .fu2-l__ticks span { position: absolute; top: 0; transform: translateX(-50%); color: #8a847a; font-size: 0.7rem; font-weight: 600; }
+.fu2-l__liste { margin: 0; padding: 0; list-style: none; }
+.fu2-l__zeile { padding: 0.85rem 0; border-top: 1px solid rgba(36, 33, 29, 0.08); }
+.fu2-l__achse + .fu2-l__liste .fu2-l__zeile:first-child { margin-top: 0.4rem; }
+.fu2-l__info { display: flex; flex-direction: column; gap: 0.15rem; }
+.fu2 .fu2-l__name { color: var(--color-core-black); font-size: 0.97rem; font-weight: 600; line-height: 1.4; }
+.fu2 .fu2-l__quelle { color: #8a847a; font-size: 0.8rem; line-height: 1.4; }
+.fu2 .fu2-l__quelle .text-link { color: #5d5850 !important; }
+.fu2-l__spur { position: relative; height: 0.5rem; border-radius: 999px; background: repeating-linear-gradient(90deg, #efe9e2 0 1px, transparent 1px 12.5%), #f4efe9; }
+.fu2-l__balken { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: var(--color-core-black); transition: background 0.2s; }
+.fu2-l__balken--ab { background: linear-gradient(90deg, var(--color-core-black), rgb(36 33 29 / 0)); }
+.fu2-l__median { position: absolute; top: 50%; width: 0.7rem; height: 0.7rem; border: 2px solid var(--color-pure-white); border-radius: 50%; background: var(--color-accent); transform: translate(-50%, -50%); }
+.fu2-l__zeile:hover .fu2-l__balken { background: var(--color-accent); }
+.fu2-l__zeile:hover .fu2-l__balken--ab { background: linear-gradient(90deg, var(--color-accent), rgb(255 80 5 / 0)); }
+.fu2-l__spur--leer { background: none; height: auto; }
+.fu2 .fu2-l__spur--leer span { color: #8a847a; font-size: 0.78rem; }
+.fu2 .fu2-l__betrag { color: var(--color-core-black); font-size: 0.97rem; font-weight: 700; text-align: right !important; }
+.fu2-l__gruppe--mandat { border-color: rgb(255 80 5 / 0.35); }
+@media (max-width: 59.99em) {
+  .fu2-l__achse { display: none; }
+  .fu2-l__zeile { grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 1rem; }
+  .fu2-l__spur { grid-column: 1 / -1; grid-row: 2; }
+  .fu2-l__spur--leer { display: none; }
+}
+@media (max-width: 59.99em) {
+  /* Handy/Tablet: Name volle Breite, darunter Betrag und Balken – keine Trennung mitten im Wort */
+  .fu2-l__zeile { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; }
+  .fu2-l__spur { grid-row: auto; }
+  .fu2 .fu2-l__betrag { text-align: left !important; }
+  .fu2 .fu2-l__name { overflow-wrap: normal; word-break: normal; }
+}
