@@ -986,3 +986,21 @@ Wunsch Max: Die Seite soll zeigen, dass ScaleZ eine klare Idee, eine langfristig
 - **Beispiel:** Unter «Lohn Projektleiter Gebäudeautomation Schweiz 2026» stehen «Projektleiter Gebäudeautomation», «Projektleiter Heizung, Lüftung und Klima» und «Verkaufsingenieur HLK und Gebäudeautomation».
 - **Wo es erscheint:** heute unter 8 von 17 Artikeln. Allgemeine Artikel ohne Fachbereich, etwa «Lohn nach Vereinbarung», zeigen keine Jobs.
 - **Für Quentin:** Die Vorlage `vorlagen/artikel.html` hat einen neuen Block `{{#hatJobs}}`. Die Artikel sind neu gebaut, `--vergleich` meldet alle aktuell, die Tests laufen 9/9. Wenn sich die Stellen ändern, ändern sich die Karten beim nächsten Build automatisch.
+
+### 126. Admin › Blog: Bilder hochladen (Titelbild und Bilder im Text)
+Wunsch Max: Im Admin-Bereich sollen sich bei Blogbeiträgen Bilder hochladen lassen, die dann im Artikel erscheinen.
+- **Titelbild** (neuer Bereich im Editor, zwischen «Kurztext und Einleitung» und «Bei Google»):
+  - Knopf «Bild hochladen» für JPG, PNG oder WebP, bis 15 MB.
+  - Danach eine grosse Vorschau, «Anderes Bild wählen» und «Bild entfernen».
+  - Das Feld «Was ist auf dem Bild zu sehen?» (alt-Text) erscheint, sobald ein Bild da ist. Fehlt der Text, meldet die Prüfliste es.
+- **Bild im Text** (neuer Knopf «Bild» in der Werkzeugleiste): Datei wählen, im Dialog Beschreibung und freiwillige Bildunterschrift eingeben. Das Bild kommt als eigener Block unter den Absatz, in dem der Cursor steht.
+- **Im Browser verkleinert:** Jedes Bild wird auf höchstens 1600 Pixel Breite gebracht und als WebP gespeichert. Ist es kleiner als 1200 Pixel, warnt der Editor, dass es unscharf wirken kann.
+- **Vorschau:** Titelbild und Bilder im Text erscheinen sofort in der Vorschau (Computer und Handy).
+- **Auf der Website:** Das Titelbild steht oben in der weissen Text-Tafel des Artikels, mit runden Ecken und als `og:image` für LinkedIn und WhatsApp. Bilder im Text stehen in voller Breite, mit Bildunterschrift in Grau darunter (CSS Abschnitt 68).
+- **Für Quentin, wichtig:**
+  - Der Admin ist noch ein Entwurf ohne Server. Bilder liegen wie alle Admin-Daten als `data:`-Adresse im Browser (sessionStorage, Platz für ein paar Bilder).
+  - Beim echten Speichern über `/api/admin/` muss der Server jedes Bild als Datei unter `assets/images/blog/` ablegen.
+  - Danach im Artikel-JSON `bild` auf `assets/images/blog/<datei>.webp` setzen, dazu `bildAlt` und wenn möglich `bildBreite`/`bildHoehe`. Im Text `src` auf `/assets/images/blog/<datei>.webp` setzen.
+  - `tools/build.mjs` prüft das: Ein Bild muss unter `assets/images/blog/` liegen, es muss die Datei geben, und es braucht eine Beschreibung. `data:`-Adressen lässt der Build nicht durch.
+  - Die Vorlage `vorlagen/artikel.html` hat dafür die neuen Blöcke `{{#hatBild}}`. Den Ordner `assets/images/blog/` gibt es jetzt, er ist noch leer.
+- Getestet mit Playwright: Upload, Bild im Text, Vorschau, Speichern und neu Laden, keine Fehler in der Konsole. Der Build mit einem Testbild läuft durch, das Testbild ist wieder entfernt. Build `--vergleich` und Tests 9/9 sind ok.

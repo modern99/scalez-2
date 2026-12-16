@@ -352,3 +352,13 @@ html:has(.admin-vorschau[open]) { overflow: hidden; }
 .admin-kantone strong { display: inline-block; width: 1.75rem; color: var(--color-text); }
 .admin-kantone .ist-offen { color: var(--color-text); text-decoration: underline; text-decoration-color: var(--color-signal-orange); text-underline-offset: 4px; }
 .admin-lede + .button { margin-top: var(--space-l); }
+
+/* Bilder im Blog-Editor (16.12.2026): Titelbild mit Vorschau, Bild-Dialog */
+.admin-bild__flaeche { display: grid; place-items: center; min-height: 9rem; margin-top: var(--space-s); padding: var(--space-m); border: 1px dashed var(--admin-feldlinie); border-radius: var(--border-radius-field); background-color: var(--color-field-background); text-align: center; }
+.admin-bild__vorschau { display: block; width: 100%; max-height: 22rem; object-fit: cover; border-radius: calc(var(--border-radius-field) - 2px); }
+.admin-bild__hinweis { margin: 0; color: var(--color-text-muted); font-size: var(--font-size-small); }
+.admin-bild__knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-m); margin-top: var(--space-m); }
+.admin-bild__waehlen { cursor: pointer; }
+.admin-bild:has(input[type="file"]:focus-visible) .admin-bild__waehlen { outline: 2px solid var(--color-signal-orange); outline-offset: 2px; }
+.admin-dialog__bild { display: block; width: 100%; max-height: 14rem; margin: 0 0 var(--space-m); object-fit: contain; border-radius: var(--border-radius-field); background: var(--color-field-background); }
+.admin-dialog label + input { margin-bottom: var(--space-m); }

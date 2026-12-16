@@ -3735,3 +3735,12 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
   .uu2 .uu2-zeit::before { left: 0.45rem; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
   .uu2 .uu2-zeit__schritt { padding: 0 0 0 2.25rem !important; }
 }
+
+/* 68. Blog › Bilder im Artikel (16.12.2026): Titelbild oben in der weissen Tafel, Bilder im Text mit Bildunterschrift */
+.ba2 .blog-artikel__titelbild, .ba2 .blog-artikel__text figure:has(> img) { margin: 0 0 2rem !important; }
+.ba2 .blog-artikel__titelbild img, .ba2 .blog-artikel__text figure > img { display: block; width: 100%; height: auto; border-radius: 1rem; }
+.ba2 .blog-artikel__text figure:has(> img) { margin: 2rem 0 !important; }
+.ba2 .blog-artikel__text figure > figcaption { margin-top: 0.6rem; color: #6a655f; font-size: 0.88rem; line-height: 1.5; text-align: left; hyphens: manual; }
+.ba2 .blog-artikel__text figure.blog-artikel__titelbild, .ba2 .blog-artikel__text figure:has(> img) { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; overflow: visible !important; }
+.ba2 .blog-artikel__text figure.blog-artikel__titelbild::before, .ba2 .blog-artikel__text figure:has(> img)::before { content: none !important; }
+.ba2 .blog-artikel__text figure.blog-artikel__titelbild { margin-top: 0 !important; }

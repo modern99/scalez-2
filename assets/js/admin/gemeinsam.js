@@ -29,7 +29,8 @@ window.Admin = (function () {
     nummern: '<path d="M10 6h11M10 12h11M10 18h11"/><path d="M4 4v4M3.2 8h1.6M3 14h2.5L3 17.5h2.5"/>',
     link: '<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.200 1.200"/><path d="M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.200-1.200"/>',
     tabelle: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/>',
-    info: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 11v5M12 8v.1"/>'
+    info: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 11v5M12 8v.1"/>',
+    bild: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.800"/><path d="m21 16-5-5-9 9"/>'
   };
   function icon(name) {
     return '<svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (ICONS[name] || '') + '</svg>';

@@ -34,6 +34,21 @@
           <div class="admin-feld"><label class="admin-feld__name" for="f-auszug">Kurztext</label><textarea class="admin-feld__eingabe" id="f-auszug" rows="3" aria-describedby="text-zahl"></textarea><p class="admin-klein">Steht auf der Blog-Übersicht und bei Google unter dem Titel. <span id="text-zahl"></span></p></div>
           <div class="admin-feld"><label class="admin-feld__name" for="f-einleitung">Einleitung</label><textarea class="admin-feld__eingabe" id="f-einleitung" rows="4" aria-describedby="f-einleitung-hilfe"></textarea><p class="admin-klein" id="f-einleitung-hilfe">Beantworte die wichtigste Frage gleich hier.</p></div>
         </fieldset>
+        <fieldset class="admin-teil"><legend>Titelbild</legend>
+          <div class="admin-feld admin-bild" id="titelbild">
+            <span class="admin-feld__name" id="titelbild-name">Bild oben im Artikel <span class="admin-klein">(freiwillig)</span></span>
+            <div class="admin-bild__flaeche" data-bild-leer>
+              <img class="admin-bild__vorschau" id="titelbild-vorschau" alt="" hidden>
+              <p class="admin-bild__hinweis" id="titelbild-hinweis">Noch kein Bild. Querformat, am besten mindestens 1600 Pixel breit. JPG, PNG oder WebP.</p>
+            </div>
+            <div class="admin-bild__knoepfe">
+              <label class="button button--secondary admin-knopf admin-bild__waehlen" for="f-titelbild">Bild hochladen</label>
+              <input class="visually-hidden" id="f-titelbild" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="titelbild-hinweis">
+              <button class="admin-leise" type="button" id="titelbild-weg" hidden>Bild entfernen</button>
+            </div>
+          </div>
+          <div class="admin-feld" id="titelbild-alt-feld" hidden><label class="admin-feld__name" for="f-titelbild-alt">Was ist auf dem Bild zu sehen?</label><input class="admin-feld__eingabe" id="f-titelbild-alt" type="text" maxlength="160" placeholder="z.B. Bauleiter auf einer Baustelle in Zürich" aria-describedby="titelbild-alt-hilfe"><p class="admin-klein" id="titelbild-alt-hilfe">Für Google und für Menschen, die nicht sehen können. Ein kurzer Satz reicht.</p></div>
+        </fieldset>
         <fieldset class="admin-teil"><legend>Bei Google</legend>
           <div class="admin-google" role="group" aria-label="Vorschau des Google-Treffers">
             <p class="admin-google__seite"><span class="admin-google__zeichen" aria-hidden="true">S</span><span>ScaleZ<small id="google-pfad"></small></span></p>
@@ -48,7 +63,7 @@
             <li><span class="admin-ebene">H2</span>Zwischentitel, beginnt ein neues Kapitel</li>
             <li><span class="admin-ebene">H3</span>Untertitel, unterteilt ein Kapitel</li>
           </ul>
-          <div class="admin-editor"><div class="admin-werkzeug" role="toolbar" aria-label="Text gestalten"><button type="button" data-werkzeug="h2" aria-pressed="false"><span class="admin-ebene">H2</span><span>Zwischentitel</span></button><button type="button" data-werkzeug="h3" aria-pressed="false"><span class="admin-ebene">H3</span><span>Untertitel</span></button><button type="button" data-werkzeug="fett" aria-pressed="false"><span><b>Fett</b></span></button><button type="button" data-werkzeug="liste" aria-pressed="false"><i data-icon="liste"></i><span>Liste</span></button><button type="button" data-werkzeug="nummern" aria-pressed="false"><i data-icon="nummern"></i><span>Nummern</span></button><button type="button" data-werkzeug="link"><i data-icon="link"></i><span>Link</span></button><button type="button" data-werkzeug="tabelle"><i data-icon="tabelle"></i><span>Tabelle</span></button><button type="button" data-werkzeug="box"><i data-icon="info"></i><span>Infobox</span></button></div>
+          <div class="admin-editor"><div class="admin-werkzeug" role="toolbar" aria-label="Text gestalten"><button type="button" data-werkzeug="h2" aria-pressed="false"><span class="admin-ebene">H2</span><span>Zwischentitel</span></button><button type="button" data-werkzeug="h3" aria-pressed="false"><span class="admin-ebene">H3</span><span>Untertitel</span></button><button type="button" data-werkzeug="fett" aria-pressed="false"><span><b>Fett</b></span></button><button type="button" data-werkzeug="liste" aria-pressed="false"><i data-icon="liste"></i><span>Liste</span></button><button type="button" data-werkzeug="nummern" aria-pressed="false"><i data-icon="nummern"></i><span>Nummern</span></button><button type="button" data-werkzeug="link"><i data-icon="link"></i><span>Link</span></button><button type="button" data-werkzeug="tabelle"><i data-icon="tabelle"></i><span>Tabelle</span></button><button type="button" data-werkzeug="box"><i data-icon="info"></i><span>Infobox</span></button><button type="button" data-werkzeug="bild"><i data-icon="bild"></i><span>Bild</span></button></div>
             <div class="admin-text" id="f-text" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Text des Artikels" spellcheck="true" tabindex="0"></div></div>
           <dl class="admin-eckdaten"><div><dt>Publiziert am</dt><dd id="publiziert"></dd></div><div><dt>Lesezeit</dt><dd id="lesezeit"></dd></div></dl>
         </fieldset>

@@ -84,6 +84,12 @@ export function pruefeArtikel(a, kategorien) {
   if (a.kontakt && !Object.hasOwn(AUTOREN, a.kontakt)) f.push('Kontaktperson ist unbekannt');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(a.publiziert || '')) f.push('Publikationsdatum fehlt');
   if (/<(script|style|iframe|object|embed|form|h1)\b|<[^>]+\son\w+\s*=|(href|src)\s*=\s*["']?\s*(javascript|data):/i.test(a.html || '')) f.push('Der Text enthält nicht erlaubtes HTML');
+  /* Bilder (16.12.2026): nur Dateien unter assets/images/blog/, die es gibt, und mit Beschreibung */
+  const bildOk = (p) => /^assets\/images\/blog\/[a-z0-9-]+\.(webp|jpe?g|png)$/.test(p) && existsSync(join(WURZEL, p));
+  if (a.bild && !bildOk(a.bild)) f.push(`Titelbild ${a.bild} fehlt oder liegt nicht unter assets/images/blog/`);
+  if (a.bild && !a.bildAlt) f.push('Beschreibung zum Titelbild fehlt');
+  for (const [, src] of (a.html || '').matchAll(/<img\b[^>]*\ssrc="([^"]*)"/gi)) if (!bildOk(src.replace(/^\//, ''))) f.push(`Bild im Text ${src} fehlt oder liegt nicht unter /assets/images/blog/`);
+  if (/<img\b(?![^>]*\salt="[^"]+")[^>]*>/i.test(a.html || '')) f.push('Ein Bild im Text hat keine Beschreibung (alt)');
   return f;
 }
 
@@ -203,7 +209,7 @@ function artikelSeite(a, alle, vorlage, teile, katName, offene) {
   const inhalt = [], vergeben = new Set();
   const text = a.html
     .replace(/<h2>([\s\S]*?)<\/h2>/g, (x, innen) => { const t = klartext(innen), id = ankerId(t, vergeben); inhalt.push({ id, text: t }); return `<h2 id="${id}">${innen}</h2>`; })
-    .replace(/href="\/(?!\/)/g, 'href="../../').replace(/href="\.\.\/\.\.\/blog\//g, 'href="../');
+    .replace(/href="\/(?!\/)/g, 'href="../../').replace(/href="\.\.\/\.\.\/blog\//g, 'href="../').replace(/src="\/assets\//g, 'src="../../assets/').replace(/<img\b(?![^>]*\sloading=)/g, '<img loading="lazy" decoding="async"');
   const andere = alle.filter((b) => b !== a), mehr = [...andere.filter((b) => b.kategorie === a.kategorie), ...andere.filter((b) => b.kategorie !== a.kategorie)].slice(0, 3);
   const schlagworte = a.fachbereiche.length ? { keywords: [...a.fachbereiche, katName(a.kategorie)].join(', ') } : {};
   const beitrag = {
@@ -218,6 +224,7 @@ function artikelSeite(a, alle, vorlage, teile, katName, offene) {
     kategorieName: katName(a.kategorie), autorName: autor.name, autorRolle: autor.rolle, autorZeile: autor.zeile, autorBild: autor.bild,
     kontakt, kontaktName: AUTOREN[kontakt].name, kontaktZeile: AUTOREN[kontakt].zeile, kontaktAlt: AUTOREN[kontakt].alt,
     publiziertDe: datumDe(a.publiziert), geaendertDe: datumDe(geaendert), mehr: mehr.map((b) => blogKarte(b, '../', '', katName)).join('\n'),
+    hatBild: !!a.bild, bild: a.bild || '', bildAlt: a.bildAlt || '', bildBreite: a.bildBreite || 1600, bildHoehe: a.bildHoehe || 900,
     passendeJobs: passendeStellen(a, offene).map(jobKarte).join('\n'), hatJobs: passendeStellen(a, offene).length > 0
   });
 }

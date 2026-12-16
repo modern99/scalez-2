@@ -18,6 +18,9 @@
   <meta property="article:published_time" content="{{publiziert}}">
   <meta property="article:author" content="{{autorName}}">
   <meta property="article:section" content="{{kategorieName}}">
+{{#hatBild}}
+  <meta property="og:image" content="https://www.scale-z.ch/{{bild}}">
+{{/hatBild}}
 
   <link rel="stylesheet" href="../../assets/css/styles.css">
   <link rel="stylesheet" href="../../assets/css/modul-bibliothek-sand.css">
@@ -72,6 +75,9 @@
         </nav>
 {{/hatInhalt}}
             <div class="blog-artikel__text">
+{{#hatBild}}
+            <figure class="blog-artikel__titelbild"><img src="../../{{bild}}" alt="{{bildAlt}}" width="{{bildBreite}}" height="{{bildHoehe}}" decoding="async"></figure>
+{{/hatBild}}
 {{{text}}}
             </div>
           </div>

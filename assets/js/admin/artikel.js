@@ -7,7 +7,8 @@
   A.Daten.kategorien().forEach(function (k) { $('f-kategorie').add(new Option(k.name, k.slug)); });
 
   /* ---------- HTML säubern ---------- */
-  var ERLAUBT = { P: [], H2: [], H3: [], H4: [], UL: [], OL: [], LI: [], STRONG: [], EM: [], BR: [], A: ['href'], FIGURE: [], TABLE: [], CAPTION: [], THEAD: [], TBODY: [], TR: [], TH: ['scope', 'colspan'], TD: ['colspan'], DIV: ['class'] };
+  var ERLAUBT = { P: [], H2: [], H3: [], H4: [], UL: [], OL: [], LI: [], STRONG: [], EM: [], BR: [], A: ['href'], FIGURE: [], TABLE: [], CAPTION: [], THEAD: [], TBODY: [], TR: [], TH: ['scope', 'colspan'], TD: ['colspan'], DIV: ['class'], IMG: ['src', 'alt', 'width', 'height'], FIGCAPTION: [] };
+  var BILD_QUELLE = /^(data:image\/(webp|jpeg|png);base64,|\/assets\/images\/blog\/)/i;
   var ERSATZ = { B: 'STRONG', I: 'EM', H1: 'H2', H5: 'H4', H6: 'H4' };
   function saeubern(html) {
     var quelle = new DOMParser().parseFromString(html, 'text/html').body, ziel = document.createElement('div');
@@ -21,11 +22,92 @@
         var e = document.createElement(name);
         ERLAUBT[name].forEach(function (a) { if (n.hasAttribute(a)) e.setAttribute(a, n.getAttribute(a)); });
         if (name === 'A' && !/^(https?:\/\/|\/|mailto:|tel:|#|\.\.?\/)/i.test(e.getAttribute('href') || '')) return kopieren(n, nach);
+        if (name === 'IMG' && !BILD_QUELLE.test(e.getAttribute('src') || '')) return; /* nur hochgeladene Bilder oder Bilder aus /assets/images/blog/ */
         nach.appendChild(e);
         kopieren(n, e);
       });
     })(quelle, ziel);
     return ziel.innerHTML;
+  }
+
+  /* ---------- Bilder (16.12.2026, Wunsch Max) ----------
+     Das Bild wird im Browser verkleinert (höchstens 1600 Pixel breit) und als WebP gespeichert.
+     ENTWURF: Es bleibt als data-Adresse im Eintrag. Beim echten Speichern (/api/admin/) legt der Server es als Datei
+     unter assets/images/blog/ ab und ersetzt die Adresse durch /assets/images/blog/<datei>.webp (Feld «bild» bzw. src im Text). */
+  var BILD_BREITE = 1600, BILD_MAX_MB = 15;
+  function bildLesen(datei) {
+    return new Promise(function (fertig, fehler) {
+      if (!datei) return fertig(null);
+      if (!/^image\/(jpeg|png|webp)$/.test(datei.type)) return fehler('Bitte ein JPG, PNG oder WebP wählen.');
+      if (datei.size > BILD_MAX_MB * 1048576) return fehler('Das Bild ist grösser als ' + BILD_MAX_MB + ' MB. Bitte ein kleineres wählen.');
+      var url = URL.createObjectURL(datei), bild = new Image();
+      bild.onload = function () {
+        var faktor = Math.min(1, BILD_BREITE / bild.naturalWidth), c = document.createElement('canvas');
+        c.width = Math.round(bild.naturalWidth * faktor); c.height = Math.round(bild.naturalHeight * faktor);
+        c.getContext('2d').drawImage(bild, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        var daten = c.toDataURL('image/webp', 0.8);
+        if (daten.indexOf('data:image/webp') !== 0) daten = c.toDataURL('image/jpeg', 0.82); /* Safari ohne WebP-Ausgabe */
+        fertig({ src: daten, breite: c.width, hoehe: c.height, klein: bild.naturalWidth < 1200 });
+      };
+      bild.onerror = function () { URL.revokeObjectURL(url); fehler('Das Bild liess sich nicht öffnen.'); };
+      bild.src = url;
+    });
+  }
+  var titelbild = { src: '', breite: 0, hoehe: 0 };
+  function titelbildZeigen() {
+    var da = !!titelbild.src, v = $('titelbild-vorschau');
+    v.hidden = !da; if (da) v.src = titelbild.src; else v.removeAttribute('src');
+    $('titelbild-hinweis').hidden = da;
+    $('titelbild-weg').hidden = !da;
+    $('titelbild-alt-feld').hidden = !da;
+    document.querySelector('.admin-bild__waehlen').textContent = da ? 'Anderes Bild wählen' : 'Bild hochladen';
+  }
+  $('f-titelbild').addEventListener('change', function (ev) {
+    var feld = ev.target;
+    bildLesen(feld.files[0]).then(function (b) {
+      feld.value = '';
+      if (!b) return;
+      titelbild = b;
+      titelbildZeigen();
+      if (b.klein) A.melde('Das Bild ist eher klein. Auf grossen Bildschirmen kann es unscharf wirken.');
+      $('f-titelbild-alt').focus();
+      text.dispatchEvent(new Event('input', { bubbles: true }));
+    }, function (f) { feld.value = ''; A.melde(f, null, 'achtung'); });
+  });
+  $('titelbild-weg').addEventListener('click', function () {
+    titelbild = { src: '', breite: 0, hoehe: 0 }; $('f-titelbild-alt').value = '';
+    titelbildZeigen(); text.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  function bildImText() {
+    var auswahl = getSelection(), bereich = auswahl.rangeCount && text.contains(auswahl.anchorNode) ? auswahl.getRangeAt(0).cloneRange() : null;
+    var feld = document.createElement('input');
+    feld.type = 'file'; feld.accept = 'image/jpeg,image/png,image/webp';
+    feld.addEventListener('change', function () {
+      bildLesen(feld.files[0]).then(function (b) {
+        if (!b) return;
+        return A.dialog({
+          titel: 'Bild einfügen', ja: 'Einfügen',
+          inhalt: '<img class="admin-dialog__bild" src="' + b.src + '" alt=""><label class="admin-feld__name" for="bild-alt">Was ist auf dem Bild zu sehen?</label><input class="admin-feld__eingabe" id="bild-alt" type="text" required maxlength="160">' +
+            '<label class="admin-feld__name" for="bild-text">Bildunterschrift <span class="admin-klein">(freiwillig)</span></label><input class="admin-feld__eingabe" id="bild-text" type="text" maxlength="200">',
+          ergebnis: function (d) { return { alt: d.querySelector('#bild-alt').value.trim(), text: d.querySelector('#bild-text').value.trim() }; }
+        }).then(function (r) {
+          if (!r) return;
+          /* als eigener Block nach dem Absatz, in dem der Cursor stand (insertHTML würde das Bild mitten in den Satz setzen) */
+          var fig = document.createElement('figure'), img = document.createElement('img');
+          img.src = b.src; img.alt = r.alt; img.width = b.breite; img.height = b.hoehe;
+          fig.appendChild(img);
+          if (r.text) { var cap = document.createElement('figcaption'); cap.textContent = r.text; fig.appendChild(cap); }
+          var block = bereich ? bereich.endContainer : null;
+          while (block && block.parentNode !== text) block = block.parentNode;
+          if (block) block.after(fig); else text.appendChild(fig);
+          if (!fig.nextElementSibling) { var p = document.createElement('p'); p.appendChild(document.createElement('br')); fig.after(p); }
+          fig.scrollIntoView({ block: 'nearest' });
+          text.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+      }, function (f) { A.melde(f, null, 'achtung'); });
+    });
+    feld.click();
   }
 
   /* ---------- Editor ---------- */
@@ -55,6 +137,7 @@
     tabelle: function () {
       befehl('insertHTML', '<figure><table><caption>Titel der Tabelle</caption><thead><tr><th scope="col">Spalte 1</th><th scope="col">Spalte 2</th></tr></thead><tbody><tr><td>Wert</td><td>Wert</td></tr><tr><td>Wert</td><td>Wert</td></tr></tbody></table></figure><p><br></p>');
     },
+    bild: bildImText,
     box: function () { befehl('insertHTML', '<div class="artikel-box"><h3>Titel der Infobox</h3><p>Text der Infobox</p></div><p><br></p>'); }
   };
   var leiste = document.querySelector('.admin-werkzeug');
@@ -104,7 +187,7 @@
 
   vorlage = window.AdminVorlage({
     art: 'blog', pfad: 'blog', wort: 'Artikel', maennlich: true,
-    leer: function () { return { slug: '', titel: '', kategorie: '', autor: A.NUTZER.name.toLowerCase(), fachbereiche: [], auszug: '', einleitung: '', html: '', publiziert: '', status: 'entwurf' }; },
+    leer: function () { return { slug: '', titel: '', kategorie: '', autor: A.NUTZER.name.toLowerCase(), fachbereiche: [], auszug: '', einleitung: '', html: '', bild: '', bildAlt: '', publiziert: '', status: 'entwurf' }; },
     fuellen: function (e) {
       $('f-titel').value = e.titel;
       $('f-kategorie').value = e.kategorie;
@@ -112,6 +195,9 @@
       $('f-einleitung').value = e.einleitung;
       document.querySelector('[name="autor"][value="' + e.autor + '"]').checked = true;
       text.innerHTML = saeubern(e.html);
+      titelbild = { src: e.bild ? (/^data:/.test(e.bild) ? e.bild : '../../' + e.bild) : '', breite: e.bildBreite || 0, hoehe: e.bildHoehe || 0 };
+      $('f-titelbild-alt').value = e.bildAlt || '';
+      titelbildZeigen();
       $('publiziert').textContent = e.publiziert ? A.datumDe(e.publiziert) : 'Wird beim Veröffentlichen gesetzt';
     },
     lesen: function (e) {
@@ -121,6 +207,9 @@
       e.einleitung = $('f-einleitung').value.trim();
       e.autor = document.querySelector('[name="autor"]:checked').value;
       e.html = saeubern(text.innerHTML);
+      e.bild = titelbild.src.replace(/^\.\.\/\.\.\//, '');
+      e.bildAlt = e.bild ? $('f-titelbild-alt').value.trim() : '';
+      if (titelbild.breite) { e.bildBreite = titelbild.breite; e.bildHoehe = titelbild.hoehe; }
       return e;
     },
     google: function (e) { return { zusatz: ' | ScaleZ Blog', text: e.auszug, feld: 'f-auszug' }; },
@@ -139,6 +228,9 @@
       }
       if (titel.zuFrueh) p.push({ stufe: 'tipp', feld: 'f-text', ebene: 'H3', text: '«' + titel.zuFrueh + '» steht vor dem ersten H2. Setze zuerst einen Zwischentitel' });
       if (titel.leer) p.push({ stufe: 'tipp', feld: 'f-text', text: 'Eine Überschrift im Text ist leer' });
+      if (e.bild) regel(e.bildAlt, 'f-titelbild-alt', 'Titelbild ist beschrieben', 'Beschreibe kurz, was auf dem Titelbild zu sehen ist', 'tipp');
+      var ohneAlt = new DOMParser().parseFromString(e.html, 'text/html').querySelectorAll('img:not([alt]), img[alt=""]').length;
+      if (ohneAlt) p.push({ stufe: 'tipp', feld: 'f-text', text: A.mehrzahl(ohneAlt, 'Bild', 'Bilder') + ' im Text ohne Beschreibung' });
       if (worte >= 20) {
         regel(links.eigene, 'f-text', A.mehrzahl(links.eigene, 'Link', 'Links') + ' auf eigene Seiten', 'Verlinke eine passende Seite oder Stelle', 'tipp');
         if (links.quellen || zahlen) regel(links.quellen, 'f-text', A.mehrzahl(links.quellen, 'Quelle', 'Quellen') + ' verlinkt', 'Im Text stehen Zahlen ohne Quelle. Verlinke, woher sie stammen', 'tipp');
@@ -161,7 +253,8 @@
       q('.page-autorenzeile__name').innerHTML = 'Autor: <a class="text-link" href="#">' + esc(A.AUTOREN[e.autor]) + '</a>, ' + (e.autor === 'kevin' ? 'Managing Director' : 'Managing Partner') + ' bei ScaleZ';
       q('.page-autorenzeile__datum').textContent = 'Zuletzt aktualisiert ' + A.datumDe(tag);
       var feld = q('.blog-artikel__text');
-      feld.innerHTML = e.html || '<p>Hier steht der Text.</p>'; /* e.html ist gefiltert, siehe saeubern() */
+      var oben = e.bild ? '<figure class="blog-artikel__titelbild"><img src="' + esc(/^data:/.test(e.bild) ? e.bild : '../../' + e.bild) + '" alt="' + esc(e.bildAlt) + '"></figure>' : '';
+      feld.innerHTML = oben + ((e.html || '<p>Hier steht der Text.</p>').replace(/src="\/assets\//g, 'src="../../assets/')); /* e.html ist gefiltert, siehe saeubern() */
       var inhalt = Array.prototype.map.call(feld.querySelectorAll('h2'), function (h) { return '<li><a href="#">' + esc(h.textContent) + '</a></li>'; });
       q('.blog-toc').hidden = !inhalt.length;
       q('.blog-toc__list').innerHTML = inhalt.join('');
