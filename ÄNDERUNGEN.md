@@ -375,3 +375,7 @@ Im Team-Bereich auf «Über uns» stand unter Kevin Kigle noch das Anzug-Porträ
 
 ### 45. Autorenfoto von Kevin: wieder weiter gefasst
 Der enge Zuschnitt aus Eintrag 42 war zu nah und wurde dabei vergrössert, dadurch wirkte er unscharf. Jetzt ist es ein klassischer Porträt-Ausschnitt: ganzer Kopf mit etwas Luft darüber, Schultern und Kragen sichtbar, Gesicht mittig. Das Bild wird nur verkleinert, nie vergrössert, und bleibt dadurch scharf. Gilt für alle Autorenzeilen mit Kevin (`autor-kevin-frontal-320.webp`).
+
+### 46. Autorenfoto von Kevin: ruhiger Sand-Hintergrund
+Im kleinen Foto der Autorenzeile ist Kevin freigestellt. Der Bürohintergrund ist durch eine einheitliche, dunklere Sandfarbe (#cfc6ba) ersetzt, damit das Gesicht besser zur Geltung kommt. Die Freistellung ist mit der Bilderkennung von macOS gemacht, Haare und Kragen sind sauber.
+- Nur dieses Bild ist geändert (`autor-kevin-frontal-320.webp`). Die anderen Fotos von Kevin behalten ihren Hintergrund.
