@@ -467,3 +467,8 @@ Die Seite ist neu aufgebaut, mit den gleichen Bausteinen wie die Fachbereich-Sei
 7. **Abschluss:** Das gleiche kompakte Band wie auf den Fachbereich-Seiten: «Starte mit Schritt 1.»
 - **Texte:** Sie stammen aus der bisherigen Seite. Ergänzt sind nur Sätze, die schon anderswo auf der Website stehen (z. B. «auch Stellen, die nie ausgeschrieben werden», «kein Motivationsschreiben nötig»).
 - **Entfernt:** Die Animationen der alten Module sind weg (Treppe, Vollbild-Abschluss).
+
+### 57. Ablauf: neue Reihenfolge und Überschriften als Fragen
+- **Neue Reihenfolge:** Hero, Fünf Schritte, Auf einen Blick, Kosten und Diskretion, Wer dich begleitet, «Starte mit Schritt 1.», FAQ.
+- **Fünf Schritte:** Die Überschrift heisst jetzt «Wie läuft ein Jobwechsel bei ScaleZ ab?». Die Einleitung beginnt mit «**In fünf Schritten zu deinem neuen Job.**»
+- **Auf einen Blick:** Die Überschrift heisst jetzt «Was erwartet dich bei ScaleZ?». Die Einleitung beginnt mit «**Das Wichtigste auf einen Blick.**»
