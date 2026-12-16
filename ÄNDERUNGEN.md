@@ -341,3 +341,16 @@ Gebäudetechnik, Industrie & Technik und Finance haben jetzt denselben Aufbau wi
 - **Reihenfolge:** Hero, Unsere Leistung, Berufe, Karriere, Lohn, Arbeitsmarkt, Aktuelle Jobs, Warum ScaleZ, Ablauf, Bewertungen, FAQ, Ratgeber, Abschluss.
 - **Unsere Leistung:** drei Kernaussagen, der Vergleich «Allein suchen» gegen «Mit ScaleZ» und der Knopf «Termin buchen». Im Punkt zu den verdeckten Stellen wird jeweils die eigene Branche genannt.
 - **Berufe:** Die Frage «Welche Jobs … besetzen wir?» ist auch hier fett.
+
+### 40. Fachbereiche: neue Reihenfolge, Arbeitsmarkt und Schluss-Band neu
+Gilt für alle vier Fachbereiche.
+- **Reihenfolge:** Hero, Ablauf, Berufe, Karriere, Lohn, Arbeitsmarkt, Aktuelle Jobs, Warum ScaleZ, Bewertungen, Unsere Leistung, Ratgeber, «Bereit für deinen nächsten Schritt», FAQ.
+- **Arbeitsmarkt, neu gestaltet:**
+  - Die Frage ist fett, zum Beispiel «Wie gut sind deine Chancen im Bauwesen?».
+  - Die Antwort steht gross in einer schwarzen Karte: «Sehr gut.», «Gut.» oder bei Finance «Es kommt darauf an.».
+  - Rechts zeigt eine Rangleiste alle 32 Berufsgruppen des Fachkräftemangel-Index Schweiz 2025. Die Gruppe der Seite ist orange: Bauwesen Rang 2, Gebäudetechnik Rang 3 und 4, Industrie Rang 3. Die Balkenhöhe ist nur Illustration, entscheidend ist der Rang.
+  - Bei Finance gibt es keinen Rang. Stattdessen stehen dort «Weniger gefragt» und «Weiter gefragt» nebeneinander.
+  - Darunter zwei bis drei kurze Punkte «Was heisst das für dich» und die Quelle.
+  - Die Texte sind die bisherigen, nur gekürzt und neu geordnet. Die VOR-LIVEGANG-Kommentare A5 und A6 im Bauwesen bleiben erhalten.
+- **«Bereit für deinen nächsten Schritt», neu gestaltet:** Statt einer bildschirmfüllenden Fläche gibt es ein kompaktes schwarzes Band mit kleinem Foto von Kevin, Titel, kurzem Text und den Knöpfen «Termin buchen» und «Lebenslauf hochladen». Auf dem Handy stehen die Elemente untereinander.
+- Technisch: neue Klassen `.fk-markt…` und `.fk-schritt…`, CSS in `assets/css/design-sand.css` Abschnitt 26 und 27.

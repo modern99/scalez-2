@@ -1772,3 +1772,61 @@ html body .review-controls__button:hover, html body .review-controls__button:foc
 }
 .fk-leistung .fk-leistung__fakten span { text-align: left !important; hyphens: manual !important; }
 @media (max-width: 47.99em) { .fk-leistung__fakten li { padding: 1.1rem 1.25rem; } .fk-leistung__fakten strong { font-size: 1.75rem; } }
+
+/* 26. Fachbereiche: Arbeitsmarkt neu (16.12.2026)
+   Dunkle Karte: Einschätzung gross, Rangleiste der 32 Berufsgruppen (eigene Gruppe orange), darunter was es für dich heisst. */
+.fk-markt-bereich .lede strong { color: var(--color-core-black); font-weight: 700; }
+.fk-markt { margin-top: 2rem; padding: clamp(1.5rem, 3.5vw, 2.75rem); border-radius: 1.5rem; background: var(--color-core-black); color: var(--color-pure-white); }
+.fk-markt__oben { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: end; }
+.fk-markt-bereich .fk-markt__klein { margin: 0 0 0.6rem !important; color: rgba(255, 255, 255, 0.55) !important; font-size: 0.72rem !important; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-align: left !important; }
+.fk-markt-bereich .fk-markt__wort { margin: 0 0 1rem !important; color: var(--color-pure-white) !important; font-size: clamp(2.6rem, 6vw, 4.5rem) !important; font-weight: 700; line-height: 1 !important; letter-spacing: -0.035em; text-align: left !important; }
+.fk-markt-bereich .fk-markt__wort::after { content: ""; display: block; width: 2.5rem; height: 4px; margin-top: 1rem; background: var(--color-accent); }
+.fk-markt-bereich .fk-markt__sub { margin: 0 !important; color: rgba(255, 255, 255, 0.78) !important; font-size: 1rem !important; line-height: 1.6 !important; text-align: left !important; hyphens: manual !important; }
+.fk-markt__balken-reihe { display: flex; align-items: flex-end; gap: 3px; height: 8.5rem; }
+.fk-markt__balken { flex: 1 1 0; height: var(--h); border-radius: 3px 3px 0 0; background: rgba(255, 255, 255, 0.16); }
+.fk-markt__balken--du { background: var(--color-accent); }
+.fk-markt__achse { display: flex; justify-content: space-between; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid rgba(255, 255, 255, 0.25); color: rgba(255, 255, 255, 0.5); font-size: 0.72rem; }
+.fk-markt__legende { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 1rem 0 0; padding: 0; list-style: none; color: rgba(255, 255, 255, 0.85); font-size: 0.9rem; }
+.fk-markt__legende li { display: flex; align-items: center; gap: 0.5rem; }
+.fk-markt__legende li::before { content: ""; width: 0.65rem; height: 0.65rem; border-radius: 2px; background: var(--color-accent); }
+.fk-markt__legende strong { color: var(--color-pure-white); }
+.fk-markt__kontrast { display: grid; gap: 0.75rem; }
+.fk-markt__seite { padding: 1.1rem 1.25rem; border-radius: 1rem; border: 1px solid rgba(255, 255, 255, 0.15); }
+.fk-markt__seite--plus { border-color: var(--color-accent); }
+.fk-markt__seite--plus .fk-markt__klein { color: var(--color-accent) !important; }
+.fk-markt-bereich .fk-markt__seite p:not(.fk-markt__klein) { margin: 0 !important; color: var(--color-pure-white) !important; font-size: 1rem !important; line-height: 1.5 !important; text-align: left !important; hyphens: manual !important; }
+.fk-markt__punkte { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem 2.5rem; margin: 2.25rem 0 0; padding: 1.75rem 0 0; border-top: 1px solid rgba(255, 255, 255, 0.18); list-style: none; }
+.fk-markt-bereich .fk-markt__punkte h3 { margin: 0 0 0.4rem !important; color: var(--color-pure-white) !important; font-size: 1.1rem !important; line-height: 1.3 !important; text-align: left !important; }
+.fk-markt-bereich .fk-markt__punkte h3::before { content: "→ "; color: var(--color-accent); }
+.fk-markt-bereich .fk-markt__punkte p { margin: 0 !important; color: rgba(255, 255, 255, 0.72) !important; font-size: 0.93rem !important; line-height: 1.55 !important; text-align: left !important; hyphens: manual !important; }
+.fk-markt-bereich .fk-markt__quelle { margin: 1.75rem 0 0 !important; color: rgba(255, 255, 255, 0.5) !important; font-size: 0.75rem !important; text-align: left !important; }
+.fk-markt-bereich .fk-markt__quelle a { color: rgba(255, 255, 255, 0.75) !important; }
+@media (max-width: 59.99em) { .fk-markt__oben { grid-template-columns: minmax(0, 1fr); align-items: start; } .fk-markt__balken-reihe { height: 6rem; } }
+
+/* 27. Fachbereiche: «Bereit für deinen nächsten Schritt» kompakt (16.12.2026)
+   Ein schmales dunkles Band statt einer bildschirmfüllenden Fläche. */
+.fk-schritt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(1.25rem, 3vw, 2.5rem); align-items: center; padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1.5rem, 3.5vw, 2.75rem); border-radius: 1.5rem; background: var(--color-core-black); }
+.fk-schritt__person { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; margin: 0; text-align: center; }
+.fk-schritt__person img { width: 6rem; height: 6rem; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--color-accent); }
+.fk-schritt__person figcaption { color: rgba(255, 255, 255, 0.6); font-size: 0.72rem; line-height: 1.35; }
+.fk-schritt__person strong { display: block; color: var(--color-pure-white); font-size: 0.8rem; }
+.fk-schritt-bereich .fk-schritt__text h2 { margin: 0 0 0.5rem !important; color: var(--color-pure-white) !important; font-size: clamp(1.5rem, 2.6vw, 2.1rem) !important; line-height: 1.15 !important; letter-spacing: -0.02em; text-align: left !important; }
+.fk-schritt-bereich .fk-schritt__text p { margin: 0 !important; max-width: 34rem; color: rgba(255, 255, 255, 0.75) !important; font-size: 0.98rem !important; line-height: 1.55 !important; text-align: left !important; hyphens: manual !important; }
+.fk-schritt__knoepfe { display: flex; flex-direction: column; gap: 0.6rem; }
+.fk-schritt__knoepfe .button { justify-content: center; text-align: center; white-space: nowrap; }
+.fk-schritt__knoepfe .button--secondary { border-color: rgba(255, 255, 255, 0.35); }
+@media (max-width: 59.99em) {
+  .fk-schritt { grid-template-columns: auto minmax(0, 1fr); }
+  .fk-schritt__knoepfe { grid-column: 1 / -1; flex-direction: row; }
+  .fk-schritt__knoepfe .button { flex: 1 1 0; }
+}
+@media (max-width: 37.49em) {
+  .fk-schritt { grid-template-columns: minmax(0, 1fr); text-align: left; }
+  .fk-schritt__person { flex-direction: row; text-align: left; }
+  .fk-schritt__person img { width: 4rem; height: 4rem; }
+  .fk-schritt__knoepfe { flex-direction: column; }
+}
+.fk-schritt-bereich .fk-schritt__person figcaption { color: rgba(255, 255, 255, 0.65) !important; }
+.fk-schritt-bereich .fk-schritt__person figcaption strong { color: #fff !important; }
+.fk-schritt-bereich .fk-schritt__knoepfe .button--secondary { background-color: transparent !important; border-color: rgba(255, 255, 255, 0.4) !important; color: #fff !important; }
+.fk-schritt-bereich .fk-schritt__knoepfe .button--secondary:hover, .fk-schritt-bereich .fk-schritt__knoepfe .button--secondary:focus-visible { border-color: var(--color-accent) !important; }
