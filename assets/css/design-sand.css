@@ -1936,7 +1936,7 @@ html body .review-controls__button:hover, html body .review-controls__button:foc
 /* ==========================================================================
    35. Fachkräfte › Ablauf: komplett neu (16.12.2026). Klasse .fka2 am <main> (dazu .fk-fb-neu für Hero, Knöpfe, FAQ und Abschluss wie bei den Fachbereichen).
    ========================================================================== */
-.fka2 .fka2-hero { --hero-bild-2000: url("../images/start-weg-fachkraefte-1400.webp"); --hero-bild-1000: url("../images/start-weg-fachkraefte-800.webp"); background-position: center 40% !important; }
+.fka2 .fka2-hero { --hero-bild-2000: url("../images/hero-fk-ablauf-2000.webp"); --hero-bild-1000: url("../images/hero-fk-ablauf-1000.webp"); background-position: center 45% !important; }
 .fka2 .fka2-hero__titel { font-size: clamp(2.75rem, 6.5vw, 5.5rem) !important; line-height: 1.02 !important; max-width: 14ch; }
 .fka2 h2 { margin-bottom: 1.25rem; }
 
