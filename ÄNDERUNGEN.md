@@ -446,3 +446,12 @@ Jetzt sehen alle vier Fachbereiche bei Berufe gleich aus.
   - Industrie: «Automatiker / Automatikmonteur» und «Systemtechniker HF / Elektrotechniker HF» sind je eine Zeile. Die Projektleitungen sind nicht mehr «Kader», sondern «HF oder FH», wie bei Bauwesen festgelegt.
   - Finance: Controlling beginnt neu mit «Junior Controller».
 - Die Einleitung von Industrie und Technik sagt jetzt «Von der Lehre bis zur Bereichsleitung».
+
+### 55. Keine Übersichtsseite «Alle Fachbereiche» mehr
+Für Fachkräfte und für Unternehmen gibt es keine eigene Seite mehr, die alle Fachbereiche zeigt.
+- **Menü:** Unter «Fachbereiche» steht nur noch die Liste der vier Bereiche. Der Eintrag «Alle Fachbereiche» ganz unten ist weg, auf allen 71 Seiten mit diesem Menü.
+- **Brotkrümel:** Auf den acht Fachbereich-Seiten heisst er jetzt «Start / Fachkräfte / Bauwesen» bzw. «Start / Unternehmen / …», ohne «Fachbereiche» dazwischen. Die Angaben für Google (BreadcrumbList) sind gleich angepasst.
+- **Knöpfe:** «Alle Fachbereiche im Überblick» auf der Startseite und auf «Für Fachkräfte» ist entfernt, ebenso der Knopf «Fachbereiche» auf «Für Unternehmen». Die Karten der vier Bereiche bleiben.
+- Auf «Leistungen» für Unternehmen ist «Fachbereichen» im Einleitungstext kein Link mehr.
+- **Alte Adressen:** `/fachkraefte/fachbereiche/` leitet jetzt auf «Für Fachkräfte» weiter, `/unternehmen/fachbereiche/` auf «Für Unternehmen». So führen alte Links und Lesezeichen nicht ins Leere. Die Seiten sind für Google auf noindex gesetzt.
+- Die Modul-Bibliotheken sind unverändert.
