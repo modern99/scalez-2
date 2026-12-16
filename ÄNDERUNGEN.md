@@ -886,3 +886,9 @@ Quentin und wir haben parallel auf `design/startseite` gearbeitet. Beide Stände
 - **Betroffen sind unter anderem:** Über uns, Team auf der Startseite, Autorenzeilen der Blogartikel, Abschlussblöcke mit Kevin oder Max auf allen Seiten, Stelleninserate und die Blogsuche.
 - **Quentins Bausystem:** In `tools/build.mjs` stehen die Autoren mit den neuen Titeln, die Blog- und Jobseiten sind neu erzeugt (`build --vergleich`: alle aktuell, Tests 9/9).
 - **Nicht geändert:** andere Bedeutungen von «Partner», etwa «Partner-Recruiter» oder «Kunden oder Partner».
+
+### 115. Steuerrechner › Kantone: Platz je Kanton
+- Im Block «Wie stark unterscheiden sich die Steuern nach Kanton?» steht vor jedem Kanton jetzt sein Platz in einem kleinen Kreis, von 1 (Zug, tiefste Steuern, Kreis orange) bis 19 (Solothurn, höchste Steuern, Kreis schwarz).
+- Unter dem Titel der Liste steht neu: «Platz 1 zahlt am wenigsten Steuern, Platz 19 am meisten.»
+- Screenreader lesen «Platz 1 Zug» usw. vor.
+- Grundlage ist dieselbe wie bisher: Quellensteuertarife 2026, CHF 100'000, ledig, ohne Kirchensteuer. CSS: Abschnitt 62.
