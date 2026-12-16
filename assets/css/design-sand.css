@@ -2000,3 +2000,27 @@ html body .review-controls__button:hover, html body .review-controls__button:foc
   .fka2-schritt__karte { padding: 1.2rem 1.1rem 1.25rem; }
 }
 .fka2 .fka2-kd__punkte li, .fka2 .fka2-ablauf__bild figcaption { text-align: left !important; hyphens: manual !important; }
+
+/* 36. Startseite: Anfangsbild voll im Hintergrund (16.12.2026)
+   Kein heller Verlauf mehr ins Sand, keine Unschärfe-Maske. Das Foto füllt den ganzen Hero (auch auf dem Handy),
+   ist gleichmässig abgedunkelt, die Schrift ist weiss. Zurücknehmen: Block löschen. */
+#legacy-startseite section.relative.z-10:first-child > div.relative > div:first-child {
+  position: absolute !important; inset: 0 !important; aspect-ratio: auto !important; height: auto !important;
+}
+#legacy-startseite section.relative.z-10:first-child picture img {
+  object-fit: cover !important; object-position: center 55% !important;
+  -webkit-mask-image: none !important; mask-image: none !important;
+}
+#legacy-startseite section.relative.z-10:first-child div.bg-gradient-to-r {
+  display: block !important;
+  background-image: linear-gradient(90deg, rgb(20 18 16 / 0.74) 0%, rgb(20 18 16 / 0.55) 50%, rgb(20 18 16 / 0.4) 100%) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  -webkit-mask-image: none !important; mask-image: none !important;
+}
+#legacy-startseite section.relative.z-10:first-child .fade-to-page-t,
+#legacy-startseite section.relative.z-10:first-child .fade-to-page-b { display: none !important; }
+#legacy-startseite section.relative.z-10:first-child h1 { color: var(--color-pure-white) !important; }
+@media (max-width: 63.99em) {
+  #legacy-startseite section.relative.z-10:first-child div.bg-gradient-to-r { background-image: linear-gradient(rgb(20 18 16 / 0.62), rgb(20 18 16 / 0.62)) !important; }
+  #legacy-startseite section.relative.z-10:first-child > div.relative > div.container { padding-top: 2.5rem; }
+}

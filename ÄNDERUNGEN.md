@@ -480,3 +480,9 @@ Das Hauptbild der Seite «Ablauf mit ScaleZ» ist jetzt das von der Geschäftsle
 - **Bild:** Ganz oben auf der Startseite steht jetzt das gleiche Bild wie auf «Ablauf mit ScaleZ»: Menschen in Bewegung, verwischt (Pexels 33289065). Es ersetzt das Foto von Kevin und Max hinter der Jobsuche.
 - **Technik:** Die Dateinamen (`assets/legacy/startseite/images/hero-team-*.webp`) bleiben gleich, weil das Skript der Startseite sie so lädt. Nur der Inhalt ist neu. Die Bildbeschreibung für Screenreader lautet jetzt «Menschen unterwegs in einem Bürogebäude».
 - **Zurück zum Teamfoto:** Die bisherigen Dateien liegen in `docs/backup/startseite/hero-kevin-max/`. Zurückkopieren genügt.
+
+### 60. Startseite: Bild voll im Hintergrund, neuer Titel
+- **Bild:** Das Anfangsbild läuft nicht mehr nach links in den Sand aus, Unschärfe-Maske und heller Verlauf sind weg. Das Foto füllt jetzt den ganzen oberen Bereich, auch auf dem Handy. Es ist gleichmässig abgedunkelt (links etwas stärker), damit die Schrift gut lesbar ist.
+- **Schrift:** Der Titel ist weiss, «DIE LEUTE,» bleibt orange. Die Suchkarte bleibt weiss.
+- **Titel:** «Wir finden die Leute, die keiner findet.» wird zu «**Wir kennen die Leute, die keiner findet.**», damit «finden» nicht zweimal vorkommt.
+- **Zurücknehmen:** Abschnitt 36 in `design-sand.css` löschen.
