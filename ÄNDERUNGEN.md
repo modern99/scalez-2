@@ -940,3 +940,13 @@ Quentin und wir haben parallel auf `design/startseite` gearbeitet. Beide Stände
 - **Schlusszeile:** «Vier Fachbereiche. Die ganze Deutschschweiz. Eine Besetzung nach der anderen.»
 - **Texte:** Neu geschrieben und abgeleitet aus Aussagen, die schon auf der Website stehen (Haltung, Werte, Texte von Max und Kevin im Team). Keine neuen Zahlen oder Versprechen. **Bitte von Max bestätigen.**
 - **CSS:** Abschnitt 66.
+
+### 122. Über uns › «Unsere Vision» vereinfacht
+- Wunsch Max: Nr. 121 war zu unruhig, mit zu vielen Schriftgrössen und Elementen links und rechts. Jetzt liest sich alles in einer Spalte von oben nach unten.
+- **Aufbau:**
+  1. Dachzeile «Unsere Vision».
+  2. Titel «Recruiting, dem man wieder **vertraut.**»
+  3. Ein Satz: Wir wollen, dass man bei Recruiting nicht mehr an Massenmails denkt, sondern an einen Menschen, der zuhört, ehrlich ist und die richtigen Leute zusammenbringt.
+  4. Drei ruhige Spalten mit oranger Linie oben, je ein kurzer Titel und ein Satz: **Für Fachkräfte**, **Für Unternehmen**, **Für alle Beteiligten**.
+- **Weggefallen:** die Karten mit Nummern, «Heute oft» und «Unser Ziel», der Text oben rechts und die Schlusszeile.
+- Nur noch drei Schriftgrössen: Titel, Fliesstext und Spaltentitel. Auf dem Handy stehen die drei Spalten untereinander.
