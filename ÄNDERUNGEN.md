@@ -878,3 +878,11 @@ Quentin und wir haben parallel auf `design/startseite` gearbeitet. Beide Stände
 - Ein Klick auf E-Mail öffnet das Mailprogramm, auf Telefon ruft das Handy direkt an, LinkedIn öffnet sich in einem neuen Tab.
 - In den strukturierten Daten von Max (Person) steht das LinkedIn-Profil als `sameAs`.
 - CSS: Abschnitt 61 in `design-sand.css`.
+
+### 114. Neue Titel: Max ist Managing Partner, Kevin ist Managing Director
+- Auf der ganzen Website sind die alten Titel ersetzt (76 Dateien): sichtbare Texte, Bildbeschreibungen (alt-Texte) und die Angaben für Google (`jobTitle`).
+- **Max Schönpflug:** vorher «Founder», «Gründer», «Gründer und Headhunter», «Gründer & Geschäftsführer», «Founder/Gründer von ScaleZ». Jetzt «Managing Partner» bzw. «Managing Partner bei ScaleZ».
+- **Kevin Kigle:** vorher «Partner», «Partner und Headhunter», «Partner bei ScaleZ». Jetzt «Managing Director» bzw. «Managing Director bei ScaleZ».
+- **Betroffen sind unter anderem:** Über uns, Team auf der Startseite, Autorenzeilen der Blogartikel, Abschlussblöcke mit Kevin oder Max auf allen Seiten, Stelleninserate und die Blogsuche.
+- **Quentins Bausystem:** In `tools/build.mjs` stehen die Autoren mit den neuen Titeln, die Blog- und Jobseiten sind neu erzeugt (`build --vergleich`: alle aktuell, Tests 9/9).
+- **Nicht geändert:** andere Bedeutungen von «Partner», etwa «Partner-Recruiter» oder «Kunden oder Partner».

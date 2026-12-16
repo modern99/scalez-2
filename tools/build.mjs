@@ -17,8 +17,8 @@ const ORG = `${BASIS}/#organization`;
 /* alles, was nicht auf die Website gehört */
 const NICHT_AUSLIEFERN = new Set(['.git', '.github', '.claude', '.gitignore', 'content', 'vorlagen', 'lib', 'tools', 'dist', 'node_modules', 'CLAUDE.md', 'STYLEGUIDE.md', 'ÄNDERUNGEN.md', 'README.md']);
 const AUTOREN = {
-  max: { name: 'Max Schönpflug', rolle: 'Founder von ScaleZ', beruf: 'Founder', zeile: 'Gründer und Headhunter', alt: 'Max Schönpflug, Gründer von ScaleZ', bild: 'assets/images/max-schoenpflug-portrait-450.webp' },
-  kevin: { name: 'Kevin Kigle', rolle: 'Partner bei ScaleZ', beruf: 'Partner', zeile: 'Partner und Headhunter', alt: 'Kevin Kigle, Partner bei ScaleZ', bild: 'assets/images/kevin-kigle-portrait-gross-450.webp' }
+  max: { name: 'Max Schönpflug', rolle: 'Managing Partner bei ScaleZ', beruf: 'Managing Partner', zeile: 'Managing Partner', alt: 'Max Schönpflug, Managing Partner bei ScaleZ', bild: 'assets/images/max-schoenpflug-portrait-450.webp' },
+  kevin: { name: 'Kevin Kigle', rolle: 'Managing Director bei ScaleZ', beruf: 'Managing Director', zeile: 'Managing Director', alt: 'Kevin Kigle, Managing Director bei ScaleZ', bild: 'assets/images/kevin-kigle-portrait-gross-450.webp' }
 };
 
 /* ---------- Hilfen ---------- */

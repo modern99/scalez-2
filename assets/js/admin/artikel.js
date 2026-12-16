@@ -147,7 +147,7 @@
     },
     vorschau: function (e, d) {
       var q = function (x) { return d.querySelector(x); }, titel = e.titel || 'Titel des Artikels', tag = e.publiziert || A.isoHeute();
-      var person = e.autor === 'kevin' ? ['../../assets/images/kevin-kigle-portrait-gross-450.webp', 'Partner bei ScaleZ'] : ['../../assets/images/max-schoenpflug-portrait-450.webp', 'Founder von ScaleZ'];
+      var person = e.autor === 'kevin' ? ['../../assets/images/kevin-kigle-portrait-gross-450.webp', 'Managing Director bei ScaleZ'] : ['../../assets/images/max-schoenpflug-portrait-450.webp', 'Managing Partner bei ScaleZ'];
       var kategorie = A.Daten.kategorien().find(function (k) { return k.slug === e.kategorie; });
       q('.breadcrumb [aria-current]').textContent = titel;
       q('.blog-artikel__pill').textContent = kategorie ? kategorie.name : 'Kategorie';
@@ -158,7 +158,7 @@
       d.querySelectorAll('.blog-artikel__autor-bild').forEach(function (b) { if (b.getAttribute('src') !== person[0]) b.src = person[0]; });
       q('.blog-artikel__meta-text').innerHTML = '<span class="blog-artikel__autor">' + esc(A.AUTOREN[e.autor]) + '</span>, ' + person[1] + '<br>' + A.datumDe(tag) + ' · ' + A.mehrzahl(minuten(e.html), 'Minute', 'Minuten') + ' Lesezeit';
       q('.page-autorenzeile__bild').src = '../../assets/images/autor-' + (e.autor === 'kevin' ? 'kevin' : 'max') + '-160.webp';
-      q('.page-autorenzeile__name').innerHTML = 'Autor: <a class="text-link" href="#">' + esc(A.AUTOREN[e.autor]) + '</a>, ' + (e.autor === 'kevin' ? 'Partner' : 'Gründer') + ' und Headhunter bei ScaleZ';
+      q('.page-autorenzeile__name').innerHTML = 'Autor: <a class="text-link" href="#">' + esc(A.AUTOREN[e.autor]) + '</a>, ' + (e.autor === 'kevin' ? 'Managing Director' : 'Managing Partner') + ' bei ScaleZ';
       q('.page-autorenzeile__datum').textContent = 'Zuletzt aktualisiert ' + A.datumDe(tag);
       var feld = q('.blog-artikel__text');
       feld.innerHTML = e.html || '<p>Hier steht der Text.</p>'; /* e.html ist gefiltert, siehe saeubern() */
