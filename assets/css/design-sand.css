@@ -1865,3 +1865,38 @@ html body .review-controls__button:hover, html body .review-controls__button:foc
   .lohn-tipps__fuss { flex-direction: column; align-items: stretch; }
   .lohn-tipps__fuss .button { justify-content: center; text-align: center; }
 }
+
+/* 30. Fachbereiche: Ratgeber verfeinert (16.12.2026)
+   Drei gleich breite Spalten, ruhigere Ziffern, Text linksbündig, «Artikel lesen» unten. */
+.fk-fb-neu .mb2-ratgeber-c .lede strong { color: var(--color-core-black); font-weight: 700; }
+.fk-fb-neu .mb2-ratgeber-c .mb2-sweep { margin-top: 2rem; }
+.fk-fb-neu .mb2-ratgeber-c .mb2-sweep__item::before { -webkit-text-stroke-color: rgba(36, 33, 29, 0.3); font-size: clamp(2.6rem, 4.5vw, 3.6rem); transition: color 0.3s ease, -webkit-text-stroke-color 0.3s ease; }
+.fk-fb-neu .mb2-ratgeber-c .mb2-sweep__item:hover::before { color: var(--color-accent); -webkit-text-stroke-color: var(--color-accent); }
+.fk-fb-neu .mb2-ratgeber-c .mb2-sweep__item p:not(.tag) { text-align: left !important; hyphens: manual !important; }
+.fk-fb-neu .mb2-ratgeber-c .mb2-sweep__item h3 { margin-top: 0.9rem; }
+.fk-fb-neu .mb2-ratgeber-c .mb2-sweep__mehr { margin-top: auto; padding-top: 1.25rem; color: var(--color-core-black); font-size: 0.85rem; font-weight: 700; }
+.fk-fb-neu .mb2-ratgeber-c .mb2-sweep__mehr::after { content: " →"; color: var(--color-accent); transition: margin-left 0.25s ease; }
+.fk-fb-neu .mb2-ratgeber-c .mb2-sweep__item:hover .mb2-sweep__mehr::after { margin-left: 0.25rem; }
+@media (min-width: 60em) {
+  .fk-fb-neu .mb2-ratgeber-c .mb2-sweep { column-gap: 4rem; }
+  .fk-fb-neu .mb2-ratgeber-c .mb2-sweep__item { padding-inline: 0 !important; border-left: 0 !important; }
+  .fk-fb-neu .mb2-ratgeber-c .mb2-sweep__item + .mb2-sweep__item::after { content: ""; position: absolute; top: 0; bottom: 0; left: -2rem; width: 1px; background: rgba(36, 33, 29, 0.15); }
+}
+@media (max-width: 59.99em) {
+  .fk-fb-neu .mb2-ratgeber-c .mb2-sweep { gap: 0; }
+  .fk-fb-neu .mb2-ratgeber-c .mb2-sweep__item { padding: 1.5rem 0; }
+  .fk-fb-neu .mb2-ratgeber-c .mb2-sweep__item + .mb2-sweep__item { border-top: 1px solid rgba(36, 33, 29, 0.15); }
+  .fk-fb-neu .mb2-ratgeber-c .mb2-sweep__item::before { font-size: 2.4rem; }
+}
+.page-autorenzeile__text, .page-autorenzeile__text span { text-align: left !important; hyphens: manual !important; }
+
+/* 31. Leistung: ✕ und ✓ gleich gross und gleich orange (16.12.2026) */
+.fk-leistung .fk-leistung__ohne { padding-left: 2.3rem !important; }
+.fk-leistung__ohne::before, .fk-leistung__mit::before {
+  position: absolute; left: 0; top: 0; display: grid; place-items: center;
+  width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  background: var(--color-accent); color: var(--color-pure-white);
+  font-size: 0.8rem; font-weight: 700; line-height: 1;
+}
+.fk-leistung__ohne::before { content: "✕"; }
+.fk-leistung__mit::before { content: "✓"; }

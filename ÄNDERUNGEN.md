@@ -399,3 +399,15 @@ Gilt für alle vier Fachbereiche.
   - Darunter liegt über die ganze Breite ein heller Fuss mit dem Satz «Wir sagen dir, was für dich realistisch ist.» und dem Knopf «Termin buchen».
   - Auf dem Handy stehen die Spalten untereinander, und der Knopf ist breit.
   - Die Texte sind unverändert.
+
+### 49. Ratgeber verfeinert, ✕ und ✓ in der Leistung gleich
+Gilt für alle vier Fachbereiche.
+- **Ratgeber:** Die Idee bleibt, nur die Optik ist ruhiger und stimmiger.
+  - Die Einleitung hat jetzt den orangen Strich wie alle anderen Bereiche: «**Weiterlesen.** Artikel aus unserem Ratgeber, passend zu deinem Fachbereich.»
+  - Die drei Spalten sind gleich breit, die Trennlinien stehen genau in der Mitte.
+  - Die grossen Ziffern 01–03 sind heller und werden beim Drüberfahren orange.
+  - Die Texte sind linksbündig, es gibt keine Lücken mehr durch Blocksatz.
+  - Unten in jeder Spalte steht «Artikel lesen →».
+  - Auf dem Handy trennen feine Linien die Artikel.
+- **Unsere Leistung:** Die ✕ bei «Allein suchen» und die ✓ bei «Mit ScaleZ» sind jetzt identisch: gleich grosser oranger Kreis, weisses Zeichen, gleiche Grösse.
+- **Autorenzeile:** Sie ist auf dem Handy linksbündig, ohne Lücken im Text.
