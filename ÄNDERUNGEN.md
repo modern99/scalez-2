@@ -335,3 +335,9 @@ Gilt nur für die Seite Fachkräfte › Fachbereiche › Bauwesen.
   - Unten steht ein kurzer Satz und der Knopf «Termin buchen».
   - Auf dem Handy steht pro Zeile zuerst «Allein suchen», dann «Mit ScaleZ». Der Knopf ist dort so breit wie die Karte.
 - Technisch: neue Klassen `.fk-leistung…`, CSS in `assets/css/design-sand.css` Abschnitt 25. Die anderen drei Fachbereiche haben die alte Leistung und Reihenfolge behalten.
+
+### 39. Neue Leistung und Reihenfolge auf allen Fachbereichen
+Gebäudetechnik, Industrie & Technik und Finance haben jetzt denselben Aufbau wie Bauwesen (siehe Eintrag 38).
+- **Reihenfolge:** Hero, Unsere Leistung, Berufe, Karriere, Lohn, Arbeitsmarkt, Aktuelle Jobs, Warum ScaleZ, Ablauf, Bewertungen, FAQ, Ratgeber, Abschluss.
+- **Unsere Leistung:** drei Kernaussagen, der Vergleich «Allein suchen» gegen «Mit ScaleZ» und der Knopf «Termin buchen». Im Punkt zu den verdeckten Stellen wird jeweils die eigene Branche genannt.
+- **Berufe:** Die Frage «Welche Jobs … besetzen wir?» ist auch hier fett.
