@@ -1050,3 +1050,26 @@ Wunsch Max: Im Admin-Bereich sollen sich bei Blogbeiträgen Bilder hochladen las
   - Das Namensschild «Kevin Kigle» ist entfernt, der Alt-Text ist angepasst.
   - Auf dem Handy wird das Bild im Querformat gezeigt.
 - Das Foto `team-kevin-brennerei` wird damit auf der Website nicht mehr verwendet. Die Datei bleibt im Ordner.
+
+### 132. Blocksatz nur für Fliesstext, Überschriften sauber umbrochen, «Unsere Zahlen» mit längeren Texten
+Korrektur Max: Der Blocksatz hatte sich auch auf Titel übertragen, z.B. die Kacheln «Alles für Fachkräfte im Überblick» auf der Startseite, mit grossen Lücken. Blocksatz gehört nur zu richtigen Texten.
+- **Blocksatz (CSS Abschnitt 69 neu gefasst):**
+  - Im Blocksatz stehen nur Absätze, Beschreibungen und Listenpunkte, die selbst nur Text enthalten.
+  - Nicht mehr im Blocksatz: Titel, Namen, Rollen, Zahlen, Löhne, Dachzeilen, Chips, Zitate in grosser Schrift, grosse Aussagesätze und Kacheln mit Links.
+  - Ebenfalls nicht im Blocksatz: Häkchen- und Stichpunktlisten mit Vorteilen. Einleitungen (`.lede`) und Quellenlisten mit Links stehen dagegen im Blocksatz.
+  - Eine automatische Prüfung über alle 73 Seiten (Computer und Handy) findet keine mehrzeiligen Titel oder fetten oder grossen Texte mehr im Blocksatz.
+  - Die Silbentrennung ist etwas feiner eingestellt, damit weniger Lücken entstehen.
+- **Startseite «Unsere Zahlen sprechen für sich»:**
+  - Die vier Erklärtexte sind länger, ungefähr gleich lang und nutzen die volle Spaltenbreite. Auf dem Computer sind alle vier Spalten gleich hoch (je 5 Zeilen).
+  - Die Aussagen stammen von «Warum ScaleZ», dem Ablauf und der Fachkräfte-Seite: Suchfrist ohne zusätzliches Honorar verlängerbar, nur Personen, die fachlich passen und wechseln möchten, fester Ansprechpartner, Antwort innert zwei Arbeitstagen.
+  - Auf dem Handy stehen die Zahlen untereinander statt in zwei schmalen Spalten.
+- **Startseite «Die Köpfe hinter ScaleZ»:** Der Titel bricht jetzt sauber um, «ScaleZ» steht auf der zweiten Zeile (vorher «Die Köpfe / hinter ScaleZ»).
+- **Hero-Titel auf allen Seiten:**
+  - Gezielte Umbrüche an sinnvollen Stellen, z.B. «Häufige Fragen / von Fachkräften.», «Noch Fragen? / Hier die Antworten.», «Warum Sie mit uns / zusammenarbeiten sollten.» (vorher z.B. «Häufige / Fragen von / Fachkräften.»).
+  - Der farbige zweite Teil (z.B. «deinen nächsten Job.») steht immer auf eigener Zeile. Ausnahme: «Let’s Talk» auf Kontakt bleibt einzeilig.
+  - «Was Fachkräfte über ScaleZ sagen.» heisst neu «Was Fachkräfte über uns sagen.», damit es auf zwei Zeilen passt.
+- **Handy:**
+  - Alle Hero-Titel sind gleich gross, 2.4 rem. Vorher waren es je nach Seite 35 bis 52 px, die grossen brachen in vier bis fünf Zeilen.
+  - Die langen SEO-Titel der Unternehmen-Seiten sind 2 rem gross.
+  - Lange Titel brechen dort ohne die zusätzlichen Computer-Umbrüche um (`br.br-gross`).
+- Alle Seiten geprüft: keine Fehler, kein Überlauf, Kontrast in Ordnung. Build `--vergleich` ist aktuell.

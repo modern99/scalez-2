@@ -3752,15 +3752,21 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
    In einer Cascade Layer, weil wichtige (!important) Angaben in einer Layer alle !important-Angaben ausserhalb schlagen, egal wie
    spezifisch. So gilt die Regel auch gegen die vielen älteren «text-align: left !important». Zurücknehmen: Block löschen. */
 @layer blocksatz {
-  main :is(p, li, dd, figcaption, blockquote):not(.fk-bw-leer__text, .job-detail__note, .job-detail__contact, .uu2-vergleich *) {
+  /* Nur echter Fliesstext (17.12.2026, Korrektur Max): Absätze, Beschreibungen und reine Text-Listenpunkte. Nicht: Titel, Namen, Rollen,
+     Zahlen, Dachzeilen, Kacheln mit Links, grosse Schrift. Listenpunkte nur, wenn sie selbst nur Text enthalten (sonst würde der Blocksatz
+     an Titel in Kacheln vererbt, z.B. «Alles für Fachkräfte im Überblick»). */
+  /* Einleitungen (.lede) sind immer Fliesstext */
+  main p.lede, main :is(p, dd, figcaption, li:not([class]):not(:has(p, div, h2, h3, h4, img, button, figure, ul, ol, a[class]:only-child, a[class*="button"]))):not(.fk-bw-leer__text, .job-detail__note, .job-detail__contact, .uu2-vergleich *, [class*="titel"], [class*="title"], [class*="name"], [class*="wert"], [class*="role"], [class*="rolle"], [class*="eyebrow"], [class*="label"], [class*="datum"], [class*="date"], [class*="pill"], [class*="kopf"], [class*="head"], [class*="meta"], [class*="kicker"], [class*="aussage"], [class*="zitat__autor"], [class*="author"], [class*="lohn"], [class*="wort"], [class*="__satz"], [class*="chip"], [class*="__zeit"], [class*="zitat"], [class*="wahl__hinweis"], .fk-leistung__fuss > p, .uw2-karte--aktion > p, [class*="haken"] > li, [class*="punkte"] > li, .breadcrumb *, nav *) {
     text-align: justify !important;
     text-justify: inter-word;
     -webkit-hyphens: auto !important;
     hyphens: auto !important;
-    hyphenate-limit-chars: 8 3 3;
+    hyphenate-limit-chars: 6 3 2;
     -webkit-hyphenate-limit-before: 3;
-    -webkit-hyphenate-limit-after: 3;
+    -webkit-hyphenate-limit-after: 2;
   }
+  /* Kacheln mit Links (z.B. Startseite «Alles für …») nie im Blocksatz, auch wenn eine ältere Regel es vererbt */
+  main :is(a, button, h1, h2, h3, h4, [class*="titel"], [class*="title"]) { text-align: inherit; }
 }
 
 /* 70. Über uns › Haltung neu (16.12.2026, Wunsch Max): Bild von Kevin links, rechts Titel und Vergleich «Grosse Agentur / ScaleZ»
@@ -3798,3 +3804,29 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
   .uu2 .uu2-vergleich__zeile { grid-template-columns: 1fr; gap: 0.5rem; }
   .uu2 .uu2-vergleich__thema { margin-bottom: 0.15rem !important; }
 }
+
+/* 71. Startseite «Unsere Zahlen» (17.12.2026, Wunsch Max): längere Texte in voller Spaltenbreite, damit die vier Spalten gleich hoch
+   und ruhig wirken; Blocksatz wie überall. Auf dem Handy untereinander (zwei schmale Spalten rissen im Blocksatz Lücken). */
+.start-zahlen__text { max-width: none !important; }
+@media (max-width: 39.99em) {
+  .start-zahlen__liste { grid-template-columns: 1fr !important; }
+  .start-zahlen__item, .start-zahlen__item:nth-child(n) { padding: 1.25rem 0 0 !important; border-left: 0 !important; }
+  .start-zahlen__item + .start-zahlen__item { margin-top: 1.25rem; border-top: 1px solid rgba(36, 33, 29, 0.15) !important; }
+}
+
+/* 72. Überschriften sauber umbrechen (17.12.2026): kein einzelnes Wort allein in der letzten Zeile (text-wrap: pretty),
+   Überschriften nie im Blocksatz und ohne Silbentrennung. Gezielte Umbrüche stehen im HTML (z.B. «Die Köpfe hinter / ScaleZ»). */
+main :is(h1, h2, h3) { text-wrap: pretty; }
+/* Hero-Titel: gezielte Umbrüche (<br>) im HTML; der farbige zweite Teil (<span>) steht immer auf eigener Zeile.
+   Innerhalb eines Teils gleichmässig umbrechen (balance), Titel breit genug, damit ein Teil auf dem Computer auf eine Zeile passt. */
+main .hero__title { max-width: 24em !important; text-wrap: balance; }
+main .hero__title > span { display: block; }
+main .hero__title br { display: block; }
+/* «Let’s Talk» (Kontakt) bleibt einzeilig */
+main .ko2-hero__titel > span { display: inline; }
+/* Handy: alle Hero-Titel gleich gross (vorher 35 bis 52 px, die grossen brachen in vier bis fünf Zeilen). In einer Layer, damit es auch
+   gegen ältere !important-Grössen einzelner Seiten gilt. */
+@layer titel { @media (max-width: 39.99em) { main .hero__title { font-size: 2.4rem !important; line-height: 1.05 !important; } } }
+@media (max-width: 39.99em) { main .hero__title br.br-gross { display: none; } } /* Umbruch nur auf grossen Bildschirmen */
+/* Lange Hero-Titel der Unternehmen-Fachbereiche (SEO-Titel mit vielen Wörtern): auf dem Handy etwas kleiner, sonst 5 bis 6 Zeilen */
+@layer titel { @media (max-width: 39.99em) { main .fu2-hero__titel, main .ul2-hero__titel { font-size: 2rem !important; } } }
