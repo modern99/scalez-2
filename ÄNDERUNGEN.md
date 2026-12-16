@@ -230,3 +230,18 @@ Gilt für Bauwesen, Gebäudetechnik, Industrie & Technik und Finance.
 
 ### 27. Fachkräfte-Fachbereiche: Reihenfolge erneut angepasst
 Gilt für alle vier Fachbereiche. Neue Reihenfolge: Hero, Berufe, Arbeitsmarkt, Unsere Leistung, Lohn, Karriere, Aktuelle Jobs, Warum ScaleZ, Ablauf, Bewertungen, FAQ, Ratgeber, Abschluss. Inhalte und Design unverändert.
+
+### 28. Fachkräfte-Fachbereiche: Lohn mit offiziellen Zahlen neu aufgebaut
+Gilt für alle vier Fachbereiche. Die alte Lohntabelle mischte Werte aus ScaleZ-Mandaten, Jobportalen (jobs.ch, lohncheck.ch) und privaten Salärstudien (Careerplus, Robert Half). Sie ist ersetzt durch nur offizielle Zahlen mit Quelle.
+- **Mindestlöhne 2026** (oben, als Kacheln, Monatslohn, 13 Monatslöhne):
+  - Bauwesen: LMV Bauhauptgewerbe, Lohntabelle 2026 (Lohnklasse Q CHF 5'830–5'988, Vorarbeiter V CHF 6'179–6'702, je nach Lohnzone) und Baukadervertrag ab 1.3.2026 (Polier und Werkmeister CHF 6'333–6'847).
+  - Gebäudetechnik: GAV Gebäudetechnik (Installateur EFZ ab Lehrabschluss CHF 4'600, ab 5. Jahr CHF 5'300) und GAV Elektrobranche (Elektroinstallateur EFZ nach EFZ CHF 4'500, nach einem Jahr CHF 5'000).
+  - Industrie & Technik: GAV MEM, Zusatzvereinbarung 2026 (Region A CHF 4'163, mit Berufslehre CHF 4'463; Region B CHF 3'892, mit Berufslehre CHF 4'192).
+  - Finance: kein GAV mit Mindestlohn, darum keine Kacheln.
+  Alle Werte sind mit den Original-PDFs der Sozialpartner abgeglichen und verlinkt.
+- **Marktlöhne nach Funktion:** Bundesamt für Statistik, Statistischer Lohnrechner Salarium (Lohnstrukturerhebung 2024). Für jede Zeile gilt dasselbe Profil (Grossregion Zürich, 35 Jahre, 5 Dienstjahre, Firma ab 50 Mitarbeitenden, 40 Stunden, Mann, mit 13. Monatslohn, ohne Bonus). Pro Zeile sind Ausbildung, Stellung und Branche angegeben. Gezeigt werden Median und mittlere Hälfte (25 bis 75 Prozent) als Jahreslohn (Monatswert × 12, auf CHF 100 gerundet). Die Spannen sind dadurch eng und vergleichbar.
+- **Geordnet nach Berufsklasse:** Mit Lehre (EFZ), Mit Weiterbildung (HF, eidg. Fachausweis), Mit Studium (FH), Kader und Leitung. Innerhalb einer Klasse nach Median.
+- Wo das BFS keine Unterscheidung kennt (gleiche Berufsgruppe, Ausbildung und Branche), sind Funktionen zusammengefasst, z. B. «Polier und Bauführung Hochbau» oder «Gebäudetechnikplanung und Elektroplanung». Eigene Schätzungen gibt es keine.
+- **Design:** ruhige weisse Karten, Spannen als feine graue Balken mit schwarzem Median-Punkt, Quelle und Profil klein darunter. Die schrägen Zettel «Was bewegt deinen Lohn am stärksten?» und «Wie hilft dir ScaleZ beim Lohn?» sind ersetzt durch eine helle Karte links und eine dunkle Karte rechts mit dem Knopf «Termin buchen».
+- Texte: Die Einleitungen passen jetzt zu den neuen Zahlen. Bei Finance stützt sich der Satz zum Fachausweis jetzt auf die BFS-Werte (rund CHF 19'700 pro Jahr mehr als mit Lehre allein) statt auf Careerplus.
+- Für Quentin: Der Hinweis «VOR LIVEGANG DRINGEND (Kundenabstimmung A1)» zum Baukadervertrag bleibt stehen, ist mit der neuen Kachel aber erledigt. Die Kommentare zur LMV-Tabelle «liefert der Kunde» und zum nicht benannten Inserat sind mit den alten Zeilen entfallen. `lohn-balken.js` wird auf diesen Seiten nicht mehr gebraucht, ist aber noch eingebunden und harmlos.

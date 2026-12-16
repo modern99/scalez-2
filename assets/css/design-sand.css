@@ -1555,3 +1555,67 @@ a.ablauf-un-link:not(.button):is(:hover, :focus-visible) {
 @media (max-width: 37.49em) { .fk-warum__punkt { grid-template-columns: 2.25rem minmax(0, 1fr); } }
 .fk-warum__name strong { color: var(--color-pure-white) !important; }
 .fk-warum__name span { color: rgb(255 255 255 / 0.78) !important; }
+
+/* 23d. Fachkräfte-Fachbereiche: Lohn neu (16.12.2026)
+   Offizielle Zahlen: BFS-Lohnrechner Salarium (LSE 2024) und Mindestlöhne aus GAV/LMV.
+   Statisches HTML, kein Skript nötig (lohn-balken.js greift hier nicht mehr). */
+.lohn-neu { --ln-linie: rgba(36, 33, 29, 0.12); margin-top: var(--space-xl); }
+.lohn-neu p, .lohn-neu li { text-align: left !important; hyphens: manual !important; }
+.lohn-neu__label { margin: 0 0 1rem !important; color: #6f6a64 !important; font-size: 0.6875rem !important; font-weight: 600 !important; letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* Mindestlöhne: ruhige Kacheln */
+.lohn-neu__gav { margin-bottom: 1.25rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); border: 1px solid var(--ln-linie); border-radius: 1.25rem; background: var(--color-pure-white); }
+.lohn-neu__gav-liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.lohn-neu__gav-item { display: flex; flex-direction: column; gap: 0.35rem; padding: 1rem 1.1rem; border-radius: 0.9rem; background: #f6f2ed; }
+.lohn-neu__gav-name { color: #5d5850; font-size: 0.85rem; line-height: 1.4; }
+.lohn-neu__gav-wert { color: var(--color-core-black); font-size: 1.15rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.lohn-neu__gav-wert small { color: #6f6a64; font-size: 0.8rem; font-weight: 500; }
+
+/* Marktlöhne: Liste mit Spannen-Balken */
+.lohn-neu__markt { padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.25rem, 2.5vw, 1.75rem) 0.5rem; border: 1px solid var(--ln-linie); border-radius: 1.25rem; background: var(--color-pure-white); }
+.lohn-neu__kopf { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1.5rem; }
+.lohn-neu__legende { display: flex; gap: 1.25rem; margin: 0 0 1rem !important; color: #6f6a64 !important; font-size: 0.75rem !important; }
+.lohn-neu__legende span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.lohn-neu__legende i { display: inline-block; }
+.lohn-neu__legende .lg-spanne { width: 1.4rem; height: 0.45rem; border-radius: 1rem; background: rgba(36, 33, 29, 0.22); }
+.lohn-neu__legende .lg-median { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--color-core-black); }
+.lohn-neu__raster { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 10.5rem; column-gap: 1.5rem; align-items: center; }
+.lohn-neu__achse { grid-column: 2; position: relative; height: 1.1rem; }
+.lohn-neu__achse span { position: absolute; top: 0; transform: translateX(-50%); color: #8a847c; font-size: 0.6875rem; font-variant-numeric: tabular-nums; }
+.lohn-neu__achse span:first-child { transform: none; }
+.lohn-neu__achse span:last-child { transform: translateX(-100%); }
+.lohn-neu__klasse { margin: 1.25rem 0 0 !important; padding: 0 0 0.6rem !important; border-bottom: 1px solid var(--color-core-black); color: var(--color-core-black) !important; font-size: 0.8125rem !important; font-weight: 700 !important; letter-spacing: 0.02em; text-align: left !important; }
+.lohn-neu__liste { margin: 0; padding: 0; list-style: none; }
+.lohn-neu__zeile { padding: 0.95rem 0; border-bottom: 1px solid var(--ln-linie); }
+.lohn-neu__zeile:last-child { border-bottom: 0; }
+.lohn-neu__name { display: block; color: var(--color-core-black); font-size: 0.95rem; font-weight: 700; line-height: 1.3; }
+.lohn-neu__meta { display: block; margin-top: 0.2rem; color: #6f6a64; font-size: 0.75rem; }
+.lohn-neu__spur { position: relative; height: 0.5rem; border-radius: 1rem; background: repeating-linear-gradient(90deg, rgba(36,33,29,0.08) 0 1px, transparent 1px calc(100% / var(--ticks, 4))); }
+.lohn-neu__balken { position: absolute; top: 0; bottom: 0; border-radius: 1rem; background: rgba(36, 33, 29, 0.22); }
+.lohn-neu__median { position: absolute; top: 50%; width: 0.75rem; height: 0.75rem; border: 2px solid var(--color-pure-white); border-radius: 50%; background: var(--color-core-black); transform: translate(-50%, -50%); }
+.lohn-neu__zeile:hover .lohn-neu__median { background: var(--color-accent); }
+.lohn-neu__betrag { text-align: right; }
+.lohn-neu__betrag strong { display: block; color: var(--color-core-black); font-size: 1rem; font-variant-numeric: tabular-nums; }
+.lohn-neu__betrag span { display: block; color: #6f6a64; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.lohn-neu__quelle { margin: 1rem 0 0 !important; color: #6f6a64 !important; font-size: 0.75rem !important; line-height: 1.55 !important; }
+.lohn-neu__quelle a { color: inherit !important; }
+.lohn-neu__fuss { margin: 1rem 0 0 !important; padding: 0 0.25rem; color: #6f6a64 !important; font-size: 0.75rem !important; line-height: 1.6 !important; }
+.lohn-neu__fuss a { color: inherit !important; }
+
+/* Unter der Tabelle: Lohntreiber links, dunkle ScaleZ-Karte rechts */
+.lohn-neu__unten { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin-top: var(--space-l); }
+.lohn-neu__tipp { padding: clamp(1.5rem, 3vw, 2rem); border: 1px solid var(--ln-linie); border-radius: 1.25rem; }
+.lohn-neu__tipp h3, .lohn-neu__hilfe h3 { margin: 0 0 0.75rem !important; font-size: 1.2rem !important; line-height: 1.3 !important; text-align: left !important; }
+.lohn-neu__tipp p { margin: 0 !important; color: #5d5850 !important; font-size: 0.98rem !important; line-height: 1.65 !important; }
+.lohn-neu__hilfe { display: flex; flex-direction: column; padding: clamp(1.5rem, 3vw, 2rem); border-radius: 1.25rem; background: var(--color-core-black); }
+.lohn-neu__hilfe h3 { color: var(--color-pure-white) !important; }
+.lohn-neu__hilfe p { margin: 0 0 1.5rem !important; color: rgb(255 255 255 / 0.82) !important; font-size: 0.98rem !important; line-height: 1.65 !important; }
+.lohn-neu__hilfe .action-row { margin: auto 0 0 !important; justify-content: flex-start !important; }
+.lohn-neu__hilfe .action-row__note { color: rgb(255 255 255 / 0.7) !important; }
+
+@media (max-width: 59.99em) {
+  .lohn-neu__raster { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.6rem; }
+  .lohn-neu__kopf .lohn-neu__achse { display: none; }
+  .lohn-neu__zeile .lohn-neu__spur { grid-column: 1 / -1; grid-row: 2; }
+  .lohn-neu__unten { grid-template-columns: minmax(0, 1fr); }
+}
