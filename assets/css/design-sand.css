@@ -3748,11 +3748,11 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 /* 69. Einheitlicher Blocksatz (16.12.2026, Wunsch Max): Auf jeder Seite stehen alle Fliesstexte im Blocksatz, also Absätze, Listen,
    Werte, Bildunterschriften, Karten- und Teamtexte und die Heros. Silbentrennung (lang="de") verhindert grosse Wortlücken.
    Die letzte Zeile bleibt linksbündig, einzeilige Texte sehen also aus wie bisher. Bewusst zentrierte Texte bleiben zentriert
-   (leere Trefferliste, Hinweis und Kontakt im Stellen-Seitenkasten).
+   (leere Trefferliste, Hinweis und Kontakt im Stellen-Seitenkasten). Ausnahme: Zellen der Vergleichstabelle auf Über uns (kurze Tabellentexte).
    In einer Cascade Layer, weil wichtige (!important) Angaben in einer Layer alle !important-Angaben ausserhalb schlagen, egal wie
    spezifisch. So gilt die Regel auch gegen die vielen älteren «text-align: left !important». Zurücknehmen: Block löschen. */
 @layer blocksatz {
-  main :is(p, li, dd, figcaption, blockquote):not(.fk-bw-leer__text, .job-detail__note, .job-detail__contact) {
+  main :is(p, li, dd, figcaption, blockquote):not(.fk-bw-leer__text, .job-detail__note, .job-detail__contact, .uu2-vergleich *) {
     text-align: justify !important;
     text-justify: inter-word;
     -webkit-hyphens: auto !important;
@@ -3761,4 +3761,40 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
     -webkit-hyphenate-limit-before: 3;
     -webkit-hyphenate-limit-after: 3;
   }
+}
+
+/* 70. Über uns › Haltung neu (16.12.2026, Wunsch Max): Bild von Kevin links, rechts Titel und Vergleich «Grosse Agentur / ScaleZ»
+   als weisse Tafel mit vier Zeilen. Gleiche Schriftgrössen wie die übrigen Bereiche (h2, Lede, Fliesstext), keine neuen Farben. */
+.uu2 .uu2-haltung--neu .uu2-haltung__raster { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.uu2 .uu2-haltung__bild { position: relative; margin: 0; }
+.uu2 .uu2-haltung__bild img { display: block; width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: 50% 45%; border-radius: 1.25rem; }
+.uu2 .uu2-haltung__bild figcaption { position: absolute; left: 1rem; bottom: 1rem; padding: 0.45rem 0.85rem; border-radius: 999px; background: rgba(255, 255, 255, 0.92); color: var(--color-core-black); font-size: 0.8rem; font-weight: 600; line-height: 1.2; text-align: left !important; }
+.uu2 .uu2-haltung__inhalt h2 { margin: 0 0 1rem; }
+.uu2 .uu2-haltung__inhalt h2 span { color: inherit; box-shadow: inset 0 -0.14em 0 var(--color-signal-orange); } /* Orange als Unterstrich: oranger Text auf Sand hat zu wenig Kontrast */
+.uu2 .uu2-haltung__inhalt .uu2-abschnitt__lede { margin: 0 0 2rem !important; max-width: 34rem; }
+.uu2 .uu2-vergleich { padding: 0.5rem 1.75rem; border-radius: 1.25rem; background: var(--color-pure-white, #fff); }
+.uu2 .uu2-vergleich__kopf, .uu2 .uu2-vergleich__zeile { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) minmax(0, 1.3fr); gap: 1.25rem; align-items: start; }
+.uu2 .uu2-vergleich__kopf { margin: 0 !important; padding: 1rem 0 0.75rem; border-bottom: 1px solid #e4ded5; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6a655f; }
+.uu2 .uu2-vergleich__kopf span:last-child { color: var(--color-core-black); }
+.uu2 .uu2-vergleich__liste { margin: 0; padding: 0; list-style: none; }
+.uu2 .uu2-vergleich__zeile { padding: 1.1rem 0; border-bottom: 1px solid #e4ded5; }
+.uu2 .uu2-vergleich__zeile:last-child { border-bottom: 0; }
+.uu2 .uu2-vergleich__zeile p { margin: 0 !important; font-size: 0.95rem; line-height: 1.5; text-align: left; hyphens: manual !important; }
+.uu2 .uu2-vergleich__thema { display: flex; gap: 0.6rem; align-items: baseline; font-weight: 600; color: var(--color-core-black); }
+.uu2 .uu2-vergleich__nr { color: var(--color-signal-orange); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; }
+.uu2 .uu2-vergleich__gross { display: flex; gap: 0.55rem; color: #6a655f; }
+.uu2 .uu2-vergleich__wir { display: flex; gap: 0.55rem; color: var(--color-core-black); font-weight: 500; }
+.uu2 .uu2-vergleich__zeichen { flex: none; display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; margin-top: 0.05rem; border-radius: 50%; font-size: 0.72rem; font-weight: 700; line-height: 1; }
+.uu2 .uu2-vergleich__gross .uu2-vergleich__zeichen { background: #efeae3; color: #6a655f; }
+.uu2 .uu2-vergleich__wir .uu2-vergleich__zeichen { background: var(--color-signal-orange); color: var(--color-core-black); }
+@media (max-width: 62.5em) {
+  .uu2 .uu2-haltung--neu .uu2-haltung__raster { grid-template-columns: 1fr; }
+  .uu2 .uu2-haltung__bild { order: 2; }
+  .uu2 .uu2-haltung__bild img { aspect-ratio: 4 / 3; object-position: 50% 35%; }
+}
+@media (max-width: 40em) {
+  .uu2 .uu2-vergleich { padding: 0.25rem 1.25rem; }
+  .uu2 .uu2-vergleich__kopf { display: none; }
+  .uu2 .uu2-vergleich__zeile { grid-template-columns: 1fr; gap: 0.5rem; }
+  .uu2 .uu2-vergleich__thema { margin-bottom: 0.15rem !important; }
 }

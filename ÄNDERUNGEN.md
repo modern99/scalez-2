@@ -1027,3 +1027,18 @@ Wunsch Max: Im Admin-Bereich sollen sich bei Blogbeiträgen Bilder hochladen las
 - Wunsch Max: Die Überschrift soll professioneller klingen.
 - **Vorher:** «Jung. Hungrig. Verdammt gut.»
 - **Jetzt:** «Spezialisiert. Persönlich. Verlässlich.» Der gleiche Dreiklang, das letzte Wort wie bisher in Orange. Die drei Wörter stehen für die Fachbereiche, den direkten Ansprechpartner und langfristige Beziehungen, passend zur neuen Mission und Ausrichtung.
+
+### 130. Über uns: Bereich «Unsere Haltung» neu gestaltet
+- Wunsch Max: Der bisherige grosse Satz («Wir sind kein Konzern und wollen keiner sein…») war zu aussagelos. Der Bereich soll neu und besser werden, gern mit einem anderen Bild.
+- **Neu:**
+  - Links steht ein Foto von Kevin vor einem Eingang mit Bäumen, das bisher auf der Seite nicht vorkam (`team-kevin-brennerei`). Unten links ein Namensschild «Kevin Kigle, Managing Director».
+  - Rechts steht der Titel «Kein Konzern. Mit Absicht.», «Mit Absicht» ist orange unterstrichen. Darunter ein kurzer Satz und eine weisse Tafel mit dem direkten Vergleich «Grosse Agentur / ScaleZ» in vier Punkten:
+    - Kontakt: Hotline und wechselnde Berater / Max oder Kevin, vom ersten Gespräch bis zum Vertrag
+    - Entscheidungen: Freigaben über mehrere Stufen / Kurze Wege: Wer mit dir spricht, entscheidet auch
+    - Vorgehen: Lebensläufe im Massenversand / Wenige, geprüfte Profile, nur mit deinem Okay
+    - Fokus: Jede Branche, jede Stelle / Vier Fachbereiche, die wir wirklich kennen
+  - Grosse Agentur ist grau mit ×, ScaleZ schwarz mit orangem ✓.
+- **Handy:** Titel, dann die Punkte untereinander, das Bild darunter im Querformat.
+- **Blocksatz:** Die kurzen Zellen der Vergleichstabelle bleiben linksbündig, denn im Blocksatz rissen sie grosse Lücken. Der Satz darüber steht wie alles andere im Blocksatz.
+- Die Aussagen sind aus dem bisherigen Satz («schnelle Entscheidungen, persönlicher Kontakt, null Bürokratie») und aus Texten der Website abgeleitet. Bitte von Max bestätigen.
+- Technik: CSS Abschnitt 70 in `design-sand.css`, und Abschnitt 69 nimmt `.uu2-vergleich` aus dem Blocksatz aus. Vorlesbar: Jede Zelle sagt «Bei grossen Agenturen:» bzw. «Bei ScaleZ:».
