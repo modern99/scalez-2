@@ -454,84 +454,71 @@
         <p class="rg2-eyebrow">Aktuelle Löhne</p>
         <h2 id="loehne-titel">Welche Löhne sind im Bauwesen üblich?</h2>
         <p class="lede">Mit der kostenlosen Markteinschätzung erhalten Sie zudem eine Lohneinschätzung für Ihre Stelle.</p>
-        <!-- Lohnübersicht (16.12.2026, Q: Tabelle neu): Zeilen nach Quelle gruppiert (GAV/LMV, Mandate ScaleZ, Marktdaten), Balken = Lohnspanne auf gemeinsamer Achse
-             (CHF 60000–140000, Jahreslohn), Punkt = Median wo angegeben. Monatslöhne ohne Balken. Beträge und Quellen 1:1. Spaltenköpfe vorher: Funktion / Lohn brutto / Quelle. -->
-        <div class="fu2-l" role="region" aria-label="Löhne brutto im Bauwesen, Stand 2026">
-        <div class="fu2-l__gruppe fu2-l__gruppe--gav">
-          <div class="fu2-l__gkopf"><h3>Mindestlohn nach Gesamtarbeitsvertrag</h3><p>Das muss mindestens bezahlt werden, wenn der Vertrag gilt.</p></div>
-          <div class="fu2-l__achse" aria-hidden="true"><span></span><span class="fu2-l__ticks"><span style="left:0.00%">60k</span><span style="left:12.50%">70k</span><span style="left:25.00%">80k</span><span style="left:37.50%">90k</span><span style="left:50.00%">100k</span><span style="left:62.50%">110k</span><span style="left:75.00%">120k</span><span style="left:87.50%">130k</span><span style="left:100.00%">140k</span></span><span></span></div>
-          <ul class="fu2-l__liste">
-            <li class="fu2-l__zeile">
-              <span class="fu2-l__info"><span class="fu2-l__name">Baufacharbeiter EFZ mit 3 Jahren Bauerfahrung (LMV Lohnklasse Q)</span><span class="fu2-l__quelle">LMV 2026, je nach Lohnzone</span></span>
-              <span class="fu2-l__spur fu2-l__spur--leer" aria-hidden="true"><span>pro Monat</span></span>
-              <span class="fu2-l__betrag">ab CHF 5'830 pro Monat</span>
-            </li>
-            <li class="fu2-l__zeile">
-              <span class="fu2-l__info"><span class="fu2-l__name">Vorarbeiter (LMV Lohnklasse V)</span><span class="fu2-l__quelle">LMV 2026, je nach Lohnzone</span></span>
-              <span class="fu2-l__spur fu2-l__spur--leer" aria-hidden="true"><span>pro Monat</span></span>
-              <span class="fu2-l__betrag">ab CHF 6'179 pro Monat</span>
-            </li>
-          </ul>
+        <!-- Lohnübersicht (16.12.2026, Q: «genau wie bei Fachkräfte › Bauwesen»): gleicher Baustein .lohn-neu auf allen vier Seiten, Werte 1:1 von der Fachkräfte-Seite
+             (BFS Salarium, Modellrechnung). Reihenfolge: Marktlohn nach Funktion, Quellen, darunter Mindestlohn nach GAV. Vorher: Mandats- und Marktwerte nach Quelle gruppiert (Git-Verlauf). -->
+        <div class="lohn-neu fu2-lohn-neu">
+          <div class="lohn-neu__markt" style="--ticks: 4">
+            <div class="lohn-neu__kopf"><div class="lohn-neu__titelzeile"><h3 class="lohn-neu__titel">Marktlohn nach Funktion</h3><p class="lohn-neu__unterzeile">Das verdienen Fachleute heute. Jahreslohn brutto, Median und mittlere Spanne.</p></div><p class="lohn-neu__legende" aria-hidden="true"><span><i class="lg-spanne"></i>mittlere Hälfte</span><span><i class="lg-median"></i>Median</span></p></div>
+            <div class="lohn-neu__raster lohn-neu__kopf" aria-hidden="true"><span></span><div class="lohn-neu__achse"><span style="left:0.00%">60k</span><span style="left:25.00%">80k</span><span style="left:50.00%">100k</span><span style="left:75.00%">120k</span><span style="left:100.00%">140k</span></div><span></span></div>
+            <h3 class="lohn-neu__klasse">Mit Lehre (EFZ)</h3>
+            <ul class="lohn-neu__liste">
+              <li class="lohn-neu__zeile lohn-neu__raster">
+                <div><span class="lohn-neu__name">Zeichner Architektur und Ingenieurbau</span><span class="lohn-neu__meta">EFZ · ohne Kader · Planungsbüro</span></div>
+                <div class="lohn-neu__spur" aria-hidden="true"><span class="lohn-neu__balken" style="left:13.88%;width:28.25%"></span><span class="lohn-neu__median" style="left:26.62%"></span></div>
+                <div class="lohn-neu__betrag"><strong>CHF 81'300</strong><span>71'100 – 93'700</span></div>
+              </li>
+            </ul>
+            <h3 class="lohn-neu__klasse">Mit Weiterbildung (HF, eidg. Fachausweis)</h3>
+            <ul class="lohn-neu__liste">
+              <li class="lohn-neu__zeile lohn-neu__raster">
+                <div><span class="lohn-neu__name">Immobilien&shy;bewirtschaftung</span><span class="lohn-neu__meta">HF oder eidg. Fachausweis · ohne Kader · Immobilienfirma</span></div>
+                <div class="lohn-neu__spur" aria-hidden="true"><span class="lohn-neu__balken" style="left:35.38%;width:31.00%"></span><span class="lohn-neu__median" style="left:49.88%"></span></div>
+                <div class="lohn-neu__betrag"><strong>CHF 99'900</strong><span>88'300 – 113'100</span></div>
+              </li>
+              <li class="lohn-neu__zeile lohn-neu__raster">
+                <div><span class="lohn-neu__name">Polier und Bauführung Hochbau</span><span class="lohn-neu__meta">HF oder eidg. Fachausweis · unteres Kader · Hochbau</span></div>
+                <div class="lohn-neu__spur" aria-hidden="true"><span class="lohn-neu__balken" style="left:47.38%;width:22.75%"></span><span class="lohn-neu__median" style="left:57.88%"></span></div>
+                <div class="lohn-neu__betrag"><strong>CHF 106'300</strong><span>97'900 – 116'100</span></div>
+              </li>
+              <li class="lohn-neu__zeile lohn-neu__raster">
+                <div><span class="lohn-neu__name">Bauleitung Infrastruktur</span><span class="lohn-neu__meta">HF oder eidg. Fachausweis · unteres Kader · Tiefbau</span></div>
+                <div class="lohn-neu__spur" aria-hidden="true"><span class="lohn-neu__balken" style="left:51.50%;width:23.50%"></span><span class="lohn-neu__median" style="left:62.38%"></span></div>
+                <div class="lohn-neu__betrag"><strong>CHF 109'900</strong><span>101'200 – 120'000</span></div>
+              </li>
+            </ul>
+            <h3 class="lohn-neu__klasse">Mit Studium (FH)</h3>
+            <ul class="lohn-neu__liste">
+              <li class="lohn-neu__zeile lohn-neu__raster">
+                <div><span class="lohn-neu__name">Architektur und Bauingenieurwesen</span><span class="lohn-neu__meta">FH · ohne Kader · Planungsbüro</span></div>
+                <div class="lohn-neu__spur" aria-hidden="true"><span class="lohn-neu__balken" style="left:25.75%;width:32.00%"></span><span class="lohn-neu__median" style="left:40.12%"></span></div>
+                <div class="lohn-neu__betrag"><strong>CHF 92'100</strong><span>80'600 – 106'200</span></div>
+              </li>
+            </ul>
+            <h3 class="lohn-neu__klasse">Kader und Leitung</h3>
+            <ul class="lohn-neu__liste">
+              <li class="lohn-neu__zeile lohn-neu__raster">
+                <div><span class="lohn-neu__name">Projektleitung Planung</span><span class="lohn-neu__meta">FH · unteres Kader · Planungsbüro</span></div>
+                <div class="lohn-neu__spur" aria-hidden="true"><span class="lohn-neu__balken" style="left:35.88%;width:35.12%"></span><span class="lohn-neu__median" style="left:51.75%"></span></div>
+                <div class="lohn-neu__betrag"><strong>CHF 101'400</strong><span>88'700 – 116'800</span></div>
+              </li>
+              <li class="lohn-neu__zeile lohn-neu__raster">
+                <div><span class="lohn-neu__name">Gesamtprojektleitung</span><span class="lohn-neu__meta">FH · mittleres Kader · Planungsbüro</span></div>
+                <div class="lohn-neu__spur" aria-hidden="true"><span class="lohn-neu__balken" style="left:57.50%;width:42.00%"></span><span class="lohn-neu__median" style="left:76.50%"></span></div>
+                <div class="lohn-neu__betrag"><strong>CHF 121'200</strong><span>106'000 – 139'600</span></div>
+              </li>
+            </ul>
+          </div>
+          <p class="lohn-neu__fuss">Marktlöhne: Bundesamt für Statistik, <a class="text-link" href="https://www.salarium.bfs.admin.ch/" rel="noopener">Statistischer Lohnrechner Salarium</a> (Lohnstrukturerhebung 2024, Privatsektor), Stand Dezember 2026. Modellrechnung für ein einheitliches Profil: Grossregion Zürich, 35 Jahre, 5 Dienstjahre, Firma ab 50 Mitarbeitenden, 40 Stunden pro Woche, Mann, mit 13. Monatslohn, ohne Bonus. Jahreslohn brutto ist der Monatswert mal 12 (der 13. Monatslohn ist darin enthalten), auf CHF 100 gerundet. Der Balken zeigt die mittlere Hälfte aller Löhne, der Punkt den Median. Für Frauen weist Salarium bei gleichem Profil rund 7 bis 10 Prozent tiefere Werte aus. In den übrigen Regionen der Deutschschweiz liegen die Werte meist etwas tiefer.</p>
+          <div class="lohn-neu__gav">
+            <div class="lohn-neu__titelzeile"><h3 class="lohn-neu__titel">Mindestlohn nach Gesamtarbeitsvertrag 2026</h3><p class="lohn-neu__unterzeile">Das müssen Sie mindestens bezahlen, wenn ein GAV gilt.</p></div>
+            <ul class="lohn-neu__gav-liste">
+              <li class="lohn-neu__gav-item"><span class="lohn-neu__gav-name">Gelernter Bau-Facharbeiter (LMV Lohnklasse Q)</span><span class="lohn-neu__gav-wert">CHF 5'830 – 5'988 <small>/ Monat</small></span></li>
+              <li class="lohn-neu__gav-item"><span class="lohn-neu__gav-name">Vorarbeiter (LMV Lohnklasse V)</span><span class="lohn-neu__gav-wert">CHF 6'179 – 6'702 <small>/ Monat</small></span></li>
+              <li class="lohn-neu__gav-item"><span class="lohn-neu__gav-name">Polier und Werkmeister (Baukadervertrag, ab 1.3.2026)</span><span class="lohn-neu__gav-wert">CHF 6'333 – 6'847 <small>/ Monat</small></span></li>
+            </ul>
+            <p class="lohn-neu__quelle">Monatslohn brutto, je nach Lohnzone, 13 Monatslöhne. Quellen: <a class="text-link" href="https://shop.baumeister.swiss/shop/document_download.php?document=Anhang+I+-+Lohntabelle+2026.pdf" rel="noopener">LMV Bauhauptgewerbe, Lohntabelle 2026</a> und <a class="text-link" href="https://shop.baumeister.swiss/shop/document_download.php?document=26-03-01_Baukader_DE_web.pdf" rel="noopener">Baukadervertrag 2026</a>.</p>
+          </div>
         </div>
-        <div class="fu2-l__gruppe fu2-l__gruppe--mandat">
-          <div class="fu2-l__gkopf"><h3>Aus unseren Mandaten</h3><p>Lohnbänder aus Stellen, die wir besetzt haben oder gerade besetzen.</p></div>
-          <div class="fu2-l__achse" aria-hidden="true"><span></span><span class="fu2-l__ticks"><span style="left:0.00%">60k</span><span style="left:12.50%">70k</span><span style="left:25.00%">80k</span><span style="left:37.50%">90k</span><span style="left:50.00%">100k</span><span style="left:62.50%">110k</span><span style="left:75.00%">120k</span><span style="left:87.50%">130k</span><span style="left:100.00%">140k</span></span><span></span></div>
-          <ul class="fu2-l__liste">
-            <li class="fu2-l__zeile">
-              <span class="fu2-l__info"><span class="fu2-l__name">Zeichner Tiefbau, Bern</span><span class="fu2-l__quelle">Mandat ScaleZ</span></span>
-              <span class="fu2-l__spur" aria-hidden="true"><span class="fu2-l__balken" style="left:10.00%;width:15.00%"></span></span>
-              <span class="fu2-l__betrag">CHF 68'000 - 80'000</span>
-            </li>
-            <li class="fu2-l__zeile">
-              <span class="fu2-l__info"><span class="fu2-l__name">Zeichner Architektur oder Ingenieurbau, Zürich</span><span class="fu2-l__quelle">Mandat ScaleZ</span></span>
-              <span class="fu2-l__spur" aria-hidden="true"><span class="fu2-l__balken" style="left:18.75%;width:25.00%"></span></span>
-              <span class="fu2-l__betrag">CHF 75'000 - 95'000</span>
-            </li>
-            <li class="fu2-l__zeile">
-              <span class="fu2-l__info"><span class="fu2-l__name">Architektur Entwurf, Baar</span><span class="fu2-l__quelle">Mandat ScaleZ</span></span>
-              <span class="fu2-l__spur" aria-hidden="true"><span class="fu2-l__balken" style="left:37.50%;width:25.00%"></span></span>
-              <span class="fu2-l__betrag">CHF 90'000 - 110'000</span>
-            </li>
-            <li class="fu2-l__zeile">
-              <span class="fu2-l__info"><span class="fu2-l__name">Bauleitung oder Bauingenieur Infrastruktur, Zürich</span><span class="fu2-l__quelle">Mandate ScaleZ</span></span>
-              <span class="fu2-l__spur" aria-hidden="true"><span class="fu2-l__balken" style="left:37.50%;width:31.25%"></span></span>
-              <span class="fu2-l__betrag">CHF 90'000 - 115'000</span>
-            </li>
-            <li class="fu2-l__zeile">
-              <span class="fu2-l__info"><span class="fu2-l__name">Polier Hochbau, Grossraum Zürich</span><span class="fu2-l__quelle">Mandat ScaleZ</span></span>
-              <span class="fu2-l__spur" aria-hidden="true"><span class="fu2-l__balken" style="left:43.75%;width:37.50%"></span></span>
-              <span class="fu2-l__betrag">CHF 95'000 - 125'000</span>
-            </li>
-          </ul>
-        </div>
-        <div class="fu2-l__gruppe fu2-l__gruppe--markt">
-          <div class="fu2-l__gkopf"><h3>Marktdaten</h3><p>Werte aus Lohnstudien und Lohnportalen.</p></div>
-          <div class="fu2-l__achse" aria-hidden="true"><span></span><span class="fu2-l__ticks"><span style="left:0.00%">60k</span><span style="left:12.50%">70k</span><span style="left:25.00%">80k</span><span style="left:37.50%">90k</span><span style="left:50.00%">100k</span><span style="left:62.50%">110k</span><span style="left:75.00%">120k</span><span style="left:87.50%">130k</span><span style="left:100.00%">140k</span></span><span></span></div>
-          <ul class="fu2-l__liste">
-            <li class="fu2-l__zeile">
-              <span class="fu2-l__info"><span class="fu2-l__name">Architektur, Schweizer Durchschnitt</span><span class="fu2-l__quelle">jobs.ch Lohnangaben</span></span>
-              <span class="fu2-l__spur" aria-hidden="true"><span class="fu2-l__balken" style="left:27.50%;width:1.20%"></span></span>
-              <span class="fu2-l__betrag">rund CHF 82'000</span>
-            </li>
-            <li class="fu2-l__zeile">
-              <span class="fu2-l__info"><span class="fu2-l__name">Immobilienbewirtschaftung, Schweiz und Kanton Zürich</span><span class="fu2-l__quelle">jobs.ch Lohnangaben</span></span>
-              <span class="fu2-l__spur" aria-hidden="true"><span class="fu2-l__balken" style="left:31.25%;width:8.75%"></span></span>
-              <span class="fu2-l__betrag">rund CHF 85'000 / 92'000</span>
-            </li>
-            <li class="fu2-l__zeile">
-              <span class="fu2-l__info"><span class="fu2-l__name">Bauführung, Schweizer Median</span><span class="fu2-l__quelle"><a class="text-link" href="https://lohncheck.ch/de/lohn/bau/bauf%C3%BChrer" rel="nofollow">lohncheck.ch</a>, Stand 2026</span></span>
-              <span class="fu2-l__spur" aria-hidden="true"><span class="fu2-l__balken" style="left:36.88%;width:1.20%"></span></span>
-              <span class="fu2-l__betrag">rund CHF 89'500</span>
-            </li>
-            <li class="fu2-l__zeile">
-              <span class="fu2-l__info"><span class="fu2-l__name">Projektleitung Architektur, Zürich</span><span class="fu2-l__quelle">Öffentliches Inserat, Oktober 2026</span></span>
-              <span class="fu2-l__spur" aria-hidden="true"><span class="fu2-l__balken" style="left:81.25%;width:6.25%"></span></span>
-              <span class="fu2-l__betrag">CHF 125'000 - 130'000</span>
-            </li>
-          </ul>
-        </div>
-        </div>
-        <p class="fu2-lohn__notiz">Stand 2026. Jahreslohn brutto für ein Vollzeitpensum, wenn nicht anders angegeben. Im LMV werden 13 Monatslöhne bezahlt. Welche Lohnzone gilt, hängt vom Ort der Firma ab.</p>
         <div class="fu2-reports"><p class="fu2-reports__titel">Lohnreports</p><ul><li><a href="../../../fachkraefte/ratgeber/"><span>Lohn Architekt Schweiz 2026</span><span class="fu2-reports__pfeil" aria-hidden="true">→</span></a></li><li><a href="../../../fachkraefte/ratgeber/"><span>Tiefbau Zürich 2026: Lohn und Karriere als Bauleiter</span><span class="fu2-reports__pfeil" aria-hidden="true">→</span></a></li><li><a href="../../../fachkraefte/ratgeber/"><span>Lohn Immobilienbewirtschafter Schweiz 2026</span><span class="fu2-reports__pfeil" aria-hidden="true">→</span></a></li></ul></div>
         <div class="action-row"><a class="button button--primary button--large" href="../../../kontakt/">Kostenlose Markteinschätzung anfordern</a></div>
       </div>

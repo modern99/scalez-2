@@ -649,3 +649,13 @@ Die Einstiegsseite `/unternehmen/` hat jetzt den Stil der übrigen Unternehmens-
 - **Ablauf:** Drei weisse Karten (Neun Schritte, Suchfrist, Rückerstattung), der Knopf «Ablauf mit uns» oben rechts.
 - **Abschluss und FAQ:** «Haben Sie weitere Fragen?» mit Max, gleicher Block wie überall. Die vier Fragen stehen ganz unten.
 - **Zurücknehmen:** Abschnitt 47 in `design-sand.css` löschen, HTML aus Git zurückholen, `hero-un-uebersicht-*.webp` löschen.
+
+### 82. Unternehmen › Fachbereiche: Lohntabellen genau wie bei den Fachkräften
+Die Lohnübersicht auf allen vier Unternehmens-Fachbereichsseiten (Bauwesen, Gebäudetechnik, Industrie & Technik, Finanzwesen) ist jetzt derselbe Baustein wie auf «Für Fachkräfte › Fachbereiche › Bauwesen». Aufbau und Zahlen sind identisch mit der jeweiligen Fachkräfte-Seite.
+- **Oben «Marktlohn nach Funktion»:** Die Berufe sind nach Ausbildung gruppiert (Lehre, Weiterbildung, Studium, Kader). Jede Zeile hat einen Balken für die mittlere Hälfte, einen Punkt für den Median und rechts den Betrag.
+- **Zahlen:** Die Marktlöhne kommen vom Bundesamt für Statistik (Salarium, gleiche Modellrechnung wie bei den Fachkräften), die Quellenzeile steht darunter.
+- **Darunter immer «Mindestlohn nach Gesamtarbeitsvertrag 2026»** mit den offiziellen GAV-Werten (LMV und Baukader, GAV Gebäudetechnik und Elektro, GAV MEM). In Sie-Form: «Das müssen Sie mindestens bezahlen, wenn ein GAV gilt.» Im Finanzwesen steht im gleichen Kasten, dass es keinen GAV mit Mindestlohn gibt.
+- **Entfernt:** Die bisherigen Werte «Aus unseren Mandaten» und die Werte aus Lohnportalen und Studien (verschiedene Quellen, nicht vergleichbar). Sie sind im Git-Verlauf.
+- **Einleitung:** Der Satz unter dem Titel ist auf allen vier Seiten gleich.
+- **Handy:** «Immobilienbewirtschaftung» wird sauber getrennt (auch auf der Fachkräfte-Seite).
+- **Zurücknehmen:** HTML der vier Seiten aus Git zurückholen.
