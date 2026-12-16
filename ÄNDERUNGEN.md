@@ -856,3 +856,6 @@ Quentin und wir haben parallel auf `design/startseite` gearbeitet. Beide Stände
 - **Karten:** Weiss mit orangem Strich oben und orangem Fachbereich. Unten «Publiziert am …» und «Details» mit orangem Pfeil. Die Karte hebt sich beim Darüberfahren leicht an.
 - **Abschluss:** Derselbe Block wie überall, mit Kevin: «Nichts Passendes dabei?» und der Text der Vorversion. Die Knöpfe sind «Initiativbewerbung» und «Termin buchen».
 - **Unverändert:** Suche, Filter und Seitenwahl (`job-search.js`) sowie die Stellenkarten aus `tools/build.mjs`. Die Marken STELLEN:START/END bleiben, `node tools/build.mjs --vergleich` meldet alles aktuell.
+
+### 110. Jobs-Übersicht: eigenes Bild im Hero
+- Das Bild im Hero von /jobs/ ist jetzt der Händedruck über Laptop und Bewerbungsunterlagen (Pexels 5673488, Wunsch Max). Die Dateien heissen `assets/images/hero-jobs-2000.webp` und `-1000.webp`. Vorher stand dort das Bild von Unternehmen › Leistungen.

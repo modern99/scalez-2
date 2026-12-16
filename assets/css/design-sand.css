@@ -3572,7 +3572,7 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
    Hero mit Bild, Titel links, Suche als weisse Leiste (Stichwort | Ort | Umkreis | Knopf), Filter-Chips über der Liste, Karten mit orangem Strich.
    ZURÜCKNEHMEN: Abschnitt löschen, jobs/index.html aus Git zurückholen.
    ========================================================================== */
-.jb3 .jb3-hero { --hero-bild-2000: url("../images/hero-un-leistungen-2000.webp") !important; --hero-bild-1000: url("../images/hero-un-leistungen-1000.webp") !important; background-position: 50% 40% !important; }
+.jb3 .jb3-hero { --hero-bild-2000: url("../images/hero-jobs-2000.webp") !important; --hero-bild-1000: url("../images/hero-jobs-1000.webp") !important; background-position: 50% 45% !important; }
 .jb3 .jb3-suche { margin-top: 2rem; max-width: 56rem; }
 .jb3 .jb3-suche .job-search { display: grid !important; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto !important; align-items: center; gap: 0 !important; margin: 0 !important; padding: 0.4rem !important; border: 0 !important; border-radius: 999px !important; background: var(--color-pure-white) !important; box-shadow: 0 12px 34px rgb(0 0 0 / 0.28) !important; max-width: none !important; }
 .jb3 .jb3-suche .job-search > .job-search__field { min-width: 0; }
