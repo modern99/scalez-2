@@ -227,3 +227,6 @@ Gilt für Bauwesen, Gebäudetechnik, Industrie & Technik und Finance.
 - **Neue Reihenfolge nach dem Hero:** Berufe, Unsere Leistung, Lohn, Warum ScaleZ. Danach wie bisher Karriere, Arbeitsmarkt, Aktuelle Jobs, Ablauf, Bewertungen, FAQ, Ratgeber, Abschluss.
 - **Warum ScaleZ neu gestaltet:** Der Titel steht jetzt links wie bei allen anderen Bereichen, mit orangem Strich an der Einleitung. Links ist ein grosses Porträt von Kevin Kigle mit Namensschild, rechts die drei Punkte als nummerierte Liste mit feinen Linien, darunter «Termin buchen». Vorher war der Bereich auf jeder Seite anders: zentriert mit rundem Porträt (Bauwesen, Industrie & Technik) oder als Panel mit kleinem Bild (Gebäudetechnik, Finance).
 - Texte unverändert. Umsetzung: die vier `index.html` und `design-sand.css` Abschnitt 23c.
+
+### 27. Fachkräfte-Fachbereiche: Reihenfolge erneut angepasst
+Gilt für alle vier Fachbereiche. Neue Reihenfolge: Hero, Berufe, Arbeitsmarkt, Unsere Leistung, Lohn, Karriere, Aktuelle Jobs, Warum ScaleZ, Ablauf, Bewertungen, FAQ, Ratgeber, Abschluss. Inhalte und Design unverändert.
