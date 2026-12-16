@@ -518,3 +518,12 @@ Seite `/fachkraefte/ratgeber/`, gleiche Bausteine wie die neue Ablauf-Seite. Der
 - **«Lieber direkt fragen?» entfernt:** Die dunkle Leiste unter den Beiträgen ist weg, damit es nicht doppelt wird.
 - **Abschluss:** «Bereit für den nächsten Schritt?» nutzt jetzt den gleichen Block wie Ablauf und Fachbereiche: eine dunkle Karte mit Kevin, Text und den Knöpfen «Termin buchen» und «Lebenslauf hochladen». Der alte, bildschirmhohe Kontakt-Block ist ersetzt.
 - **Reihenfolge:** Wobei können wir dir helfen? → Welche Vorlagen gibt es kostenlos? → Welche Kündigungsfrist habe ich? → Welche Ratgeber gibt es zu Lohn und Karriere? → Bereit für den nächsten Schritt?
+
+### 66. Bewertungen für Fachkräfte: komplett neu gestaltet
+Seite `/fachkraefte/bewertungen/`, gleiche Bausteine wie Ablauf und Ratgeber (oranger Strich vor jeder Dachzeile und oben an jeder Karte).
+- **Hero:** Neues Foto (drei lachende Kolleginnen im Büro, Pexels 6457579), abgedunkelt. Titel «Was Fachkräfte über ScaleZ sagen.», Knöpfe «Bewertungen lesen» und «Termin buchen». Rechts steht die Google-Note 5,0 als Glaskarte mit orangen Sternen und dem Link zu Google. Das Laufband ist weg.
+- **Auf einen Blick (neu):** Titel «Wie zufrieden sind Fachkräfte mit ScaleZ?» mit vier Kacheln: 5,0 Gesamtnote, 12 Bewertungen mit fünf Sternen, Texte 1:1 von Google, jede Bewertung bekommt eine Antwort.
+- **Bewertungen:** Die Karten liegen jetzt alle sichtbar in einem Raster mit drei Spalten, statt im seitlichen Slider. Die erste Bewertung (Ali Aitouny) ist gross und dunkel mit orangem Anführungszeichen. Jede Karte hat orange Sterne, ein oranges Initial und den Vermerk «Google-Bewertung». Bei gekürzten Texten steht «Ganz auf Google lesen». Alle Texte bleiben 1:1.
+- **Wie kommen die Bewertungen zustande?:** Links stehen Erklärung, drei Haken und die Knöpfe «Eigene Bewertung schreiben» und «Mehr zum Ablauf». Rechts sind die Fotos von Kevin und Max, denn Max wird in vielen Bewertungen genannt.
+- **Abschluss:** «Willst du die nächste Geschichte sein?» bleibt als Titel, im gleichen Block wie auf Ablauf, Ratgeber und Fachbereichen: dunkle Karte mit Kevin, «Termin buchen» und «Lebenslauf hochladen».
+- **Zurücknehmen:** Abschnitt 39 in `design-sand.css` löschen, `fachkraefte/bewertungen/index.html` aus Git zurückholen.

@@ -21,7 +21,6 @@
   <link rel="stylesheet" href="../../assets/css/styles.css">
   <link rel="stylesheet" href="../../assets/css/modul-bibliothek-sand.css">
   <!-- Abschluss-Block ganzer Bildschirm (Partial contact-hero-end): misst Querlink-Zeile, Footer und Header. Im Head, nie zwischen den Partial-Markierungen (tools/partials_einsetzen.py überschreibt sie). -->
-  <script src="../../assets/js/abschluss-voll.js" defer></script>
   <!-- <link rel="icon" href="../../favicon.ico"> sobald das Favicon in public/ liegt -->
 
   <!-- Strukturierte Daten (@graph), passend zum sichtbaren Inhalt. #website und #organization werden auf Start- bzw. Über-uns-Seite definiert. -->
@@ -49,7 +48,7 @@
           "@type": "Thing",
           "name": "Bewertungen zu ScaleZ"
         },
-        "dateModified": "2026-12-14",
+        "dateModified": "2026-12-16",
         "author": {
           "@type": "Person",
           "name": "Kevin Kigle",
@@ -288,170 +287,195 @@
   </header>
   <!-- HEADER:END -->
 
-  <main class="page-content" id="hauptinhalt">
-    <!-- ===== INHALT: Bewertungen (E125, 11.12.2026): kompakt, ohne Modul «Geschichten».
-         Gesamtnote 5,0 aus dem Google-Unternehmensprofil, abgelesen am 11.12.2026. Anzahl und Texte fehlen noch: docs/ERFAHRUNGEN-OFFENE-PUNKTE.md. -->
+  <main class="page-content fk-fb-neu bw2" id="hauptinhalt">
+    <!-- ===== INHALT: komplett neu gestaltet am 16.12.2026 (Design «Alles Sand», gleiche Bausteine wie Ablauf und Ratgeber, Klasse .bw2).
+         Aufbau: Hero mit Bild und Google-Note · Auf einen Blick · Alle Bewertungen (Raster statt Slider, erste Bewertung gross) · Wie kommen die Bewertungen zustande (mit Kevin und Max) · Abschluss.
+         Gesamtnote 5,0 aus dem Google-Unternehmensprofil, abgelesen am 11.12.2026. Anzahl auf Google und Volltexte fehlen noch: docs/ERFAHRUNGEN-OFFENE-PUNKTE.md.
+         Bewertungstexte 1:1 aus dem Google-Profil (vom Nutzer kopiert, 11.12.2026). «…» = bei Google eingeklappt. Kein Review-Schema (eigene Bewertungen auf der eigenen Seite). Vorversion: Git-Verlauf. -->
 
-    <!-- Hero (D) -->
-    <section class="page-section page-section--highlight hero hero--standard" aria-labelledby="seitentitel">
+    <!-- 0 Hero mit Bild (Foto Pexels 6457579, abgedunkelt) und Google-Note als Glaskarte -->
+    <section class="page-section page-section--highlight hero hero--standard hero--bild fk-bw-hero bw2-hero" aria-labelledby="seitentitel">
       <div class="page-section__inner">
-        <nav class="breadcrumb" aria-label="Brotkrumen">
+        <nav aria-label="Brotkrumen" class="breadcrumb">
           <ol class="breadcrumb__list">
             <li class="breadcrumb__item"><a class="breadcrumb__link" href="../../">Start</a></li>
             <li class="breadcrumb__item"><a class="breadcrumb__link" href="../">Fachkräfte</a></li>
-            <li class="breadcrumb__item" aria-current="page">Bewertungen</li>
+            <li aria-current="page" class="breadcrumb__item">Bewertungen</li>
           </ol>
         </nav>
-        <h1 class="hero__title mb2-hero-mega__title" id="seitentitel">Bewertungen zu ScaleZ. <span class="hero__title-accent">Was Fachkräfte über uns sagen.</span></h1>
-        <div class="mb2-hero-mega__row review-hero">
+        <div class="bw2-hero__raster">
           <div>
-            <p class="hero__lede">Echte Bewertungen von Fachkräften, die mit uns den Job gewechselt haben. Direkt von Google übernommen, ohne Auswahl durch uns.</p>
-            <div class="action-row review-hero__actions"> <a class="button button--primary button--large" href="../../kontakt/">Termin buchen</a> </div>
+            <p class="fk-bw-hero__eyebrow">Bewertungen von Fachkräften</p>
+            <h1 class="hero__title fk-bw-hero__titel bw2-hero__titel" id="seitentitel">Was Fachkräfte über ScaleZ sagen.</h1>
+            <p class="hero__lede fk-bw-hero__lede">Echte Bewertungen von Fachkräften, die mit uns den Job gewechselt haben. Direkt von Google übernommen, ohne Auswahl durch uns.</p>
+            <div class="action-row">
+              <a class="button button--primary button--large" href="#bewertungen">Bewertungen lesen</a>
+              <a class="button button--secondary button--large" href="../../kontakt/">Termin buchen</a>
+            </div>
           </div>
-          <a class="rating-badge" href="https://maps.app.goo.gl/Ld31FWDFkjTmfWf3A" rel="noopener">
-            <span class="rating-badge__score">5,0</span>
-            <span class="rating-badge__details">
-              <span class="rating-stars" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
-              <span class="rating-badge__label">Google-Bewertung, Stand 11.12.2026</span>
-              <span class="rating-badge__link">Alle auf Google lesen →</span>
-            </span>
+          <a class="bw2-note" href="https://maps.app.goo.gl/Ld31FWDFkjTmfWf3A" rel="noopener">
+            <span class="bw2-note__zahl">5,0</span>
+            <span class="rating-stars bw2-sterne" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
+            <span class="bw2-note__text">Google-Bewertung, Stand 11.12.2026</span>
+            <span class="bw2-note__link">Alle auf Google lesen <span aria-hidden="true">→</span></span>
           </a>
-        </div>
-        <!-- Laufband: die zweite Hälfte der Liste ist nur die Wiederholung für die Endlosschleife (aria-hidden). -->
-        <div class="mb2-marquee">
-          <ul class="mb2-marquee__track mb2-list-reset">
-            <li class="mb2-marquee__item">Echte Google-Bewertungen</li>
-            <li class="mb2-marquee__item">5,0 von 5 auf Google</li>
-            <li class="mb2-marquee__item">Echte Google-Bewertungen</li>
-            <li class="mb2-marquee__item">5,0 von 5 auf Google</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Echte Google-Bewertungen</li>
-            <li class="mb2-marquee__item" aria-hidden="true">5,0 von 5 auf Google</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Echte Google-Bewertungen</li>
-            <li class="mb2-marquee__item" aria-hidden="true">5,0 von 5 auf Google</li>
-          </ul>
         </div>
       </div>
     </section>
 
-    <!-- Bewertungen (W) -->
-    <section class="page-section page-section--highlight review-section" aria-labelledby="bewertungen-titel">
+    <!-- 1 Auf einen Blick -->
+    <section class="page-section page-section--highlight bw2-blick" aria-labelledby="blick-titel">
       <div class="page-section__inner">
-        <h2 id="bewertungen-titel">Bewertungen</h2>
-        <p class="lede">Was sagen Fachkräfte über ScaleZ? Hier stehen alle Bewertungen, die Fachkräfte auf Google über uns geschrieben haben.</p>
-        <!-- Bewertungen aus dem Google-Profil, Texte 1:1 (vom Nutzer kopiert, 11.12.2026). «…» = bei Google eingeklappt, Volltext fehlt noch.
-             Kein Review-Schema (eigene Bewertungen auf der eigenen Seite). -->
-        <ul class="review-track" id="bewertungen-liste" tabindex="0" aria-label="Google-Bewertungen, seitlich blätterbar">
-          <li class="review-card">
-            <span class="rating-stars" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
-            <blockquote class="review-card__quote"><p>Ich fühle mich hier sehr gut aufgehoben. Das Team ist super hilfsbereit, begleitet einen persönlich und sorgfältig durch den gesamten Bewerbungsprozess und stellt einem wirklich interessante Stellen und Unternehmen vor. Die Zusammenarbeit ist unkompliziert und angenehm. Kann ich nur weiterempfehlen!</p></blockquote>
-            <p class="review-card__author"><span class="review-card__initial" aria-hidden="true">A</span>Ali Aitouny</p>
+        <p class="rg2-eyebrow">Auf einen Blick</p>
+        <h2 id="blick-titel">Wie zufrieden sind Fachkräfte mit ScaleZ?</h2>
+        <ul class="fka2-blick__liste bw2-blick__liste">
+          <li><strong>5,0</strong><span>Gesamtnote auf Google, Stand 11.12.2026.</span></li>
+          <li><strong>12</strong><span>Bewertungen auf dieser Seite, alle mit fünf Sternen.</span></li>
+          <li><strong>1 : 1</strong><span>Texte direkt von Google übernommen, ohne Auswahl durch uns.</span></li>
+          <li><strong>Jede</strong><span>Bewertung bekommt eine Antwort, auch kritische.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2 Alle Bewertungen: Raster (Spalten) statt Slider, die erste Bewertung als grosse dunkle Karte -->
+    <section class="page-section page-section--highlight bw2-liste" id="bewertungen" aria-labelledby="bewertungen-titel">
+      <div class="page-section__inner">
+        <p class="rg2-eyebrow">Bewertungen</p>
+        <h2 id="bewertungen-titel">Was sagen Fachkräfte über ScaleZ?</h2>
+        <p class="lede">Hier stehen alle Bewertungen, die Fachkräfte auf Google über uns geschrieben haben.</p>
+        <ul class="bw2-karten">
+          <li class="bw2-karte bw2-karte--gross">
+            <span class="rating-stars bw2-sterne" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
+            <blockquote class="bw2-karte__zitat"><p>Ich fühle mich hier sehr gut aufgehoben. Das Team ist super hilfsbereit, begleitet einen persönlich und sorgfältig durch den gesamten Bewerbungsprozess und stellt einem wirklich interessante Stellen und Unternehmen vor. Die Zusammenarbeit ist unkompliziert und angenehm. Kann ich nur weiterempfehlen!</p></blockquote>
+            <p class="bw2-karte__autor"><span class="bw2-karte__initial" aria-hidden="true">A</span><span><strong>Ali Aitouny</strong>Google-Bewertung</span></p>
           </li>
-          <li class="review-card">
-            <span class="rating-stars" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
-            <blockquote class="review-card__quote"><p>Echt ein guter Beratungsservive! Max hat sich viel Zeit genommen, um sich persönlich um meine Anliegen zu kümmern. Das finden man nicht überall… Bin sehr gut vermittelt worden, ohne jegliche Probleme. Kann es nur weiter empfehlen!</p></blockquote>
-            <p class="review-card__author"><span class="review-card__initial" aria-hidden="true">L</span>Lasse Kumm</p>
+          <li class="bw2-karte">
+            <span class="rating-stars bw2-sterne" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
+            <blockquote class="bw2-karte__zitat"><p>Echt ein guter Beratungsservive! Max hat sich viel Zeit genommen, um sich persönlich um meine Anliegen zu kümmern. Das finden man nicht überall… Bin sehr gut vermittelt worden, ohne jegliche Probleme. Kann es nur weiter empfehlen!</p></blockquote>
+            <p class="bw2-karte__autor"><span class="bw2-karte__initial" aria-hidden="true">L</span><span><strong>Lasse Kumm</strong>Google-Bewertung</span></p>
           </li>
-          <li class="review-card">
-            <span class="rating-stars" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
-            <blockquote class="review-card__quote"><p>Sehr professionelle Betreuung! Interessante Stellenangebote, einfacher und schneller Kontakt, angenehme Zusammenarbeit!</p></blockquote>
-            <p class="review-card__author"><span class="review-card__initial" aria-hidden="true">J</span>Joanna Walorska</p>
+          <li class="bw2-karte">
+            <span class="rating-stars bw2-sterne" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
+            <blockquote class="bw2-karte__zitat"><p>Sehr professionelle Betreuung! Interessante Stellenangebote, einfacher und schneller Kontakt, angenehme Zusammenarbeit!</p></blockquote>
+            <p class="bw2-karte__autor"><span class="bw2-karte__initial" aria-hidden="true">J</span><span><strong>Joanna Walorska</strong>Google-Bewertung</span></p>
           </li>
-          <li class="review-card">
-            <span class="rating-stars" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
-            <blockquote class="review-card__quote"><p>Man wird hier persönlich unterstützt und im Bewerbungsprozess begleitet. Eine erfolgreiche, kompetente und unkomplizierte Stellenvermittlung!</p></blockquote>
-            <p class="review-card__author"><span class="review-card__initial" aria-hidden="true">N</span>Nicolas Weber</p>
+          <li class="bw2-karte">
+            <span class="rating-stars bw2-sterne" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
+            <blockquote class="bw2-karte__zitat"><p>Man wird hier persönlich unterstützt und im Bewerbungsprozess begleitet. Eine erfolgreiche, kompetente und unkomplizierte Stellenvermittlung!</p></blockquote>
+            <p class="bw2-karte__autor"><span class="bw2-karte__initial" aria-hidden="true">N</span><span><strong>Nicolas Weber</strong>Google-Bewertung</span></p>
           </li>
-          <li class="review-card">
-            <span class="rating-stars" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
-            <blockquote class="review-card__quote"><p>Von Anfang bis nun zum Abschluss meines Vertrages wurde ich von den Kollegen der ScaleZ immer stets gut aufgenommen, beratet, unterstützt und respektiert. Mein direkter Ansprechpartner war/ist der Max, ihm habe ich sehr viel zu verdanken! …</p></blockquote>
-              <a class="review-card__more" href="https://maps.app.goo.gl/Ld31FWDFkjTmfWf3A" rel="noopener">Ganz auf Google lesen<span class="visually-hidden">: Bewertung von Arti Rechi</span></a>
-            <p class="review-card__author"><span class="review-card__initial" aria-hidden="true">A</span>Arti Rechi</p>
+          <li class="bw2-karte">
+            <span class="rating-stars bw2-sterne" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
+            <blockquote class="bw2-karte__zitat"><p>Von Anfang bis nun zum Abschluss meines Vertrages wurde ich von den Kollegen der ScaleZ immer stets gut aufgenommen, beratet, unterstützt und respektiert. Mein direkter Ansprechpartner war/ist der Max, ihm habe ich sehr viel zu verdanken! …</p></blockquote>
+              <a class="bw2-karte__mehr" href="https://maps.app.goo.gl/Ld31FWDFkjTmfWf3A" rel="noopener">Ganz auf Google lesen<span class="visually-hidden">: Bewertung von Arti Rechi</span></a>
+            <p class="bw2-karte__autor"><span class="bw2-karte__initial" aria-hidden="true">A</span><span><strong>Arti Rechi</strong>Google-Bewertung</span></p>
           </li>
-          <li class="review-card">
-            <span class="rating-stars" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
-            <blockquote class="review-card__quote"><p>Ich stand mit Max in Kontakt und der Austausch lief wirklich hervorragend. Er hat mir tolle, sehr passgenaue Vorschläge präsentiert. Was ich im Vergleich zu anderen Agenturen besonders geschätzt habe, war die absolut transparente …</p></blockquote>
-              <a class="review-card__more" href="https://maps.app.goo.gl/Ld31FWDFkjTmfWf3A" rel="noopener">Ganz auf Google lesen<span class="visually-hidden">: Bewertung von Luca Scholler</span></a>
-            <p class="review-card__author"><span class="review-card__initial" aria-hidden="true">L</span>Luca Scholler</p>
+          <li class="bw2-karte">
+            <span class="rating-stars bw2-sterne" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
+            <blockquote class="bw2-karte__zitat"><p>Ich stand mit Max in Kontakt und der Austausch lief wirklich hervorragend. Er hat mir tolle, sehr passgenaue Vorschläge präsentiert. Was ich im Vergleich zu anderen Agenturen besonders geschätzt habe, war die absolut transparente …</p></blockquote>
+              <a class="bw2-karte__mehr" href="https://maps.app.goo.gl/Ld31FWDFkjTmfWf3A" rel="noopener">Ganz auf Google lesen<span class="visually-hidden">: Bewertung von Luca Scholler</span></a>
+            <p class="bw2-karte__autor"><span class="bw2-karte__initial" aria-hidden="true">L</span><span><strong>Luca Scholler</strong>Google-Bewertung</span></p>
           </li>
-          <li class="review-card">
-            <span class="rating-stars" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
-            <blockquote class="review-card__quote" lang="gsw"><p>Von mini Bewerbig über die Website bis zur Zusage sind gerade mal chli mehr als dri Woche verbi gange. Mir sind insgesamt dri Positione vorgstellt worde, devo hend mich zwei direkt …</p></blockquote>
-              <a class="review-card__more" href="https://maps.app.goo.gl/Ld31FWDFkjTmfWf3A" rel="noopener">Ganz auf Google lesen<span class="visually-hidden">: Bewertung von Susanne Weber</span></a>
-            <p class="review-card__author"><span class="review-card__initial" aria-hidden="true">S</span>Susanne Weber</p>
+          <li class="bw2-karte">
+            <span class="rating-stars bw2-sterne" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
+            <blockquote class="bw2-karte__zitat" lang="gsw"><p>Von mini Bewerbig über die Website bis zur Zusage sind gerade mal chli mehr als dri Woche verbi gange. Mir sind insgesamt dri Positione vorgstellt worde, devo hend mich zwei direkt …</p></blockquote>
+              <a class="bw2-karte__mehr" href="https://maps.app.goo.gl/Ld31FWDFkjTmfWf3A" rel="noopener">Ganz auf Google lesen<span class="visually-hidden">: Bewertung von Susanne Weber</span></a>
+            <p class="bw2-karte__autor"><span class="bw2-karte__initial" aria-hidden="true">S</span><span><strong>Susanne Weber</strong>Google-Bewertung</span></p>
           </li>
-          <li class="review-card">
-            <span class="rating-stars" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
-            <blockquote class="review-card__quote"><p>Super kompetentes Team!! Habe mich sehr gut betreut und aufgehoben gefühlt. Die Zusammenarbeit war durchweg angenehm, persönlich und professionell. Es lief alles reibungslos und unkompliziert ab. …</p></blockquote>
-              <a class="review-card__more" href="https://maps.app.goo.gl/Ld31FWDFkjTmfWf3A" rel="noopener">Ganz auf Google lesen<span class="visually-hidden">: Bewertung von Fabi Sch</span></a>
-            <p class="review-card__author"><span class="review-card__initial" aria-hidden="true">F</span>Fabi Sch</p>
+          <li class="bw2-karte">
+            <span class="rating-stars bw2-sterne" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
+            <blockquote class="bw2-karte__zitat"><p>Super kompetentes Team!! Habe mich sehr gut betreut und aufgehoben gefühlt. Die Zusammenarbeit war durchweg angenehm, persönlich und professionell. Es lief alles reibungslos und unkompliziert ab. …</p></blockquote>
+              <a class="bw2-karte__mehr" href="https://maps.app.goo.gl/Ld31FWDFkjTmfWf3A" rel="noopener">Ganz auf Google lesen<span class="visually-hidden">: Bewertung von Fabi Sch</span></a>
+            <p class="bw2-karte__autor"><span class="bw2-karte__initial" aria-hidden="true">F</span><span><strong>Fabi Sch</strong>Google-Bewertung</span></p>
           </li>
-          <li class="review-card">
-            <span class="rating-stars" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
-            <blockquote class="review-card__quote"><p>Top Beratung und ein super Prozess! Klare Weiterempfehlung!</p></blockquote>
-            <p class="review-card__author"><span class="review-card__initial" aria-hidden="true">C</span>Cem Bartosch</p>
+          <li class="bw2-karte">
+            <span class="rating-stars bw2-sterne" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
+            <blockquote class="bw2-karte__zitat"><p>Top Beratung und ein super Prozess! Klare Weiterempfehlung!</p></blockquote>
+            <p class="bw2-karte__autor"><span class="bw2-karte__initial" aria-hidden="true">C</span><span><strong>Cem Bartosch</strong>Google-Bewertung</span></p>
           </li>
-          <li class="review-card">
-            <span class="rating-stars" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
-            <blockquote class="review-card__quote"><p>ScaleZ hat mich optimal beraten in meiner Jobsuche. Es war nicht einfach und gerade in der Baubranche wird man schnell von Anfragen …</p></blockquote>
-              <a class="review-card__more" href="https://maps.app.goo.gl/Ld31FWDFkjTmfWf3A" rel="noopener">Ganz auf Google lesen<span class="visually-hidden">: Bewertung von M0tt0</span></a>
-            <p class="review-card__author"><span class="review-card__initial" aria-hidden="true">M</span>M0tt0</p>
+          <li class="bw2-karte">
+            <span class="rating-stars bw2-sterne" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
+            <blockquote class="bw2-karte__zitat"><p>ScaleZ hat mich optimal beraten in meiner Jobsuche. Es war nicht einfach und gerade in der Baubranche wird man schnell von Anfragen …</p></blockquote>
+              <a class="bw2-karte__mehr" href="https://maps.app.goo.gl/Ld31FWDFkjTmfWf3A" rel="noopener">Ganz auf Google lesen<span class="visually-hidden">: Bewertung von M0tt0</span></a>
+            <p class="bw2-karte__autor"><span class="bw2-karte__initial" aria-hidden="true">M</span><span><strong>M0tt0</strong>Google-Bewertung</span></p>
           </li>
-          <li class="review-card">
-            <span class="rating-stars" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
-            <blockquote class="review-card__quote"><p>Besten Dank für die tolle Unterstützung. Konnte mit scalez eine neue Stelle finden. …</p></blockquote>
-              <a class="review-card__more" href="https://maps.app.goo.gl/Ld31FWDFkjTmfWf3A" rel="noopener">Ganz auf Google lesen<span class="visually-hidden">: Bewertung von Sophii C</span></a>
-            <p class="review-card__author"><span class="review-card__initial" aria-hidden="true">S</span>Sophii C</p>
+          <li class="bw2-karte">
+            <span class="rating-stars bw2-sterne" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
+            <blockquote class="bw2-karte__zitat"><p>Besten Dank für die tolle Unterstützung. Konnte mit scalez eine neue Stelle finden. …</p></blockquote>
+              <a class="bw2-karte__mehr" href="https://maps.app.goo.gl/Ld31FWDFkjTmfWf3A" rel="noopener">Ganz auf Google lesen<span class="visually-hidden">: Bewertung von Sophii C</span></a>
+            <p class="bw2-karte__autor"><span class="bw2-karte__initial" aria-hidden="true">S</span><span><strong>Sophii C</strong>Google-Bewertung</span></p>
           </li>
-          <li class="review-card">
-            <span class="rating-stars" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
-            <blockquote class="review-card__quote"><p>Sehr nette und kompetente Mitarbeiter. Vielen Dank</p></blockquote>
-            <p class="review-card__author"><span class="review-card__initial" aria-hidden="true">A</span>Ardi Sadiki</p>
+          <li class="bw2-karte">
+            <span class="rating-stars bw2-sterne" role="img" aria-label="5 von 5 Sternen"><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg><svg class="rating-stars__star" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.9 6.6 1-4.8 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.8-4.6 6.6-1z"/></svg></span>
+            <blockquote class="bw2-karte__zitat"><p>Sehr nette und kompetente Mitarbeiter. Vielen Dank</p></blockquote>
+            <p class="bw2-karte__autor"><span class="bw2-karte__initial" aria-hidden="true">A</span><span><strong>Ardi Sadiki</strong>Google-Bewertung</span></p>
           </li>
         </ul>
-        <div class="review-controls" hidden>
-          <button class="review-controls__button" type="button" data-richtung="-1" aria-controls="bewertungen-liste" aria-label="Vorherige Bewertungen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-          <button class="review-controls__button" type="button" data-richtung="1" aria-controls="bewertungen-liste" aria-label="Nächste Bewertungen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-        </div>
-        <script src="../../assets/js/review-slider.js" defer></script>
-        <div class="review-trust">
-          <div class="review-trust__text">
-            <h3 class="review-trust__title">Wie kommen die Bewertungen zustande?</h3>
-            <p>Wir bitten jede Fachkraft nach dem Start um eine ehrliche Bewertung auf Google. Wir zeigen alle Bewertungen, auch kritische, und antworten auf jede.</p>
+        <a class="bw2-alle" href="https://maps.app.goo.gl/Ld31FWDFkjTmfWf3A" rel="noopener">Alle Bewertungen auf Google lesen <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- 3 Wie kommen die Bewertungen zustande: links Text, rechts Kevin und Max (Max wird in vielen Bewertungen genannt) -->
+    <section class="page-section page-section--highlight bw2-echt" aria-labelledby="echt-titel">
+      <div class="page-section__inner">
+        <div class="fka2-team__raster">
+          <div>
+            <p class="rg2-eyebrow">Ehrlich und ungefiltert</p>
+            <h2 id="echt-titel">Wie kommen die Bewertungen zustande?</h2>
+            <p class="lede">Wir bitten jede Fachkraft nach dem Start um eine ehrliche Bewertung auf Google. Wir zeigen alle Bewertungen, auch kritische, und antworten auf jede.</p>
+            <ul class="bw2-echt__punkte">
+              <li><span class="fka2-haken" aria-hidden="true">✓</span>Wir fragen erst nach dem Start im neuen Job</li>
+              <li><span class="fka2-haken" aria-hidden="true">✓</span>Alle Bewertungen sichtbar, auch kritische</li>
+              <li><span class="fka2-haken" aria-hidden="true">✓</span>Wir antworten auf jede Bewertung</li>
+            </ul>
+            <div class="action-row">
+              <a class="button button--primary button--large" href="https://maps.app.goo.gl/Ld31FWDFkjTmfWf3A" rel="noopener">Eigene Bewertung schreiben</a>
+              <a class="button button--secondary button--large" href="../ablauf/">Mehr zum Ablauf</a>
+            </div>
           </div>
-          <div class="review-trust__actions">
-            <a class="button button--secondary button--large" href="https://maps.app.goo.gl/Ld31FWDFkjTmfWf3A" rel="noopener">Eigene Bewertung schreiben</a>
-            <a class="text-link" href="../ablauf/">Mehr zum Ablauf mit ScaleZ</a>
+          <div class="fka2-team__bilder">
+            <figure>
+              <img src="../../assets/images/team-kevin-frontal-720.webp" alt="Kevin Kigle, Partner bei ScaleZ" width="720" height="929" loading="lazy" decoding="async">
+              <figcaption><strong>Kevin Kigle</strong>Partner und Headhunter</figcaption>
+            </figure>
+            <figure>
+              <img src="../../assets/images/team-max-frontal-720.webp" alt="Max Schönpflug, Gründer bei ScaleZ" width="720" height="893" loading="lazy" decoding="async">
+              <figcaption><strong>Max Schönpflug</strong>Gründer und Headhunter</figcaption>
+            </figure>
           </div>
         </div>
-        <!-- AUTORENZEILE:START autor="kevin" datum="2026-12-14" -->
+        <!-- AUTORENZEILE:START autor="kevin" datum="2026-12-16" -->
         <div class="page-autorenzeile">
           <img class="page-autorenzeile__bild" src="../../assets/images/autor-kevin-frontal-320.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
           <p class="page-autorenzeile__text">
             <span class="page-autorenzeile__name">Autor: <a class="text-link" href="../../ueber-uns/" rel="author">Kevin Kigle</a>, Partner und Headhunter bei ScaleZ</span>
-            <span class="page-autorenzeile__datum">Zuletzt aktualisiert <time datetime="2026-12-14">14. Dezember 2026</time></span>
+            <span class="page-autorenzeile__datum">Zuletzt aktualisiert <time datetime="2026-12-16">16. Dezember 2026</time></span>
           </p>
         </div>
         <!-- AUTORENZEILE:END -->
       </div>
     </section>
 
-    <!-- FK-ABSCHLUSS:START titel="Willst du die nächste Geschichte sein?" bg="highlight" person="kevin" -->
-    <section class="page-section page-section--highlight page-section--finale-voll mb2 mb2-kontakt" data-finale-bildschirm aria-labelledby="abschluss-titel">
+    <!-- FK-ABSCHLUSS:START titel="Willst du die nächste Geschichte sein?" bg="highlight" person="kevin" (16.12.2026: gleicher Abschluss wie Ablauf, Ratgeber und Fachbereiche) -->
+    <section class="page-section page-section--highlight fk-schritt-bereich" aria-labelledby="abschluss-titel">
       <div class="page-section__inner">
-        <div class="mb2-contact mb2-contact--kevin">
-          <div class="mb2-contact__intro">
-            <figure class="mb2-contact__kevin" data-mb2-anim="scale">
-              <img class="mb2-contact__kevin-bild" src="../../assets/images/kevin-telefon-icon-450.webp" alt="Kevin Kigle, Partner bei ScaleZ" width="450" height="450" loading="lazy" decoding="async">
-              <figcaption class="mb2-contact__kevin-name"><strong>Kevin Kigle</strong>Partner und Headhunter</figcaption>
-            </figure>
-            <div><h2 class="mb2-contact__title" id="abschluss-titel">Willst du die nächste Geschichte sein?</h2><p class="mb2-contact__text">15 Minuten mit Kevin - kostenlos, diskret und unverbindlich.</p></div>
+        <div class="fk-schritt">
+          <figure class="fk-schritt__person">
+            <img src="../../assets/images/kevin-telefon-icon-450.webp" alt="Kevin Kigle, Partner bei ScaleZ" width="450" height="450" loading="lazy" decoding="async">
+            <figcaption><strong>Kevin Kigle</strong>Partner und Headhunter</figcaption>
+          </figure>
+          <div class="fk-schritt__text">
+            <h2 id="abschluss-titel">Willst du die nächste Geschichte sein?</h2>
+            <p>15 Minuten mit Kevin, kostenlos, diskret und unverbindlich. Oder lade deinen Lebenslauf hoch, wir melden uns persönlich bei dir.</p>
           </div>
-          <div class="mb2-contact__actions"><a class="mb2-action mb2-action--primary" data-mb2-anim="right" href="../../kontakt/">Termin buchen</a><a class="mb2-action" data-mb2-anim="right" href="../bewerben/">Lebenslauf hochladen</a></div>
+          <div class="fk-schritt__knoepfe">
+            <a class="button button--primary button--large" href="../../kontakt/">Termin buchen</a>
+            <a class="button button--secondary button--large" href="../bewerben/">Lebenslauf hochladen</a>
+          </div>
         </div>
       </div>
     </section>
     <!-- FK-ABSCHLUSS:END -->
-
     <!-- ===== ENDE INHALT ===== -->
 
     <!-- KONTAKT-FACHKRAEFTE:START -->
