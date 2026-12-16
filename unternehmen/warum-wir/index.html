@@ -21,7 +21,6 @@
   <link rel="stylesheet" href="../../assets/css/styles.css">
   <link rel="stylesheet" href="../../assets/css/modul-bibliothek-sand.css">
   <!-- Abschluss-Block ganzer Bildschirm (Partial contact-hero-end): misst Querlink-Zeile, Footer und Header. Im Head, nie zwischen den Partial-Markierungen (tools/partials_einsetzen.py überschreibt sie). -->
-  <script src="../../assets/js/abschluss-voll.js" defer></script>
   <!-- Kontrast-Korrekturen der Module aus Bibliothek 1 (gelten nur unter .module-demo). Module aus Bibliothek 2 (.mb2) sind in styles.css korrigiert. -->
   <link rel="stylesheet" href="../../assets/css/modul-bibliothek-1-kontrast.css">
   <!-- Vollbild-Animation der B2-Module (section.mb2). Ohne JavaScript oder bei «weniger Bewegung» bleibt alles sofort sichtbar. -->
@@ -56,7 +55,7 @@
           "@type": "Thing",
           "name": "Warum ScaleZ als Personalberatung"
         },
-        "dateModified": "2026-12-14",
+        "dateModified": "2026-12-16",
         "author": {
           "@type": "Person",
           "name": "Max Schönpflug",
@@ -325,232 +324,239 @@
   </header>
   <!-- HEADER:END -->
 
-  <main class="page-content page-content--warum-wir" id="hauptinhalt">
-    <!-- ===== INHALT: Warum wir (Unternehmen), umgebaut auf Module (08.12.2026).
-         Texte 1:1 aus der Vorversion (Sicherung docs/archiv/unternehmen-warum-wir-index-vor-modul-umbau.html), nichts neu geschrieben, keine neuen Überschriften.
-         Module (Belegung: Memory infoseiten-modul-belegung): Hero B1 0A, Kürze B1 1B, Stelleninserate B2 6B, Unterschiede B2 3C, Vergleich B2 4C, Kundenstimmen B2 9C, FAQ B1 10B, Abschluss B2 12B.
-         Hintergrundfolge: D W N S N W S D (09.12.2026: zweite Sektion weiss, Sicherung docs/archiv/unternehmen-warum-wir-index-vor-2-weiss.html). Skript: tools/warum_wir_bauen.py (nicht erneut laufen lassen, wenn die Seite danach von Hand geändert wurde).
-         Offene Punkte vor Livegang: Platzhalter Zitat Max Schönpflug und 2 Kundenzitate (echte Aussagen nötig, UWG Art. 3 Abs. 1 lit. b). -->
-    <!-- Hero-Standard (E89, Vorlage vorlagen/hero-vorlage.html, STYLEGUIDE.md 3.7); war Hero A mit Bildfläche. Foto-Platzhalter entfällt (Standard-Hero hat kein Bildfeld; og:image folgt mit dem echten Foto). Kein Laufband: im Bestand gibt es keine Versprechen für diese Seite, nichts erfunden, der Platz bleibt leer. Hinweis (06.12.2026): Unternehmen haben wie Fachkräfte vier Fachbereiche (Entscheid Nutzer), der Text nennt vier, das stimmt. Texte unverändert. Sicherung: docs/archiv/unternehmen-warum-wir-index-vor-hero-standard-un.html. -->
-    <section class="page-section page-section--highlight hero hero--standard" aria-labelledby="seitentitel">
+  <main class="page-content page-content--warum-wir fk-fb-neu ul2 uw2" id="hauptinhalt">
+    <!-- ===== INHALT: komplett neu gestaltet am 16.12.2026 (Design «Alles Sand», Bausteine wie Leistungen (.ul2), Klasse .uw2). Ansprache «Sie».
+         Alle Texte 1:1 aus der Vorversion (Sicherung früherer Stände: docs/archiv/unternehmen-warum-wir-*). Neu sind nur Dachzeilen, Haken im Hero, Spalten-Kurzbezeichnungen der Tabelle und der Satz im Abschluss.
+         Roter Faden: Das Wichtigste → Warum Inserate nicht reichen → Was uns unterscheidet → Vergleich → Was Menschen sagen → Gespräch → Fragen.
+         Offen vor Livegang (unverändert): Platzhalter Zitat Max Schönpflug; Kundenzitate sind Google-Bewertungen von Fachkräften. Vorversion: Git-Verlauf. -->
+
+    <!-- 0 Hero mit Bild (Pexels 5673502, Übergabe am Tisch, abgedunkelt). Einleitung steht im «Wichtigsten in Kürze». -->
+    <section class="page-section page-section--highlight hero hero--standard hero--bild fk-bw-hero uw2-hero" aria-labelledby="seitentitel">
       <div class="page-section__inner">
-        <nav class="breadcrumb" aria-label="Brotkrumen">
+        <nav aria-label="Brotkrumen" class="breadcrumb">
           <ol class="breadcrumb__list">
             <li class="breadcrumb__item"><a class="breadcrumb__link" href="../../">Start</a></li>
             <li class="breadcrumb__item"><a class="breadcrumb__link" href="../">Unternehmen</a></li>
-            <li class="breadcrumb__item" aria-current="page">Warum wir</li>
+            <li aria-current="page" class="breadcrumb__item">Warum wir</li>
           </ol>
         </nav>
-        <h1 class="hero__title mb2-hero-mega__title" id="seitentitel">Warum Sie mit uns <span class="hero__title-accent">zusammenarbeiten sollten</span></h1>
-        <div class="mb2-hero-mega__row">
-          <p class="hero__lede">Grosse Personalberatungen setzen oft auf Volumen, viele Dossiers und wechselnde Ansprechpersonen. ScaleZ setzt auf Fokus. Wir sind eine spezialisierte Beratung aus Zürich und besetzen Festanstellungen in vier Fachbereichen: Bauwesen, Gebäudetechnik, Industrie &amp; Technik und Finanzwesen. Wir kommen selbst aus diesen Bereichen, deshalb haben Sie bei uns einen festen Ansprechpartner, der Berufe, Löhne und Markt aus der Praxis kennt.</p>
-          <div class="action-row">
-            <a class="button button--secondary button--large" href="../../kontakt/">Kostenlose Markteinschätzung anfordern</a>
+        <p class="fk-bw-hero__eyebrow">Warum ScaleZ</p>
+        <h1 class="hero__title fk-bw-hero__titel ul2-hero__titel" id="seitentitel">Warum Sie mit uns zusammenarbeiten sollten.</h1>
+        <div class="action-row">
+          <a class="button button--primary button--large" href="../../kontakt/">Kostenlose Markteinschätzung</a>
+          <a class="button button--secondary button--large" href="#vergleich">Zum Vergleich</a>
+        </div>
+        <ul class="rg2-hero__punkte">
+          <li><span class="fka2-haken" aria-hidden="true">✓</span>Ein fester Ansprechpartner</li>
+          <li><span class="fka2-haken" aria-hidden="true">✓</span>1 bis 3 geprüfte Kandidaten</li>
+          <li><span class="fka2-haken" aria-hidden="true">✓</span>Rückmeldung innert 24 Stunden</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 1 Das Wichtigste in Kürze: links Einleitung (aus dem Hero), rechts die fünf Punkte -->
+    <section class="page-section page-section--highlight ul2-kurz" aria-labelledby="kuerze-titel">
+      <div class="page-section__inner">
+        <div class="ul2-kurz__raster">
+          <div class="ul2-kurz__text">
+            <p class="rg2-eyebrow">Überblick</p>
+            <h2 id="kuerze-titel">Das Wichtigste in Kürze</h2>
+            <p class="lede">Grosse Personalberatungen setzen oft auf Volumen, viele Dossiers und wechselnde Ansprechpersonen. ScaleZ setzt auf Fokus. Wir sind eine spezialisierte Beratung aus Zürich und besetzen Festanstellungen in vier Fachbereichen: Bauwesen, Gebäudetechnik, Industrie &amp; Technik und Finanzwesen. Wir kommen selbst aus diesen Bereichen, deshalb haben Sie bei uns einen festen Ansprechpartner, der Berufe, Löhne und Markt aus der Praxis kennt.</p>
           </div>
+          <ul class="ul2-kurz__liste">
+            <li><span class="ul2-kurz__nr" aria-hidden="true">01</span><span>Ein fester Ansprechpartner, der Ihren Fachbereich aus der Praxis kennt</span></li>
+            <li><span class="ul2-kurz__nr" aria-hidden="true">02</span><span>Vier klar definierte Fachbereiche: Bauwesen, Gebäudetechnik, Industrie &amp; Technik und Finanzwesen</span></li>
+            <li><span class="ul2-kurz__nr" aria-hidden="true">03</span><span>1 bis 3 geprüfte Kandidaten, beim Suchmandat mit Referenzen vor dem ersten Gespräch</span></li>
+            <li><span class="ul2-kurz__nr" aria-hidden="true">04</span><span>Rückmeldung innerhalb von 24 Stunden, Abschluss in der Regel innerhalb von 23 Tagen</span></li>
+            <li><span class="ul2-kurz__nr" aria-hidden="true">05</span><span>Volle Rückerstattung der Anzahlung, wenn wir keine Kandidaten präsentieren</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- 2 Das Wichtigste in Kürze (W), Modul B1 1B «Nummernliste». Die 5 Punkte des Originals, je Punkt als Titel der Nummer, Beschreibung der Bibliothek entfällt. -->
-    <section class="page-section page-section--highlight module-demo" aria-labelledby="kuerze-titel">
+    <!-- 2 Warum Inserate nicht reichen: dunkle Sektion (wie Markteinschätzung auf Leistungen) -->
+    <section class="page-section page-section--highlight ul2-markt uw2-inserate" aria-labelledby="inserate-titel">
       <div class="page-section__inner">
-        <h2 id="kuerze-titel">Das Wichtigste in Kürze</h2>
-        <ol class="number-list">
-          <li class="number-list__item"><span class="number-list__number" aria-hidden="true">01</span><h3>Ein fester Ansprechpartner, der Ihren Fachbereich aus der Praxis kennt</h3></li>
-          <li class="number-list__item"><span class="number-list__number" aria-hidden="true">02</span><h3>Vier klar definierte Fachbereiche: Bauwesen, Gebäudetechnik, Industrie &amp; Technik und Finanzwesen</h3></li>
-          <li class="number-list__item"><span class="number-list__number" aria-hidden="true">03</span><h3>1 bis 3 geprüfte Kandidaten, beim Suchmandat mit Referenzen vor dem ersten Gespräch</h3></li>
-          <li class="number-list__item"><span class="number-list__number" aria-hidden="true">04</span><h3>Rückmeldung innerhalb von 24 Stunden, Abschluss in der Regel innerhalb von 23 Tagen</h3></li>
-          <li class="number-list__item"><span class="number-list__number" aria-hidden="true">05</span><h3>Volle Rückerstattung der Anzahlung, wenn wir keine Kandidaten präsentieren</h3></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 3 Stelleninserate (N), Modul B2 6B «Zeitungsseite». Lede in den Kopf, Absatz als linke Spalte, Zitat-Platzhalter als rechte Spalte. -->
-    <section class="page-section page-section--highlight mb2 mb2-arbeitsmarkt-b" aria-labelledby="inserate-titel">
-      <div class="page-section__inner">
-        <div class="mb2-paper">
-          <div class="mb2-paper__masthead" data-mb2-anim="clip">
+        <div class="ul2-markt__raster">
+          <div>
+            <p class="rg2-eyebrow">Direktansprache</p>
             <h2 id="inserate-titel">Warum reichen Stelleninserate oft nicht aus?</h2>
             <p class="lede">Stelleninserate erreichen nur Menschen, die gerade aktiv suchen. Die Fachkräfte, die Sie wirklich wollen, sind meist beschäftigt, gut eingebunden und nicht auf Jobplattformen unterwegs. Das trifft auf den Projektleiter Gebäudeautomation ebenso zu wie auf die Bauherrenvertreterin oder den CFO.</p>
           </div>
-          <div class="mb2-paper__columns">
-            <article class="mb2-paper__article" data-mb2-anim="up">
-              <p>Deshalb warten wir nicht auf Bewerbungen. Wir finden diese Menschen gezielt, sprechen sie persönlich an und zeigen ihnen, warum sich ein Wechsel zu Ihnen lohnt.</p>
-            </article>
-            <article class="mb2-paper__article" data-mb2-anim="up">
-              <!-- PLATZHALTER Zitat (Vorgabe: als hervorgehobenes Zitat gestalten, nur echte Aussagen): 1 bis 2 Sätze von Max Schönpflug, Gründer von ScaleZ,
+          <div class="uw2-inserate__rechts">
+            <p class="uw2-inserate__satz">Deshalb warten wir nicht auf Bewerbungen. Wir finden diese Menschen gezielt, sprechen sie persönlich an und zeigen ihnen, warum sich ein Wechsel zu Ihnen lohnt.</p>
+            <!-- PLATZHALTER Zitat (Vorgabe: als hervorgehobenes Zitat gestalten, nur echte Aussagen): 1 bis 2 Sätze von Max Schönpflug, Gründer von ScaleZ,
                    z. B. warum gute Projektleiter kaum auf Inserate reagieren. Später als <blockquote>. -->
-              <div class="content-placeholder"><p class="content-placeholder__text">Platzhalter: Zitat von Max Schönpflug, Gründer von ScaleZ (1 bis 2 Sätze aus eigener Erfahrung)</p></div>
-            </article>
+            <div class="content-placeholder"><p class="content-placeholder__text">Platzhalter: Zitat von Max Schönpflug, Gründer von ScaleZ (1 bis 2 Sätze aus eigener Erfahrung)</p></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4 Unterschiede (S), Modul B2 3C «Zeitungsspalten». Die 7 Punkte des Originals ohne Tag (nicht im Original), 3 Spalten statt 4 (längere Texte). -->
-    <section class="page-section page-section--highlight mb2 mb2-berufe-c" aria-labelledby="unterschied-titel">
+    <!-- 3 Was uns unterscheidet: sieben Karten mit Nummer und Strich, achte Zelle = Knopf -->
+    <section class="page-section page-section--highlight uw2-unterschied" aria-labelledby="unterschied-titel">
       <div class="page-section__inner">
+        <p class="rg2-eyebrow">Unser Unterschied</p>
         <h2 id="unterschied-titel">Was unterscheidet ScaleZ von einer grossen Personalberatung?</h2>
-        <div class="mb2-columns mb2-columns--three">
-          <div class="mb2-columns__entry" data-mb2-anim="up">
+        <ul class="uw2-karten">
+          <li class="uw2-karte">
+            <span class="uw2-karte__nr" aria-hidden="true">01</span>
             <h3>Ein Ansprechpartner vom Briefing bis zum Vertrag</h3>
             <p>Bei uns wird Ihre Suche nicht an wechselnde Junior-Berater weitergereicht. <a class="text-link" href="../../ueber-uns/">Max Schönpflug</a> betreut Bauwesen, Gebäudetechnik sowie Industrie &amp; Technik, <a class="text-link" href="../../ueber-uns/">Kevin Kigle</a> das Finanzwesen. Sie sprechen immer mit derselben Person, die Ihr Unternehmen und Ihre Stelle kennt.</p>
-          </div>
-          <div class="mb2-columns__entry" data-mb2-anim="up">
+          </li>
+          <li class="uw2-karte">
+            <span class="uw2-karte__nr" aria-hidden="true">02</span>
             <h3>Wir sprechen Ihre Fachsprache</h3>
             <p>Wir verwechseln Gebäudeautomation nicht mit Hausautomation und wissen, worin sich ein Techniker HF von einem Ingenieur FH unterscheidet oder ein Treuhänder von einem Buchhalter. Darum stellen wir im Briefing die richtigen Fragen und erkennen im Gespräch mit Kandidaten schnell, ob jemand fachlich wirklich passt.</p>
-          </div>
-          <div class="mb2-columns__entry" data-mb2-anim="up">
+          </li>
+          <li class="uw2-karte">
+            <span class="uw2-karte__nr" aria-hidden="true">03</span>
             <h3>1 bis 3 Kandidaten statt 30 Dossiers</h3>
             <p>Sie erhalten keine Stapel von Lebensläufen. Wir führen die Erstgespräche selbst, prüfen Fachwissen, Motivation, Lohnvorstellung und Kündigungsfrist und holen beim Suchmandat Referenzen ein, bevor Sie jemanden treffen. Was bei Ihnen ankommt, ist eine kleine Auswahl, die sich lohnt.</p>
-          </div>
-          <div class="mb2-columns__entry" data-mb2-anim="up">
+          </li>
+          <li class="uw2-karte">
+            <span class="uw2-karte__nr" aria-hidden="true">04</span>
             <h3>Diskretion auf beiden Seiten</h3>
             <p>Ihr Firmenname bleibt geschützt, bis Sie ihn freigeben. Ihre Konkurrenz erfährt nichts von der Suche. Und Kandidaten aus Ihrem Suchmandat stellen wir keinem anderen Unternehmen für eine vergleichbare Position vor.</p>
-          </div>
-          <div class="mb2-columns__entry" data-mb2-anim="up">
+          </li>
+          <li class="uw2-karte">
+            <span class="uw2-karte__nr" aria-hidden="true">05</span>
             <h3>Kleines Risiko</h3>
             <p>Präsentieren wir Ihnen innerhalb der Suchfrist von drei Monaten keine passenden Kandidaten, erhalten Sie Ihre Anzahlung vollständig zurück. Eine Garantieleistung für die Probezeit ist bei beiden Modellen inklusive.</p>
-          </div>
-          <div class="mb2-columns__entry" data-mb2-anim="up">
+          </li>
+          <li class="uw2-karte">
+            <span class="uw2-karte__nr" aria-hidden="true">06</span>
             <h3>Kurze Wege, schnelle Entscheidungen</h3>
             <p>Wir sind kein Konzern und wollen keiner sein. Bei uns gibt es keine Freigabeschleifen und keine Hierarchiestufen. Auf jede Anfrage melden wir uns innerhalb von 24 Stunden, und Sie sprechen direkt mit den Personen, die entscheiden.</p>
-          </div>
-          <div class="mb2-columns__entry" data-mb2-anim="up">
+          </li>
+          <li class="uw2-karte">
+            <span class="uw2-karte__nr" aria-hidden="true">07</span>
             <h3>Klartext statt Verkaufsgespräch</h3>
             <p>Wenn Ihr Lohnband nicht zum Markt passt oder ein Profil so kaum zu finden ist, sagen wir Ihnen das vor dem Start. Mit einer kostenlosen Markteinschätzung wissen Sie, worauf Sie sich einlassen, bevor Sie etwas unterschreiben.</p>
-          </div>
-          <div class="mb2-columns__entry mb2-columns__entry--aktion" data-mb2-anim="up">
-            <a class="button button--secondary button--large" href="../../kontakt/">Kostenlose Markteinschätzung anfordern</a>
-          </div>
-        </div>
+          </li>
+          <li class="uw2-karte uw2-karte--aktion">
+            <p>Wissen, worauf Sie sich einlassen, bevor Sie etwas unterschreiben.</p>
+            <a class="button button--primary button--large" href="../../kontakt/">Kostenlose Markteinschätzung anfordern</a>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- 5 Vergleich (N), Modul B2 4C «Tabellenblatt». Die 7 Zeilen des Originals, Spaltenfolge wie im Original (Kriterium, Klassische Personalberatung, ScaleZ); ScaleZ hervorgehoben. -->
-    <section class="page-section page-section--highlight mb2 mb2-lohn-c" aria-labelledby="vergleich-titel">
+    <!-- 4 Vergleich: Tabelle wie Leistungen (Spalte ScaleZ dunkel, andere weiss). Spaltenreihenfolge neu: ScaleZ zuerst. -->
+    <section class="page-section page-section--highlight ul2-vergleich" id="vergleich" aria-labelledby="vergleich-titel">
       <div class="page-section__inner">
+        <p class="rg2-eyebrow">Vergleich</p>
         <h2 id="vergleich-titel">ScaleZ und klassische Personalberatung im Vergleich</h2>
-        <div class="mb2-sheet mb2-sheet--rahmen" data-mb2-anim="clip">
-          <div class="mb2-sheet__scroll" tabindex="0" role="region" aria-label="Vergleichstabelle, seitlich scrollbar">
-            <table class="mb2-sheet__table mb2-sheet__table--compare">
-              <thead>
-                <tr><th scope="col" class="mb2-sheet__corner"><span class="visually-hidden">Kriterium</span></th><th scope="col">Andere Personalberatungen</th><th scope="col" class="mb2-sheet__us">ScaleZ</th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">Ansprechperson</th><td class="mb2-sheet__source">Oft wechselnde Junior-Berater und Researcher</td><td class="mb2-sheet__amount">Ein fixer Ansprechpartner pro Fachbereich</td></tr>
-                <tr><th scope="row">Kandidatensuche</th><td class="mb2-sheet__source">Hauptsächlich Datenbank und Inserate</td><td class="mb2-sheet__amount">Gezielte Direktansprache, auch von Fachkräften, die nicht suchen</td></tr>
-                <tr><th scope="row">Fachwissen</th><td class="mb2-sheet__source">Generalisten über viele Branchen</td><td class="mb2-sheet__amount">Vier klar definierte Fachbereiche</td></tr>
-                <tr><th scope="row">Vorschläge</th><td class="mb2-sheet__source">Möglichst viele Dossiers</td><td class="mb2-sheet__amount">1 bis 3 geprüfte Kandidaten</td></tr>
-                <tr><th scope="row">Referenzen</th><td class="mb2-sheet__source">Oft erst am Ende des Prozesses</td><td class="mb2-sheet__amount">Beim Suchmandat vor dem ersten Gespräch mit Ihnen</td></tr>
-                <tr><th scope="row">Entscheidungswege</th><td class="mb2-sheet__source">Mehrere Hierarchiestufen</td><td class="mb2-sheet__amount">Kurz und direkt, Rückmeldung innert 24 Stunden</td></tr>
-                <tr><th scope="row">Tempo</th><td class="mb2-sheet__source">Je nach Anbieter unterschiedlich</td><td class="mb2-sheet__amount">In der Regel 23 Tage, Suchfrist maximal 3 Monate</td></tr>
-              </tbody>
-            </table>
-          </div>
+        <div class="ul2-tabelle" tabindex="0" role="region" aria-label="Vergleichstabelle, seitlich scrollbar">
+          <table>
+            <caption class="visually-hidden">ScaleZ und klassische Personalberatung im Vergleich</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="visually-hidden">Kriterium</span></th>
+                <th scope="col" class="ul2-tabelle__fokus"><span class="ul2-tabelle__tag">Unser Ansatz</span>ScaleZ</th>
+                <th scope="col" class="ul2-tabelle__zweit"><span class="ul2-tabelle__tag">Oft üblich</span>Andere Personalberatungen</th>
+              </tr>
+            </thead>
+            <tbody>
+                <tr><th scope="row">Ansprechperson</th><td data-modell="ScaleZ">Ein fixer Ansprechpartner pro Fachbereich</td><td data-modell="Andere">Oft wechselnde Junior-Berater und Researcher</td></tr>
+                <tr><th scope="row">Kandidatensuche</th><td data-modell="ScaleZ">Gezielte Direktansprache, auch von Fachkräften, die nicht suchen</td><td data-modell="Andere">Hauptsächlich Datenbank und Inserate</td></tr>
+                <tr><th scope="row">Fachwissen</th><td data-modell="ScaleZ">Vier klar definierte Fachbereiche</td><td data-modell="Andere">Generalisten über viele Branchen</td></tr>
+                <tr><th scope="row">Vorschläge</th><td data-modell="ScaleZ">1 bis 3 geprüfte Kandidaten</td><td data-modell="Andere">Möglichst viele Dossiers</td></tr>
+                <tr><th scope="row">Referenzen</th><td data-modell="ScaleZ">Beim Suchmandat vor dem ersten Gespräch mit Ihnen</td><td data-modell="Andere">Oft erst am Ende des Prozesses</td></tr>
+                <tr><th scope="row">Entscheidungswege</th><td data-modell="ScaleZ">Kurz und direkt, Rückmeldung innert 24 Stunden</td><td data-modell="Andere">Mehrere Hierarchiestufen</td></tr>
+                <tr><th scope="row">Tempo</th><td data-modell="ScaleZ">In der Regel 23 Tage, Suchfrist maximal 3 Monate</td><td data-modell="Andere">Je nach Anbieter unterschiedlich</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <!-- 6 Bewertungen (W), Modul B2 9B «Sprechblasen» wie Fachkräfte Industrie und Technik. 3 echte Google-Bewertungen (Wortlaut wie dort, Bewerberseite); Unternehmenszitate folgen, sobald vorhanden. -->
-    <section class="page-section page-section--highlight mb2 mb2-erfahrungen-b" aria-labelledby="kunden-titel">
+    <!-- 5 Was Menschen sagen: links Kevin und Max, rechts drei Google-Bewertungen als Karten -->
+    <section class="page-section page-section--highlight uw2-stimmen" aria-labelledby="kunden-titel">
       <div class="page-section__inner">
-        <div class="preview-head">
+        <div class="fu2-kopfzeile">
           <div>
+            <p class="rg2-eyebrow">Bewertungen</p>
             <h2 id="kunden-titel">Was Menschen über die Zusammenarbeit mit ScaleZ sagen</h2>
           </div>
-          <a class="button button--secondary button--large preview-head__action" href="../../fachkraefte/bewertungen/">Alle Bewertungen</a>
+          <div class="fu2-kopfzeile__knoepfe"><a class="button button--secondary button--large" href="../../fachkraefte/bewertungen/">Alle Bewertungen</a></div>
         </div>
-        <div class="mb2-bubbles">
-          <figure class="mb2-bubble mb2-bubble--review" data-mb2-anim="scale">
-            <p class="mb2-bubble__stars" role="img" aria-label="5 von 5 Sternen"><span aria-hidden="true">★★★★★</span></p>
-            <blockquote class="mb2-bubble__quote"><p>Ich fühle mich hier sehr gut aufgehoben. Das Team ist super hilfsbereit, begleitet einen persönlich und sorgfältig durch den gesamten Bewerbungsprozess und stellt einem wirklich interessante Stellen und Unternehmen vor.</p></blockquote>
-            <figcaption class="mb2-bubble__author">Ali A., Google-Bewertung</figcaption>
+        <div class="uw2-stimmen__raster">
+          <figure class="uw2-review">
+            <span class="uw2-sterne" role="img" aria-label="5 von 5 Sternen"><span aria-hidden="true">★★★★★</span></span>
+            <blockquote><p>Ich fühle mich hier sehr gut aufgehoben. Das Team ist super hilfsbereit, begleitet einen persönlich und sorgfältig durch den gesamten Bewerbungsprozess und stellt einem wirklich interessante Stellen und Unternehmen vor.</p></blockquote>
+            <figcaption>Ali A., Google-Bewertung</figcaption>
           </figure>
-          <figure class="mb2-bubble mb2-bubble--review" data-mb2-anim="scale">
-            <p class="mb2-bubble__stars" role="img" aria-label="5 von 5 Sternen"><span aria-hidden="true">★★★★★</span></p>
-            <blockquote class="mb2-bubble__quote"><p>Max hat sich viel Zeit genommen, um sich persönlich um meine Anliegen zu kümmern. Bin sehr gut vermittelt worden, ohne jegliche Probleme.</p></blockquote>
-            <figcaption class="mb2-bubble__author">Lasse K., Google-Bewertung</figcaption>
+          <figure class="uw2-review">
+            <span class="uw2-sterne" role="img" aria-label="5 von 5 Sternen"><span aria-hidden="true">★★★★★</span></span>
+            <blockquote><p>Max hat sich viel Zeit genommen, um sich persönlich um meine Anliegen zu kümmern. Bin sehr gut vermittelt worden, ohne jegliche Probleme.</p></blockquote>
+            <figcaption>Lasse K., Google-Bewertung</figcaption>
           </figure>
-          <figure class="mb2-bubble mb2-bubble--review" data-mb2-anim="scale">
-            <p class="mb2-bubble__stars" role="img" aria-label="5 von 5 Sternen"><span aria-hidden="true">★★★★★</span></p>
-            <blockquote class="mb2-bubble__quote"><p>Sehr professionelle Betreuung! Interessante Stellenangebote, einfacher und schneller Kontakt, angenehme Zusammenarbeit!</p></blockquote>
-            <figcaption class="mb2-bubble__author">Joanna W., Google-Bewertung</figcaption>
+          <figure class="uw2-review">
+            <span class="uw2-sterne" role="img" aria-label="5 von 5 Sternen"><span aria-hidden="true">★★★★★</span></span>
+            <blockquote><p>Sehr professionelle Betreuung! Interessante Stellenangebote, einfacher und schneller Kontakt, angenehme Zusammenarbeit!</p></blockquote>
+            <figcaption>Joanna W., Google-Bewertung</figcaption>
           </figure>
         </div>
-        <div class="action-row">
-          <a class="button button--secondary button--large" href="../../kontakt/">Kostenlose Markteinschätzung anfordern</a>
-          <span class="action-row__note">Im Erstgespräch zeigen wir, wie wir Ihre Stelle angehen würden, kostenlos und unverbindlich.</span>
+        <p class="uw2-stimmen__notiz">Im Erstgespräch zeigen wir, wie wir Ihre Stelle angehen würden, kostenlos und unverbindlich.</p>
+      </div>
+    </section>
+
+    <!-- ABSCHLUSS (16.12.2026): gleicher Block wie auf allen neuen Seiten (.fk-schritt), mit Max -->
+    <section class="page-section page-section--highlight fk-schritt-bereich" aria-labelledby="abschluss-titel">
+      <div class="page-section__inner">
+        <div class="fk-schritt">
+          <figure class="fk-schritt__person">
+            <img src="../../assets/images/max-telefon-icon-450.webp" alt="Max Schönpflug, Gründer von ScaleZ" width="450" height="450" loading="lazy" decoding="async">
+            <figcaption><strong>Max Schönpflug</strong>Gründer und Headhunter</figcaption>
+          </figure>
+          <div class="fk-schritt__text">
+            <h2 id="abschluss-titel">Starten wir mit dem Erstgespräch?</h2>
+            <p>Im Erstgespräch zeigen wir, wie wir Ihre Stelle angehen würden, kostenlos und unverbindlich.</p>
+          </div>
+          <div class="fk-schritt__knoepfe">
+            <a class="button button--primary button--large" href="../../kontakt/">Termin buchen</a>
+            <a class="button button--secondary button--large" href="../../kontakt/">Kostenlose Markteinschätzung</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 7 FAQ (S), Modul B1 10B «Titelspalte links». Die 3 Fragen des Originals, <details> und FAQPage-JSON-LD wortgleich. -->
-    <section class="page-section page-section--highlight mb2 mb2-faq-section mb2-kompakt" aria-labelledby="faq-titel">
+    <!-- 6 FAQ ganz unten, Antworten wortgleich im FAQPage-JSON-LD -->
+    <section class="page-section page-section--highlight ul2-faq" aria-labelledby="faq-titel">
       <div class="page-section__inner">
-        <div class="preview-head">
+        <div class="fk2-faq__raster">
           <div>
+            <p class="rg2-eyebrow">FAQ</p>
             <h2 id="faq-titel">Häufige Fragen zur Zusammenarbeit</h2>
+            <a class="button button--secondary button--large" href="../faq/">Alle Fragen für Unternehmen</a>
           </div>
-          <a class="button button--secondary button--large preview-head__action" href="../faq/">Alle Fragen für Unternehmen</a>
+          <div class="fq2-liste">
+            <details class="fq2-frage" name="faq-warum">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Wer ist mein Ansprechpartner bei ScaleZ?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort"><p>Max Schönpflug betreut Bauwesen, Gebäudetechnik sowie Industrie &amp; Technik, Kevin Kigle das Finanzwesen. Sie sprechen während der ganzen Suche mit derselben Person.</p></div>
+            </details>
+            <details class="fq2-frage" name="faq-warum">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Wie schnell meldet sich ScaleZ?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort"><p>Auf jede Anfrage melden wir uns innerhalb von 24 Stunden. Eine kostenlose Markteinschätzung erhalten Sie innerhalb von 48 Stunden.</p></div>
+            </details>
+            <details class="fq2-frage" name="faq-warum">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Arbeitet ScaleZ mit Partnern zusammen?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort"><p>Ja. Für sehr spezialisierte Profile ziehen wir ausgewählte Partner-Recruiter und Freelancer bei. Sie unterliegen denselben Vertraulichkeits- und Datenschutzregeln, und die Verantwortung bleibt bei uns.</p></div>
+            </details>
+          </div>
         </div>
-        <div class="mb2-faq">
-          <details class="mb2-faq__row" name="mb2-faq" data-mb2-anim="up">
-            <summary class="mb2-faq__question">
-              <h3 class="mb2-faq__title">Wer ist mein Ansprechpartner bei ScaleZ?</h3>
-              <span class="mb2-faq__arrow" aria-hidden="true"></span>
-            </summary>
-            <div class="mb2-faq__answer">
-              <p>Max Schönpflug betreut Bauwesen, Gebäudetechnik sowie Industrie &amp; Technik, Kevin Kigle das Finanzwesen. Sie sprechen während der ganzen Suche mit derselben Person.</p>
-            </div>
-          </details>
-          <details class="mb2-faq__row" name="mb2-faq" data-mb2-anim="up">
-            <summary class="mb2-faq__question">
-              <h3 class="mb2-faq__title">Wie schnell meldet sich ScaleZ?</h3>
-              <span class="mb2-faq__arrow" aria-hidden="true"></span>
-            </summary>
-            <div class="mb2-faq__answer">
-              <p>Auf jede Anfrage melden wir uns innerhalb von 24 Stunden. Eine kostenlose Markteinschätzung erhalten Sie innerhalb von 48 Stunden.</p>
-            </div>
-          </details>
-          <details class="mb2-faq__row" name="mb2-faq" data-mb2-anim="up">
-            <summary class="mb2-faq__question">
-              <h3 class="mb2-faq__title">Arbeitet ScaleZ mit Partnern zusammen?</h3>
-              <span class="mb2-faq__arrow" aria-hidden="true"></span>
-            </summary>
-            <div class="mb2-faq__answer">
-              <p>Ja. Für sehr spezialisierte Profile ziehen wir ausgewählte Partner-Recruiter und Freelancer bei. Sie unterliegen denselben Vertraulichkeits- und Datenschutzregeln, und die Verantwortung bleibt bei uns.</p>
-            </div>
-          </details>
-        </div>
-        <!-- AUTORENZEILE:START autor="max" datum="2026-12-14" -->
+        <!-- AUTORENZEILE:START autor="max" datum="2026-12-16" -->
         <div class="page-autorenzeile">
           <img class="page-autorenzeile__bild" src="../../assets/images/autor-max-160.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
           <p class="page-autorenzeile__text">
             <span class="page-autorenzeile__name">Autor: <a class="text-link" href="../../ueber-uns/" rel="author">Max Schönpflug</a>, Gründer und Headhunter bei ScaleZ</span>
-            <span class="page-autorenzeile__datum">Zuletzt aktualisiert <time datetime="2026-12-14">14. Dezember 2026</time></span>
+            <span class="page-autorenzeile__datum">Zuletzt aktualisiert <time datetime="2026-12-16">16. Dezember 2026</time></span>
           </p>
         </div>
         <!-- AUTORENZEILE:END -->
       </div>
     </section>
-
-    <!-- Abschluss · Partial «contact-hero-end» (partials/contact-hero-end.html, Core Black, Bildschirmhöhe, Inhalt mittig; Rollo 11.12.2026): vorher B2 12B (runder Knopf, nur Knopf ohne Titel). Knopf wie bisher; die Überschrift fehlte (das Original hat nur den Knopf), «Starten wir mit dem Erstgespräch?» wie auf /unternehmen/ablauf/ und /unternehmen/faq/ (mit Rollo prüfen); Sicherung docs/archiv/unternehmen-warum-wir-index-vor-contact-hero-end.html. abschluss-voll.js steht im head. -->
-    <section class="page-section page-section--highlight page-section--finale-voll mb2 mb2-kontakt" data-finale-bildschirm aria-labelledby="abschluss-titel">
-      <div class="page-section__inner">
-        <div class="mb2-contact mb2-contact--kevin">
-          <div class="mb2-contact__intro">
-            <figure class="mb2-contact__kevin" data-mb2-anim="scale">
-              <img class="mb2-contact__kevin-bild" src="../../assets/images/max-telefon-icon-450.webp" alt="Max Schönpflug, Gründer von ScaleZ" width="450" height="450" loading="lazy" decoding="async">
-              <figcaption class="mb2-contact__kevin-name"><strong>Max Schönpflug</strong>Gründer und Headhunter</figcaption>
-            </figure>
-            <div><h2 class="mb2-contact__title" id="abschluss-titel">Starten wir mit dem Erstgespräch?</h2></div>
-          </div>
-          <div class="mb2-contact__actions"><a class="mb2-action mb2-action--primary" data-mb2-anim="right" href="../../kontakt/">Termin buchen</a><a class="mb2-action" data-mb2-anim="right" href="../../kontakt/">Kostenlose Markteinschätzung</a></div>
-        </div>
-      </div>
-    </section>
-
     <!-- ===== ENDE INHALT ===== -->
 
     <!-- KONTAKT-UNTERNEHMEN:START -->

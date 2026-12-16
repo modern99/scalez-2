@@ -627,3 +627,14 @@ Die Seite `/unternehmen/faq/` hat jetzt denselben Aufbau wie die FAQ für Fachkr
 - **Alle Fragen:** Links steht die Themen-Navigation (bleibt beim Scrollen stehen), rechts die Fragen je Thema als aufklappbare weisse Zeilen. Die Sprungmarken `#fragen-…` sind unverändert.
 - **Abschluss:** «Starten wir mit dem Erstgespräch?» mit Max, gleicher Block wie überall.
 - **Zurücknehmen:** Abschnitt 45 in `design-sand.css` löschen, HTML aus Git zurückholen, `hero-un-faq-*.webp` löschen.
+
+### 80. Unternehmen › Warum wir: komplett neu gestaltet
+Die Seite `/unternehmen/warum-wir/` hat jetzt den Stil der Leistungen-Seite. Alle Texte, Bewertungen und das JSON-LD sind 1:1 übernommen. Der Platzhalter für das Zitat von Max bleibt (offen vor Livegang).
+- **Hero:** Neues Foto (Übergabe am Tisch, Pexels 5673502), abgedunkelt. Er zeigt nur Titel, Knöpfe («Kostenlose Markteinschätzung», «Zum Vergleich») und drei dezente Haken. Die Einleitung steht im «Wichtigsten in Kürze».
+- **Das Wichtigste in Kürze:** Links stehen Titel und Einleitung, rechts die fünf Punkte (wie Leistungen).
+- **Warum reichen Stelleninserate oft nicht aus?:** Eine dunkle Sektion. Links steht die Erklärung, rechts die Kernaussage mit orangem Strich und der Zitat-Platzhalter.
+- **Was unterscheidet ScaleZ …?:** Sieben weisse Karten mit Nummer und orangem Strich. Die achte Karte ist dunkel und trägt den Knopf «Kostenlose Markteinschätzung anfordern».
+- **Vergleich:** Gleiche Tabelle wie auf Leistungen. ScaleZ steht jetzt zuerst und ist dunkel, die anderen Personalberatungen weiss.
+- **Bewertungen:** Drei Karten mit Sternen, die erste dunkel.
+- **Abschluss und FAQ:** Der Abschluss mit Max ist derselbe Block wie überall. Die drei Fragen stehen ganz unten.
+- **Zurücknehmen:** Abschnitt 46 in `design-sand.css` löschen, HTML aus Git zurückholen, `hero-un-warum-*.webp` löschen.

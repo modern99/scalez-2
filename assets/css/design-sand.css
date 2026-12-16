@@ -2874,3 +2874,45 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 .uf2 .fq2-themen { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 59.99em) { .uf2 .fq2-themen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 37.49em) { .uf2 .fq2-themen { grid-template-columns: minmax(0, 1fr); } }
+
+
+/* ==========================================================================
+   46. Unternehmen › Warum wir (/unternehmen/warum-wir/): komplett neu (16.12.2026). Klassen .ul2 .uw2 am <main> (Bausteine aus 42 und 43).
+   Zurücknehmen: Block löschen, HTML und hero-un-warum-* aus Git.
+   ========================================================================== */
+.uw2 .uw2-hero { --hero-bild-2000: url("../images/hero-un-warum-2000.webp"); --hero-bild-1000: url("../images/hero-un-warum-1000.webp"); background-position: 50% 45% !important; }
+.uw2 .fk-bw-hero .action-row { margin-top: 0.5rem; }
+.uw2 .ul2-kurz__text .lede { margin-bottom: 0 !important; }
+/* Inserate (dunkel) */
+.uw2 .uw2-inserate .ul2-markt__raster { align-items: start; }
+.uw2-inserate__rechts { display: grid; gap: 1.25rem; }
+.uw2 .uw2-inserate__satz { margin: 0 !important; padding-left: 1.1rem; border-left: 2px solid var(--color-accent); color: var(--color-pure-white) !important; font-size: clamp(1.1rem, 1.6vw, 1.35rem); font-weight: 500; line-height: 1.5; }
+.uw2 .uw2-inserate .content-placeholder { border-color: rgb(255 255 255 / 0.25); background: rgb(255 255 255 / 0.04); }
+.uw2 .uw2-inserate .content-placeholder__text { color: rgb(255 255 255 / 0.75) !important; }
+/* Unterschiede: 4 x 2 Karten */
+.uw2-karten { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.uw2-karte { position: relative; display: flex; flex-direction: column; gap: 0.6rem; padding: 1.6rem 1.5rem 1.7rem; border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); }
+.uw2-karte::before { content: ""; position: absolute; left: 1.5rem; top: 0; width: 3rem; height: 3px; background: var(--color-accent); }
+.uw2 .uw2-karte__nr { color: var(--color-accent); font-size: 0.75rem; font-weight: 700; }
+.uw2 .uw2-karte h3 { margin: 0 !important; font-size: 1.12rem !important; line-height: 1.3 !important; }
+.uw2 .uw2-karte p { margin: 0 !important; color: #4a463f; font-size: 0.93rem; line-height: 1.6; }
+.uw2 .uw2-karte--aktion { justify-content: space-between; gap: 1.5rem; background: var(--color-core-black); border-color: var(--color-core-black); }
+.uw2 .uw2-karte--aktion p { color: var(--color-pure-white) !important; font-size: 1.15rem; font-weight: 600; line-height: 1.4; }
+.uw2 .uw2-karte--aktion .button { white-space: normal; text-align: center; }
+/* Vergleich: lange Texte in der dunklen Spalte gut lesbar */
+.uw2 .ul2-tabelle td:nth-child(2) { font-weight: 500; }
+/* Stimmen */
+.uw2-stimmen__raster { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.uw2-review { position: relative; display: flex; flex-direction: column; gap: 1rem; margin: 0; padding: 1.75rem 1.6rem; border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); }
+.uw2-review:first-child { background: var(--color-core-black); border-color: var(--color-core-black); }
+.uw2 .uw2-sterne { color: var(--color-accent); font-size: 1rem; letter-spacing: 0.15em; }
+.uw2 .uw2-review blockquote { flex: 1; margin: 0; }
+.uw2 .uw2-review blockquote p { margin: 0 !important; color: var(--color-core-black); font-size: 1.02rem; line-height: 1.6; }
+.uw2 .uw2-review figcaption { padding-top: 0.9rem; border-top: 1px solid rgba(36, 33, 29, 0.1); color: #5d5850; font-size: 0.85rem; font-weight: 600; }
+.uw2 .uw2-review:first-child blockquote p { color: var(--color-pure-white); }
+.uw2 .uw2-review:first-child figcaption { color: rgb(255 255 255 / 0.7); border-top-color: rgb(255 255 255 / 0.15); }
+.uw2 .uw2-stimmen__notiz { margin: 1.25rem 0 0 !important; color: #5d5850 !important; font-size: 0.92rem; }
+.uw2 .ul2-faq .button { margin-top: 1.5rem; }
+@media (max-width: 74.99em) { .uw2-karten { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 59.99em) { .uw2-stimmen__raster { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 37.49em) { .uw2-karten { grid-template-columns: minmax(0, 1fr); } }
