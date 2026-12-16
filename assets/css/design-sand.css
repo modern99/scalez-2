@@ -2189,7 +2189,7 @@ html body .review-controls__button:hover, html body .review-controls__button:foc
    39. Fachkräfte › Bewertungen: komplett neu (16.12.2026). Klasse .bw2 am <main> (dazu .fk-fb-neu; Dachzeilen .rg2-eyebrow,
    Kacheln .fka2-blick__liste und Team-Bilder .fka2-team__* aus Abschnitt 35/38). Zurücknehmen: Block löschen, HTML aus Git.
    ========================================================================== */
-.bw2 .bw2-hero { --hero-bild-2000: url("../images/hero-fk-bewertungen-2000.webp"); --hero-bild-1000: url("../images/hero-fk-bewertungen-1000.webp"); background-position: 55% 30% !important; }
+.bw2 .bw2-hero { --hero-bild-2000: url("../images/hero-fk-bewertungen-2000.webp"); --hero-bild-1000: url("../images/hero-fk-bewertungen-1000.webp"); background-position: 50% 45% !important; }
 .bw2 .bw2-hero__titel { font-size: clamp(2.75rem, 6.5vw, 5.5rem) !important; line-height: 1.02 !important; max-width: 13ch; }
 .bw2-hero__raster { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(2rem, 5vw, 5rem); align-items: end; }
 .bw2 h2 { margin-bottom: 1.25rem; }

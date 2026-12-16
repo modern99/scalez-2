@@ -536,3 +536,6 @@ Seite `/fachkraefte/bewertungen/`, gleiche Bausteine wie Ablauf und Ratgeber (or
 
 ### 68. Bewertungen: 13. Bewertung (SPF) ergänzt
 - Neue Karte für SPF: fünf Sterne, ohne Text, mit dem Hinweis «Fünf Sterne, ohne Text.». Damit stehen alle 13 Google-Bewertungen auf der Seite.
+
+### 69. Bewertungen: anderes Hero-Bild
+- Das Hero-Bild ist jetzt ein Team mit Daumen hoch am Laptop (Pexels 3931870). Es ist abgedunkelt, Schrift weiss. Der Bildausschnitt sitzt so, dass die Gesichter sichtbar sind.
