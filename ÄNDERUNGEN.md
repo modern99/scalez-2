@@ -912,3 +912,15 @@ Quentin und wir haben parallel auf `design/startseite` gearbeitet. Beide Stände
 - Dateien: `assets/images/team-max-kevin-1100.webp` und `-700.webp`, aus dem Foto von Max. Das Bild hat eine Beschreibung für Screenreader.
 - Die alten Anzug-Porträts bleiben im Ordner, weil sie noch auf anderen Seiten verwendet werden.
 - CSS: Abschnitt 64.
+
+### 119. Startseite › «Wer ist ScaleZ» neu gestaltet
+- **Vorher:** Links stand der Text, rechts eine Liste mit Linien («Was wir tun», «Fachbereiche», «Region», «Standort»). Sie wirkte wie eine Tabelle und passte nicht zum Stil der neuen Seiten.
+- **Jetzt Desktop:** Links das Foto von Max und Kevin, unten im Bild ein dunkles Namensschild. Rechts stehen von oben nach unten:
+  - die Dachzeile «Über ScaleZ» mit orangem Strich,
+  - der Titel «Wer ist ScaleZ.»,
+  - der Text (unverändert, inklusive Link auf «Über uns»),
+  - die vier Fakten als weisse Karten mit oranger Linie oben (2 × 2),
+  - der Knopf «Mehr über ScaleZ», jetzt orange.
+- **Jetzt Handy:** Erst der Text, dann die vier Karten untereinander und der Knopf, am Schluss das Foto.
+- **Inhalt:** Texte und Fakten sind gleich geblieben. Der Text in den Karten steht linksbündig statt im Blocksatz.
+- **CSS:** Abschnitt 65, Klasse `.sw2`. Das Foto ist dasselbe wie oben auf «Über uns» (`team-max-kevin-*.webp`).
