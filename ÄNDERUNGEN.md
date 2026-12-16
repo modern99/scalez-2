@@ -307,3 +307,8 @@ Die vier Sparten-Karten haben neue Fotos, die der Kunde ausgewählt hat. Alle st
 - **Planung und Architektur:** Bauherrenvertretung entfernt.
 - **Immobilien:** Teamleiter ergänzt.
 - Die Anzahl auf den Karten ist angepasst: 11, 11, 13 und 6 Berufe.
+
+### 35. Bauwesen: Projektleitung ohne Kader-Marke, Führung zusammengefasst
+- Projektleiter, Gesamtprojektleiter und Bauherrenvertreter sind keine Kaderstellen. Sie tragen jetzt die Marke «HF oder FH» statt «Kader». Das gilt auch für Projektleitung und Gesamtprojektleitung bei Planung und Architektur.
+- Teamleiter, Abteilungsleiter und Bereichsleiter stehen in einer Zeile: «Team-, Abteilungs- und Bereichsleiter». Das gilt für Hochbau, Tiefbau sowie Planung und Architektur. Danach folgt jeweils der Leiter Hochbau, Leiter Tiefbau oder Leiter Architektur.
+- Neue Anzahl auf den Karten: 9, 9, 11 und 6 Berufe.
