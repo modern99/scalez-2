@@ -323,3 +323,15 @@ Bisher wurde bei den meisten schwarzen Knöpfen beim Drüberfahren mit der Maus 
 - Betroffen sind zum Beispiel «Mehr über ScaleZ», «Jetzt bewerben», «Termin buchen» (schwarze Variante), «Profil senden», die Hero-Knöpfe der Fachbereiche und die Pfeile bei den Bewertungen.
 - Orange Knöpfe und die hellen Knöpfe im Seitenwechsler der Jobs bleiben unverändert.
 - Technisch: eine Regel am Ende von `assets/css/design-sand.css` (Abschnitt 24). Die internen Modul-Bibliotheken laden diese Datei nicht und sind nicht betroffen.
+
+### 38. Bauwesen: neue Reihenfolge und Leistung neu gestaltet
+Gilt nur für die Seite Fachkräfte › Fachbereiche › Bauwesen.
+- **Reihenfolge:** Hero, Unsere Leistung, Berufe, Karriere, Lohn, Arbeitsmarkt, Aktuelle Jobs, Warum ScaleZ, Ablauf, Bewertungen, FAQ, Ratgeber, Abschluss.
+- **Berufe:** Die Frage «Welche Jobs im Bauwesen besetzen wir?» am Anfang des Einleitungstexts ist fett.
+- **Unsere Leistung, komplett neu:**
+  - Die Einleitung beginnt fett mit «Was macht ScaleZ für dich?».
+  - Drei grosse Kernaussagen in weissen Karten: «CHF 0» (die Firma bezahlt), «1 Lebenslauf» (keine Bewerbung nötig) und «100 % diskret».
+  - Darunter ein schwarzer Vergleich: links grau «Allein suchen» mit ✕, rechts «Mit ScaleZ» mit orangem Häkchen. Er hat sechs Zeilen: Bewerbung, verdeckte Stellen, Infos zu Chef und Team, Feedback, Verhandlung und Diskretion. Die Inhalte stammen aus den bisherigen sechs Kacheln.
+  - Unten steht ein kurzer Satz und der Knopf «Termin buchen».
+  - Auf dem Handy steht pro Zeile zuerst «Allein suchen», dann «Mit ScaleZ». Der Knopf ist dort so breit wie die Karte.
+- Technisch: neue Klassen `.fk-leistung…`, CSS in `assets/css/design-sand.css` Abschnitt 25. Die anderen drei Fachbereiche haben die alte Leistung und Reihenfolge behalten.

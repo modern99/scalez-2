@@ -1737,3 +1737,38 @@ html body :is(.button--secondary, .button--black, .button--outline):is(:hover, :
 html body .mb2-action:not(.mb2-action--primary):hover *, html body .mb2-action:not(.mb2-action--primary):focus-visible * { color: #fff !important; }
 html body .button--secondary:hover, html body .button--secondary:focus-visible { background-color: #252422 !important; }
 html body .review-controls__button:hover, html body .review-controls__button:focus-visible { color: #fff !important; box-shadow: inset 0 0 0 2px var(--color-accent, #ff4d05) !important; }
+
+/* 25. Fachbereich Bauwesen: Leistung neu (16.12.2026)
+   Drei Kernfakten, darunter ein dunkler Vergleich «Allein suchen» gegen «Mit ScaleZ». */
+.fk-leistung .lede strong, .fk-berufe .lede strong { color: var(--color-core-black); font-weight: 700; }
+.fk-leistung__fakten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.fk-leistung__fakten li { display: flex; flex-direction: column; gap: 0.4rem; padding: 1.4rem 1.5rem; border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.1); }
+.fk-leistung__fakten strong { color: var(--color-core-black); font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+.fk-leistung__fakten strong::after { content: ""; display: block; width: 1.6rem; height: 3px; margin-top: 0.8rem; background: var(--color-accent); }
+.fk-leistung__fakten span { color: #5d5850; font-size: 0.95rem; line-height: 1.5; }
+.fk-leistung__vergleich { margin-top: 1rem; padding: clamp(1.4rem, 3vw, 2.5rem); border-radius: 1.5rem; background: var(--color-core-black); color: var(--color-pure-white); }
+.fk-leistung__kopf, .fk-leistung__zeile { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 2rem; align-items: center; }
+.fk-leistung__kopf { padding-bottom: 0.9rem; border-bottom: 1px solid rgba(255, 255, 255, 0.18); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.fk-leistung__kopf span:first-child { color: rgba(255, 255, 255, 0.5); }
+.fk-leistung__kopf span:last-child { color: var(--color-accent); }
+.fk-leistung__liste { margin: 0; padding: 0; list-style: none; counter-reset: lz; }
+.fk-leistung__zeile { padding: 1.15rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.fk-leistung__zeile:last-child { border-bottom: 0; }
+.fk-leistung .fk-leistung__ohne { position: relative; margin: 0 !important; padding-left: 1.7rem; color: rgba(255, 255, 255, 0.55) !important; font-size: 0.95rem !important; line-height: 1.5 !important; text-align: left !important; hyphens: manual !important; }
+.fk-leistung__ohne::before { content: "✕"; position: absolute; left: 0; top: 0; color: rgba(255, 255, 255, 0.4); font-size: 0.85rem; }
+.fk-leistung__mit { position: relative; padding-left: 2.3rem; }
+.fk-leistung__mit::before { content: "✓"; position: absolute; left: 0; top: 0.05rem; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--color-accent); color: var(--color-pure-white); font-size: 0.8rem; font-weight: 700; }
+.fk-leistung .fk-leistung__mit h3 { margin: 0 0 0.25rem !important; color: var(--color-pure-white) !important; font-size: 1.15rem !important; line-height: 1.3 !important; text-align: left !important; }
+.fk-leistung .fk-leistung__mit p { margin: 0 !important; color: rgba(255, 255, 255, 0.72) !important; font-size: 0.92rem !important; line-height: 1.55 !important; text-align: left !important; hyphens: manual !important; }
+.fk-leistung__fuss { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-top: 1.2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+.fk-leistung .fk-leistung__fuss p { margin: 0 !important; color: var(--color-pure-white) !important; font-size: 1.05rem !important; font-weight: 600; text-align: left !important; }
+.fk-leistung__fuss .button { flex: none; }
+@media (max-width: 47.99em) {
+  .fk-leistung__fakten { grid-template-columns: minmax(0, 1fr); }
+  .fk-leistung__kopf { display: none; }
+  .fk-leistung__zeile { grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
+  .fk-leistung__fuss { flex-direction: column; align-items: stretch; }
+  .fk-leistung__fuss .button { text-align: center; justify-content: center; }
+}
+.fk-leistung .fk-leistung__fakten span { text-align: left !important; hyphens: manual !important; }
+@media (max-width: 47.99em) { .fk-leistung__fakten li { padding: 1.1rem 1.25rem; } .fk-leistung__fakten strong { font-size: 1.75rem; } }
