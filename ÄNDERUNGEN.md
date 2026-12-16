@@ -550,3 +550,15 @@ Seite `/fachkraefte/faq/`, gleiche Bausteine wie Ablauf, Ratgeber und Bewertunge
 - **Abschluss:** «Noch Fragen? Frag uns direkt.» im gleichen Block wie auf den anderen Seiten: dunkle Karte mit Kevin, «Termin buchen» und «Lebenslauf hochladen».
 - **Unverändert:** Alle Fragen und Antworten (1:1, auch im JSON-LD), Quellen, Sprungmarken (`#fragen-kosten` usw.).
 - **Zurücknehmen:** Abschnitt 40 in `design-sand.css` löschen, `fachkraefte/faq/index.html` aus Git zurückholen.
+
+### 71. Fachkräfte-Übersicht: komplett neu gestaltet
+Seite `/fachkraefte/`, die Einstiegsseite für Fachkräfte. Sie fügt die besten Bausteine der neuen Seiten zusammen (Ablauf, Ratgeber, Bewertungen, FAQ). Der rote Faden ist ein oranger Strich vor jeder Dachzeile und an jeder Karte. Die Reihenfolge folgt der Logik der Seite: Was wir tun → In welchen Feldern → Wie es abläuft → Welche Jobs offen sind → Alles rund um den Wechsel → Fragen → Gespräch.
+- **Hero:** Neues Foto (Handschlag im Büro, Pexels 5439381), abgedunkelt. Dachzeile «ScaleZ für Fachkräfte», Titel «Dein Headhunter für den nächsten Schritt.», Knöpfe «Lebenslauf hochladen» und «Offene Jobs ansehen». Statt des Laufbands stehen drei Haken: Kostenlos für dich, Dein Chef erfährt nichts, Rückmeldung innert 2 Arbeitstagen.
+- **Was macht ScaleZ für dich?:** Vier weisse Kacheln wie auf der Ablauf-Seite (Gratis, 2 Tage, 4 Fachbereiche, 5 Schritte).
+- **Wähle dein Feld. Wir kennen es.:** Vier Bildkarten mit den Fotos der Fachbereich-Seiten. Jede zeigt Schwerpunkte als Pillen, Name, Kurztext und Link. Beim Darüberfahren hebt sich die Karte an und das Bild zoomt leicht.
+- **Wie läuft ein Jobwechsel bei ScaleZ ab? (neu):** Die fünf Schritte als Zeitstrahl mit oranger Linie (auf dem Handy senkrecht) und der Knopf «Ganzen Ablauf ansehen». Die Texte sind Kurzfassungen der Ablauf-Seite.
+- **Aktuelle Jobs:** Inhalt unverändert (automatisch eingefügt). Neu stehen ein oranger Strich vor dem Titel und die Stellen als weisse Karten mit orangem Pfeil.
+- **Alles, was du für deinen Jobwechsel brauchst.:** Acht nummerierte Kacheln wie «Schnell finden» im Ratgeber. Korrektur: «Lebenslauf hochladen» führt jetzt auf die Bewerben-Seite statt auf Kontakt.
+- **FAQ:** Links Titel und Knopf «Alle Fragen und Antworten», rechts die vier Fragen im Stil der neuen FAQ-Seite. Die Texte sind unverändert.
+- **Abschluss:** «Lieber gleich mit einem Menschen reden?» im gleichen Block wie auf allen anderen Seiten.
+- **Zurücknehmen:** Abschnitt 41 in `design-sand.css` löschen, `fachkraefte/index.html` aus Git zurückholen.
