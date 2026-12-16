@@ -950,3 +950,12 @@ Quentin und wir haben parallel auf `design/startseite` gearbeitet. Beide Stände
   4. Drei ruhige Spalten mit oranger Linie oben, je ein kurzer Titel und ein Satz: **Für Fachkräfte**, **Für Unternehmen**, **Für alle Beteiligten**.
 - **Weggefallen:** die Karten mit Nummern, «Heute oft» und «Unser Ziel», der Text oben rechts und die Schlusszeile.
 - Nur noch drei Schriftgrössen: Titel, Fliesstext und Spaltentitel. Auf dem Handy stehen die drei Spalten untereinander.
+
+### 123. Über uns: Vision unter das Team, Autorenzeile auf drei Seiten entfernt
+- **Über uns:** Der Bereich «Unsere Vision» steht jetzt unter dem Team. Die Reihenfolge ist: Hero, Haltung, Werte, Team, Vision, Abschluss.
+- **Autorenzeile entfernt (Wunsch Max):** Die Zeile «Autor: … · Zuletzt aktualisiert …» mit kleinem Foto am Ende des Inhalts ist auf drei Seiten weg:
+  - Über uns,
+  - Blog-Übersicht,
+  - Steuerrechner.
+- Auf diesen Seiten machte ein Autor keinen Sinn. Die Angaben für Google im Seitenkopf bleiben.
+- **Nicht geändert:** Die Autorenzeile steht weiterhin auf den einzelnen Blogartikeln und auf den übrigen Fachkräfte- und Unternehmensseiten.
