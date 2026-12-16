@@ -280,3 +280,14 @@ Die Lohnfragen in den FAQ nannten Zahlen von lohncheck.ch, jobs.ch, Careerplus, 
 - **Industrie & Technik:** Konstrukteur, SPS-Programmierer und MEM-Mindestlohn. Der MEM-Mindestlohn stimmt jetzt mit dem GAV-Block überein.
 - **Finance:** Buchhalter, Nutzen des Fachausweises, Controller und Treuhänder.
 - Geändert sind sowohl der sichtbare Text als auch die Daten für Suchmaschinen.
+
+### 32. Bauwesen: Berufe nach Kundenvorgabe und mit Bildern
+Die Berufe im Bauwesen zeigen jetzt die Stellen, die ScaleZ wirklich besetzt. Im Hochbau und Tiefbau beginnt die Liste erst beim Polier.
+- **Hochbau:** Polier, Bauführer, Baumeister, Bauleiter, Bauingenieur, Projektleiter, Gesamtprojektleiter, Bauherrenvertreter sowie Abteilungsleiter, Leiter Bau und Bereichsleiter.
+- **Tiefbau:** Polier, Bauführer, Bauleiter, Bauingenieur, Projektingenieur, Projektleiter, Gesamtprojektleiter sowie Abteilungsleiter, Leiter Bau und Bereichsleiter. «Verkehr und Infrastruktur» ist gestrichen.
+- **Planung und Architektur:** wie bisher, dazu einzeln Projektleitung, Gesamtprojektleitung und neu Bauherrenvertretung.
+- **Immobilien:** beginnt beim Immobilienbewirtschafter. Kaufmann und Sachbearbeitung sind gestrichen.
+- **Neue Marke «HF oder FH»** für die Bauleitung, weil man sie über beide Wege erreicht.
+- **Reihenfolge:** Innerhalb jeder Sparte zuerst Fachausweis und Diplom, dann HF und FH, zuletzt Kader.
+- **Bilder:** Jede Sparte hat oben ein passendes Foto mit dunklem Verlauf und weisser Schrift. Hochbau zeigt einen Rohbau mit Kran, Tiefbau einen Vermesser vor dem Bagger, Planung einen Architekturentwurf und Immobilien Schlüssel mit Hausmodellen. Die Fotos sind die bisherigen Berufe-Bilder (`berufe-*-800.webp`).
+- Die Einleitung lautet neu «Vom Polier bis zur Bereichsleitung» und nennt auch Bauherren.

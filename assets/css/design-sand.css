@@ -1697,3 +1697,28 @@ a.ablauf-un-link:not(.button):is(:hover, :focus-visible) {
 .fk-berufe__legende { gap: 0.5rem 1.1rem; }
 .fk-berufe__leg { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
 .fk-berufe__legende .fk-berufe__chip:not(:first-child) { margin-left: 0 !important; }
+
+/* 23h. Berufe: Sparten-Karten mit Bild im Kopf (Bauwesen, 16.12.2026) */
+.fk-berufe__chip--hffh { border-color: rgba(36, 33, 29, 0.45); color: var(--color-core-black); }
+.fk-berufe__beruf--hffh::before { background: #5d5850; }
+.fk-berufe__sparte--bild { overflow: hidden; }
+.fk-berufe__sparte--bild .fk-berufe__kopf {
+  position: relative; isolation: isolate; align-items: end; min-height: 12.5rem;
+  margin: calc(-1 * clamp(1.25rem, 2.5vw, 1.9rem)) calc(-1 * clamp(1.25rem, 2.5vw, 1.9rem)) 0.6rem;
+  padding: 1.25rem clamp(1.25rem, 2.5vw, 1.9rem) 1.3rem; border-bottom: 0;
+  background: #24211d var(--sparte-bild) var(--sparte-pos, center) / cover no-repeat;
+}
+.fk-berufe__sparte--bild .fk-berufe__kopf::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(20, 18, 16, 0.15) 0%, rgba(20, 18, 16, 0.55) 45%, rgba(20, 18, 16, 0.88) 100%); }
+.fk-berufe .fk-berufe__sparte--bild .fk-berufe__kopf h3 { color: var(--color-pure-white) !important; }
+.fk-berufe .fk-berufe__sparte--bild .fk-berufe__kopf p { color: rgba(255, 255, 255, 0.85) !important; }
+.fk-berufe__sparte--bild .fk-berufe__nr { color: var(--color-pure-white); line-height: 1.6; }
+.fk-berufe__sparte--bild .fk-berufe__nr::after { content: ""; display: block; width: 1.1rem; height: 2px; margin-top: 0.3rem; background: var(--color-accent); }
+.fk-berufe__sparte--bild .fk-berufe__anzahl { align-self: start; background: rgba(255, 255, 255, 0.92); color: #24211d; }
+.fk-berufe__sparte--bild .fk-berufe__liste { margin-top: 0.4rem; }
+.fk-berufe__sparte--bild { transition: border-color 0.25s ease, box-shadow 0.25s ease; }
+.fk-berufe__sparte--bild:hover .fk-berufe__kopf { background-size: cover; }
+@media (max-width: 37.49em) {
+  .fk-berufe__sparte--bild .fk-berufe__kopf { min-height: 10.5rem; }
+  .fk-berufe__sparte--bild .fk-berufe__anzahl { grid-column: 2; grid-row: 2; }
+}
+.fk-berufe__sparte--bild .fk-berufe__kopf::before { background: linear-gradient(180deg, rgba(20, 18, 16, 0.35) 0%, rgba(20, 18, 16, 0.62) 45%, rgba(20, 18, 16, 0.9) 100%); }
