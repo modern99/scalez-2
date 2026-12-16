@@ -1,0 +1,44 @@
+# Steuerrechner aktuell halten: Wechselkurse an Werktagen, Quellensteuertarife am 1. jedes Monats.
+# Im Januar läuft die Tarifprüfung täglich, weil einzelne Kantone erst nach dem 1. Januar veröffentlichen.
+# Zeitpläne laufen nur, wenn diese Datei auf dem Standard-Branch (main) liegt.
+name: Steuerdaten
+
+on:
+  schedule:
+    - cron: "40 15 * * 1-5" # Kurse, nach den EZB-Referenzkursen (ca. 16 Uhr in Frankfurt)
+    - cron: "10 5 1 2-12 *" # Tarife, am 1. jedes Monats
+    - cron: "10 5 * 1 *" # Tarife, im Januar täglich, auch am 1. Januar
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daten-commit
+  cancel-in-progress: false
+
+jobs:
+  aktualisieren:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/test_steuerdaten.py
+      - name: Wechselkurse
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '40 15 * * 1-5'
+        run: python tools/steuerdaten.py kurse
+      - name: Quellensteuertarife
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule != '40 15 * * 1-5'
+        run: python tools/steuerdaten.py tarife
+      - name: Änderungen speichern
+        run: |
+          git add assets/data/steuerrechner
+          git diff --cached --quiet && exit 0
+          git config user.name "Steuerdaten-Skript"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Steuerrechner: Tarife und Kurse aktualisiert"
+          git pull --rebase
+          git push

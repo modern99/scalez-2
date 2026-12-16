@@ -813,3 +813,38 @@ Jeder Fachbereich hat jetzt auf der ganzen Website dasselbe Bild:
 - Auf /fachkraefte/bewerben/ sind **Telefon** und **Lebenslauf** jetzt Pflicht (*). Der Zusatz «(für einen schnellen Rückruf)» beim Telefon ist weg.
 - Damit ist das Fachkraft-Formular auf allen drei Seiten (Bewerben, Kontakt, Startseite) gleich: Name *, Position (optional, wird von «Jetzt bewerben» ausgefüllt), Telefon *, E-Mail *, Lebenslauf *, Weitere Unterlagen (optional), Was suchst du? (optional), Datenschutz bestätigen *.
 - **FAQ angepasst**, damit sie nicht mehr widerspricht. «Kann ich mich auch ohne Lebenslauf melden?» hat jetzt die Antwort: «Für die Bewerbung brauchen wir deinen Lebenslauf. Hast du gerade keinen aktuellen, ruf uns an oder buche einen Termin. Ein erstes Gespräch geht auch ohne Unterlagen.» Die Antwort ist auf der Seite und in den strukturierten Daten (FAQPage) gleich.
+### 102. (Quentin, ursprünglich Nr. 51) Admin-Bereich: klickbarer Entwurf (noch ohne Server)
+- Neu unter `/admin/`: Übersicht mit vier Karten, Stellen- und Artikelübersicht mit Suche, Filter und Mehrfachauswahl, Vorlagen für Stelle und Artikel, Seite für die Steuerdaten.
+- Eigene Dateien: `assets/css/admin.css`, `assets/js/admin/`. Die öffentlichen Seiten ändern sich dadurch nicht.
+- Alles läuft mit Beispieldaten. Änderungen bleiben im Browserfenster.
+
+### 103. (Quentin, ursprünglich Nr. 52) Steuerrechner: Tarife und Kurse aktualisieren sich selbst
+- `tools/steuerdaten.py` holt Quellensteuertarife (ESTV) und Wechselkurse, `.github/workflows/steuerdaten.yml` startet es: Kurse an Werktagen, Tarife am 1. jedes Monats und im Januar täglich.
+- `steuerrechner.js` nimmt das laufende Jahr. Fehlt der Tarif eines Kantons, rechnet es mit dem Vorjahr und sagt es im Hinweis.
+- Wechselkurse kommen aus `assets/data/steuerrechner/kurse.json`, nicht mehr direkt von frankfurter.dev.
+
+### 104. (Quentin, ursprünglich Nr. 53) Abschluss auf dem Handy zentriert
+Profilbild, Titel und Text im Abschluss-Block (contact-hero-end) stehen auf dem Handy mittig, auf allen Seiten mit diesem Block. Die Knöpfe bleiben gleich. `design-sand.css`, Punkt 33.
+
+### 105. (Quentin, ursprünglich Nr. 54) Stellen- und Artikelseite: lange Wörter brechen um
+Sehr lange Wörter ohne Leerzeichen ziehen die Karten nicht mehr breiter, sie brechen auf die nächste Zeile um. Gilt am Computer und auf dem Handy. `design-sand.css`, Punkt 34.
+
+### 106. (Quentin, ursprünglich Nr. 55) Stellen und Artikel entstehen aus einer Quelle
+- Texte: `content/jobs/` und `content/blog/`. Aussehen: `vorlagen/stelle.html` und `vorlagen/artikel.html`. **Einzelne Stellen- und Artikelseiten nicht mehr von Hand ändern**, sonst überschreibt sie der nächste Lauf.
+- Nach einer Änderung: `node tools/build.mjs --hier`. Für die Veröffentlichung: `node tools/build.mjs` (Ordner `dist/`).
+- Menü und Fusszeile dieser Seiten kommen aus `jobs/index.html` und `blog/index.html`.
+- Das Aussehen ist gleich geblieben. Nur die Tags folgen jetzt der Branche, zum Beispiel «Bau & Infrastruktur» statt «Immobilien».
+- Die Angabe `directApply` ist aus den Stellen entfernt, bis das Bewerbungsformular funktioniert.
+
+### 107. (Quentin, ursprünglich Nr. 56) Blogartikel: mittlere Autorenzeile entfernt
+Der Autorenkasten direkt unter dem Artikeltext ist weg. Es bleiben die Zeile oben beim Titel und die Autorenzeile vor dem Abschluss. Geändert in `vorlagen/artikel.html`, gilt für alle 17 Artikel und die Vorschau im Admin.
+
+### 108. Zusammenführung mit Quentins Stand (16.12.2026)
+Quentin und wir haben parallel auf `design/startseite` gearbeitet. Beide Stände sind jetzt zusammengeführt. Quentins Einträge 51 bis 56 heissen hier 102 bis 107, weil die Nummern 51 bis 101 schon vergeben waren.
+- **Stellen und Blog entstehen jetzt aus Quentins Quelle** (`content/` + `vorlagen/`, gebaut mit `node tools/build.mjs --hier`). Unser neues Design ist in die Vorlagen übernommen:
+  - **`vorlagen/stelle.html`:** Bild-Hero je Fachbereich, Karten und Eckdaten-Tafel, oranger Knopf «Jetzt bewerben», Abschluss mit Kevin (Nr. 95), «Jetzt bewerben» und «Lebenslauf hochladen» mit `?stelle=<Titel>#bewerbung` (Nr. 98).
+  - **`vorlagen/artikel.html`:** Blogartikel im neuen Stil (`.ba2`), Dachzeile «Weiterlesen», einheitlicher Abschluss. Quentins Entfernen der mittleren Autorenzeile bleibt.
+  - **`tools/build.mjs`:** Die Blog-Karten haben den Fuss mit Datum und «Lesen →» wie auf der Übersicht (`blog-card--paper` entfällt). Neu dazu kommen die Felder `heroVariante` (gt oder bau) und `stelleLink` für die Stellen-Vorlage.
+  - **Geprüft:** Alle 28 Stellen und 17 Artikel sind neu gebaut. Der sichtbare Inhalt ist gleich wie vor der Zusammenführung, ausser Quentins gewollten Änderungen (Autorenzeile, Fachbereich-Etiketten).
+- **Steuerrechner:** Quentins automatisches Jahr (Tarife 2027 ab Januar, `sozial.json`, `stand.json`, Kurse von der eigenen Website) ist mit unserer neuen Seite verbunden. Die Umstellungsanleitung in Nr. 99 erledigt damit Quentins Skript für den Rechner. Die Kantonsliste und die Karte «Kantone» auf der Seite sind Text und müssen im Januar weiterhin von Hand nachgezogen werden.
+- **CSS:** Quentins Abschnitte 33 und 34 heissen jetzt 57 und 58, der Inhalt ist unverändert.

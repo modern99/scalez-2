@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Stellen | ScaleZ Admin</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+  <script src="../../assets/js/admin/beispieldaten.js" defer></script>
+  <script src="../../assets/js/admin/gemeinsam.js" defer></script>
+  <script src="../../assets/js/admin/liste.js" defer></script>
+</head>
+<body class="admin" data-wurzel="../../" data-aktiv="jobs">
+  <main class="admin-inhalt" id="inhalt">
+    <div class="admin-titelzeile">
+      <h1>Stellen</h1>
+      <a class="button button--secondary admin-knopf" href="../jobs-vorlage/"><i data-icon="plus"></i>Neue Stelle</a>
+    </div>
+
+    <div data-liste="jobs">
+      <div class="admin-filter">
+        <div class="admin-suche"><i data-icon="suche"></i><label class="visually-hidden" for="suche">Titel, Ort oder Branche suchen</label><input id="suche" type="search" placeholder="Titel, Ort oder Branche suchen" autocomplete="off"></div>
+        <label class="visually-hidden" for="gruppe">Fachbereich</label>
+        <select id="gruppe"><option value="">Fachbereich: alle</option></select>
+        <label class="visually-hidden" for="folge">Sortierung</label>
+        <select id="folge"><option value="neu">Neueste zuerst</option><option value="frist">Frist zuerst</option><option value="titel">Titel A-Z</option></select>
+      </div>
+      <div class="admin-chips" id="status-filter" role="group" aria-label="Nach Status filtern"></div>
+
+      <div class="admin-stand">
+        <p id="stand" role="status"></p>
+        <label class="admin-wahl admin-wahl--alle" for="alle-waehlen"><span>Alle auswählen</span><input type="checkbox" id="alle-waehlen"></label>
+      </div>
+      <ul class="admin-karten" id="karten"></ul>
+      <div class="admin-leer" id="leer" hidden>
+        <p>Dazu gibt es keine Treffer.</p>
+        <button type="button" class="button button--secondary admin-knopf" id="filter-weg">Filter zurücksetzen</button>
+      </div>
+
+      <div class="admin-auswahl" id="auswahl" role="region" aria-label="Aktionen für die Auswahl" hidden>
+        <p data-anzahl role="status"></p>
+        <button type="button" data-aktion="frist"><i class="admin-knopf-icon" data-icon="kalender"></i><span>Frist verlängern</span></button>
+        <button type="button" data-aktion="auto"><i class="admin-knopf-icon" data-icon="wiederholen"></i><span>Automatisch verlängern</span></button>
+        <button type="button" data-aktion="bestaetigen"><i class="admin-knopf-icon" data-icon="haken"></i><span>Noch offen</span></button>
+        <button type="button" data-aktion="loeschen"><i class="admin-knopf-icon" data-icon="papierkorb"></i><span>Löschen</span></button>
+        <button type="button" data-aufheben><i class="admin-knopf-icon" data-icon="kreuz"></i><span>Auswahl aufheben</span></button>
+      </div>
+    </div>
+  </main>
+  <noscript><p class="admin-entwurf">Der Admin-Bereich braucht JavaScript.</p></noscript>
+</body>
+</html>

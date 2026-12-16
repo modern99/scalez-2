@@ -1,0 +1,97 @@
+/* Tests für den Build: node --test tools/test_build.mjs */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, mkdtempSync, cpSync, readFileSync, writeFileSync, readdirSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { fuelle, klartext, pruefeArtikel } from './build.mjs';
+import { jobPosting, pruefeStelle } from '../lib/job-schema.mjs';
+
+const WURZEL = join(dirname(fileURLToPath(import.meta.url)), '..');
+const stelle = () => JSON.parse(readFileSync(join(WURZEL, 'content/jobs/projektleiter-gebaeudeautomation.json'), 'utf8'));
+const artikel = () => JSON.parse(readFileSync(join(WURZEL, 'content/blog/es-hat-gematcht.json'), 'utf8'));
+const kategorien = JSON.parse(readFileSync(join(WURZEL, 'content/kategorien.json'), 'utf8'));
+
+/* kleine Kopie der Website, damit die Tests nichts im echten Ordner verändern */
+function kopie() {
+  const ziel = mkdtempSync(join(tmpdir(), 'scalez-build-'));
+  for (const o of ['content', 'vorlagen', 'lib', 'tools', 'jobs', 'blog', 'fachkraefte', 'index.html', 'CLAUDE.md']) if (existsSync(join(WURZEL, o))) cpSync(join(WURZEL, o), join(ziel, o), { recursive: true });
+  const json = (pfad, daten) => writeFileSync(join(ziel, pfad), JSON.stringify(daten));
+  const baue = (...a) => execFileSync(process.execPath, [join(ziel, 'tools/build.mjs'), ...a], { encoding: 'utf8', stdio: 'pipe' });
+  const lies = (pfad) => readFileSync(join(ziel, pfad), 'utf8');
+  return { ziel, json, baue, lies, weg: () => rmSync(ziel, { recursive: true, force: true }) };
+}
+const schemaVon = (html) => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+
+test('Vorlagensprache: sicher, roh, Liste, Bedingung', () => {
+  assert.equal(fuelle('{{a}}|{{{a}}}', { a: '<b>&"' }), '&lt;b&gt;&amp;&quot;|<b>&"');
+  assert.equal(fuelle('<ul>\n{{#l}}\n<li>{{.}}</li>\n{{/l}}\n</ul>', { l: ['x', '$&'] }), '<ul>\n<li>x</li>\n<li>$&amp;</li>\n</ul>');
+  assert.equal(fuelle('a{{#x}} b{{/x}}', { x: '' }), 'a');
+  assert.equal(fuelle('{{a}}', { a: '{{b}}', b: 'nein' }), '{{b}}');
+  assert.equal(fuelle('{{#l}}{{.}}{{/l}}', { l: ['{{b}}'], b: 'nein' }), '{{b}}');
+  assert.throws(() => fuelle('{{fehlt}}', {}), /fehlt/);
+});
+test('klartext trennt Tabellenzellen', () => assert.equal(klartext('<table><tr><td>a</td><td>b &amp; c</td></tr></table>'), 'a b & c'));
+
+test('Pflichtangaben einer Stelle', () => {
+  assert.deepEqual(pruefeStelle(stelle()), []);
+  for (const [feld, wert] of [['titel', ''], ['titel', 'Bauleiter Zürich'], ['titel', 'Bauleiter CHF 100'], ['branche', 'immobilien'], ['branche', 'toString'], ['ort', ''], ['kanton', 'XX'], ['teaser', ''], ['aufgaben', ['eine']], ['frist', ''], ['frist', '2027-02-31'], ['frist', '2020-01-01'], ['publiziert', ''], ['pensumVon', 120], ['lohnVon', 999999], ['slug', '../x']]) {
+    assert.ok(pruefeStelle({ ...stelle(), [feld]: wert }).length, `${feld}=${wert} müsste abgelehnt werden`);
+  }
+});
+test('Google-Schema: Lohn nur bestätigt, Direktbewerbung aus', () => {
+  const s = jobPosting(stelle());
+  assert.deepEqual(s.baseSalary.value, { '@type': 'QuantitativeValue', minValue: 85000, maxValue: 110000, unitText: 'YEAR' });
+  assert.equal('directApply' in s, false);
+  assert.equal('baseSalary' in jobPosting({ ...stelle(), lohnBestaetigt: false }), false);
+  for (const k of ['title', 'description', 'datePosted', 'hiringOrganization', 'jobLocation', 'validThrough']) assert.ok(s[k], k);
+});
+test('Artikel: gefährliches HTML wird abgelehnt', () => {
+  assert.deepEqual(pruefeArtikel(artikel(), kategorien), []);
+  for (const html of ['<script>1</script>', '<p onclick="x()">a</p>', '<a href="javascript:1">a</a>', '<iframe></iframe>']) assert.ok(pruefeArtikel({ ...artikel(), html }, kategorien).length, html);
+});
+
+test('Build: Entwürfe bleiben unsichtbar, Abgelaufene verschwinden, interne Dateien fehlen', () => {
+  const k = kopie();
+  try {
+    k.json('content/entwuerfe/jobs/geheime-stelle.json', { ...stelle(), slug: 'geheime-stelle', titel: 'GEHEIMER ENTWURF' });
+    k.json('content/entwuerfe/blog/geheimer-text.json', { ...artikel(), slug: 'geheimer-text', titel: 'GEHEIMER ENTWURF' });
+    k.json('content/jobs/neue-stelle.json', { ...stelle(), slug: 'neue-stelle', titel: 'Testbauer <b> & Co (m/w/d)', google: 'Eigene Beschreibung', publiziert: '2026-12-16', frist: '2026-12-20' });
+    k.baue('--stichtag=2026-12-20');
+    const dateien = readdirSync(join(k.ziel, 'dist'), { recursive: true, withFileTypes: true }).filter((d) => d.isFile()).map((d) => join(d.parentPath, d.name));
+    assert.ok(dateien.filter((d) => /\.(html|json)$/.test(d)).every((d) => !readFileSync(d, 'utf8').includes('GEHEIMER ENTWURF')));
+    for (const o of ['content', 'vorlagen', 'lib', 'tools', 'CLAUDE.md']) assert.equal(existsSync(join(k.ziel, 'dist', o)), false, o);
+    const html = k.lies('dist/jobs/neue-stelle/index.html');
+    assert.ok(html.includes('Testbauer &lt;b&gt; &amp; Co') && html.includes('<meta name="description" content="Eigene Beschreibung">'));
+    assert.equal((html.match(/<h1/g) || []).length, 1);
+    assert.equal(schemaVon(html).find((g) => g['@type'] === 'JobPosting').validThrough, '2026-12-20');
+    assert.match(k.lies('dist/jobs/index.html'), /data-job-status[^>]*>23 Stellen</);
+    k.baue('--stichtag=2026-12-21'); /* einen Tag später ist die Frist vorbei */
+    assert.equal(existsSync(join(k.ziel, 'dist/jobs/neue-stelle')), false);
+    assert.equal(k.lies('dist/jobs/index.html').includes('neue-stelle'), false);
+    assert.match(k.lies('dist/jobs/index.html'), /data-job-status[^>]*>22 Stellen</);
+  } finally { k.weg(); }
+});
+test('Build: Links auf gelöschte Stellen führen auf die Übersicht', () => {
+  const k = kopie();
+  try {
+    rmSync(join(k.ziel, 'content/jobs/polier-hochbau.json'));
+    assert.match(k.baue('--stichtag=2026-12-16'), /index\.html -> \/jobs\/polier-hochbau\//);
+    const start = k.lies('dist/index.html');
+    assert.equal(start.includes('polier-hochbau/'), false);
+    assert.ok(start.includes('href="jobs/"'));
+  } finally { k.weg(); }
+});
+test('Build: fehlende Angaben stoppen ihn mit klarer Meldung', () => {
+  const k = kopie();
+  try {
+    k.json('content/jobs/kaputt.json', { ...stelle(), slug: 'kaputt', kanton: '' });
+    assert.throws(() => k.baue(), (f) => /Stelle kaputt: Kanton fehlt/.test(f.stderr));
+  } finally { k.weg(); }
+});
+test('Build: zweiter Lauf ändert nichts', () => {
+  const k = kopie();
+  try { k.baue('--hier'); assert.match(k.baue('--hier'), /^0 von/); k.baue('--vergleich'); } finally { k.weg(); }
+});

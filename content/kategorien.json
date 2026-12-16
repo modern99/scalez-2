@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "loehne-beruf",
+    "name": "Löhne nach Beruf"
+  },
+  {
+    "slug": "lohn-verhandlung",
+    "name": "Lohn und Verhandlung"
+  },
+  {
+    "slug": "arbeitsmarkt",
+    "name": "Arbeitsmarkt"
+  },
+  {
+    "slug": "bewerbung",
+    "name": "Bewerbung und Gespräch"
+  },
+  {
+    "slug": "unternehmen",
+    "name": "Für Unternehmen"
+  },
+  {
+    "slug": "headhunting",
+    "name": "Headhunting bei ScaleZ"
+  }
+]

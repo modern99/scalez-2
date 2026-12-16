@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Neuer Artikel | ScaleZ Admin</title>
+  <link rel="stylesheet" href="../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../assets/css/admin.css">
+  <script src="../../assets/js/admin/beispieldaten.js" defer></script>
+  <script src="../../assets/js/admin/gemeinsam.js" defer></script>
+  <script src="../../assets/js/admin/vorlage.js" defer></script>
+  <script src="../../assets/js/admin/artikel.js" defer></script>
+</head>
+<body class="admin" data-wurzel="../../" data-aktiv="blog">
+  <main class="admin-inhalt" id="inhalt">
+    <a class="admin-zurueck" href="../blog/"><i data-icon="zurueck"></i>Alle Artikel</a>
+    <div class="admin-titelzeile">
+      <h1 id="seitentitel">Neuer Artikel</h1><span id="status"></span>
+      <div class="admin-mehr" id="mehr" hidden>
+        <button type="button" class="admin-leise" id="loeschen"><i data-icon="papierkorb"></i>Löschen</button>
+      </div>
+    </div>
+
+    <div class="admin-vorlage">
+      <form id="vorlage" novalidate autocomplete="off">
+        <fieldset class="admin-teil"><legend>Der Artikel</legend>
+          <div class="admin-feld"><label class="admin-feld__name" for="f-titel">Titel <span class="admin-ebene">H1</span></label><input class="admin-feld__eingabe" id="f-titel" type="text" placeholder="Kündigungsfrist in der Schweiz" aria-describedby="titel-zahl"><p class="admin-klein" id="titel-zahl"></p></div>
+          <p class="admin-klein admin-adresse">Adresse: <span id="adresse"></span></p>
+          <div class="admin-feld admin-feld--halb"><label class="admin-feld__name" for="f-kategorie">Kategorie</label><select class="admin-feld__eingabe" id="f-kategorie"><option value="">Bitte wählen</option></select></div>
+          <div class="admin-feld admin-feld--halb" role="radiogroup" aria-labelledby="autor-name"><span class="admin-feld__name" id="autor-name">Autor</span><div class="admin-personen"><label class="admin-person" for="autor-max"><input type="radio" name="autor" id="autor-max" value="max"><img src="../../assets/images/autor-max-160.webp" alt="" width="40" height="40"><span>Max</span></label><label class="admin-person" for="autor-kevin"><input type="radio" name="autor" id="autor-kevin" value="kevin"><img src="../../assets/images/autor-kevin-160.webp" alt="" width="40" height="40"><span>Kevin</span></label></div></div>
+        </fieldset>
+        <fieldset class="admin-teil"><legend>Kurztext und Einleitung</legend>
+          <div class="admin-feld"><label class="admin-feld__name" for="f-auszug">Kurztext</label><textarea class="admin-feld__eingabe" id="f-auszug" rows="3" aria-describedby="text-zahl"></textarea><p class="admin-klein">Steht auf der Blog-Übersicht und bei Google unter dem Titel. <span id="text-zahl"></span></p></div>
+          <div class="admin-feld"><label class="admin-feld__name" for="f-einleitung">Einleitung</label><textarea class="admin-feld__eingabe" id="f-einleitung" rows="4" aria-describedby="f-einleitung-hilfe"></textarea><p class="admin-klein" id="f-einleitung-hilfe">Beantworte die wichtigste Frage gleich hier.</p></div>
+        </fieldset>
+        <fieldset class="admin-teil"><legend>Bei Google</legend>
+          <div class="admin-google" role="group" aria-label="Vorschau des Google-Treffers">
+            <p class="admin-google__seite"><span class="admin-google__zeichen" aria-hidden="true">S</span><span>ScaleZ<small id="google-pfad"></small></span></p>
+            <p class="admin-google__titel" id="google-titel"></p>
+            <p class="admin-google__text" id="google-text"></p>
+          </div>
+          <p class="admin-klein">So kann der Treffer aussehen. Google wählt den Text manchmal selbst.</p>
+        </fieldset>
+        <fieldset class="admin-teil"><legend>Text</legend>
+          <ul class="admin-ebenen">
+            <li><span class="admin-ebene">H1</span>Titel des Artikels, steht oben und kommt nur einmal vor</li>
+            <li><span class="admin-ebene">H2</span>Zwischentitel, beginnt ein neues Kapitel</li>
+            <li><span class="admin-ebene">H3</span>Untertitel, unterteilt ein Kapitel</li>
+          </ul>
+          <div class="admin-editor"><div class="admin-werkzeug" role="toolbar" aria-label="Text gestalten"><button type="button" data-werkzeug="h2" aria-pressed="false"><span class="admin-ebene">H2</span><span>Zwischentitel</span></button><button type="button" data-werkzeug="h3" aria-pressed="false"><span class="admin-ebene">H3</span><span>Untertitel</span></button><button type="button" data-werkzeug="fett" aria-pressed="false"><span><b>Fett</b></span></button><button type="button" data-werkzeug="liste" aria-pressed="false"><i data-icon="liste"></i><span>Liste</span></button><button type="button" data-werkzeug="nummern" aria-pressed="false"><i data-icon="nummern"></i><span>Nummern</span></button><button type="button" data-werkzeug="link"><i data-icon="link"></i><span>Link</span></button><button type="button" data-werkzeug="tabelle"><i data-icon="tabelle"></i><span>Tabelle</span></button><button type="button" data-werkzeug="box"><i data-icon="info"></i><span>Infobox</span></button></div>
+            <div class="admin-text" id="f-text" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Text des Artikels" spellcheck="true" tabindex="0"></div></div>
+          <dl class="admin-eckdaten"><div><dt>Publiziert am</dt><dd id="publiziert"></dd></div><div><dt>Lesezeit</dt><dd id="lesezeit"></dd></div></dl>
+        </fieldset>
+      </form>
+
+      <div class="admin-spalte">
+        <aside class="admin-seite" id="pruef-karte" aria-labelledby="pruef-titel">
+          <h2 id="pruef-titel">Prüfliste</h2>
+          <p class="admin-pruef-stand" id="pruef-stand" role="status"></p>
+          <ul id="pruefung"></ul>
+        </aside>
+        <button type="button" class="button button--secondary admin-knopf" id="vorschau-knopf" aria-haspopup="dialog"><i data-icon="auge"></i>Vorschau</button>
+      </div>
+    </div>
+
+    <div class="admin-abschluss">
+      <button type="button" class="button button--primary admin-knopf" id="veroeffentlichen">Veröffentlichen</button>
+      <button type="button" class="button button--secondary admin-knopf" id="entwurf-speichern">Als Entwurf speichern</button>
+    </div>
+  </main>
+
+  <dialog class="admin-vorschau" id="vorschau" aria-label="Vorschau">
+    <div class="admin-vorschau__kopf">
+      <button type="button" class="admin-leise" id="vorschau-zu"><i data-icon="zurueck"></i><span>Zurück<span class="admin-vorschau__lang"> zum Bearbeiten</span></span></button>
+      <div class="admin-vorschau__wahl" role="group" aria-label="Ansicht">
+        <button type="button" class="admin-chip" data-ansicht="computer" aria-pressed="true">Computer</button>
+        <button type="button" class="admin-chip" data-ansicht="handy" aria-pressed="false">Handy</button>
+      </div>
+    </div>
+    <div class="admin-vorschau__buehne" id="vorschau-buehne">
+      <p class="admin-klein" id="vorschau-fehlt" hidden>Die Vorschau braucht den lokalen Server. Per Doppelklick geöffnet lässt der Browser sie nicht zu.</p>
+      <iframe id="vorschau-rahmen" title="So sieht die Seite auf der Website aus" data-src="../../blog/tiefbau-zuerich-karriere-lohn-2026/"></iframe>
+    </div>
+  </dialog>
+  <noscript><p class="admin-entwurf">Der Admin-Bereich braucht JavaScript.</p></noscript>
+</body>
+</html>

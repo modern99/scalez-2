@@ -3552,3 +3552,17 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 .fu2--bauwesen .fu2-hero { --hero-bild-2000: url("../images/hero-fk-bauwesen-kraene-2000.webp") !important; --hero-bild-1000: url("../images/hero-fk-bauwesen-kraene-1000.webp") !important; --hero-bild-position: 60% 45% !important; }
 .fu2--gebaeudetechnik .fu2-hero { --hero-bild-2000: url("../images/hero-gebaeudetechnik-tiefgarage-2000.webp") !important; --hero-bild-1000: url("../images/hero-gebaeudetechnik-tiefgarage-1000.webp") !important; --hero-bild-position: 55% 50% !important; }
 .jb2 .jb2-hero--gt { --hero-bild-2000: url("../images/hero-gebaeudetechnik-tiefgarage-2000.webp"); --hero-bild-1000: url("../images/hero-gebaeudetechnik-tiefgarage-1000.webp"); }
+
+/* 57. (Quentin, vorher Nr. 33) Abschluss (contact-hero-end) auf dem Handy zentriert (Q, 16.12.2026): Profilbild, Titel und Text mittig.
+   Gilt unter 40 em auf allen Seiten mit dem Block. Knöpfe bleiben unverändert. Zurücknehmen: Block löschen. */
+@media (max-width: 39.99em) {
+  .mb2-contact.mb2-contact--kevin .mb2-contact__intro { justify-items: center; text-align: center; }
+  .mb2-contact.mb2-contact--kevin .mb2-contact__intro :is(.mb2-contact__title, .mb2-contact__text) { margin-inline: auto; text-align: center; hyphens: manual; text-wrap: balance; }
+}
+
+/* 58. (Quentin, vorher Nr. 34) Stellen- und Artikelseite: sehr lange Wörter brechen um, statt die Karten breiter zu ziehen (Q, 16.12.2026)
+   «anywhere» statt «break-word», weil nur damit auch die Mindestbreite im Raster schrumpft. Tabellen behalten ihre Spaltenbreiten. */
+@media (max-width: 63.99em) { .job-detail { grid-template-columns: minmax(0, 1fr); } }
+.job-detail-section .page-section__inner,
+.job-detail-section .page-section__inner :is(h1, h2, p, li, dd, span, a),
+.blog-artikel .page-section__inner :is(h1, h2, h3, h4, p, li, a, span):not(table *) { overflow-wrap: anywhere; min-width: 0; }
