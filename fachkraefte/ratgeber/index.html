@@ -64,7 +64,7 @@
             "name": "Karriere"
           }
         ],
-        "dateModified": "2026-12-14",
+        "dateModified": "2026-12-16",
         "author": {
           "@type": "Person",
           "name": "Kevin Kigle",
@@ -303,122 +303,135 @@
   </header>
   <!-- HEADER:END -->
 
-  <main class="page-content page-content--blog" id="hauptinhalt">
-    <!-- ===== INHALT: übernommen aus info/info-ratgeber.html (06.12.2026), Workflow CLAUDE.md 3.4.
-         Prüfbericht: docs/GEO-PRUEFUNG-RATGEBER.md. Faktenhinweise nur in docs/KUNDENABSTIMMUNG-RATGEBER.md (E36).
-         Artikel /fachkraefte/ratgeber/{slug}/ und Download-Dateien gibt es noch nicht: Teaser ohne Link, Downloads als Platzhalter (R1, R4).
-         Hintergrundfolge: D G S D G D (docs/HINTERGRUNDFOLGEN.md). -->
+  <main class="page-content page-content--blog fk-fb-neu rg2" id="hauptinhalt">
+    <!-- ===== INHALT: komplett neu gestaltet am 16.12.2026 (Design «Alles Sand», gleiche Bausteine wie Ablauf und Fachbereiche, Klasse .rg2).
+         Aufbau: Hero mit Bild · Schnell finden · Vorlagen · Kündigungsfristen (dunkel, Tabelle mit Balken) · Alle Beiträge (nach Kategorie) · Abschluss.
+         Texte aus der Vorversion übernommen (Quelle info/info-ratgeber.html, Prüfbericht docs/GEO-PRUEFUNG-RATGEBER.md, Faktenhinweise docs/KUNDENABSTIMMUNG-RATGEBER.md).
+         Artikel /fachkraefte/ratgeber/{slug}/ und Download-Dateien gibt es noch nicht: Beiträge ohne Link («Artikel folgt»), Vorlagen «Download folgt» (R1, R4, Kundenabstimmung B1/B2).
+         Alle Anker-IDs (#vorlagen, #vorlage-…, #beitrag-…, #beitraege-…) bleiben, die Startseite verlinkt darauf. Vorversion: Git-Verlauf. -->
 
-    <!-- Hero-Standard (E73/E75, Vorlage vorlagen/hero-vorlage.html, STYLEGUIDE.md 3.7): Bildschirmhöhe minus Streifen mit Dachzeile und Titel der zweiten Sektion («Schnell finden»).
-         Kundenabstimmung B2: Hero verspricht kostenlose Vorlagen ohne Anmeldung, die Dateien fehlen noch. -->
-    <section class="page-section page-section--highlight hero hero--standard" aria-labelledby="seitentitel">
+    <!-- 0 Hero mit Bild (Foto Pexels 5673488, abgedunkelt, Schrift weiss) -->
+    <section class="page-section page-section--highlight hero hero--standard hero--bild fk-bw-hero rg2-hero" aria-labelledby="seitentitel">
       <div class="page-section__inner">
-        <nav class="breadcrumb" aria-label="Brotkrumen">
+        <nav aria-label="Brotkrumen" class="breadcrumb">
           <ol class="breadcrumb__list">
             <li class="breadcrumb__item"><a class="breadcrumb__link" href="../../">Start</a></li>
             <li class="breadcrumb__item"><a class="breadcrumb__link" href="../">Fachkräfte</a></li>
-            <li class="breadcrumb__item" aria-current="page">Ratgeber</li>
+            <li aria-current="page" class="breadcrumb__item">Ratgeber</li>
           </ol>
         </nav>
-        <h1 class="hero__title mb2-hero-mega__title" id="seitentitel">Ratgeber für Fachkräfte. <span class="hero__title-accent">Lohn, Bewerbung,<br>Kündigung und Karriere.</span></h1>
-        <div class="mb2-hero-mega__row">
-          <p class="hero__lede">Praktische Antworten für deinen nächsten Schritt im Job. Dazu Vorlagen zum Herunterladen, kostenlos und ohne Anmeldung.</p>
-          <div class="action-row">
-            <a class="button button--primary button--large" href="#vorlagen">Vorlagen ansehen</a>
-            <a class="button button--secondary button--large" href="../../kontakt/">Termin buchen</a>
-          </div>
+        <p class="fk-bw-hero__eyebrow">Ratgeber für Fachkräfte</p>
+        <h1 class="hero__title fk-bw-hero__titel rg2-hero__titel" id="seitentitel">Lohn, Bewerbung, Kündigung und Karriere.</h1>
+        <p class="hero__lede fk-bw-hero__lede">Praktische Antworten für deinen nächsten Schritt im Job. Dazu Vorlagen zum Herunterladen, kostenlos und ohne Anmeldung.</p>
+        <div class="action-row">
+          <a class="button button--primary button--large" href="#vorlagen">Vorlagen ansehen</a>
+          <a class="button button--secondary button--large" href="../../kontakt/">Termin buchen</a>
         </div>
-        <!-- Laufband: die zweite Hälfte der Liste ist nur die Wiederholung für die Endlosschleife (aria-hidden). -->
-        <div class="mb2-marquee">
-          <ul class="mb2-marquee__track mb2-list-reset">
-            <li class="mb2-marquee__item">Kostenlose Vorlagen</li>
-            <li class="mb2-marquee__item">Ohne Anmeldung</li>
-            <li class="mb2-marquee__item">Schweizer Recht und Löhne</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Kostenlose Vorlagen</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Ohne Anmeldung</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Schweizer Recht und Löhne</li>
-          </ul>
-        </div>
+        <ul class="rg2-hero__punkte">
+          <li><span class="fka2-haken" aria-hidden="true">✓</span>Kostenlose Vorlagen</li>
+          <li><span class="fka2-haken" aria-hidden="true">✓</span>Ohne Anmeldung</li>
+          <li><span class="fka2-haken" aria-hidden="true">✓</span>Schweizer Recht und Löhne</li>
+        </ul>
       </div>
     </section>
 
-    <!-- Schnell finden: Kacheln waren in der Quelle keine Links, jetzt Sprunglinks (R3) -->
-    <section class="page-section page-section--highlight" aria-labelledby="schnell-titel">
+    <!-- 1 Schnell finden: ganze Kachel ist der Link (R3) -->
+    <section class="page-section page-section--highlight rg2-schnell" aria-labelledby="schnell-titel">
       <div class="page-section__inner">
-        <h2 id="schnell-titel">Schnell finden</h2>
-        <p class="lede">Wobei können wir dir helfen?</p>
-        <ul class="card-grid card-grid--4 card-grid--plain">
-          <li class="info-card info-card--link">
-            <p class="info-card__highlight">Ich will mehr Lohn</p>
-            <p><a class="info-card__link" href="#beitrag-lohnverhandlung">Lohnverhandlung in der Schweiz <span aria-hidden="true">›</span></a></p>
+        <p class="rg2-eyebrow">Schnell finden</p>
+        <h2 id="schnell-titel">Wobei können wir dir helfen?</h2>
+        <p class="lede">Wähle deine Situation. Wir bringen dich direkt zur passenden Antwort.</p>
+        <ul class="rg2-schnell__liste">
+          <li>
+            <a class="rg2-schnell__karte" href="#beitrag-lohnverhandlung">
+              <span class="rg2-schnell__nr" aria-hidden="true">01</span>
+              <span class="rg2-schnell__situation">Ich will mehr Lohn</span>
+              <span class="rg2-schnell__ziel">Lohnverhandlung in der Schweiz <span aria-hidden="true">→</span></span>
+            </a>
           </li>
-          <li class="info-card info-card--link">
-            <p class="info-card__highlight">Ich habe ein Vorstellungsgespräch</p>
-            <p><a class="info-card__link" href="#beitrag-bewerbungsgespraech">Die häufigsten Fragen im Bewerbungsgespräch <span aria-hidden="true">›</span></a></p>
+          <li>
+            <a class="rg2-schnell__karte" href="#beitrag-bewerbungsgespraech">
+              <span class="rg2-schnell__nr" aria-hidden="true">02</span>
+              <span class="rg2-schnell__situation">Ich habe ein Vorstellungsgespräch</span>
+              <span class="rg2-schnell__ziel">Die häufigsten Fragen im Bewerbungsgespräch <span aria-hidden="true">→</span></span>
+            </a>
           </li>
-          <li class="info-card info-card--link">
-            <p class="info-card__highlight">Ich habe ein Angebot und will kündigen</p>
-            <p><a class="info-card__link" href="#vorlage-kuendigungsschreiben">Kündigungsschreiben nach Schweizer Recht <span aria-hidden="true">›</span></a></p>
+          <li>
+            <a class="rg2-schnell__karte" href="#vorlage-kuendigungsschreiben">
+              <span class="rg2-schnell__nr" aria-hidden="true">03</span>
+              <span class="rg2-schnell__situation">Ich habe ein Angebot und will kündigen</span>
+              <span class="rg2-schnell__ziel">Kündigungsschreiben nach Schweizer Recht <span aria-hidden="true">→</span></span>
+            </a>
           </li>
-          <li class="info-card info-card--link">
-            <p class="info-card__highlight">Ich will wissen, was netto bleibt</p>
-            <p><a class="info-card__link" href="../steuerrechner/">Steuerrechner <span aria-hidden="true">›</span></a></p>
+          <li>
+            <a class="rg2-schnell__karte" href="../steuerrechner/">
+              <span class="rg2-schnell__nr" aria-hidden="true">04</span>
+              <span class="rg2-schnell__situation">Ich will wissen, was netto bleibt</span>
+              <span class="rg2-schnell__ziel">Steuerrechner <span aria-hidden="true">→</span></span>
+            </a>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- Vorlagen (Sand): Download-Buttons der Quelle zeigten auf «#», Dateien fehlen (R4) -->
-    <section class="page-section page-section--highlight" id="vorlagen" aria-labelledby="vorlagen-titel">
+    <!-- 2 Vorlagen: Download-Dateien fehlen noch (R4, Kundenabstimmung B2; Kündigungsschreiben fachlich prüfen lassen, C2: Kernpunkte zusätzlich als HTML) -->
+    <section class="page-section page-section--highlight rg2-vorlagen" id="vorlagen" aria-labelledby="vorlagen-titel">
       <div class="page-section__inner">
-        <h2 id="vorlagen-titel">Erst geben, dann fragen</h2>
-        <p class="lede">Welche Vorlagen gibt es kostenlos? Drei Vorlagen für die wichtigsten Momente beim Jobwechsel. Du kannst sie sofort herunterladen, ohne E-Mail-Adresse.</p>
-        <!-- Kundenabstimmung B2: Kündigungsschreiben fachlich prüfen lassen; C2: Kernpunkte zusätzlich als HTML -->
-        <ul class="card-grid card-grid--3 card-grid--plain">
-          <!-- Datei fehlt noch (Kundenabstimmung B2). Später Download-Link auf /assets/downloads/lebenslauf-vorlage-scalez.docx / .pdf, Button «Herunterladen». -->
-          <li class="info-card" id="vorlage-lebenslauf">
+        <p class="rg2-eyebrow">Erst geben, dann fragen</p>
+        <h2 id="vorlagen-titel">Welche Vorlagen gibt es kostenlos?</h2>
+        <p class="lede">Drei Vorlagen für die wichtigsten Momente beim Jobwechsel. Du kannst sie sofort herunterladen, ohne E-Mail-Adresse.</p>
+        <ul class="rg2-vorlagen__liste">
+          <!-- Später Download-Link auf /assets/downloads/lebenslauf-vorlage-scalez.docx / .pdf, Button «Herunterladen». -->
+          <li class="rg2-vorlage" id="vorlage-lebenslauf">
+            <span class="rg2-vorlage__nr" aria-hidden="true">01</span>
             <p class="tag">Kostenlose Vorlage</p>
             <h3>Lebenslauf-Vorlage</h3>
             <p>Klar aufgebaut, eine bis zwei Seiten, so wie ihn Firmen in der Schweiz erwarten. Mit Beispielen für Bau, Technik und Finance.</p>
-            <div class="info-card__footer">
-              <span class="info-card__meta">Word und PDF</span>
-              <span class="info-card__meta">Platzhalter: Download folgt</span>
+            <div class="rg2-vorlage__fuss">
+              <span class="rg2-vorlage__format">Word und PDF</span>
+              <span class="rg2-vorlage__status">Download folgt</span>
             </div>
           </li>
-          <!-- Datei fehlt noch (Kundenabstimmung B2). Später Download-Link auf /assets/downloads/kuendigungsschreiben-vorlage-scalez.docx / .pdf, Button «Herunterladen». -->
-          <li class="info-card" id="vorlage-kuendigungsschreiben">
+          <!-- Später Download-Link auf /assets/downloads/kuendigungsschreiben-vorlage-scalez.docx / .pdf, Button «Herunterladen». -->
+          <li class="rg2-vorlage" id="vorlage-kuendigungsschreiben">
+            <span class="rg2-vorlage__nr" aria-hidden="true">02</span>
             <p class="tag">Kostenlose Vorlage</p>
             <h3>Kündigungsschreiben nach Schweizer Recht</h3>
             <p>Mit den richtigen Fristen und allen Angaben, die es braucht. Du setzt nur noch Namen und Datum ein.</p>
-            <div class="info-card__footer">
-              <span class="info-card__meta">Word und PDF</span>
-              <span class="info-card__meta">Platzhalter: Download folgt</span>
+            <div class="rg2-vorlage__fuss">
+              <span class="rg2-vorlage__format">Word und PDF</span>
+              <span class="rg2-vorlage__status">Download folgt</span>
             </div>
           </li>
-          <!-- Datei fehlt noch (Kundenabstimmung B2). Später Download-Link auf /assets/downloads/checkliste-lohnverhandlung-scalez.pdf, Button «Herunterladen». -->
-          <li class="info-card" id="vorlage-checkliste-lohnverhandlung">
+          <!-- Später Download-Link auf /assets/downloads/checkliste-lohnverhandlung-scalez.pdf, Button «Herunterladen». -->
+          <li class="rg2-vorlage" id="vorlage-checkliste-lohnverhandlung">
+            <span class="rg2-vorlage__nr" aria-hidden="true">03</span>
             <p class="tag">Kostenlose Vorlage</p>
             <h3>Checkliste Lohnverhandlung</h3>
             <p>Was du vor dem Gespräch klären solltest, welche Zahlen du brauchst und wie du deinen Wunsch begründest.</p>
-            <div class="info-card__footer">
-              <span class="info-card__meta">PDF</span>
-              <span class="info-card__meta">Platzhalter: Download folgt</span>
+            <div class="rg2-vorlage__fuss">
+              <span class="rg2-vorlage__format">PDF</span>
+              <span class="rg2-vorlage__status">Download folgt</span>
             </div>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- Kündigungsfrist: Tabelle auf dunklem Grund (E33) -->
-    <section class="page-section page-section--highlight" aria-labelledby="kuendigung-titel">
+    <!-- 3 Kündigungsfristen: dunkle Sektion, Tabelle bleibt eine echte Tabelle, Balken zeigen die Länge der Frist (nur Grafik).
+         Kundenabstimmung A1: «immer» ist zu absolut (Endtermin kann vertraglich geändert werden). Text 1:1. C3: später auf Artikel «Richtig kündigen» verlinken. -->
+    <section class="page-section page-section--highlight rg2-kuendigung" aria-labelledby="kuendigung-titel">
       <div class="page-section__inner">
-        <h2 id="kuendigung-titel">Kündigung</h2>
-        <!-- Kundenabstimmung A1: «immer» ist zu absolut (Endtermin kann vertraglich geändert werden). Text 1:1 wie Quelle. C3: später auf Artikel «Richtig kündigen» verlinken. -->
-        <p class="lede">Welche Kündigungsfrist habe ich? Das hängt davon ab, wie lange du schon in der Firma bist. Ohne andere Regel im Vertrag gelten die Fristen aus dem Obligationenrecht. Ausser in der Probezeit endet die Kündigung immer auf Ende eines Monats.</p>
-        <div class="salary-table">
-          <div class="salary-table__scroll">
-            <table class="salary-table__table">
-              <caption class="salary-table__caption">Kündigungsfristen nach Obligationenrecht, ohne andere Regel im Vertrag</caption>
+        <div class="rg2-kuendigung__raster">
+          <div class="rg2-kuendigung__text">
+            <p class="rg2-eyebrow">Kündigung</p>
+            <h2 id="kuendigung-titel">Welche Kündigungsfrist habe ich?</h2>
+            <p class="lede">Das hängt davon ab, wie lange du schon in der Firma bist. Ohne andere Regel im Vertrag gelten die Fristen aus dem Obligationenrecht. Ausser in der Probezeit endet die Kündigung immer auf Ende eines Monats.</p>
+            <p class="rg2-kuendigung__quelle">Quelle <a class="text-link" href="https://www.seco.admin.ch/de/faq-kuendigung">SECO</a>, <a class="text-link" href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_335_b">Art. 335b</a> und <a class="text-link" href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_335_c">335c OR</a>. Dein Arbeitsvertrag oder ein GAV kann andere Fristen vorsehen. Die Probezeit dauert ohne andere Abmachung einen Monat und höchstens drei Monate.</p>
+          </div>
+          <div class="rg2-frist">
+            <table class="rg2-frist__tabelle">
+              <caption class="rg2-frist__titel">Kündigungsfristen nach Obligationenrecht, ohne andere Regel im Vertrag</caption>
               <thead>
                 <tr>
                   <th scope="col">Dauer der Anstellung</th>
@@ -427,159 +440,198 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><th scope="row">Probezeit</th><td class="salary-table__amount">7 Tage</td><td class="salary-table__source">Jeden Tag</td></tr>
-                <tr><th scope="row">1. Dienstjahr</th><td class="salary-table__amount">1 Monat</td><td class="salary-table__source">Ende Monat</td></tr>
-                <tr><th scope="row">2. bis 9. Dienstjahr</th><td class="salary-table__amount">2 Monate</td><td class="salary-table__source">Ende Monat</td></tr>
-                <tr><th scope="row">Ab dem 10. Dienstjahr</th><td class="salary-table__amount">3 Monate</td><td class="salary-table__source">Ende Monat</td></tr>
+                <tr>
+                  <th scope="row">Probezeit</th>
+                  <td class="rg2-frist__wert"><span class="rg2-frist__zahl">7 Tage</span><span class="rg2-frist__spur" aria-hidden="true"><span class="rg2-frist__balken" style="--breite: 8%;"></span></span></td>
+                  <td class="rg2-frist__endet">Jeden Tag</td>
+                </tr>
+                <tr>
+                  <th scope="row">1. Dienstjahr</th>
+                  <td class="rg2-frist__wert"><span class="rg2-frist__zahl">1 Monat</span><span class="rg2-frist__spur" aria-hidden="true"><span class="rg2-frist__balken" style="--breite: 33.3%;"></span></span></td>
+                  <td class="rg2-frist__endet">Ende Monat</td>
+                </tr>
+                <tr>
+                  <th scope="row">2. bis 9. Dienstjahr</th>
+                  <td class="rg2-frist__wert"><span class="rg2-frist__zahl">2 Monate</span><span class="rg2-frist__spur" aria-hidden="true"><span class="rg2-frist__balken" style="--breite: 66.6%;"></span></span></td>
+                  <td class="rg2-frist__endet">Ende Monat</td>
+                </tr>
+                <tr>
+                  <th scope="row">Ab dem 10. Dienstjahr</th>
+                  <td class="rg2-frist__wert"><span class="rg2-frist__zahl">3 Monate</span><span class="rg2-frist__spur" aria-hidden="true"><span class="rg2-frist__balken" style="--breite: 100%;"></span></span></td>
+                  <td class="rg2-frist__endet">Ende Monat</td>
+                </tr>
               </tbody>
             </table>
+            <a class="rg2-frist__link" href="#vorlage-kuendigungsschreiben">Zur Vorlage Kündigungsschreiben <span aria-hidden="true">→</span></a>
           </div>
-          <p class="salary-table__note">Quelle <a class="text-link" href="https://www.seco.admin.ch/de/faq-kuendigung">SECO</a>, <a class="text-link" href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_335_b">Art. 335b</a> und <a class="text-link" href="https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de#art_335_c">335c OR</a>. Dein Arbeitsvertrag oder ein GAV kann andere Fristen vorsehen. Die Probezeit dauert ohne andere Abmachung einen Monat und höchstens drei Monate.</p>
         </div>
       </div>
     </section>
 
-    <!-- Alle Beiträge: Filter-Chips der Quelle als Sprungnavigation ohne JavaScript (R2), Teaser nach Kategorie gruppiert -->
-    <section class="page-section page-section--highlight" aria-labelledby="beitraege-titel">
+    <!-- 4 Alle Beiträge: Kategorien als Sprungnavigation ohne JavaScript (R2). Artikel gibt es noch nicht (Kundenabstimmung B1), geplante Slugs siehe Vorversion im Git-Verlauf.
+         Kundenabstimmung C4: H2 nennt nur Lohn und Karriere, die Liste hat vier Kategorien. Text 1:1. -->
+    <section class="page-section page-section--highlight rg2-alle" aria-labelledby="beitraege-titel">
       <div class="page-section__inner">
-        <!-- Kundenabstimmung C4: H2 nennt nur Lohn und Karriere, die Liste hat vier Kategorien. Text 1:1. -->
-        <h2 id="beitraege-titel">Alle Beiträge</h2>
-        <p class="lede">Welche Ratgeber gibt es zu Lohn und Karriere?</p>
-        <nav class="category-nav" aria-label="Kategorien der Beiträge">
-          <ul class="category-nav__list">
-            <li><a class="category-nav__link" href="#beitraege-titel">Alle</a></li>
-            <li><a class="category-nav__link" href="#beitraege-lohn">Lohn</a></li>
-            <li><a class="category-nav__link" href="#beitraege-bewerbung">Bewerbung</a></li>
-            <li><a class="category-nav__link" href="#beitraege-kuendigung">Kündigung</a></li>
-            <li><a class="category-nav__link" href="#beitraege-karriere">Karriere</a></li>
+        <p class="rg2-eyebrow">Alle Beiträge</p>
+        <h2 id="beitraege-titel">Welche Ratgeber gibt es zu Lohn und Karriere?</h2>
+        <nav class="rg2-kategorien" aria-label="Kategorien der Beiträge">
+          <ul>
+            <li><a href="#beitraege-lohn">Lohn <span>6</span></a></li>
+            <li><a href="#beitraege-bewerbung">Bewerbung <span>2</span></a></li>
+            <li><a href="#beitraege-kuendigung">Kündigung <span>1</span></a></li>
+            <li><a href="#beitraege-karriere">Karriere <span>3</span></a></li>
           </ul>
         </nav>
-        <h3 class="page-section__subtitle" id="beitraege-lohn">Lohn</h3>
-        <ul class="card-grid card-grid--3 card-grid--plain">
-            <!-- Artikel noch nicht vorhanden (Kundenabstimmung B1). Geplanter Slug: /fachkraefte/ratgeber/loehne-elektrobranche/ -->
-            <li class="info-card" id="beitrag-loehne-elektrobranche">
-              <div class="info-card__tags">
-                <p class="tag">Lohn</p>
+        <div class="rg2-gruppe">
+          <div class="rg2-gruppe__kopf">
+            <h3 class="rg2-gruppe__titel" id="beitraege-lohn">Lohn</h3>
+            <p class="rg2-gruppe__zahl">6 Beiträge</p>
+          </div>
+          <ul class="rg2-beitraege">
+            <li class="rg2-beitrag rg2-beitrag--bild" id="beitrag-loehne-gebaeudetechnik">
+              <img class="rg2-beitrag__bild" src="../../assets/images/ratgeber-gebaeudetechnik-1200.webp" width="1200" height="800" alt="" loading="lazy" decoding="async">
+              <div class="rg2-beitrag__inhalt">
+                <div class="info-card__tags"><p class="tag">Lohn</p></div>
+                <h4>Löhne in der Gebäudetechnik</h4>
+                <p>Löhne in Heizung, Lüftung, Klima und Sanitär nach Funktion und Erfahrung.</p>
+                <span class="rg2-beitrag__status">Artikel folgt</span>
               </div>
-              <h4>Löhne in der Elektrobranche</h4>
-              <p>Was Elektroinstallateure, Planer und Projektleiter in der Schweiz verdienen.</p>
             </li>
-            <!-- Artikel noch nicht vorhanden (Kundenabstimmung B1). Geplanter Slug: /fachkraefte/ratgeber/loehne-gebaeudetechnik/ -->
-            <li class="info-card" id="beitrag-loehne-gebaeudetechnik">
-              <div class="info-card__tags">
-                <p class="tag">Lohn</p>
+            <li class="rg2-beitrag rg2-beitrag--bild" id="beitrag-loehne-bau">
+              <img class="rg2-beitrag__bild" src="../../assets/images/ratgeber-bau-1200.webp" width="1200" height="800" alt="" loading="lazy" decoding="async">
+              <div class="rg2-beitrag__inhalt">
+                <div class="info-card__tags"><p class="tag">Lohn</p></div>
+                <h4>Löhne auf dem Bau</h4>
+                <p>Mindestlöhne nach LMV und was Poliere und Bauführer verdienen.</p>
+                <span class="rg2-beitrag__status">Artikel folgt</span>
               </div>
-              <h4>Löhne in der Gebäudetechnik</h4>
-              <p>Löhne in Heizung, Lüftung, Klima und Sanitär nach Funktion und Erfahrung.</p>
             </li>
-            <!-- Artikel noch nicht vorhanden (Kundenabstimmung B1). Geplanter Slug: /fachkraefte/ratgeber/lohn-architekt-schweiz/ -->
-            <li class="info-card" id="beitrag-lohn-architekt">
-              <div class="info-card__tags">
-                <p class="tag">Lohn</p>
+            <li class="rg2-beitrag" id="beitrag-loehne-elektrobranche">
+              <div class="rg2-beitrag__inhalt">
+                <div class="info-card__tags"><p class="tag">Lohn</p></div>
+                <h4>Löhne in der Elektrobranche</h4>
+                <p>Was Elektroinstallateure, Planer und Projektleiter in der Schweiz verdienen.</p>
+                <span class="rg2-beitrag__status">Artikel folgt</span>
               </div>
-              <h4>Lohn Architekt Schweiz</h4>
-              <p>Was Architektinnen und Architekten je nach Rolle verdienen.</p>
             </li>
-            <!-- Artikel noch nicht vorhanden (Kundenabstimmung B1). Geplanter Slug: /fachkraefte/ratgeber/lohn-immobilienbewirtschafter/ -->
-            <li class="info-card" id="beitrag-lohn-immobilienbewirtschafter">
-              <div class="info-card__tags">
-                <p class="tag">Lohn</p>
+            <li class="rg2-beitrag" id="beitrag-lohn-architekt">
+              <div class="rg2-beitrag__inhalt">
+                <div class="info-card__tags"><p class="tag">Lohn</p></div>
+                <h4>Lohn Architekt Schweiz</h4>
+                <p>Was Architektinnen und Architekten je nach Rolle verdienen.</p>
+                <span class="rg2-beitrag__status">Artikel folgt</span>
               </div>
-              <h4>Lohn Immobilienbewirtschafter</h4>
-              <p>Löhne nach Erfahrung, Region und Fachausweis.</p>
             </li>
-            <!-- Artikel noch nicht vorhanden (Kundenabstimmung B1). Geplanter Slug: /fachkraefte/ratgeber/loehne-bau/ -->
-            <li class="info-card" id="beitrag-loehne-bau">
-              <div class="info-card__tags">
-                <p class="tag">Lohn</p>
+            <li class="rg2-beitrag" id="beitrag-lohn-immobilienbewirtschafter">
+              <div class="rg2-beitrag__inhalt">
+                <div class="info-card__tags"><p class="tag">Lohn</p></div>
+                <h4>Lohn Immobilienbewirtschafter</h4>
+                <p>Löhne nach Erfahrung, Region und Fachausweis.</p>
+                <span class="rg2-beitrag__status">Artikel folgt</span>
               </div>
-              <h4>Löhne auf dem Bau</h4>
-              <p>Mindestlöhne nach LMV und was Poliere und Bauführer verdienen.</p>
             </li>
-            <!-- Artikel noch nicht vorhanden (Kundenabstimmung B1). Geplanter Slug: /fachkraefte/ratgeber/gav-elektro/ -->
-            <li class="info-card" id="beitrag-gav-elektro">
-              <div class="info-card__tags">
-                <p class="tag">Lohn</p>
+            <li class="rg2-beitrag" id="beitrag-gav-elektro">
+              <div class="rg2-beitrag__inhalt">
+                <div class="info-card__tags"><p class="tag">Lohn</p></div>
+                <h4>GAV Elektro einfach erklärt</h4>
+                <p>Mindestlohn, Ferien und Zuschläge auf einen Blick.</p>
+                <span class="rg2-beitrag__status">Artikel folgt</span>
               </div>
-              <h4>GAV Elektro einfach erklärt</h4>
-              <p>Mindestlohn, Ferien und Zuschläge auf einen Blick.</p>
             </li>
-        </ul>
-        <h3 class="page-section__subtitle" id="beitraege-bewerbung">Bewerbung</h3>
-        <ul class="card-grid card-grid--3 card-grid--plain">
-            <!-- Artikel noch nicht vorhanden (Kundenabstimmung B1). Geplanter Slug: /fachkraefte/ratgeber/lohnverhandlung-schweiz/ -->
-            <li class="info-card" id="beitrag-lohnverhandlung">
-              <div class="info-card__tags">
-                <p class="tag">Bewerbung</p>
-              </div>
-              <h4>Lohnverhandlung in der Schweiz</h4>
-              <p>Wie du deinen Marktwert kennst und ihn im Gespräch nennst.</p>
-            </li>
-            <!-- Artikel noch nicht vorhanden (Kundenabstimmung B1). Geplanter Slug: /fachkraefte/ratgeber/bewerbungsgespraech-fragen/ -->
-            <li class="info-card" id="beitrag-bewerbungsgespraech">
-              <div class="info-card__tags">
-                <p class="tag">Bewerbung</p>
-              </div>
-              <h4>Das Bewerbungsgespräch</h4>
-              <p>Die häufigsten Fragen und wie du gut darauf antwortest.</p>
-            </li>
-        </ul>
-        <h3 class="page-section__subtitle" id="beitraege-kuendigung">Kündigung</h3>
-        <ul class="card-grid card-grid--3 card-grid--plain">
-            <!-- Artikel noch nicht vorhanden (Kundenabstimmung B1). Geplanter Slug: /fachkraefte/ratgeber/richtig-kuendigen-schweiz/ -->
-            <li class="info-card" id="beitrag-richtig-kuendigen">
-              <div class="info-card__tags">
-                <p class="tag">Kündigung</p>
-                <p class="tag tag--status">Geplant</p>
-              </div>
-              <h4>Richtig kündigen in der Schweiz</h4>
-              <p>Fristen, Form und was du beim Arbeitszeugnis beachten solltest.</p>
-            </li>
-        </ul>
-        <h3 class="page-section__subtitle" id="beitraege-karriere">Karriere</h3>
-        <ul class="card-grid card-grid--3 card-grid--plain">
-            <!-- Artikel noch nicht vorhanden (Kundenabstimmung B1). Geplanter Slug: /fachkraefte/ratgeber/projektleiter-gebaeudeautomation/ -->
-            <li class="info-card" id="beitrag-projektleiter-gebaeudeautomation">
-              <div class="info-card__tags">
-                <p class="tag">Karriere</p>
-              </div>
-              <h4>Projektleiter Gebäudeautomation werden</h4>
-              <p>Aufgaben, Weiterbildung und Lohn auf einen Blick.</p>
-            </li>
-            <!-- Artikel noch nicht vorhanden (Kundenabstimmung B1). Geplanter Slug: /fachkraefte/ratgeber/fachkraeftemangel-schweiz/ -->
-            <li class="info-card" id="beitrag-fachkraeftemangel">
-              <div class="info-card__tags">
-                <p class="tag">Karriere</p>
-              </div>
-              <h4>Fachkräftemangel in der Schweiz</h4>
-              <p>Welche Berufe gesucht sind und was das für dich bedeutet.</p>
-            </li>
-            <!-- Artikel noch nicht vorhanden (Kundenabstimmung B1). Geplanter Slug: /fachkraefte/ratgeber/hoehere-fachschule/ -->
-            <li class="info-card" id="beitrag-hoehere-fachschule">
-              <div class="info-card__tags">
-                <p class="tag">Karriere</p>
-                <p class="tag tag--status">Geplant</p>
-              </div>
-              <h4>Lohnt sich die Höhere Fachschule?</h4>
-              <p>Kosten, Dauer und was sie für deinen Lohn bringt.</p>
-            </li>
-        </ul>
-        <div class="action-row">
-          <a class="button button--primary button--large" href="../../kontakt/">Termin buchen</a>
-          <span class="action-row__note">Lieber direkt fragen? 15 Minuten, kostenlos und unverbindlich</span>
+          </ul>
         </div>
-        <!-- AUTORENZEILE:START autor="kevin" datum="2026-12-14" -->
+        <div class="rg2-gruppe">
+          <div class="rg2-gruppe__kopf">
+            <h3 class="rg2-gruppe__titel" id="beitraege-bewerbung">Bewerbung</h3>
+            <p class="rg2-gruppe__zahl">2 Beiträge</p>
+          </div>
+          <ul class="rg2-beitraege">
+            <li class="rg2-beitrag rg2-beitrag--bild" id="beitrag-lohnverhandlung">
+              <img class="rg2-beitrag__bild" src="../../assets/images/ratgeber-lohnverhandlung-1200.webp" width="1200" height="800" alt="" loading="lazy" decoding="async">
+              <div class="rg2-beitrag__inhalt">
+                <div class="info-card__tags"><p class="tag">Bewerbung</p></div>
+                <h4>Lohnverhandlung in der Schweiz</h4>
+                <p>Wie du deinen Marktwert kennst und ihn im Gespräch nennst.</p>
+                <span class="rg2-beitrag__status">Artikel folgt</span>
+              </div>
+            </li>
+            <li class="rg2-beitrag" id="beitrag-bewerbungsgespraech">
+              <div class="rg2-beitrag__inhalt">
+                <div class="info-card__tags"><p class="tag">Bewerbung</p></div>
+                <h4>Das Bewerbungsgespräch</h4>
+                <p>Die häufigsten Fragen und wie du gut darauf antwortest.</p>
+                <span class="rg2-beitrag__status">Artikel folgt</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="rg2-gruppe">
+          <div class="rg2-gruppe__kopf">
+            <h3 class="rg2-gruppe__titel" id="beitraege-kuendigung">Kündigung</h3>
+            <p class="rg2-gruppe__zahl">1 Beitrag</p>
+          </div>
+          <ul class="rg2-beitraege">
+            <li class="rg2-beitrag" id="beitrag-richtig-kuendigen">
+              <div class="rg2-beitrag__inhalt">
+                <div class="info-card__tags"><p class="tag">Kündigung</p><p class="tag tag--status">Geplant</p></div>
+                <h4>Richtig kündigen in der Schweiz</h4>
+                <p>Fristen, Form und was du beim Arbeitszeugnis beachten solltest.</p>
+                <span class="rg2-beitrag__status">Artikel folgt</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="rg2-gruppe">
+          <div class="rg2-gruppe__kopf">
+            <h3 class="rg2-gruppe__titel" id="beitraege-karriere">Karriere</h3>
+            <p class="rg2-gruppe__zahl">3 Beiträge</p>
+          </div>
+          <ul class="rg2-beitraege">
+            <li class="rg2-beitrag" id="beitrag-projektleiter-gebaeudeautomation">
+              <div class="rg2-beitrag__inhalt">
+                <div class="info-card__tags"><p class="tag">Karriere</p></div>
+                <h4>Projektleiter Gebäudeautomation werden</h4>
+                <p>Aufgaben, Weiterbildung und Lohn auf einen Blick.</p>
+                <span class="rg2-beitrag__status">Artikel folgt</span>
+              </div>
+            </li>
+            <li class="rg2-beitrag" id="beitrag-fachkraeftemangel">
+              <div class="rg2-beitrag__inhalt">
+                <div class="info-card__tags"><p class="tag">Karriere</p></div>
+                <h4>Fachkräftemangel in der Schweiz</h4>
+                <p>Welche Berufe gesucht sind und was das für dich bedeutet.</p>
+                <span class="rg2-beitrag__status">Artikel folgt</span>
+              </div>
+            </li>
+            <li class="rg2-beitrag" id="beitrag-hoehere-fachschule">
+              <div class="rg2-beitrag__inhalt">
+                <div class="info-card__tags"><p class="tag">Karriere</p><p class="tag tag--status">Geplant</p></div>
+                <h4>Lohnt sich die Höhere Fachschule?</h4>
+                <p>Kosten, Dauer und was sie für deinen Lohn bringt.</p>
+                <span class="rg2-beitrag__status">Artikel folgt</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="rg2-fragen">
+          <div>
+            <p class="rg2-fragen__titel">Lieber direkt fragen?</p>
+            <p class="rg2-fragen__text">15 Minuten, kostenlos und unverbindlich.</p>
+          </div>
+          <a class="button button--primary button--large" href="../../kontakt/">Termin buchen</a>
+        </div>
+        <!-- AUTORENZEILE:START autor="kevin" datum="2026-12-16" -->
         <div class="page-autorenzeile">
           <img class="page-autorenzeile__bild" src="../../assets/images/autor-kevin-frontal-320.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
           <p class="page-autorenzeile__text">
             <span class="page-autorenzeile__name">Autor: <a class="text-link" href="../../ueber-uns/" rel="author">Kevin Kigle</a>, Partner und Headhunter bei ScaleZ</span>
-            <span class="page-autorenzeile__datum">Zuletzt aktualisiert <time datetime="2026-12-14">14. Dezember 2026</time></span>
+            <span class="page-autorenzeile__datum">Zuletzt aktualisiert <time datetime="2026-12-16">16. Dezember 2026</time>
+</span>
           </p>
         </div>
         <!-- AUTORENZEILE:END -->
       </div>
     </section>
-
     <!-- FK-ABSCHLUSS:START titel="Bereit für den nächsten Schritt?" bg="mud" person="kevin" -->
     <section class="page-section page-section--highlight page-section--finale-voll mb2 mb2-kontakt" data-finale-bildschirm aria-labelledby="abschluss-titel">
       <div class="page-section__inner">

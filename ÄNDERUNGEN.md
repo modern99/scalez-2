@@ -501,3 +501,14 @@ Das Hauptbild der Seite «Ablauf mit ScaleZ» ist jetzt das von der Geschäftsle
 ### 63. Startseite: orange Striche auf einer Flucht
 - Der orange Strich über dem Titel und der orange Strich oben an der Suchkarte stehen jetzt exakt auf derselben Höhe. Titel und Karte beginnen oben bündig, beide zusammen bleiben mittig im Bild. Geprüft bei 1024, 1280, 1440 und 1920 px Breite: kein Pixel Versatz. Handy unverändert.
 - **Zurücknehmen:** Block «37c» in `design-sand.css` löschen.
+
+### 64. Ratgeber für Fachkräfte: komplett neu gestaltet
+Seite `/fachkraefte/ratgeber/`, gleiche Bausteine wie die neue Ablauf-Seite. Der rote Faden ist ein kurzer oranger Strich vor jeder Dachzeile und oben an jeder Karte.
+- **Hero:** Neues Foto (Handschlag am Schreibtisch, Pexels 5673488), abgedunkelt, weisse Schrift. Dachzeile «Ratgeber für Fachkräfte», Titel «Lohn, Bewerbung, Kündigung und Karriere.». Das Laufband ist weg, stattdessen drei Haken: Kostenlose Vorlagen, Ohne Anmeldung, Schweizer Recht und Löhne.
+- **Schnell finden:** Titel «Wobei können wir dir helfen?». Vier nummerierte Kacheln (01–04), die ganze Kachel ist klickbar. Beim Darüberfahren erscheinen ein oranger Rand und ein leichtes Anheben.
+- **Vorlagen:** Titel «Welche Vorlagen gibt es kostenlos?», Dachzeile «Erst geben, dann fragen». Drei weisse Karten mit grosser Nummer, Format-Pille (Word/PDF) und «Download folgt».
+- **Kündigung:** Neu eine dunkle Sektion. Links stehen Titel «Welche Kündigungsfrist habe ich?», Erklärung und Quellen. Rechts steht die Tabelle neu gestaltet: Jede Frist hat einen orangen Balken, der ihre Länge zeigt (7 Tage bis 3 Monate). Darunter folgt ein Link zur Vorlage Kündigungsschreiben.
+- **Alle Beiträge:** Titel «Welche Ratgeber gibt es zu Lohn und Karriere?». Die Kategorien sind Pillen mit Anzahl. Pro Kategorie gibt es eine Zeile: links der Name mit Anzahl (bleibt beim Scrollen stehen), rechts die Karten. Drei Beiträge haben ein Bild (Gebäudetechnik, Bau, Lohnverhandlung). Jede Karte zeigt «Artikel folgt», denn die Artikel gibt es noch nicht.
+- **Termin:** Dunkle Leiste «Lieber direkt fragen? 15 Minuten, kostenlos und unverbindlich» mit Knopf «Termin buchen». Danach folgen Autorenzeile (Datum 16.12.2026) und Abschluss mit Kevin, unverändert.
+- **Unverändert:** Alle Texte, Quellen und Sprungmarken (z. B. `#vorlagen`, `#beitrag-loehne-bau`) bleiben gleich, die Startseite verlinkt darauf.
+- **Zurücknehmen:** Abschnitt 38 in `design-sand.css` löschen, `fachkraefte/ratgeber/index.html` aus Git zurückholen.
