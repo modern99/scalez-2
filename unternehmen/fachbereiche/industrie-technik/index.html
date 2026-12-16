@@ -22,7 +22,6 @@
   <link rel="stylesheet" href="../../../assets/css/modul-bibliothek-sand.css">
   <!-- Vollbild-Animation der B2-Module (section.mb2). Ohne JavaScript oder bei «weniger Bewegung» bleibt alles sofort sichtbar. -->
   <script src="../../../assets/js/module-scroll-pin.js" defer></script>
-  <script src="../../../assets/js/abschluss-voll.js" defer></script>
   <!-- <link rel="icon" href="../../../../favicon.ico"> sobald das Favicon in public/ liegt -->
 
   <!-- Strukturierte Daten (@graph): WebPage, BreadcrumbList (FAQPage entfällt: die FAQ-Sektion wurde entfernt, 09.12.). Kein JobPosting. #website und #organization werden auf Start- bzw. Über-uns-Seite definiert. -->
@@ -50,7 +49,7 @@
           "@type": "Thing",
           "name": "Industrie & Technik"
         },
-        "dateModified": "2026-12-14",
+        "dateModified": "2026-12-16",
         "author": {
           "@type": "Person",
           "name": "Max Schönpflug",
@@ -289,117 +288,261 @@
   </header>
   <!-- HEADER:END -->
 
-  <main class="page-content page-content--un-industrie" id="hauptinhalt">
-    <!-- ===== INHALT: Fachbereich Industrie &amp; Technik (Unternehmen), umgebaut auf Module (08.12.2026).
-         Texte 1:1 aus der Vorversion (Sicherung docs/archiv/unternehmen-industrie-technik-index-vor-modul-umbau.html), nichts neu geschrieben.
-         Module (Stand 09.12.2026 nachts): Hero (Hero-Standard), Offene Mandate 7A, Löhne 4C, Blog 11C, Abschluss contact-hero-end (Reihenfolge Rollo 09.12. nachts). Entfernt auf Wunsch: Positionen, Direktansprache, Warum, Ablauf, FAQ (Sicherung docs/archiv/unternehmen-industrie-technik-index-vor-reduktion.html).
-         Hintergrundfolge: D W M N D (kein Slate). Quelle: bauen2.py (Projektdateien industrie-unternehmen-umbau).
-         Kundenabstimmung: docs/KUNDENABSTIMMUNG-UNTERNEHMEN-FB-INDUSTRIE-TECHNIK.md, offene Punkte: docs/UNTERNEHMEN-FB-INDUSTRIE-TECHNIK-OFFENE-PUNKTE.md -->
+  <main class="page-content page-content--un-industrie fk-fb-neu fu2 fu2--industrie-technik" id="hauptinhalt">
+    <!-- ===== INHALT: komplett neu gestaltet am 16.12.2026 (Design «Alles Sand», gleiche Bausteine wie die Fachkräfte-Fachbereiche und Leistungen, Klasse .fu2). Ansprache «Sie».
+         Roter Faden: Wen wir finden (Berufe) → Wie wir arbeiten → Offene Mandate → Löhne → Weiterlesen → Gespräch.
+         Titel, Einleitung, Jobs, Lohnwerte mit Quellen, Ratgeber und Abschluss-Texte 1:1 aus der Vorversion. Berufe und Sparten 1:1 aus der Fachkräfte-Seite Industrie & Technik (gleiche Fakten).
+         «Wie arbeitet ScaleZ für Sie?» fasst Fakten der Seite Leistungen zusammen. Vorversion und Notizen: Git-Verlauf, docs/UNTERNEHMEN-FB-*-OFFENE-PUNKTE.md. -->
 
-    <!-- Hero-Standard (E85, Vorlage vorlagen/hero-vorlage.html, STYLEGUIDE.md 3.7): Bildschirmhöhe minus Streifen mit Dachzeile «Überblick» (neu, E89) und Titel der zweiten Sektion. Texte unverändert; Sicherung docs/archiv/unternehmen-industrie-technik-index-vor-hero-standard.html.
-         Foto-Platzhalter des Originals entfällt (Standard-Hero hat kein Bildfeld). Bildidee: SPS-Programmierer an einer Produktionsanlage.
-         Kein Laufband: im Bestand gibt es keine drei Versprechen für diese Seite, nichts erfunden. -->
-    <section class="page-section page-section--highlight hero hero--standard hero--bild hero--bild-industrie-technik" aria-labelledby="seitentitel">
+    <!-- 0 Hero mit Bild (hero-industrie-technik-schaltanlage, abgedunkelt) -->
+    <section class="page-section page-section--highlight hero hero--standard hero--bild fk-bw-hero fu2-hero" aria-labelledby="seitentitel">
       <div class="page-section__inner">
-        <nav class="breadcrumb" aria-label="Brotkrumen">
+        <nav aria-label="Brotkrumen" class="breadcrumb">
           <ol class="breadcrumb__list">
             <li class="breadcrumb__item"><a class="breadcrumb__link" href="../../../">Start</a></li>
             <li class="breadcrumb__item"><a class="breadcrumb__link" href="../../">Unternehmen</a></li>
-            <li class="breadcrumb__item" aria-current="page">Industrie &amp; Technik</li>
+            <li aria-current="page" class="breadcrumb__item">Industrie &amp; Technik</li>
           </ol>
         </nav>
-        <h1 class="hero__title mb2-hero-mega__title" id="seitentitel">Industrie &amp; Technik: <span class="hero__title-accent">Maschinenbau, Anlagenbau, Automation und SPS</span></h1>
-        <div class="mb2-hero-mega__row">
-          <p class="hero__lede">Für produzierende Unternehmen und Anlagenbauer suchen wir technische Fachkräfte, die Maschinen und Anlagen entwickeln, bauen, programmieren und in Betrieb halten.</p>
-          <div class="action-row">
-            <a class="button button--primary button--large" href="../../../kontakt/">Kostenlose Markteinschätzung anfordern</a>
-            <a class="button button--secondary button--large" href="#offene-stellen">Alle offenen Stellen</a>
-          </div>
+        <p class="fk-bw-hero__eyebrow">Fachbereich für Unternehmen</p>
+        <h1 class="hero__title fk-bw-hero__titel fu2-hero__titel" id="seitentitel">Industrie &amp; Technik: Maschinenbau, Anlagenbau, Automation und SPS</h1>
+        <p class="hero__lede fk-bw-hero__lede">Für produzierende Unternehmen und Anlagenbauer suchen wir technische Fachkräfte, die Maschinen und Anlagen entwickeln, bauen, programmieren und in Betrieb halten.</p>
+        <div class="action-row">
+          <a class="button button--primary button--large" href="../../../kontakt/">Kostenlose Markteinschätzung</a>
+          <a class="button button--secondary button--large" href="#offene-mandate">Offene Mandate ansehen</a>
         </div>
+        <ul class="rg2-hero__punkte">
+          <li><span class="fka2-haken" aria-hidden="true">✓</span>Nur Festanstellungen</li>
+          <li><span class="fka2-haken" aria-hidden="true">✓</span>1 bis 3 geprüfte Kandidaten</li>
+          <li><span class="fka2-haken" aria-hidden="true">✓</span>Markteinschätzung in 48 Stunden</li>
+        </ul>
       </div>
     </section>
 
-    <!-- 2 Offene Mandate (W), Modul B2 7A (Tickets). Platzhalter statt Beispieltickets. -->
-    <section class="page-section page-section--highlight mb2 mb2-jobs" id="offene-stellen" aria-labelledby="mandate-titel">
+    <!-- 1 Berufe: Sparten mit Bild (gleich wie Fachkräfte) -->
+    <section class="page-section page-section--highlight fk-berufe fu2-berufe" aria-labelledby="berufe-titel">
       <div class="page-section__inner">
-        <div class="preview-head">
+        <p class="rg2-eyebrow">Positionen</p>
+        <h2 id="berufe-titel">Welche Fachkräfte finden wir für Sie?</h2>
+        <p class="lede">Von der Lehre bis zur Bereichsleitung, in vier Sparten: Automation und Elektrotechnik, Mechanik und Produktion, Konstruktion und Entwicklung sowie Service und Inbetriebnahme. Unsere Kunden sind Maschinen- und Anlagenbauer, Systemintegratoren und Technologiefirmen in der Deutschschweiz.</p>
+        <div class="fk-berufe__raster">
+          <article class="fk-berufe__sparte fk-berufe__sparte--bild fk-berufe__sparte--automation" style="--sparte-pos: 50% 45%;">
+            <header class="fk-berufe__kopf"><span class="fk-berufe__nr">01</span><div><h3>Automation und Elektrotechnik</h3><p>Steuerungen, Schaltanlagen und Robotik.</p></div><span class="fk-berufe__anzahl">7 Berufe</span></header>
+            <ol class="fk-berufe__liste">
+              <li class="fk-berufe__beruf fk-berufe__beruf--efz"><span class="fk-berufe__name">Automatiker / Automatikmonteur</span><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--efz"><span class="fk-berufe__name">Elektroniker</span><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--erf"><span class="fk-berufe__name">Steuerungsbau und SPS-Programmierung</span><span class="fk-berufe__chip fk-berufe__chip--erf">Erfahrung</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--hf"><span class="fk-berufe__name">Systemtechniker HF / Elektrotechniker HF</span><span class="fk-berufe__chip fk-berufe__chip--hf">HF</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fh"><span class="fk-berufe__name">Ingenieur Elektrotechnik</span><span class="fk-berufe__chip fk-berufe__chip--fh">FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--hffh"><span class="fk-berufe__name">Projektleitung Automation</span><span class="fk-berufe__chip fk-berufe__chip--hffh">HF oder FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Team-, Abteilungs- und Bereichsleiter</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+            </ol>
+          </article>
+          <article class="fk-berufe__sparte fk-berufe__sparte--bild fk-berufe__sparte--produktion" style="--sparte-pos: 50% 50%;">
+            <header class="fk-berufe__kopf"><span class="fk-berufe__nr">02</span><div><h3>Mechanik und Produktion</h3><p>Fertigung, Montage und Produktionsleitung.</p></div><span class="fk-berufe__anzahl">7 Berufe</span></header>
+            <ol class="fk-berufe__liste">
+              <li class="fk-berufe__beruf fk-berufe__beruf--efz"><span class="fk-berufe__name">Polymechaniker</span><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--efz"><span class="fk-berufe__name">Produktionsmechaniker</span><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--efz"><span class="fk-berufe__name">Anlagen- und Apparatebauer</span><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fa"><span class="fk-berufe__name">Produktionsfachmann</span><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--hf"><span class="fk-berufe__name">Prozesstechniker HF</span><span class="fk-berufe__chip fk-berufe__chip--hf">HF</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Team-, Abteilungs- und Bereichsleiter</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Leitung Produktion</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+            </ol>
+          </article>
+          <article class="fk-berufe__sparte fk-berufe__sparte--bild fk-berufe__sparte--konstruktion" style="--sparte-pos: 50% 40%;">
+            <header class="fk-berufe__kopf"><span class="fk-berufe__nr">03</span><div><h3>Konstruktion und Entwicklung</h3><p>Maschinen, Anlagen und Baugruppen am CAD.</p></div><span class="fk-berufe__anzahl">7 Berufe</span></header>
+            <ol class="fk-berufe__liste">
+              <li class="fk-berufe__beruf fk-berufe__beruf--efz"><span class="fk-berufe__name">Konstrukteur</span><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--erf"><span class="fk-berufe__name">Konstrukteur mit eigenen Baugruppen</span><span class="fk-berufe__chip fk-berufe__chip--erf">Erfahrung</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--hf"><span class="fk-berufe__name">Maschinenbautechniker HF</span><span class="fk-berufe__chip fk-berufe__chip--hf">HF</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fh"><span class="fk-berufe__name">Ingenieur Maschinentechnik</span><span class="fk-berufe__chip fk-berufe__chip--fh">FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fh"><span class="fk-berufe__name">Entwicklungsingenieur</span><span class="fk-berufe__chip fk-berufe__chip--fh">FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--hffh"><span class="fk-berufe__name">Projektleitung Entwicklung</span><span class="fk-berufe__chip fk-berufe__chip--hffh">HF oder FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Team-, Abteilungs- und Bereichsleiter</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+            </ol>
+          </article>
+          <article class="fk-berufe__sparte fk-berufe__sparte--bild fk-berufe__sparte--service" style="--sparte-pos: 50% 35%;">
+            <header class="fk-berufe__kopf"><span class="fk-berufe__nr">04</span><div><h3>Service und Inbetriebnahme</h3><p>Beim Kunden, in der Schweiz und im Ausland.</p></div><span class="fk-berufe__anzahl">7 Berufe</span></header>
+            <ol class="fk-berufe__liste">
+              <li class="fk-berufe__beruf fk-berufe__beruf--erf"><span class="fk-berufe__name">Servicetechniker Maschinen und Anlagen</span><span class="fk-berufe__chip fk-berufe__chip--erf">Erfahrung</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--erf"><span class="fk-berufe__name">Inbetriebnehmer</span><span class="fk-berufe__chip fk-berufe__chip--erf">Erfahrung</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fa"><span class="fk-berufe__name">Instandhaltungsfachmann</span><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fh"><span class="fk-berufe__name">Projektingenieur Schaltanlagen</span><span class="fk-berufe__chip fk-berufe__chip--fh">FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--hffh"><span class="fk-berufe__name">Projektleitung Anlagenbau</span><span class="fk-berufe__chip fk-berufe__chip--hffh">HF oder FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Team-, Abteilungs- und Bereichsleiter</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Leitung Service</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+            </ol>
+          </article>
+        </div>
+        <div class="fk-berufe__legende"><p class="fk-berufe__legende-titel">Abschlüsse</p><ul><li><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span> Lehre</li><li><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span> eidgenössisch</li><li><span class="fk-berufe__chip fk-berufe__chip--dipl">Diplom</span> eidgenössisch</li><li><span class="fk-berufe__chip fk-berufe__chip--hf">HF</span> Höhere Fachschule</li><li><span class="fk-berufe__chip fk-berufe__chip--fh">FH</span> Fachhochschule oder Uni</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 2 Wie wir arbeiten: eine Tafel mit vier Zahlen (Fakten aus Leistungen) -->
+    <section class="page-section page-section--highlight fu2-arbeit" aria-labelledby="arbeit-titel">
+      <div class="page-section__inner">
+        <div class="fu2-kopfzeile">
           <div>
-            <h2 id="mandate-titel">Offene Stellen in diesem Bereich</h2>
+            <p class="rg2-eyebrow">Unsere Leistung</p>
+            <h2 id="arbeit-titel">Wie arbeitet ScaleZ für Sie?</h2>
           </div>
-          <a class="button button--secondary button--large preview-head__action" href="../../../jobs/">Alle offenen Stellen</a>
+          <div class="fu2-kopfzeile__knoepfe">
+            <a class="button button--secondary button--large" href="../../leistungen/">Leistungen ansehen</a>
+            <a class="button button--secondary button--large" href="../../ablauf/">Ablauf ansehen</a>
+          </div>
         </div>
-        <!-- PLATZHALTER Jobliste: laut Quelle «die offenen Mandate aus diesem Bereich» als gefilterte Jobs, später serverseitig ins HTML (CLAUDE.md 4.5, PLAN F10). Kein JobPosting-Schema. -->
-        <div class="content-placeholder" data-mb2-anim="up"><p class="content-placeholder__text">Platzhalter: offene Stellen und Mandate aus Industrie &amp; Technik (gefilterte Jobs)</p></div>
+        <ul class="fu2-zahlen">
+          <li><strong>Festanstellung</strong><span>Keine Temporärstellen, kein Personalverleih. Wir suchen Menschen, die langfristig bei Ihnen bleiben.</span></li>
+          <li><strong>1 bis 3</strong><span>geprüfte Kandidaten mit Referenzen, bevor Sie jemanden treffen.</span></li>
+          <li><strong>3 Monate</strong><span>Suchfrist im Suchmandat. Ohne passende Kandidaten erhalten Sie die Anzahlung vollständig zurück.</span></li>
+          <li><strong>48 Stunden</strong><span>bis zur kostenlosen Markteinschätzung Ihrer offenen Stelle.</span></li>
+        </ul>
       </div>
     </section>
 
-    <!-- 3 Löhne (M), Modul B2 4C (Lohntabelle). Das Original hat hier nur einen Platzhalter, die Tabelle ist durch den Platzhalter ersetzt. -->
-    <section class="page-section page-section--highlight mb2 mb2-lohn-c" aria-labelledby="loehne-titel">
+    <!-- 3 Offene Mandate: Zeilen als weisse Karten (Daten aus der Vorversion / Jobbörse) -->
+    <section class="page-section page-section--highlight fu2-mandate" id="offene-mandate" aria-labelledby="mandate-titel">
       <div class="page-section__inner">
-        <h2 id="loehne-titel">Aktuelle Löhne</h2>
-        <!-- Quelle: «Für Industrie &amp; Technik und Finanzwesen gibt es noch keine Lohnreports. Sobald vorhanden, hier verlinken.» Lohnzahlen je Landingpage noch zu liefern (Kundenabstimmung A4). -->
-        <div class="mb2-sheet">
-          <div class="mb2-sheet__scroll" data-mb2-anim="unfold">
-            <div class="content-placeholder"><p class="content-placeholder__text">Platzhalter: Lohnreports und Lohnzahlen für Industrie &amp; Technik (es gibt noch keine Lohnreports)</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4 Blog (N), Modul B2 11C. Teaser der Ratgeber-Beiträge, die es auf /fachkraefte/ratgeber/ schon gibt (Titel und Beschreibung wörtlich aus fachkraefte/ratgeber/index.html, Karte mit Dachzeile «Karriere»). Die Beiträge selbst existieren noch nicht als eigene Seiten, die Links führen zum Beitrag in der Ratgeber-Übersicht. Nichts erfunden. -->
-    <section class="page-section page-section--highlight mb2 mb2-ratgeber-c" aria-labelledby="ratgeber-titel">
-      <div class="page-section__inner">
-        <div class="preview-head">
+        <div class="fu2-kopfzeile">
           <div>
+            <p class="rg2-eyebrow">Offene Mandate</p>
+            <h2 id="mandate-titel">Welche Stellen besetzen wir aktuell in Industrie und Technik?</h2>
+          </div>
+          <div class="fu2-kopfzeile__knoepfe">
+            <a class="button button--secondary button--large" href="../../../jobs/">Alle offenen Stellen</a>
+          </div>
+        </div>
+        <div class="fu2-leer"><p>Aktuell sind keine Mandate aus diesem Fachbereich ausgeschrieben. Viele Stellen besetzen wir, bevor sie online gehen.</p></div>
+      </div>
+    </section>
+
+    <!-- 4 Löhne: Tabelle in weisser Tafel, Quellen unverändert -->
+    <section class="page-section page-section--highlight fu2-loehne" aria-labelledby="loehne-titel">
+      <div class="page-section__inner">
+        <p class="rg2-eyebrow">Aktuelle Löhne</p>
+        <h2 id="loehne-titel">Welche Löhne sind in Industrie und Technik üblich?</h2>
+        <p class="lede">Mit der kostenlosen Markteinschätzung erhalten Sie zudem eine Lohneinschätzung für Ihre Stelle.</p>
+        <!-- Lohndaten aus der Fachkräfte-Seite Industrie & Technik (BFS Salarium, gleiche Quelle), 16.12.2026 -->
+        <div class="lohn-neu fu2-lohn-neu">
+<div class="lohn-neu__markt" style="--ticks: 4">
+            <div class="lohn-neu__kopf"><div class="lohn-neu__titelzeile"><h3 class="lohn-neu__titel">Marktlohn nach Funktion</h3><p class="lohn-neu__unterzeile">Das verdienen Fachleute heute. Jahreslohn brutto, Median und mittlere Spanne.</p></div><p class="lohn-neu__legende" aria-hidden="true"><span><i class="lg-spanne"></i>mittlere Hälfte</span><span><i class="lg-median"></i>Median</span></p></div>
+            <div class="lohn-neu__raster lohn-neu__kopf" aria-hidden="true"><span></span><div class="lohn-neu__achse"><span style="left:0.00%">60k</span><span style="left:25.00%">80k</span><span style="left:50.00%">100k</span><span style="left:75.00%">120k</span><span style="left:100.00%">140k</span></div><span></span></div>
+            <h3 class="lohn-neu__klasse">Mit Lehre (EFZ)</h3>
+            <ul class="lohn-neu__liste">
+              <li class="lohn-neu__zeile lohn-neu__raster">
+                <div><span class="lohn-neu__name">Servicetechnik Maschinen und Anlagen</span><span class="lohn-neu__meta">EFZ · ohne Kader · Service und Reparatur</span></div>
+                <div class="lohn-neu__spur" aria-hidden="true"><span class="lohn-neu__balken" style="left:16.75%;width:22.25%"></span><span class="lohn-neu__median" style="left:27.12%"></span></div>
+                <div class="lohn-neu__betrag"><strong>CHF 81'700</strong><span>73'400 – 91'200</span></div>
+              </li>
+              <li class="lohn-neu__zeile lohn-neu__raster">
+                <div><span class="lohn-neu__name">Automatik und Steuerungsbau</span><span class="lohn-neu__meta">EFZ · ohne Kader · Maschinenbau</span></div>
+                <div class="lohn-neu__spur" aria-hidden="true"><span class="lohn-neu__balken" style="left:16.75%;width:22.25%"></span><span class="lohn-neu__median" style="left:27.12%"></span></div>
+                <div class="lohn-neu__betrag"><strong>CHF 81'700</strong><span>73'400 – 91'200</span></div>
+              </li>
+              <li class="lohn-neu__zeile lohn-neu__raster">
+                <div><span class="lohn-neu__name">Konstruktion</span><span class="lohn-neu__meta">EFZ · ohne Kader · Maschinenbau</span></div>
+                <div class="lohn-neu__spur" aria-hidden="true"><span class="lohn-neu__balken" style="left:20.62%;width:23.25%"></span><span class="lohn-neu__median" style="left:31.50%"></span></div>
+                <div class="lohn-neu__betrag"><strong>CHF 85'200</strong><span>76'500 – 95'100</span></div>
+              </li>
+            </ul>
+            <h3 class="lohn-neu__klasse">Mit Weiterbildung (HF, eidg. Fachausweis)</h3>
+            <ul class="lohn-neu__liste">
+              <li class="lohn-neu__zeile lohn-neu__raster">
+                <div><span class="lohn-neu__name">Systemtechnik HF, SPS und Inbetriebnahme</span><span class="lohn-neu__meta">HF oder eidg. Fachausweis · ohne Kader · Maschinenbau</span></div>
+                <div class="lohn-neu__spur" aria-hidden="true"><span class="lohn-neu__balken" style="left:28.62%;width:25.12%"></span><span class="lohn-neu__median" style="left:40.25%"></span></div>
+                <div class="lohn-neu__betrag"><strong>CHF 92'200</strong><span>82'900 – 103'000</span></div>
+              </li>
+            </ul>
+            <h3 class="lohn-neu__klasse">Mit Studium (FH)</h3>
+            <ul class="lohn-neu__liste">
+              <li class="lohn-neu__zeile lohn-neu__raster">
+                <div><span class="lohn-neu__name">Projektingenieur Schaltanlagen</span><span class="lohn-neu__meta">FH · ohne Kader · Elektrotechnik</span></div>
+                <div class="lohn-neu__spur" aria-hidden="true"><span class="lohn-neu__balken" style="left:41.75%;width:28.38%"></span><span class="lohn-neu__median" style="left:55.00%"></span></div>
+                <div class="lohn-neu__betrag"><strong>CHF 104'000</strong><span>93'400 – 116'100</span></div>
+              </li>
+            </ul>
+            <h3 class="lohn-neu__klasse">Kader und Leitung</h3>
+            <ul class="lohn-neu__liste">
+              <li class="lohn-neu__zeile lohn-neu__raster">
+                <div><span class="lohn-neu__name">Projektleitung Anlagenbau</span><span class="lohn-neu__meta">FH · unteres Kader · Maschinenbau</span></div>
+                <div class="lohn-neu__spur" aria-hidden="true"><span class="lohn-neu__balken" style="left:56.00%;width:31.75%"></span><span class="lohn-neu__median" style="left:70.75%"></span></div>
+                <div class="lohn-neu__betrag"><strong>CHF 116'600</strong><span>104'800 – 130'200</span></div>
+              </li>
+            </ul>
+          </div>
+          <p class="lohn-neu__fuss">Marktlöhne: Bundesamt für Statistik, <a class="text-link" href="https://www.salarium.bfs.admin.ch/" rel="noopener">Statistischer Lohnrechner Salarium</a> (Lohnstrukturerhebung 2024, Privatsektor), Stand Dezember 2026. Modellrechnung für ein einheitliches Profil: Grossregion Zürich, 35 Jahre, 5 Dienstjahre, Firma ab 50 Mitarbeitenden, 40 Stunden pro Woche, Mann, mit 13. Monatslohn, ohne Bonus. Jahreslohn brutto ist der Monatswert mal 12 (der 13. Monatslohn ist darin enthalten), auf CHF 100 gerundet. Der Balken zeigt die mittlere Hälfte aller Löhne, der Punkt den Median. Für Frauen weist Salarium bei gleichem Profil rund 7 bis 10 Prozent tiefere Werte aus. In den übrigen Regionen der Deutschschweiz liegen die Werte meist etwas tiefer.</p>
+        </div>
+        <div class="action-row"><a class="button button--primary button--large" href="../../../kontakt/">Kostenlose Markteinschätzung anfordern</a></div>
+      </div>
+    </section>
+
+    <!-- 5 Weiterlesen: drei Beiträge aus dem Ratgeber als Karten -->
+    <section class="page-section page-section--highlight fu2-ratgeber" aria-labelledby="ratgeber-titel">
+      <div class="page-section__inner">
+        <div class="fu2-kopfzeile">
+          <div>
+            <p class="rg2-eyebrow">Ratgeber</p>
             <h2 id="ratgeber-titel">Weiterlesen</h2>
           </div>
-          <a class="button button--secondary button--large preview-head__action" href="../../../fachkraefte/ratgeber/">Zum Ratgeber</a>
+          <div class="fu2-kopfzeile__knoepfe">
+            <a class="button button--secondary button--large" href="../../../fachkraefte/ratgeber/">Zum Ratgeber</a>
+          </div>
         </div>
-        <ul class="mb2-sweep mb2-list-reset">
-          <li class="mb2-sweep__item" data-mb2-anim="up">
-            <p class="tag">Karriere</p>
-            <h3><a class="mb2-sweep__link" href="../../../fachkraefte/ratgeber/#beitrag-fachkraeftemangel">Fachkräftemangel in der Schweiz</a></h3>
-            <p>Welche Berufe gesucht sind und was das für dich bedeutet.</p>
-          </li>
-          <li class="mb2-sweep__item" data-mb2-anim="up">
-            <p class="tag">Karriere</p>
-            <h3><a class="mb2-sweep__link" href="../../../fachkraefte/ratgeber/#beitrag-projektleiter-gebaeudeautomation">Projektleiter Gebäudeautomation werden</a></h3>
-            <p>Aufgaben, Weiterbildung und Lohn auf einen Blick.</p>
-          </li>
-          <li class="mb2-sweep__item" data-mb2-anim="up">
-            <p class="tag">Karriere</p>
-            <h3><a class="mb2-sweep__link" href="../../../fachkraefte/ratgeber/#beitrag-hoehere-fachschule">Lohnt sich die Höhere Fachschule?</a></h3>
-            <p>Kosten, Dauer und was sie für deinen Lohn bringt.</p>
-          </li>
+        <ul class="fu2-rat__liste">
+          <li><a class="fu2-rat" href="../../../fachkraefte/ratgeber/#beitrag-fachkraeftemangel">
+            <span class="fu2-rat__nr" aria-hidden="true">01</span>
+            <span class="fu2-rat__tag">Karriere</span>
+            <span class="fu2-rat__titel">Fachkräftemangel in der Schweiz</span>
+            <span class="fu2-rat__text">Welche Berufe gesucht sind und was das für Ihre Rekrutierung bedeutet.</span>
+            <span class="fu2-rat__mehr">Lesen <span aria-hidden="true">→</span></span>
+          </a></li>
+          <li><a class="fu2-rat" href="../../../fachkraefte/ratgeber/#beitrag-projektleiter-gebaeudeautomation">
+            <span class="fu2-rat__nr" aria-hidden="true">02</span>
+            <span class="fu2-rat__tag">Karriere</span>
+            <span class="fu2-rat__titel">Projektleiter Gebäudeautomation werden</span>
+            <span class="fu2-rat__text">Aufgaben, Weiterbildung und Lohn auf einen Blick.</span>
+            <span class="fu2-rat__mehr">Lesen <span aria-hidden="true">→</span></span>
+          </a></li>
+          <li><a class="fu2-rat" href="../../../fachkraefte/ratgeber/#beitrag-hoehere-fachschule">
+            <span class="fu2-rat__nr" aria-hidden="true">03</span>
+            <span class="fu2-rat__tag">Karriere</span>
+            <span class="fu2-rat__titel">Lohnt sich die Höhere Fachschule?</span>
+            <span class="fu2-rat__text">Kosten, Dauer und was sie Fachkräften beim Lohn bringt.</span>
+            <span class="fu2-rat__mehr">Lesen <span aria-hidden="true">→</span></span>
+          </a></li>
         </ul>
-        <!-- AUTORENZEILE:START autor="max" datum="2026-12-14" -->
+        <!-- AUTORENZEILE:START autor="max" datum="2026-12-16" -->
         <div class="page-autorenzeile">
           <img class="page-autorenzeile__bild" src="../../../assets/images/autor-max-160.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
           <p class="page-autorenzeile__text">
             <span class="page-autorenzeile__name">Autor: <a class="text-link" href="../../../ueber-uns/" rel="author">Max Schönpflug</a>, Gründer und Headhunter bei ScaleZ</span>
-            <span class="page-autorenzeile__datum">Zuletzt aktualisiert <time datetime="2026-12-14">14. Dezember 2026</time></span>
+            <span class="page-autorenzeile__datum">Zuletzt aktualisiert <time datetime="2026-12-16">16. Dezember 2026</time></span>
           </p>
         </div>
         <!-- AUTORENZEILE:END -->
       </div>
     </section>
 
-    <!-- Abschluss (D): Partial contact-hero-end (Markup 1:1: page-section--finale-voll, data-finale-bildschirm; Skript abschluss-voll.js im head). Titel, Text und Knöpfe wie bisher auf dieser Seite, nichts neu geschrieben. Die «Weitere Fachbereiche»-Leiste entfällt (Suggestion Row unter dem Inhalt). -->
-    <section class="page-section page-section--highlight page-section--finale-voll mb2 mb2-kontakt" data-finale-bildschirm aria-labelledby="abschluss-titel">
+    <!-- ABSCHLUSS (16.12.2026): gleicher Block wie auf allen neuen Seiten (.fk-schritt), mit Max. Titel und Text wie in der Vorversion. -->
+    <section class="page-section page-section--highlight fk-schritt-bereich" aria-labelledby="abschluss-titel">
       <div class="page-section__inner">
-        <div class="mb2-contact mb2-contact--kevin">
-          <div class="mb2-contact__intro">
-            <figure class="mb2-contact__kevin" data-mb2-anim="scale">
-              <img class="mb2-contact__kevin-bild" src="../../../assets/images/max-telefon-icon-450.webp" alt="Max Schönpflug, Gründer von ScaleZ" width="450" height="450" loading="lazy" decoding="async">
-              <figcaption class="mb2-contact__kevin-name"><strong>Max Schönpflug</strong>Gründer und Headhunter</figcaption>
-            </figure>
-            <div><h2 class="mb2-contact__title" id="abschluss-titel">Ihre Position ist nicht dabei?</h2><p class="mb2-contact__text">Sprechen Sie uns trotzdem an. Wir sagen Ihnen ehrlich, ob wir die richtigen Leute finden können.</p></div>
+        <div class="fk-schritt">
+          <figure class="fk-schritt__person">
+            <img src="../../../assets/images/max-telefon-icon-450.webp" alt="Max Schönpflug, Gründer von ScaleZ" width="450" height="450" loading="lazy" decoding="async">
+            <figcaption><strong>Max Schönpflug</strong>Gründer und Headhunter</figcaption>
+          </figure>
+          <div class="fk-schritt__text">
+            <h2 id="abschluss-titel">Ihre Position ist nicht dabei?</h2>
+            <p>Sprechen Sie uns trotzdem an. Wir sagen Ihnen ehrlich, ob wir die richtigen Leute finden können.</p>
           </div>
-          <div class="mb2-contact__actions"><a class="mb2-action mb2-action--primary" data-mb2-anim="right" href="../../../kontakt/">Kostenlose Markteinschätzung</a><a class="mb2-action" data-mb2-anim="right" href="../../../jobs/">Alle offenen Stellen</a></div>
+          <div class="fk-schritt__knoepfe">
+            <a class="button button--primary button--large" href="../../../kontakt/">Kostenlose Markteinschätzung</a>
+            <a class="button button--secondary button--large" href="../../../jobs/">Alle offenen Stellen</a>
+          </div>
         </div>
       </div>
     </section>
-
     <!-- ===== ENDE INHALT ===== -->
 
     <!-- KONTAKT-UNTERNEHMEN:START -->

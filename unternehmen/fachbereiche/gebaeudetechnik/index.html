@@ -26,7 +26,6 @@
        Im head, damit partials_einsetzen.py (überschreibt den FOOTER-Block) sie nicht entfernt. -->
   <script src="../../../assets/js/scroll-reveal.js" defer></script>
   <script src="../../../assets/js/module-scroll-pin.js" defer></script>
-  <script src="../../../assets/js/abschluss-voll.js" defer></script>
   <!-- <link rel="icon" href="../../../favicon.ico"> sobald das Favicon in public/ liegt -->
 
   <!-- Strukturierte Daten: WebPage, BreadcrumbList (= sichtbare Breadcrumbs). Kein FAQPage mehr: die FAQ-Sektion wurde am 09.12.2026 entfernt, Strukturierte Daten müssen zu sichtbaren Inhalten passen.
@@ -59,7 +58,7 @@
           "@type": "Audience",
           "audienceType": "Unternehmen"
         },
-        "dateModified": "2026-12-14",
+        "dateModified": "2026-12-16",
         "author": {
           "@type": "Person",
           "name": "Max Schönpflug",
@@ -298,166 +297,257 @@
   </header>
   <!-- HEADER:END -->
 
-  <main class="page-content page-content--un-gebaeudetechnik" id="hauptinhalt">
-    <!-- ===== INHALT: Texte unverändert aus der bisherigen Seite (Entwurf 06.12.2026, Quellen info-unternehmen-fachbereiche.txt, info-warum-wir.txt, info-leistungen.txt, Zahlen aus der Fachkräfte-Seite Gebäudetechnik).
-         Umbau 09.12.2026 auf die Kundenliste der Modulbibliothek 2, danach (Rollo, 09.12. spät) gekürzt, zuletzt (Rollo, 09.12. nachts) neue Ordnung: Hero, Offene Mandate (7B), Löhne (4C), Blog (11C), Abschluss (Partial contact-hero-end). Offene Mandate = die Gebäudetechnik-Stellen der Jobbörse, Blog = bestehende Ratgeber-Karten. Positionen, Warum, Ablauf, FAQ und Direktansprache entfernt. Nichts Neues geschrieben (Sicherung vorher: docs/archiv/unternehmen-gebaeudetechnik-index-vor-neue-ordnung.html).
-         Hintergrundfolge: D W M N D (Hero, Mandate Weiss, Löhne Mud Green, Blog Neutral Grey, Abschluss Core Black).
-         Prüfberichte: docs/GEO-PRUEFUNG-UN-FB-GEBAEUDETECHNIK.md, docs/KUNDENABSTIMMUNG-UN-FB-GEBAEUDETECHNIK.md.
-         Alte Seite: docs/archiv/unternehmen-gebaeudetechnik-index-vor-modul-umbau.html -->
-    <!-- Hero-Standard (E89, Vorlage vorlagen/hero-vorlage.html, STYLEGUIDE.md 3.7); war B2 0B (geteilt, Text links, Haken-Karte rechts). Die drei Haken-Punkte sind jetzt das Laufband. Texte unverändert. Sicherung: docs/archiv/unternehmen-fachbereiche-gebaeudetechnik-index-vor-hero-standard-un.html. -->
-    <section class="page-section page-section--highlight hero hero--standard hero--bild hero--bild-gebaeudetechnik" aria-labelledby="seitentitel">
+  <main class="page-content page-content--un-gebaeudetechnik fk-fb-neu fu2 fu2--gebaeudetechnik" id="hauptinhalt">
+    <!-- ===== INHALT: komplett neu gestaltet am 16.12.2026 (Design «Alles Sand», gleiche Bausteine wie die Fachkräfte-Fachbereiche und Leistungen, Klasse .fu2). Ansprache «Sie».
+         Roter Faden: Wen wir finden (Berufe) → Wie wir arbeiten → Offene Mandate → Löhne → Weiterlesen → Gespräch.
+         Titel, Einleitung, Jobs, Lohnwerte mit Quellen, Ratgeber und Abschluss-Texte 1:1 aus der Vorversion. Berufe und Sparten 1:1 aus der Fachkräfte-Seite Gebäudetechnik (gleiche Fakten).
+         «Wie arbeitet ScaleZ für Sie?» fasst Fakten der Seite Leistungen zusammen. Vorversion und Notizen: Git-Verlauf, docs/UNTERNEHMEN-FB-*-OFFENE-PUNKTE.md. -->
+
+    <!-- 0 Hero mit Bild (hero-gebaeudetechnik-klimageraete, abgedunkelt) -->
+    <section class="page-section page-section--highlight hero hero--standard hero--bild fk-bw-hero fu2-hero" aria-labelledby="seitentitel">
       <div class="page-section__inner">
-        <nav class="breadcrumb" aria-label="Brotkrumen">
+        <nav aria-label="Brotkrumen" class="breadcrumb">
           <ol class="breadcrumb__list">
             <li class="breadcrumb__item"><a class="breadcrumb__link" href="../../../">Start</a></li>
             <li class="breadcrumb__item"><a class="breadcrumb__link" href="../../">Unternehmen</a></li>
-            <li class="breadcrumb__item" aria-current="page">Gebäudetechnik</li>
+            <li aria-current="page" class="breadcrumb__item">Gebäudetechnik</li>
           </ol>
         </nav>
-        <h1 class="hero__title mb2-hero-mega__title" id="seitentitel">Headhunter für Gebäudetechnik: <span class="hero__title-accent">Elektro, HLKS und Gebäudeautomation</span></h1>
-        <div class="mb2-hero-mega__row">
-          <p class="hero__lede">Gebäudetechnik gehört zu den grössten Mangelbereichen der Schweiz. Wir besetzen Positionen in Installation, Planung, Service und Verkauf, vom Elektroinstallateur EFZ bis zum Projektleiter mit HF- oder FH-Abschluss.</p>
-          <div class="action-row">
-            <a class="button button--primary button--large" href="../../../kontakt/">Kostenlose Markteinschätzung anfordern</a>
-            <a class="button button--secondary button--large" href="../../../jobs/">Alle offenen Stellen</a>
+        <p class="fk-bw-hero__eyebrow">Fachbereich für Unternehmen</p>
+        <h1 class="hero__title fk-bw-hero__titel fu2-hero__titel" id="seitentitel">Headhunter für Gebäudetechnik: Elektro, HLKS und Gebäudeautomation</h1>
+        <p class="hero__lede fk-bw-hero__lede">Gebäudetechnik gehört zu den grössten Mangelbereichen der Schweiz. Wir besetzen Positionen in Installation, Planung, Service und Verkauf, vom Elektroinstallateur EFZ bis zum Projektleiter mit HF- oder FH-Abschluss.</p>
+        <div class="action-row">
+          <a class="button button--primary button--large" href="../../../kontakt/">Kostenlose Markteinschätzung</a>
+          <a class="button button--secondary button--large" href="#offene-mandate">Offene Mandate ansehen</a>
+        </div>
+        <ul class="rg2-hero__punkte">
+          <li><span class="fka2-haken" aria-hidden="true">✓</span>Nur Festanstellungen</li>
+          <li><span class="fka2-haken" aria-hidden="true">✓</span>1 bis 3 geprüfte Kandidaten</li>
+          <li><span class="fka2-haken" aria-hidden="true">✓</span>Markteinschätzung in 48 Stunden</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 1 Berufe: Sparten mit Bild (gleich wie Fachkräfte) -->
+    <section class="page-section page-section--highlight fk-berufe fu2-berufe" aria-labelledby="berufe-titel">
+      <div class="page-section__inner">
+        <p class="rg2-eyebrow">Positionen</p>
+        <h2 id="berufe-titel">Welche Fachkräfte finden wir für Sie?</h2>
+        <p class="lede">Vom Installateur bis zur Bereichsleitung, in vier Sparten: Heizung, Lüftung, Klima und Sanitär, Elektro, Gebäudeautomation und Sicherheit sowie Verkauf. Unsere Kunden sind Installationsfirmen, Planungsbüros, Hersteller und Integratoren in der ganzen Deutschschweiz.</p>
+        <div class="fk-berufe__raster">
+          <article class="fk-berufe__sparte fk-berufe__sparte--bild fk-berufe__sparte--hlks" style="--sparte-pos: 50% 45%;">
+            <header class="fk-berufe__kopf"><span class="fk-berufe__nr">01</span><div><h3>Heizung, Lüftung, Klima, Sanitär</h3><p>Wärmepumpen, Heizungen, Lüftungs-, Klima- und Sanitäranlagen.</p></div><span class="fk-berufe__anzahl">8 Berufe</span></header>
+            <ol class="fk-berufe__liste">
+              <li class="fk-berufe__beruf fk-berufe__beruf--efz"><span class="fk-berufe__name">Installateur Heizung, Lüftung, Klima, Sanitär</span><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--erf"><span class="fk-berufe__name">Bauleitender Monteur</span><span class="fk-berufe__chip fk-berufe__chip--erf">Erfahrung</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fa"><span class="fk-berufe__name">Chefmonteur Heizung, Lüftung, Klima, Sanitär</span><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--erf"><span class="fk-berufe__name">Servicetechniker HLK, Sanitär und Wärmepumpen</span><span class="fk-berufe__chip fk-berufe__chip--erf">Erfahrung</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fa"><span class="fk-berufe__name">Energieberater Gebäude</span><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fa"><span class="fk-berufe__name">Projektleiter Gebäudetechnik</span><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Leitung Montage und Service</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Team-, Abteilungs- und Bereichsleiter</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+            </ol>
+          </article>
+          <article class="fk-berufe__sparte fk-berufe__sparte--bild fk-berufe__sparte--elektro" style="--sparte-pos: 60% 45%;">
+            <header class="fk-berufe__kopf"><span class="fk-berufe__nr">02</span><div><h3>Elektro</h3><p>Installation, Planung, Service und Sicherheit in Gebäuden.</p></div><span class="fk-berufe__anzahl">8 Berufe</span></header>
+            <ol class="fk-berufe__liste">
+              <li class="fk-berufe__beruf fk-berufe__beruf--efz"><span class="fk-berufe__name">Montage-Elektriker</span><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--efz"><span class="fk-berufe__name">Elektroinstallateur</span><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--efz"><span class="fk-berufe__name">Elektroplaner</span><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--erf"><span class="fk-berufe__name">Servicetechniker Elektro</span><span class="fk-berufe__chip fk-berufe__chip--erf">Erfahrung</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--erf"><span class="fk-berufe__name">Bauleitender Monteur Elektro</span><span class="fk-berufe__chip fk-berufe__chip--erf">Erfahrung</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--erf"><span class="fk-berufe__name">Chefmonteur Elektro</span><span class="fk-berufe__chip fk-berufe__chip--erf">Erfahrung</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fa"><span class="fk-berufe__name">Projektleiter Elektro / Elektroprojektleiter Installation und Sicherheit</span><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Team-, Abteilungs- und Bereichsleiter</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+            </ol>
+          </article>
+          <article class="fk-berufe__sparte fk-berufe__sparte--bild fk-berufe__sparte--gebaeudeautomation" style="--sparte-pos: 50% 50%;">
+            <header class="fk-berufe__kopf"><span class="fk-berufe__nr">03</span><div><h3>Gebäudeautomation und Sicherheit</h3><p>Planung, Inbetriebnahme, vernetzte Gebäude und Brandmeldeanlagen.</p></div><span class="fk-berufe__anzahl">6 Berufe</span></header>
+            <ol class="fk-berufe__liste">
+              <li class="fk-berufe__beruf fk-berufe__beruf--efz"><span class="fk-berufe__name">Gebäudetechnikplaner Heizung, Lüftung, Klima oder Sanitär</span><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--erf"><span class="fk-berufe__name">Servicetechniker Inbetriebnahme und Brandmeldeanlagen</span><span class="fk-berufe__chip fk-berufe__chip--erf">Erfahrung</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--hf"><span class="fk-berufe__name">Gebäudetechniker HF</span><span class="fk-berufe__chip fk-berufe__chip--hf">HF</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fa"><span class="fk-berufe__name">Projektleiter Gebäudeautomation / Gebäudetechnik</span><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis, HF oder FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Team-, Abteilungs- und Bereichsleiter</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Leiter Gebäudeautomation</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+            </ol>
+          </article>
+          <article class="fk-berufe__sparte fk-berufe__sparte--bild fk-berufe__sparte--verkauf" style="--sparte-pos: 45% 64%;">
+            <header class="fk-berufe__kopf"><span class="fk-berufe__nr">04</span><div><h3>Verkauf</h3><p>Hersteller, Grosshandel und Systemanbieter.</p></div><span class="fk-berufe__anzahl">6 Berufe</span></header>
+            <ol class="fk-berufe__liste">
+              <li class="fk-berufe__beruf fk-berufe__beruf--efz"><span class="fk-berufe__name">Technischer Innendienst</span><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--erf"><span class="fk-berufe__name">Technischer Berater Aussendienst</span><span class="fk-berufe__chip fk-berufe__chip--erf">Erfahrung</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--hffh"><span class="fk-berufe__name">Verkaufsingenieur</span><span class="fk-berufe__chip fk-berufe__chip--hffh">HF oder FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--erf"><span class="fk-berufe__name">Key Account Manager</span><span class="fk-berufe__chip fk-berufe__chip--erf">Erfahrung</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Team-, Abteilungs- und Bereichsleiter</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Verkaufsleiter</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+            </ol>
+          </article>
+        </div>
+        <div class="fk-berufe__legende"><p class="fk-berufe__legende-titel">Abschlüsse</p><ul><li><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span> Lehre</li><li><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span> eidgenössisch</li><li><span class="fk-berufe__chip fk-berufe__chip--dipl">Diplom</span> eidgenössisch</li><li><span class="fk-berufe__chip fk-berufe__chip--hf">HF</span> Höhere Fachschule</li><li><span class="fk-berufe__chip fk-berufe__chip--fh">FH</span> Fachhochschule oder Uni</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 2 Wie wir arbeiten: eine Tafel mit vier Zahlen (Fakten aus Leistungen) -->
+    <section class="page-section page-section--highlight fu2-arbeit" aria-labelledby="arbeit-titel">
+      <div class="page-section__inner">
+        <div class="fu2-kopfzeile">
+          <div>
+            <p class="rg2-eyebrow">Unsere Leistung</p>
+            <h2 id="arbeit-titel">Wie arbeitet ScaleZ für Sie?</h2>
+          </div>
+          <div class="fu2-kopfzeile__knoepfe">
+            <a class="button button--secondary button--large" href="../../leistungen/">Leistungen ansehen</a>
+            <a class="button button--secondary button--large" href="../../ablauf/">Ablauf ansehen</a>
           </div>
         </div>
-        <!-- Laufband: die Versprechen aus der Haken-Liste des Bestands. Die zweite Hälfte der Liste ist nur die Wiederholung für die Endlosschleife (aria-hidden). -->
-        <div class="mb2-marquee">
-          <ul class="mb2-marquee__track mb2-list-reset">
-            <li class="mb2-marquee__item">Nur Festanstellungen, kein Personalverleih</li>
-            <li class="mb2-marquee__item">1 bis 3 geprüfte Kandidaten</li>
-            <li class="mb2-marquee__item">Rückmeldung innerhalb von 24 Stunden</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Nur Festanstellungen, kein Personalverleih</li>
-            <li class="mb2-marquee__item" aria-hidden="true">1 bis 3 geprüfte Kandidaten</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Rückmeldung innerhalb von 24 Stunden</li>
+        <ul class="fu2-zahlen">
+          <li><strong>Festanstellung</strong><span>Keine Temporärstellen, kein Personalverleih. Wir suchen Menschen, die langfristig bei Ihnen bleiben.</span></li>
+          <li><strong>1 bis 3</strong><span>geprüfte Kandidaten mit Referenzen, bevor Sie jemanden treffen.</span></li>
+          <li><strong>3 Monate</strong><span>Suchfrist im Suchmandat. Ohne passende Kandidaten erhalten Sie die Anzahlung vollständig zurück.</span></li>
+          <li><strong>48 Stunden</strong><span>bis zur kostenlosen Markteinschätzung Ihrer offenen Stelle.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3 Offene Mandate: Zeilen als weisse Karten (Daten aus der Vorversion / Jobbörse) -->
+    <section class="page-section page-section--highlight fu2-mandate" id="offene-mandate" aria-labelledby="mandate-titel">
+      <div class="page-section__inner">
+        <div class="fu2-kopfzeile">
+          <div>
+            <p class="rg2-eyebrow">Offene Mandate</p>
+            <h2 id="mandate-titel">Welche Stellen besetzen wir aktuell in der Gebäudetechnik?</h2>
+          </div>
+          <div class="fu2-kopfzeile__knoepfe">
+            <a class="button button--secondary button--large" href="../../../jobs/?branche=Geb%C3%A4udetechnik%20%26%20HLK%7CElektro%20%26%20Automation">Alle Jobs in der Gebäudetechnik anzeigen</a>
+          </div>
+        </div>
+        <ul class="fu2-jobs">
+            <li><a class="fu2-job" href="../../../jobs/projektleiter-gebaeudeautomation/">
+              <span class="fu2-job__info"><span class="fu2-job__tag">Gebäudetechnik</span><span class="fu2-job__titel">Projektleiter Gebäudeautomation (m/w/d)</span><span class="fu2-job__meta">Kanton Zürich · Festanstellung, 80-100%</span></span>
+              <span class="fu2-job__lohn">CHF 85&#x27;000 - 110&#x27;000 / Jahr bei 100%</span>
+              <span class="fu2-job__pfeil" aria-hidden="true">→</span>
+            </a></li>
+            <li><a class="fu2-job" href="../../../jobs/gebaeudetechnikplaner-hlks/">
+              <span class="fu2-job__info"><span class="fu2-job__tag">Gebäudetechnik</span><span class="fu2-job__titel">Gebäudetechnikplaner EFZ Heizung, Lüftung oder Sanitär (m/w/d)</span><span class="fu2-job__meta">Zürich · Festanstellung, 80-100%</span></span>
+              <span class="fu2-job__lohn">CHF 78&#x27;000 - 105&#x27;000 / Jahr bei 100%</span>
+              <span class="fu2-job__pfeil" aria-hidden="true">→</span>
+            </a></li>
+            <li><a class="fu2-job" href="../../../jobs/projektleiter-heizung-lueftung-klima/">
+              <span class="fu2-job__info"><span class="fu2-job__tag">Gebäudetechnik</span><span class="fu2-job__titel">Projektleiter Heizung, Lüftung und Klima (m/w/d)</span><span class="fu2-job__meta">Grossraum Zürich · Festanstellung, 80-100%</span></span>
+              <span class="fu2-job__lohn">CHF 95&#x27;000 - 140&#x27;000 / Jahr plus Erfolgsbeteiligung</span>
+              <span class="fu2-job__pfeil" aria-hidden="true">→</span>
+            </a></li>
+            <li><a class="fu2-job" href="../../../jobs/servicetechniker-sanitaer/">
+              <span class="fu2-job__info"><span class="fu2-job__tag">Gebäudetechnik</span><span class="fu2-job__titel">Servicetechniker:in Sanitär (m/w/d)</span><span class="fu2-job__meta">Grossraum Zürich · Festanstellung, 100%</span></span>
+              <span class="fu2-job__lohn">CHF 78&#x27;000 - 98&#x27;000 / Jahr</span>
+              <span class="fu2-job__pfeil" aria-hidden="true">→</span>
+            </a></li>
+            <li><a class="fu2-job" href="../../../jobs/servicetechniker-heizung-waermepumpen/">
+              <span class="fu2-job__info"><span class="fu2-job__tag">Gebäudetechnik</span><span class="fu2-job__titel">Servicetechniker:in Heizung und Wärmepumpen (m/w/d)</span><span class="fu2-job__meta">Grossraum Zürich · Festanstellung, 100%</span></span>
+              <span class="fu2-job__lohn">CHF 78&#x27;000 - 100&#x27;000 / Jahr</span>
+              <span class="fu2-job__pfeil" aria-hidden="true">→</span>
+            </a></li>
           </ul>
-        </div>
       </div>
     </section>
 
-    <!-- 2 Offene Mandate · Modul B2 7B (Kundenliste, Wunsch Rollo 09.12.2026), Weiss (zweite Sektion). Die ersten 5 Stellen kommen aus der Jobbörse (tools/jobs-daten.json, Branche «Gebäudetechnik & HLK»), darunter der Knopf auf die Jobbörse mit Vorfilter beider Branchen «Gebäudetechnik & HLK» und «Elektro & Automation» (?branche=A|B, Anzeigenname, mit | getrennt), Titel, Ort, Pensum und Lohn wortgleich, Links auf die Stellenseiten.
-         Überschrift «Offene Stellen in der Gebäudetechnik» wie auf der Fachkräfte-Seite, Knopf «Alle offenen Stellen» wie bisher auf dieser Seite. Kundenvorgabe 7B: Titel und Beschreibung links, Geldbetrag rechts (CSS im Block UN-GEBAEUDETECHNIK-MODULE). -->
-    <section class="page-section page-section--highlight mb2 mb2-jobs-b" id="offene-mandate" aria-labelledby="mandate-titel">
+    <!-- 4 Löhne: Tabelle in weisser Tafel, Quellen unverändert -->
+    <section class="page-section page-section--highlight fu2-loehne" aria-labelledby="loehne-titel">
       <div class="page-section__inner">
-        <div class="preview-head">
-          <div>
-            <h2 id="mandate-titel">Offene Stellen in der Gebäudetechnik</h2>
-          </div>
-          <a class="button button--secondary button--large preview-head__action" href="../../../jobs/">Alle offenen Stellen</a>
-        </div>
-        <ul class="mb2-payrows mb2-list-reset">
-          <li class="mb2-payrow" data-mb2-anim="left">
-            <div class="mb2-payrow__info"><p class="tag">Gebäudetechnik</p><h3><a class="mb2-link" href="../../../jobs/projektleiter-gebaeudeautomation/">Projektleiter Gebäudeautomation (m/w/d)</a></h3><p class="mb2-payrow__meta">Kanton Zürich · Festanstellung, 80-100%</p></div>
-            <p class="mb2-payrow__salary">CHF 85'000 - 110'000 / Jahr bei 100%</p>
-            <span aria-hidden="true" class="mb2-payrow__arrow">→</span>
-          </li>
-          <li class="mb2-payrow" data-mb2-anim="left">
-            <div class="mb2-payrow__info"><p class="tag">Gebäudetechnik</p><h3><a class="mb2-link" href="../../../jobs/gebaeudetechnikplaner-hlks/">Gebäudetechnikplaner EFZ Heizung, Lüftung oder Sanitär (m/w/d)</a></h3><p class="mb2-payrow__meta">Zürich · Festanstellung, 80-100%</p></div>
-            <p class="mb2-payrow__salary">CHF 78'000 - 105'000 / Jahr bei 100%</p>
-            <span aria-hidden="true" class="mb2-payrow__arrow">→</span>
-          </li>
-          <li class="mb2-payrow" data-mb2-anim="left">
-            <div class="mb2-payrow__info"><p class="tag">Gebäudetechnik</p><h3><a class="mb2-link" href="../../../jobs/projektleiter-heizung-lueftung-klima/">Projektleiter Heizung, Lüftung und Klima (m/w/d)</a></h3><p class="mb2-payrow__meta">Grossraum Zürich · Festanstellung, 80-100%</p></div>
-            <p class="mb2-payrow__salary">CHF 95'000 - 140'000 / Jahr plus Erfolgsbeteiligung</p>
-            <span aria-hidden="true" class="mb2-payrow__arrow">→</span>
-          </li>
-          <li class="mb2-payrow" data-mb2-anim="left">
-            <div class="mb2-payrow__info"><p class="tag">Gebäudetechnik</p><h3><a class="mb2-link" href="../../../jobs/servicetechniker-sanitaer/">Servicetechniker:in Sanitär (m/w/d)</a></h3><p class="mb2-payrow__meta">Grossraum Zürich · Festanstellung, 100%</p></div>
-            <p class="mb2-payrow__salary">CHF 78'000 - 98'000 / Jahr</p>
-            <span aria-hidden="true" class="mb2-payrow__arrow">→</span>
-          </li>
-          <li class="mb2-payrow" data-mb2-anim="left">
-            <div class="mb2-payrow__info"><p class="tag">Gebäudetechnik</p><h3><a class="mb2-link" href="../../../jobs/servicetechniker-heizung-waermepumpen/">Servicetechniker:in Heizung und Wärmepumpen (m/w/d)</a></h3><p class="mb2-payrow__meta">Grossraum Zürich · Festanstellung, 100%</p></div>
-            <p class="mb2-payrow__salary">CHF 78'000 - 100'000 / Jahr</p>
-            <span aria-hidden="true" class="mb2-payrow__arrow">→</span>
-          </li>
-        </ul>
-        <div class="action-row"><a class="button button--secondary button--large" href="../../../jobs/?branche=Geb%C3%A4udetechnik%20%26%20HLK%7CElektro%20%26%20Automation">Alle Jobs in der Gebäudetechnik anzeigen</a></div>
-      </div>
-    </section>
-
-    <!-- 3 Lohn · Modul B2 4C (Tabellenblatt). Ohne Notizzettel: gibt es im Original nicht. Zahlen aus der Fachkräfte-Seite Gebäudetechnik (docs/KUNDENABSTIMMUNG-GEBAEUDETECHNIK.md).
-         Lohnreport-Artikel gibt es noch nicht, Links zeigen auf /fachkraefte/ratgeber/. -->
-    <section class="page-section page-section--highlight mb2 mb2-lohn-c" aria-labelledby="lohn-titel">
-      <div class="page-section__inner">
-        <h2 id="lohn-titel">Welcher Lohn ist realistisch?</h2>
+        <p class="rg2-eyebrow">Aktuelle Löhne</p>
+        <h2 id="loehne-titel">Welche Löhne sind in der Gebäudetechnik üblich?</h2>
         <p class="lede">Die kostenlose Markteinschätzung zeigt, wie viele passende Fachkräfte es gibt, welcher Lohn realistisch ist und wie lange die Suche voraussichtlich dauert.</p>
-        <p class="lede">Aktuelle Lohnzahlen nach Beruf und Region finden Sie zudem in unseren Lohnreports:</p>
-        <ul class="gt-reports mb2-list-reset">
-          <li><a class="text-link" href="../../../fachkraefte/ratgeber/">Löhne Gebäudetechnik und HLK Schweiz 2026</a></li>
-          <li><a class="text-link" href="../../../fachkraefte/ratgeber/">Lohn Elektroinstallateur und Elektroplaner Schweiz 2026</a></li>
-          <li><a class="text-link" href="../../../fachkraefte/ratgeber/">Lohn Projektleiter Gebäudeautomation Schweiz 2026</a></li>
-          <li><a class="text-link" href="../../../fachkraefte/ratgeber/">GAV Elektro 2026</a></li>
-        </ul>
-        <div class="mb2-sheet" data-mb2-anim="unfold">
-          <div class="mb2-sheet__scroll" tabindex="0" role="region" aria-label="Lohntabelle, seitlich scrollbar">
-            <table class="mb2-sheet__table" aria-label="Jahreslöhne brutto in der Gebäudetechnik, Stand 2026">
-              <thead><tr><th scope="col">Funktion</th><th scope="col">Jahreslohn brutto</th><th scope="col">Quelle</th></tr></thead>
-              <tbody>
-              <tr><th scope="row">Elektroinstallateur EFZ direkt nach der Lehre</th><td class="mb2-sheet__amount">ab CHF 58'500</td><td class="mb2-sheet__source">GAV Elektro und Telekommunikation, Mindestlohn</td></tr>
-              <tr><th scope="row">Installateur EFZ Gebäudetechnik direkt nach der Lehre</th><td class="mb2-sheet__amount">ab CHF 59'800</td><td class="mb2-sheet__source">GAV Gebäudetechnik, Mindestlohn</td></tr>
-              <tr><th scope="row">Installateur EFZ Gebäudetechnik ab dem 5. Berufsjahr</th><td class="mb2-sheet__amount">ab CHF 68'900</td><td class="mb2-sheet__source">GAV Gebäudetechnik, Mindestlohn</td></tr>
-              <tr><th scope="row">Servicetechnik Heizung und Wärmepumpen</th><td class="mb2-sheet__amount">CHF 78'000 - 100'000</td><td class="mb2-sheet__source">Mandate ScaleZ</td></tr>
-              <tr><th scope="row">Servicetechnik Brandmeldeanlagen, Aarau</th><td class="mb2-sheet__amount">CHF 80'000 - 100'000</td><td class="mb2-sheet__source">Mandat ScaleZ</td></tr>
-              <tr><th scope="row">Gebäudetechnikplanung HLKS</th><td class="mb2-sheet__amount">CHF 78'000 - 105'000</td><td class="mb2-sheet__source">Mandate ScaleZ</td></tr>
-              <tr><th scope="row">Elektroplanung</th><td class="mb2-sheet__amount">CHF 85'000 - 115'000</td><td class="mb2-sheet__source">Mandate ScaleZ</td></tr>
-              <tr><th scope="row">Projektleitung Gebäudeautomation</th><td class="mb2-sheet__amount">CHF 85'000 - 110'000</td><td class="mb2-sheet__source">Mandate ScaleZ</td></tr>
-              <tr><th scope="row">Projektleitung HLK</th><td class="mb2-sheet__amount">CHF 95'000 - 125'000</td><td class="mb2-sheet__source">Mandate ScaleZ</td></tr>
-              <tr><th scope="row">Verkaufsingenieur Gebäudeautomation, Zürich</th><td class="mb2-sheet__amount">CHF 100'000 - 125'000</td><td class="mb2-sheet__source">Mandat ScaleZ</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="mb2-sheet__note">Stand 2026. Jahreslohn brutto für ein Vollzeitpensum, ohne Spesen und Fahrzeug. EFZ heisst eidgenössisches Fähigkeitszeugnis, also der Lehrabschluss. GAV-Werte gemäss den Lohnvereinbarungen von <a class="text-link" href="https://eit.swiss/fileadmin/user_upload/documents/Branche/GAV/_de/ELEKT_Mindestloehne_2025_DE.pdf">EIT.swiss</a> und <a class="text-link" href="https://suissetec.ch/files/PDFs/Recht/GAV_Salaer/Deutsch/Mindestl%C3%B6hne%202026-d.pdf">suissetec</a>.</p>
+        <div class="fu2-lohn" tabindex="0" role="region" aria-label="Lohntabelle, seitlich scrollbar">
+          <table>
+            <caption class="visually-hidden">Jahreslöhne brutto in der Gebäudetechnik, Stand 2026</caption>
+            <thead><tr><th scope="col">Funktion</th><th scope="col">Jahreslohn brutto</th><th scope="col">Quelle</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Elektroinstallateur EFZ direkt nach der Lehre</th><td class="fu2-lohn__betrag">ab CHF 58'500</td><td class="fu2-lohn__quelle">GAV Elektro und Telekommunikation, Mindestlohn</td></tr>
+                <tr><th scope="row">Installateur EFZ Gebäudetechnik direkt nach der Lehre</th><td class="fu2-lohn__betrag">ab CHF 59'800</td><td class="fu2-lohn__quelle">GAV Gebäudetechnik, Mindestlohn</td></tr>
+                <tr><th scope="row">Installateur EFZ Gebäudetechnik ab dem 5. Berufsjahr</th><td class="fu2-lohn__betrag">ab CHF 68'900</td><td class="fu2-lohn__quelle">GAV Gebäudetechnik, Mindestlohn</td></tr>
+                <tr><th scope="row">Servicetechnik Heizung und Wärmepumpen</th><td class="fu2-lohn__betrag">CHF 78'000 - 100'000</td><td class="fu2-lohn__quelle">Mandate ScaleZ</td></tr>
+                <tr><th scope="row">Servicetechnik Brandmeldeanlagen, Aarau</th><td class="fu2-lohn__betrag">CHF 80'000 - 100'000</td><td class="fu2-lohn__quelle">Mandat ScaleZ</td></tr>
+                <tr><th scope="row">Gebäudetechnikplanung HLKS</th><td class="fu2-lohn__betrag">CHF 78'000 - 105'000</td><td class="fu2-lohn__quelle">Mandate ScaleZ</td></tr>
+                <tr><th scope="row">Elektroplanung</th><td class="fu2-lohn__betrag">CHF 85'000 - 115'000</td><td class="fu2-lohn__quelle">Mandate ScaleZ</td></tr>
+                <tr><th scope="row">Projektleitung Gebäudeautomation</th><td class="fu2-lohn__betrag">CHF 85'000 - 110'000</td><td class="fu2-lohn__quelle">Mandate ScaleZ</td></tr>
+                <tr><th scope="row">Projektleitung HLK</th><td class="fu2-lohn__betrag">CHF 95'000 - 125'000</td><td class="fu2-lohn__quelle">Mandate ScaleZ</td></tr>
+                <tr><th scope="row">Verkaufsingenieur Gebäudeautomation, Zürich</th><td class="fu2-lohn__betrag">CHF 100'000 - 125'000</td><td class="fu2-lohn__quelle">Mandat ScaleZ</td></tr>
+            </tbody>
+          </table>
         </div>
-        <div class="action-row"><a class="button button--secondary button--large" href="../../../kontakt/">Kostenlose Markteinschätzung anfordern</a></div>
+        <p class="fu2-lohn__notiz">Stand 2026. Jahreslohn brutto für ein Vollzeitpensum, ohne Spesen und Fahrzeug. EFZ heisst eidgenössisches Fähigkeitszeugnis, also der Lehrabschluss. GAV-Werte gemäss den Lohnvereinbarungen von <a class="text-link" href="https://eit.swiss/fileadmin/user_upload/documents/Branche/GAV/_de/ELEKT_Mindestloehne_2025_DE.pdf">EIT.swiss</a> und <a class="text-link" href="https://suissetec.ch/files/PDFs/Recht/GAV_Salaer/Deutsch/Mindestl%C3%B6hne%202026-d.pdf">suissetec</a>.</p>
+        <div class="fu2-reports"><p class="fu2-reports__titel">Lohnreports</p><ul><li><a href="../../../fachkraefte/ratgeber/"><span>Löhne Gebäudetechnik und HLK Schweiz 2026</span><span class="fu2-reports__pfeil" aria-hidden="true">→</span></a></li><li><a href="../../../fachkraefte/ratgeber/"><span>Lohn Elektroinstallateur und Elektroplaner Schweiz 2026</span><span class="fu2-reports__pfeil" aria-hidden="true">→</span></a></li><li><a href="../../../fachkraefte/ratgeber/"><span>Lohn Projektleiter Gebäudeautomation Schweiz 2026</span><span class="fu2-reports__pfeil" aria-hidden="true">→</span></a></li><li><a href="../../../fachkraefte/ratgeber/"><span>GAV Elektro 2026</span><span class="fu2-reports__pfeil" aria-hidden="true">→</span></a></li></ul></div>
+        <div class="action-row"><a class="button button--primary button--large" href="../../../kontakt/">Kostenlose Markteinschätzung anfordern</a></div>
       </div>
     </section>
 
-    <!-- 4 Blog «Ratgeber» · Modul B2 11C (Wunsch Rollo 09.12.2026), Neutral Grey. Drei bestehende Karten aus dem Ratgeber (fachkraefte/ratgeber/index.html), Tag, Titel und Teaser wortgleich von dort, Links springen zum Beitrag auf der Ratgeber-Seite (eigene Artikelseiten gibt es noch nicht).
-         Ausgewählt, was zur Gebäudetechnik passt. Überschrift «Weiterlesen» und Dachzeile «Ratgeber» wie auf den Fachkräfte-Seiten. -->
-    <section class="page-section page-section--highlight mb2 mb2-ratgeber-c" aria-labelledby="ratgeber-titel">
+    <!-- 5 Weiterlesen: drei Beiträge aus dem Ratgeber als Karten -->
+    <section class="page-section page-section--highlight fu2-ratgeber" aria-labelledby="ratgeber-titel">
       <div class="page-section__inner">
-        <div class="preview-head">
+        <div class="fu2-kopfzeile">
           <div>
+            <p class="rg2-eyebrow">Ratgeber</p>
             <h2 id="ratgeber-titel">Weiterlesen</h2>
           </div>
-          <a class="button button--secondary button--large preview-head__action" href="../../../fachkraefte/ratgeber/">Zum Ratgeber</a>
+          <div class="fu2-kopfzeile__knoepfe">
+            <a class="button button--secondary button--large" href="../../../fachkraefte/ratgeber/">Zum Ratgeber</a>
+          </div>
         </div>
-        <ul class="mb2-sweep mb2-list-reset">
-          <li class="mb2-sweep__item" data-mb2-anim="up"><p class="tag">Lohn</p><h3><a class="mb2-sweep__link" href="../../../fachkraefte/ratgeber/#beitrag-loehne-gebaeudetechnik">Löhne in der Gebäudetechnik</a></h3><p>Löhne in Heizung, Lüftung, Klima und Sanitär nach Funktion und Erfahrung.</p></li>
-          <li class="mb2-sweep__item" data-mb2-anim="up"><p class="tag">Karriere</p><h3><a class="mb2-sweep__link" href="../../../fachkraefte/ratgeber/#beitrag-projektleiter-gebaeudeautomation">Projektleiter Gebäudeautomation werden</a></h3><p>Aufgaben, Weiterbildung und Lohn auf einen Blick.</p></li>
-          <li class="mb2-sweep__item" data-mb2-anim="up"><p class="tag">Karriere</p><h3><a class="mb2-sweep__link" href="../../../fachkraefte/ratgeber/#beitrag-fachkraeftemangel">Fachkräftemangel in der Schweiz</a></h3><p>Welche Berufe gesucht sind und was das für dich bedeutet.</p></li>
+        <ul class="fu2-rat__liste">
+          <li><a class="fu2-rat" href="../../../fachkraefte/ratgeber/#beitrag-loehne-gebaeudetechnik">
+            <span class="fu2-rat__nr" aria-hidden="true">01</span>
+            <span class="fu2-rat__tag">Lohn</span>
+            <span class="fu2-rat__titel">Löhne in der Gebäudetechnik</span>
+            <span class="fu2-rat__text">Löhne in Heizung, Lüftung, Klima und Sanitär nach Funktion und Erfahrung.</span>
+            <span class="fu2-rat__mehr">Lesen <span aria-hidden="true">→</span></span>
+          </a></li>
+          <li><a class="fu2-rat" href="../../../fachkraefte/ratgeber/#beitrag-projektleiter-gebaeudeautomation">
+            <span class="fu2-rat__nr" aria-hidden="true">02</span>
+            <span class="fu2-rat__tag">Karriere</span>
+            <span class="fu2-rat__titel">Projektleiter Gebäudeautomation werden</span>
+            <span class="fu2-rat__text">Aufgaben, Weiterbildung und Lohn auf einen Blick.</span>
+            <span class="fu2-rat__mehr">Lesen <span aria-hidden="true">→</span></span>
+          </a></li>
+          <li><a class="fu2-rat" href="../../../fachkraefte/ratgeber/#beitrag-fachkraeftemangel">
+            <span class="fu2-rat__nr" aria-hidden="true">03</span>
+            <span class="fu2-rat__tag">Karriere</span>
+            <span class="fu2-rat__titel">Fachkräftemangel in der Schweiz</span>
+            <span class="fu2-rat__text">Welche Berufe gesucht sind und was das für Ihre Rekrutierung bedeutet.</span>
+            <span class="fu2-rat__mehr">Lesen <span aria-hidden="true">→</span></span>
+          </a></li>
         </ul>
-        <!-- AUTORENZEILE:START autor="max" datum="2026-12-14" -->
+        <!-- AUTORENZEILE:START autor="max" datum="2026-12-16" -->
         <div class="page-autorenzeile">
           <img class="page-autorenzeile__bild" src="../../../assets/images/autor-max-160.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
           <p class="page-autorenzeile__text">
             <span class="page-autorenzeile__name">Autor: <a class="text-link" href="../../../ueber-uns/" rel="author">Max Schönpflug</a>, Gründer und Headhunter bei ScaleZ</span>
-            <span class="page-autorenzeile__datum">Zuletzt aktualisiert <time datetime="2026-12-14">14. Dezember 2026</time></span>
+            <span class="page-autorenzeile__datum">Zuletzt aktualisiert <time datetime="2026-12-16">16. Dezember 2026</time></span>
           </p>
         </div>
         <!-- AUTORENZEILE:END -->
       </div>
     </section>
 
-    <!-- 5 Abschluss · Partial contact-hero-end (Core Black, ganzer Bildschirm am Seitenende, B2 12A, Inhalt mittig; partials/contact-hero-end.html). Texte und Knöpfe wie bisher auf dieser Seite (Unternehmen), nur die Struktur kommt aus dem Partial. Skript abschluss-voll.js im head. -->
-    <section class="page-section page-section--highlight page-section--finale-voll mb2 mb2-kontakt" data-finale-bildschirm aria-labelledby="abschluss-titel">
+    <!-- ABSCHLUSS (16.12.2026): gleicher Block wie auf allen neuen Seiten (.fk-schritt), mit Max. Titel und Text wie in der Vorversion. -->
+    <section class="page-section page-section--highlight fk-schritt-bereich" aria-labelledby="abschluss-titel">
       <div class="page-section__inner">
-        <div class="mb2-contact mb2-contact--kevin">
-          <div class="mb2-contact__intro">
-            <figure class="mb2-contact__kevin" data-mb2-anim="scale">
-              <img class="mb2-contact__kevin-bild" src="../../../assets/images/max-telefon-icon-450.webp" alt="Max Schönpflug, Gründer von ScaleZ" width="450" height="450" loading="lazy" decoding="async">
-              <figcaption class="mb2-contact__kevin-name"><strong>Max Schönpflug</strong>Gründer und Headhunter</figcaption>
-            </figure>
-            <div><h2 class="mb2-contact__title" id="abschluss-titel">Sagen Sie uns, wen Sie brauchen.</h2><p class="mb2-contact__text">Wir melden uns innerhalb von 24 Stunden und schicken Ihnen auf Wunsch eine kostenlose Markteinschätzung zu Ihrer Stelle.</p></div>
+        <div class="fk-schritt">
+          <figure class="fk-schritt__person">
+            <img src="../../../assets/images/max-telefon-icon-450.webp" alt="Max Schönpflug, Gründer von ScaleZ" width="450" height="450" loading="lazy" decoding="async">
+            <figcaption><strong>Max Schönpflug</strong>Gründer und Headhunter</figcaption>
+          </figure>
+          <div class="fk-schritt__text">
+            <h2 id="abschluss-titel">Sagen Sie uns, wen Sie brauchen.</h2>
+            <p>Wir melden uns innerhalb von 24 Stunden und schicken Ihnen auf Wunsch eine kostenlose Markteinschätzung zu Ihrer Stelle.</p>
           </div>
-          <div class="mb2-contact__actions"><a class="mb2-action mb2-action--primary" href="../../../kontakt/" data-mb2-anim="right">Kostenlose Markteinschätzung</a>
-            <a class="mb2-action" href="../../../jobs/" data-mb2-anim="right">Alle offenen Stellen</a></div>
+          <div class="fk-schritt__knoepfe">
+            <a class="button button--primary button--large" href="../../../kontakt/">Kostenlose Markteinschätzung</a>
+            <a class="button button--secondary button--large" href="../../../jobs/">Alle offenen Stellen</a>
+          </div>
         </div>
       </div>
     </section>
-
     <!-- ===== ENDE INHALT ===== -->
 
     <!-- KONTAKT-UNTERNEHMEN:START -->

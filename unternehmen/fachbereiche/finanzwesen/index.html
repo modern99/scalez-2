@@ -23,7 +23,6 @@
   <!-- Vollbild-Module mit Scroll-Animation (Bibliothek 2). Ohne JavaScript oder bei «weniger Bewegung» stehen alle Inhalte sofort da. -->
   <script src="../../../assets/js/module-scroll-pin.js" defer></script>
   <!-- Abschluss-Block ganzer Bildschirm (Partial contact-hero-end): misst Querlink-Zeile, Footer und Header. Im Head, damit die Skriptzeile nicht von tools/partials_einsetzen.py (Bereich der Partial-Markierungen) überschrieben wird. -->
-  <script src="../../../assets/js/abschluss-voll.js" defer></script>
   <!-- fb-un-fin-kundenliste: keine Bibliothek-1-Module und kein Foldable-Gerät mehr (Kundenliste 09.12.2026) -->
   <!-- <link rel="icon" href="../../../favicon.ico"> sobald das Favicon in public/ liegt -->
 
@@ -53,7 +52,7 @@
           "@type": "Thing",
           "name": "Headhunting für Finanzwesen in der Deutschschweiz"
         },
-        "dateModified": "2026-12-14",
+        "dateModified": "2026-12-16",
         "author": {
           "@type": "Person",
           "name": "Max Schönpflug",
@@ -292,152 +291,224 @@
   </header>
   <!-- HEADER:END -->
 
-  <main class="page-content page-content--un-finanzwesen" id="hauptinhalt">
-    <!-- ===== INHALT: Modul-Umbau 08.12.2026 (Wunsch Rollo): Unternehmen > Finanzwesen, Vorbild die umgebauten Fachkräfte-Seiten. Texte 1:1 aus der Vorversion
-         (Sicherung: docs/archiv/unternehmen-finanzwesen-index-vor-modul-umbau.html), nichts erfunden, Bibliothekstexte nicht übernommen.
-         Belegung: /channel_private/unternehmen-modul-belegung.md (kein Modul doppelt auf den 4 Unternehmen-Fachbereichsseiten).
-         Module (Kundenliste 09.12.2026, reduziert 09.12. abends auf Wunsch Rollo): Hero Hero-Standard · Offene Mandate B2 7B · Löhne B2 4C · Blog B2 11C · Abschluss contact-hero-end (Partial). Entfernt: Positionen, Warum, Ablauf, FAQ, Direktansprache, Überblick (Sicherung docs/archiv/unternehmen-finanzwesen-index-vor-reduktion.html).
-         Hintergrundfolge: D W M N D (Reihenfolge Hero · Offene Mandate · Löhne · Blog · Abschluss, Rollo 09.12. nachts) (D Core Black nur erste und letzte Sektion; Kürze auf Weiss auf Wunsch Rollo 09.12.2026; Slate Grey entfällt als Hintergrund, Kundenliste 09.12.2026). Sicherung vor dem Umbau: docs/archiv/unternehmen-finanzwesen-index-vor-kundenliste.html. 
-         Offene Punkte vor Livegang: docs/UNTERNEHMEN-FB-FINANZWESEN-OFFENE-PUNKTE.md. Löhne: Hinweise wie auf der Fachkräfte-Seite Finance (docs/KUNDENABSTIMMUNG-FINANCE.md). -->
+  <main class="page-content page-content--un-finanzwesen fk-fb-neu fu2 fu2--finanzwesen" id="hauptinhalt">
+    <!-- ===== INHALT: komplett neu gestaltet am 16.12.2026 (Design «Alles Sand», gleiche Bausteine wie die Fachkräfte-Fachbereiche und Leistungen, Klasse .fu2). Ansprache «Sie».
+         Roter Faden: Wen wir finden (Berufe) → Wie wir arbeiten → Offene Mandate → Löhne → Weiterlesen → Gespräch.
+         Titel, Einleitung, Jobs, Lohnwerte mit Quellen, Ratgeber und Abschluss-Texte 1:1 aus der Vorversion. Berufe und Sparten 1:1 aus der Fachkräfte-Seite Finanzwesen (gleiche Fakten).
+         «Wie arbeitet ScaleZ für Sie?» fasst Fakten der Seite Leistungen zusammen. Vorversion und Notizen: Git-Verlauf, docs/UNTERNEHMEN-FB-*-OFFENE-PUNKTE.md. -->
 
-    <!-- 0 · Hero-Standard (Vorlage vorlagen/hero-vorlage.html, STYLEGUIDE.md 3.7, E73/E75); war B2 0C (Klassen «hero mb2-hero-c»): Brotkrumen und Titel oben, Beschreibung links, Knöpfe rechts, Laufband unten, Höhe = Bildschirm minus Streifen.
-         Zweite Sektion «Das Wichtigste in Kürze» hat die Dachzeile «Überblick» (neu, E89). Texte unverändert; Sicherung docs/archiv/unternehmen-finanzwesen-index-vor-hero-standard.html.
-         Das Laufband zeigt die Positionen aus dem Abschnitt «Typische Positionen» (wie im Bestand). Die zweite Hälfte der Liste ist nur die Wiederholung für die Endlosschleife (aria-hidden).
-         Foto-Platzhalter entfällt (Standard-Hero hat kein Bildfeld), Bildidee bleibt als Kommentar. Orange Schrift auf Core Black erlaubt (4,7 : 1). -->
-    <section class="page-section page-section--highlight hero hero--standard hero--bild hero--bild-finanzwesen" aria-labelledby="seitentitel">
+    <!-- 0 Hero mit Bild (hero-finanzwesen-handelsbildschirm, abgedunkelt) -->
+    <section class="page-section page-section--highlight hero hero--standard hero--bild fk-bw-hero fu2-hero" aria-labelledby="seitentitel">
       <div class="page-section__inner">
-        <nav class="breadcrumb" aria-label="Brotkrumen">
+        <nav aria-label="Brotkrumen" class="breadcrumb">
           <ol class="breadcrumb__list">
             <li class="breadcrumb__item"><a class="breadcrumb__link" href="../../../">Start</a></li>
             <li class="breadcrumb__item"><a class="breadcrumb__link" href="../../">Unternehmen</a></li>
-            <li class="breadcrumb__item" aria-current="page">Finanzwesen</li>
+            <li aria-current="page" class="breadcrumb__item">Finanzwesen</li>
           </ol>
         </nav>
-        <!-- PLATZHALTER Bild mit beschreibendem Alt-Text. Bildidee: Foto Controllerin im Büro mit zwei Bildschirmen -->
-        <h1 class="hero__title mb2-hero-mega__title" id="seitentitel">Headhunter für Finanzwesen. <span class="hero__title-accent">Wir finden Fachkräfte per Direktansprache.</span></h1>
-        <div class="mb2-hero-mega__row">
-          <p class="hero__lede">Wir besetzen Fach- und Führungspositionen im Finanz- und Rechnungswesen von Unternehmen sowie in Treuhandbüros.</p>
-          <div class="action-row">
-            <a class="button button--primary button--large" href="../../../kontakt/">Kostenlose Markteinschätzung anfordern</a>
-            <a class="button button--secondary button--large" href="#offene-mandate">Offene Mandate ansehen</a>
-          </div>
+        <p class="fk-bw-hero__eyebrow">Fachbereich für Unternehmen</p>
+        <h1 class="hero__title fk-bw-hero__titel fu2-hero__titel" id="seitentitel">Headhunter für Finanzwesen. Wir finden Fachkräfte per Direktansprache.</h1>
+        <p class="hero__lede fk-bw-hero__lede">Wir besetzen Fach- und Führungspositionen im Finanz- und Rechnungswesen von Unternehmen sowie in Treuhandbüros.</p>
+        <div class="action-row">
+          <a class="button button--primary button--large" href="../../../kontakt/">Kostenlose Markteinschätzung</a>
+          <a class="button button--secondary button--large" href="#offene-mandate">Offene Mandate ansehen</a>
         </div>
-        <div class="mb2-marquee">
-          <ul class="mb2-marquee__track mb2-list-reset">
-            <li class="mb2-marquee__item">Sachbearbeiter Rechnungswesen</li>
-            <li class="mb2-marquee__item">Buchhalter mit eidg. Fachausweis</li>
-            <li class="mb2-marquee__item">Treuhänder</li>
-            <li class="mb2-marquee__item">Mandatsleiter</li>
-            <li class="mb2-marquee__item">Controller</li>
-            <li class="mb2-marquee__item">Leiter Finanzen</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Sachbearbeiter Rechnungswesen</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Buchhalter mit eidg. Fachausweis</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Treuhänder</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Mandatsleiter</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Controller</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Leiter Finanzen</li>
-          </ul>
-        </div>
+        <ul class="rg2-hero__punkte">
+          <li><span class="fka2-haken" aria-hidden="true">✓</span>Nur Festanstellungen</li>
+          <li><span class="fka2-haken" aria-hidden="true">✓</span>1 bis 3 geprüfte Kandidaten</li>
+          <li><span class="fka2-haken" aria-hidden="true">✓</span>Markteinschätzung in 48 Stunden</li>
+        </ul>
       </div>
     </section>
 
-    <!-- 1 · Offene Mandate (B2 7B, Lohn-Zeilen; Kundenliste 09.12.2026: Titel und Beschreibung links, Geldbetrag rechts, CSS im Block FINANZWESEN-UN-KUNDENLISTE).
-         PLATZHALTER Mandate (Marker «Automatisch»): später serverseitig aus der Jobbörse ins HTML, je Mandat ein <li class="mb2-payrow"> in <ul class="mb2-payrows"> mit
-         <div class="mb2-payrow__info"> (Tag, Titel als Link, Zeile) VOR <p class="mb2-payrow__salary"> und dem Pfeil. Nicht per JavaScript nachladen (CLAUDE.md 4.5, PLAN F10).
-         Kein JobPosting-Schema auf dieser Seite. Das Original hat keine Beispiel-Mandate, darum steht nur der Platzhalter. Hintergrund Weiss (zweite Sektion). -->
-    <section class="page-section page-section--highlight mb2 mb2-jobs-b" id="offene-mandate" aria-labelledby="mandate-titel">
+    <!-- 1 Berufe: Sparten mit Bild (gleich wie Fachkräfte) -->
+    <section class="page-section page-section--highlight fk-berufe fu2-berufe" aria-labelledby="berufe-titel">
       <div class="page-section__inner">
-        <div class="preview-head">
+        <p class="rg2-eyebrow">Positionen</p>
+        <h2 id="berufe-titel">Welche Fachkräfte finden wir für Sie?</h2>
+        <p class="lede">Von der Sachbearbeitung bis zur Leitung Finanzen, in vier Sparten: Rechnungswesen, Treuhand, Steuern und Revision sowie Controlling und Führung. Gesucht wird in Treuhandbüros, in KMU und in grösseren Unternehmen in der ganzen Deutschschweiz.</p>
+        <div class="fk-berufe__raster">
+          <article class="fk-berufe__sparte fk-berufe__sparte--bild fk-berufe__sparte--rechnungswesen" style="--sparte-pos: 50% 55%;">
+            <header class="fk-berufe__kopf"><span class="fk-berufe__nr">01</span><div><h3>Rechnungswesen</h3><p>Buchhaltung, Abschlüsse und Löhne in Unternehmen.</p></div><span class="fk-berufe__anzahl">6 Berufe</span></header>
+            <ol class="fk-berufe__liste">
+              <li class="fk-berufe__beruf fk-berufe__beruf--efz"><span class="fk-berufe__name">Kaufmann</span><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--erf"><span class="fk-berufe__name">Kreditoren- und Debitorenbuchhaltung</span><span class="fk-berufe__chip fk-berufe__chip--erf">Erfahrung</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--erf"><span class="fk-berufe__name">Lohnbuchhaltung</span><span class="fk-berufe__chip fk-berufe__chip--erf">Erfahrung</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fa"><span class="fk-berufe__name">Finanzbuchhalter</span><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Team-, Abteilungs- und Bereichsleiter</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Leitung Rechnungswesen</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+            </ol>
+          </article>
+          <article class="fk-berufe__sparte fk-berufe__sparte--bild fk-berufe__sparte--treuhand" style="--sparte-pos: 50% 40%;">
+            <header class="fk-berufe__kopf"><span class="fk-berufe__nr">02</span><div><h3>Treuhand</h3><p>Buchhaltung, Abschlüsse und Beratung für eigene Kunden.</p></div><span class="fk-berufe__anzahl">6 Berufe</span></header>
+            <ol class="fk-berufe__liste">
+              <li class="fk-berufe__beruf fk-berufe__beruf--efz"><span class="fk-berufe__name">Sachbearbeitung Treuhand</span><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--erf"><span class="fk-berufe__name">Mandatsbuchhalter</span><span class="fk-berufe__chip fk-berufe__chip--erf">Erfahrung</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fa"><span class="fk-berufe__name">Treuhänder</span><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--dipl"><span class="fk-berufe__name">Treuhandexperte</span><span class="fk-berufe__chip fk-berufe__chip--dipl">Diplom</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Team-, Abteilungs- und Bereichsleiter</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Mandatsleitung und Partner</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+            </ol>
+          </article>
+          <article class="fk-berufe__sparte fk-berufe__sparte--bild fk-berufe__sparte--steuern" style="--sparte-pos: 50% 55%;">
+            <header class="fk-berufe__kopf"><span class="fk-berufe__nr">03</span><div><h3>Steuern und Revision</h3><p>Steuerberatung und Prüfung von Jahresrechnungen.</p></div><span class="fk-berufe__anzahl">6 Berufe</span></header>
+            <ol class="fk-berufe__liste">
+              <li class="fk-berufe__beruf fk-berufe__beruf--erf"><span class="fk-berufe__name">Steuerberatung</span><span class="fk-berufe__chip fk-berufe__chip--erf">Erfahrung</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--erf"><span class="fk-berufe__name">Revisionsassistent</span><span class="fk-berufe__chip fk-berufe__chip--erf">Erfahrung</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--dipl"><span class="fk-berufe__name">Steuerexperte</span><span class="fk-berufe__chip fk-berufe__chip--dipl">Diplom</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--dipl"><span class="fk-berufe__name">Wirtschaftsprüfer</span><span class="fk-berufe__chip fk-berufe__chip--dipl">Diplom</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Team-, Abteilungs- und Bereichsleiter</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Leitung Steuern oder Revision</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+            </ol>
+          </article>
+          <article class="fk-berufe__sparte fk-berufe__sparte--bild fk-berufe__sparte--controlling" style="--sparte-pos: 50% 50%;">
+            <header class="fk-berufe__kopf"><span class="fk-berufe__nr">04</span><div><h3>Controlling und Führung</h3><p>Planung, Reporting und Führung der Finanzen.</p></div><span class="fk-berufe__anzahl">6 Berufe</span></header>
+            <ol class="fk-berufe__liste">
+              <li class="fk-berufe__beruf fk-berufe__beruf--erf"><span class="fk-berufe__name">Junior Controller</span><span class="fk-berufe__chip fk-berufe__chip--erf">Erfahrung</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fh"><span class="fk-berufe__name">Controller</span><span class="fk-berufe__chip fk-berufe__chip--fh">FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--dipl"><span class="fk-berufe__name">Experte in Rechnungslegung und Controlling</span><span class="fk-berufe__chip fk-berufe__chip--dipl">Diplom</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Team-, Abteilungs- und Bereichsleiter</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Leitung Controlling</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Leitung Finanzen in KMU</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+            </ol>
+          </article>
+        </div>
+        <div class="fk-berufe__legende"><p class="fk-berufe__legende-titel">Abschlüsse</p><ul><li><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span> Lehre</li><li><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span> eidgenössisch</li><li><span class="fk-berufe__chip fk-berufe__chip--dipl">Diplom</span> eidgenössisch</li><li><span class="fk-berufe__chip fk-berufe__chip--hf">HF</span> Höhere Fachschule</li><li><span class="fk-berufe__chip fk-berufe__chip--fh">FH</span> Fachhochschule oder Uni</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 2 Wie wir arbeiten: eine Tafel mit vier Zahlen (Fakten aus Leistungen) -->
+    <section class="page-section page-section--highlight fu2-arbeit" aria-labelledby="arbeit-titel">
+      <div class="page-section__inner">
+        <div class="fu2-kopfzeile">
           <div>
+            <p class="rg2-eyebrow">Unsere Leistung</p>
+            <h2 id="arbeit-titel">Wie arbeitet ScaleZ für Sie?</h2>
+          </div>
+          <div class="fu2-kopfzeile__knoepfe">
+            <a class="button button--secondary button--large" href="../../leistungen/">Leistungen ansehen</a>
+            <a class="button button--secondary button--large" href="../../ablauf/">Ablauf ansehen</a>
+          </div>
+        </div>
+        <ul class="fu2-zahlen">
+          <li><strong>Festanstellung</strong><span>Keine Temporärstellen, kein Personalverleih. Wir suchen Menschen, die langfristig bei Ihnen bleiben.</span></li>
+          <li><strong>1 bis 3</strong><span>geprüfte Kandidaten mit Referenzen, bevor Sie jemanden treffen.</span></li>
+          <li><strong>3 Monate</strong><span>Suchfrist im Suchmandat. Ohne passende Kandidaten erhalten Sie die Anzahlung vollständig zurück.</span></li>
+          <li><strong>48 Stunden</strong><span>bis zur kostenlosen Markteinschätzung Ihrer offenen Stelle.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3 Offene Mandate: Zeilen als weisse Karten (Daten aus der Vorversion / Jobbörse) -->
+    <section class="page-section page-section--highlight fu2-mandate" id="offene-mandate" aria-labelledby="mandate-titel">
+      <div class="page-section__inner">
+        <div class="fu2-kopfzeile">
+          <div>
+            <p class="rg2-eyebrow">Offene Mandate</p>
             <h2 id="mandate-titel">Welche Stellen besetzen wir aktuell im Finanzwesen?</h2>
           </div>
-          <a class="button button--secondary button--large preview-head__action" href="../../../jobs/">Alle offenen Stellen</a>
-        </div>
-        <ul class="mb2-payrows mb2-list-reset">
-          <li class="mb2-payrow mb2-payrow--platzhalter" data-mb2-anim="left">
-            <div class="content-placeholder content-placeholder--list"><p class="content-placeholder__text">Platzhalter: Hier erscheinen automatisch die offenen Mandate im Finanzwesen aus der Jobbörse.</p></div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 2 · Löhne (B2 4C, Tabellenblatt; Kundenliste 09.12.2026). Lohnwerte und Quellen unverändert aus der Fachkräfte-Seite Finance (rel="nofollow" bei kommerziellen Portalen, E35), gleiche Vor-Livegang-Hinweise (docs/KUNDENABSTIMMUNG-FINANCE.md). Hintergrund Mud Green (09.12. nachts, weil die Direktansprache entfiel und Weiss sonst an Weiss grenzt). -->
-    <section class="page-section page-section--highlight mb2 mb2-lohn-c" aria-labelledby="loehne-titel">
-      <div class="page-section__inner">
-        <h2 id="loehne-titel">Welche Löhne sind im Finanzwesen üblich?</h2>
-        <div class="mb2-sheet fb-sheet--finanzwesen" data-mb2-anim="clip">
-          <div class="mb2-sheet__scroll">
-            <table class="mb2-sheet__table mb2-sheet__table--compare">
-              <caption class="mb2-sheet__caption">Jahreslöhne brutto im Finanzwesen: Median und mittlere Spanne</caption>
-              <thead>
-                <tr><th scope="col">Funktion</th><th scope="col">Median und mittlere Spanne</th><th scope="col">Quelle</th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">Sachbearbeitung Buchhaltung</th><td class="mb2-sheet__amount">CHF 75'000 (66'000 - 84'000)</td><td class="mb2-sheet__source"><a class="text-link" href="https://www.weka.ch/themen/finanzen-controlling/rechnungswesen/lohnbuchhaltung/article/sachbearbeiter-buchhaltung-salaerstudie/" rel="nofollow">Careerplus-Salärstudie 2025</a></td></tr>
-                <tr><th scope="row">Junior Controller</th><td class="mb2-sheet__amount">CHF 80'000 (73'750 - 87'000)</td><td class="mb2-sheet__source"><a class="text-link" href="https://www.weka.ch/themen/finanzen-controlling/rechnungswesen/lohnbuchhaltung/article/controller-salaerstudie/" rel="nofollow">Careerplus-Salärstudie 2025</a></td></tr>
-                <tr><th scope="row">Buchhalter</th><td class="mb2-sheet__amount">CHF 91'000 (80'000 - 104'000)</td><td class="mb2-sheet__source"><a class="text-link" href="https://www.weka.ch/themen/finanzen-controlling/rechnungswesen/lohnbuchhaltung/article/buchhalter-salaerstudie/" rel="nofollow">Careerplus-Salärstudie 2025</a></td></tr>
-                <tr><th scope="row">Buchhalter mit eidg. Fachausweis</th><td class="mb2-sheet__amount">CHF 98'000</td><td class="mb2-sheet__source"><a class="text-link" href="https://www.weka.ch/themen/finanzen-controlling/rechnungswesen/lohnbuchhaltung/article/buchhalter-salaerstudie/" rel="nofollow">Careerplus-Salärstudie 2025</a></td></tr>
-                <tr><th scope="row">Treuhänder</th><td class="mb2-sheet__amount">CHF 100'100 (80'600 - 113'750)</td><td class="mb2-sheet__source"><a class="text-link" href="https://www.weka.ch/themen/finanzen-controlling/rechnungswesen/lohnbuchhaltung/article/treuhaender-salaerstudie/" rel="nofollow">Careerplus-Salärstudie 2025</a></td></tr>
-                <tr><th scope="row">Controller</th><td class="mb2-sheet__amount">CHF 110'000 (96'250 - 130'000)</td><td class="mb2-sheet__source"><a class="text-link" href="https://www.weka.ch/themen/finanzen-controlling/rechnungswesen/lohnbuchhaltung/article/controller-salaerstudie/" rel="nofollow">Careerplus-Salärstudie 2025</a></td></tr>
-                <tr><th scope="row">Controller</th><td class="mb2-sheet__amount">CHF 119'000 (102'000 - 130'000)</td><td class="mb2-sheet__source">Robert-Half-Gehaltsübersicht 2027</td></tr>
-                <tr><th scope="row">Leitung Controlling</th><td class="mb2-sheet__amount">CHF 145'000 (124'250 - 150'000)</td><td class="mb2-sheet__source"><a class="text-link" href="https://www.weka.ch/themen/finanzen-controlling/rechnungswesen/lohnbuchhaltung/article/controller-salaerstudie/" rel="nofollow">Careerplus-Salärstudie 2025</a></td></tr>
-              </tbody>
-            </table>
+          <div class="fu2-kopfzeile__knoepfe">
+            <a class="button button--secondary button--large" href="../../../jobs/">Alle offenen Stellen</a>
           </div>
-          <p class="mb2-sheet__note">Jahreslohn brutto für ein Vollzeitpensum. Careerplus-Werte zitiert nach WEKA, März 2026. Robert-Half-Werte aus der Gehaltsübersicht 2027, veröffentlicht im Oktober 2026. Die Studien fragen unterschiedliche Personen, darum weichen ihre Werte voneinander ab.</p>
         </div>
-        <p>Mit der kostenlosen Markteinschätzung erhalten Sie zudem eine Lohneinschätzung für Ihre Stelle.</p>
+        <div class="fu2-leer"><p>Aktuell sind keine Mandate aus diesem Fachbereich ausgeschrieben. Viele Stellen besetzen wir, bevor sie online gehen.</p></div>
       </div>
     </section>
 
-    <!-- 4 · Blog «Ratgeber» (B2 11C, Wunsch Rollo 09.12.2026): drei bestehende Beiträge aus dem Ratgeber (fachkraefte/ratgeber/index.html), Titel und Teaser wortgleich von dort, Links springen zum Beitrag auf der Ratgeber-Seite (eigene Artikelseiten gibt es noch nicht).
-         Der Ratgeber hat noch keine Beiträge zum Finanzwesen oder für Unternehmen; ausgewählt sind die, die zum Thema der Seite passen (Fachkräftemangel, Lohn). Überschrift «Weiterlesen» und Dachzeile «Ratgeber» wie auf den Fachkräfte-Seiten. Hintergrund Neutral Grey. -->
-    <section class="page-section page-section--highlight mb2 mb2-ratgeber-c" aria-labelledby="ratgeber-titel">
+    <!-- 4 Löhne: Tabelle in weisser Tafel, Quellen unverändert -->
+    <section class="page-section page-section--highlight fu2-loehne" aria-labelledby="loehne-titel">
       <div class="page-section__inner">
-        <div class="preview-head">
+        <p class="rg2-eyebrow">Aktuelle Löhne</p>
+        <h2 id="loehne-titel">Welche Löhne sind im Finanzwesen üblich?</h2>
+        <p class="lede">Mit der kostenlosen Markteinschätzung erhalten Sie zudem eine Lohneinschätzung für Ihre Stelle.</p>
+        <div class="fu2-lohn" tabindex="0" role="region" aria-label="Lohntabelle, seitlich scrollbar">
+          <table>
+            <caption class="visually-hidden">Jahreslöhne brutto im Finanzwesen: Median und mittlere Spanne</caption>
+            <thead><tr><th scope="col">Funktion</th><th scope="col">Median und mittlere Spanne</th><th scope="col">Quelle</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Sachbearbeitung Buchhaltung</th><td class="fu2-lohn__betrag">CHF 75'000 (66'000 - 84'000)</td><td class="fu2-lohn__quelle"><a class="text-link" href="https://www.weka.ch/themen/finanzen-controlling/rechnungswesen/lohnbuchhaltung/article/sachbearbeiter-buchhaltung-salaerstudie/" rel="nofollow">Careerplus-Salärstudie 2025</a></td></tr>
+                <tr><th scope="row">Junior Controller</th><td class="fu2-lohn__betrag">CHF 80'000 (73'750 - 87'000)</td><td class="fu2-lohn__quelle"><a class="text-link" href="https://www.weka.ch/themen/finanzen-controlling/rechnungswesen/lohnbuchhaltung/article/controller-salaerstudie/" rel="nofollow">Careerplus-Salärstudie 2025</a></td></tr>
+                <tr><th scope="row">Buchhalter</th><td class="fu2-lohn__betrag">CHF 91'000 (80'000 - 104'000)</td><td class="fu2-lohn__quelle"><a class="text-link" href="https://www.weka.ch/themen/finanzen-controlling/rechnungswesen/lohnbuchhaltung/article/buchhalter-salaerstudie/" rel="nofollow">Careerplus-Salärstudie 2025</a></td></tr>
+                <tr><th scope="row">Buchhalter mit eidg. Fachausweis</th><td class="fu2-lohn__betrag">CHF 98'000</td><td class="fu2-lohn__quelle"><a class="text-link" href="https://www.weka.ch/themen/finanzen-controlling/rechnungswesen/lohnbuchhaltung/article/buchhalter-salaerstudie/" rel="nofollow">Careerplus-Salärstudie 2025</a></td></tr>
+                <tr><th scope="row">Treuhänder</th><td class="fu2-lohn__betrag">CHF 100'100 (80'600 - 113'750)</td><td class="fu2-lohn__quelle"><a class="text-link" href="https://www.weka.ch/themen/finanzen-controlling/rechnungswesen/lohnbuchhaltung/article/treuhaender-salaerstudie/" rel="nofollow">Careerplus-Salärstudie 2025</a></td></tr>
+                <tr><th scope="row">Controller</th><td class="fu2-lohn__betrag">CHF 110'000 (96'250 - 130'000)</td><td class="fu2-lohn__quelle"><a class="text-link" href="https://www.weka.ch/themen/finanzen-controlling/rechnungswesen/lohnbuchhaltung/article/controller-salaerstudie/" rel="nofollow">Careerplus-Salärstudie 2025</a></td></tr>
+                <tr><th scope="row">Controller</th><td class="fu2-lohn__betrag">CHF 119'000 (102'000 - 130'000)</td><td class="fu2-lohn__quelle">Robert-Half-Gehaltsübersicht 2027</td></tr>
+                <tr><th scope="row">Leitung Controlling</th><td class="fu2-lohn__betrag">CHF 145'000 (124'250 - 150'000)</td><td class="fu2-lohn__quelle"><a class="text-link" href="https://www.weka.ch/themen/finanzen-controlling/rechnungswesen/lohnbuchhaltung/article/controller-salaerstudie/" rel="nofollow">Careerplus-Salärstudie 2025</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fu2-lohn__notiz">Jahreslohn brutto für ein Vollzeitpensum. Careerplus-Werte zitiert nach WEKA, März 2026. Robert-Half-Werte aus der Gehaltsübersicht 2027, veröffentlicht im Oktober 2026. Die Studien fragen unterschiedliche Personen, darum weichen ihre Werte voneinander ab.</p>
+        <div class="action-row"><a class="button button--primary button--large" href="../../../kontakt/">Kostenlose Markteinschätzung anfordern</a></div>
+      </div>
+    </section>
+
+    <!-- 5 Weiterlesen: drei Beiträge aus dem Ratgeber als Karten -->
+    <section class="page-section page-section--highlight fu2-ratgeber" aria-labelledby="ratgeber-titel">
+      <div class="page-section__inner">
+        <div class="fu2-kopfzeile">
           <div>
+            <p class="rg2-eyebrow">Ratgeber</p>
             <h2 id="ratgeber-titel">Weiterlesen</h2>
           </div>
-          <a class="button button--secondary button--large preview-head__action" href="../../../fachkraefte/ratgeber/">Zum Ratgeber</a>
+          <div class="fu2-kopfzeile__knoepfe">
+            <a class="button button--secondary button--large" href="../../../fachkraefte/ratgeber/">Zum Ratgeber</a>
+          </div>
         </div>
-        <ul class="mb2-sweep mb2-list-reset">
-          <li class="mb2-sweep__item" data-mb2-anim="up"><p class="tag">Karriere</p><h3><a class="mb2-sweep__link" href="../../../fachkraefte/ratgeber/#beitrag-fachkraeftemangel">Fachkräftemangel in der Schweiz</a></h3><p>Welche Berufe gesucht sind und was das für dich bedeutet.</p></li>
-          <li class="mb2-sweep__item" data-mb2-anim="up"><p class="tag">Bewerbung</p><h3><a class="mb2-sweep__link" href="../../../fachkraefte/ratgeber/#beitrag-lohnverhandlung">Lohnverhandlung in der Schweiz</a></h3><p>Wie du deinen Marktwert kennst und ihn im Gespräch nennst.</p></li>
-          <li class="mb2-sweep__item" data-mb2-anim="up"><p class="tag">Bewerbung</p><h3><a class="mb2-sweep__link" href="../../../fachkraefte/ratgeber/#beitrag-bewerbungsgespraech">Das Bewerbungsgespräch</a></h3><p>Die häufigsten Fragen und wie du gut darauf antwortest.</p></li>
+        <ul class="fu2-rat__liste">
+          <li><a class="fu2-rat" href="../../../fachkraefte/ratgeber/#beitrag-fachkraeftemangel">
+            <span class="fu2-rat__nr" aria-hidden="true">01</span>
+            <span class="fu2-rat__tag">Karriere</span>
+            <span class="fu2-rat__titel">Fachkräftemangel in der Schweiz</span>
+            <span class="fu2-rat__text">Welche Berufe gesucht sind und was das für Ihre Rekrutierung bedeutet.</span>
+            <span class="fu2-rat__mehr">Lesen <span aria-hidden="true">→</span></span>
+          </a></li>
+          <li><a class="fu2-rat" href="../../../fachkraefte/ratgeber/#beitrag-lohnverhandlung">
+            <span class="fu2-rat__nr" aria-hidden="true">02</span>
+            <span class="fu2-rat__tag">Bewerbung</span>
+            <span class="fu2-rat__titel">Lohnverhandlung in der Schweiz</span>
+            <span class="fu2-rat__text">Wie Fachkräfte ihren Marktwert kennen und im Gespräch nennen.</span>
+            <span class="fu2-rat__mehr">Lesen <span aria-hidden="true">→</span></span>
+          </a></li>
+          <li><a class="fu2-rat" href="../../../fachkraefte/ratgeber/#beitrag-bewerbungsgespraech">
+            <span class="fu2-rat__nr" aria-hidden="true">03</span>
+            <span class="fu2-rat__tag">Bewerbung</span>
+            <span class="fu2-rat__titel">Das Bewerbungsgespräch</span>
+            <span class="fu2-rat__text">Die häufigsten Fragen und wie Kandidaten gut darauf antworten.</span>
+            <span class="fu2-rat__mehr">Lesen <span aria-hidden="true">→</span></span>
+          </a></li>
         </ul>
-        <!-- AUTORENZEILE:START autor="max" datum="2026-12-14" -->
+        <!-- AUTORENZEILE:START autor="max" datum="2026-12-16" -->
         <div class="page-autorenzeile">
           <img class="page-autorenzeile__bild" src="../../../assets/images/autor-max-160.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
           <p class="page-autorenzeile__text">
             <span class="page-autorenzeile__name">Autor: <a class="text-link" href="../../../ueber-uns/" rel="author">Max Schönpflug</a>, Gründer und Headhunter bei ScaleZ</span>
-            <span class="page-autorenzeile__datum">Zuletzt aktualisiert <time datetime="2026-12-14">14. Dezember 2026</time></span>
+            <span class="page-autorenzeile__datum">Zuletzt aktualisiert <time datetime="2026-12-16">16. Dezember 2026</time></span>
           </p>
         </div>
         <!-- AUTORENZEILE:END -->
       </div>
     </section>
 
-    <!-- 5 · Abschluss «contact-hero-end» (Partial partials/contact-hero-end.html, Wunsch Rollo 09.12.2026): Core Black, ganzer Bildschirm am Seitenende, Inhalt mittig zwischen Header und Suggestion Row.
-         Struktur und Klassen wie im Partial (page-section--finale-voll, mb2-kontakt, data-finale-bildschirm); Titel, Text und Knöpfe sind die Originaltexte dieser Seite (das Partial trägt den Fachkräfte-Wortlaut «Lebenslauf hochladen»).
-         Kontaktfoto (Kevin/Max im Wechsel, tools/kontaktfoto_abschluss.py) seit 14.12.2026 wieder dabei. Skript abschluss-voll.js steht im <head>. -->
-    <section class="page-section page-section--highlight page-section--finale-voll mb2 mb2-kontakt" data-finale-bildschirm aria-labelledby="abschluss-titel">
+    <!-- ABSCHLUSS (16.12.2026): gleicher Block wie auf allen neuen Seiten (.fk-schritt), mit Max. Titel und Text wie in der Vorversion. -->
+    <section class="page-section page-section--highlight fk-schritt-bereich" aria-labelledby="abschluss-titel">
       <div class="page-section__inner">
-        <div class="mb2-contact mb2-contact--kevin">
-          <div class="mb2-contact__intro">
-            <figure class="mb2-contact__kevin" data-mb2-anim="scale">
-              <img class="mb2-contact__kevin-bild" src="../../../assets/images/max-telefon-icon-450.webp" alt="Max Schönpflug, Gründer von ScaleZ" width="450" height="450" loading="lazy" decoding="async">
-              <figcaption class="mb2-contact__kevin-name"><strong>Max Schönpflug</strong>Gründer und Headhunter</figcaption>
-            </figure>
-            <div>
-              <h2 class="mb2-contact__title" id="abschluss-titel">Ihre Position ist nicht dabei?</h2>
-              <p class="mb2-contact__text">Sprechen Sie uns trotzdem an. Wir sagen Ihnen ehrlich, ob wir die richtigen Leute finden können.</p>
-            </div>
+        <div class="fk-schritt">
+          <figure class="fk-schritt__person">
+            <img src="../../../assets/images/max-telefon-icon-450.webp" alt="Max Schönpflug, Gründer von ScaleZ" width="450" height="450" loading="lazy" decoding="async">
+            <figcaption><strong>Max Schönpflug</strong>Gründer und Headhunter</figcaption>
+          </figure>
+          <div class="fk-schritt__text">
+            <h2 id="abschluss-titel">Ihre Position ist nicht dabei?</h2>
+            <p>Sprechen Sie uns trotzdem an. Wir sagen Ihnen ehrlich, ob wir die richtigen Leute finden können.</p>
           </div>
-          <div class="mb2-contact__actions"><a class="mb2-action mb2-action--primary" data-mb2-anim="right" href="../../../kontakt/">Kostenlose Markteinschätzung</a><a class="mb2-action" data-mb2-anim="right" href="../../../jobs/">Alle offenen Stellen</a></div>
+          <div class="fk-schritt__knoepfe">
+            <a class="button button--primary button--large" href="../../../kontakt/">Kostenlose Markteinschätzung</a>
+            <a class="button button--secondary button--large" href="../../../jobs/">Alle offenen Stellen</a>
+          </div>
         </div>
       </div>
     </section>
-
     <!-- ===== ENDE INHALT ===== -->
 
     <!-- KONTAKT-UNTERNEHMEN:START -->

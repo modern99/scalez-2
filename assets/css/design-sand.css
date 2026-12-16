@@ -2671,3 +2671,110 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 .ul2 .ul2-kurz__text .lede { font-size: 1.15rem !important; line-height: 1.6 !important; }
 .ul2 .ul2-wahl__empfehlung { max-width: calc(50% - 0.5rem); }
 @media (max-width: 59.99em) { .ul2 .ul2-wahl__empfehlung { max-width: none; } }
+
+
+/* ==========================================================================
+   43. Unternehmen › Fachbereiche (Bauwesen, Gebäudetechnik, Industrie & Technik, Finanzwesen): komplett neu (16.12.2026).
+   Klasse .fu2 am <main> (dazu .fk-fb-neu und .fu2--<bereich>). Gleiche Bausteine wie Fachkräfte-Fachbereiche (Berufe mit Sparten-Bildern) und Leistungen (42).
+   Zurücknehmen: Block löschen, die vier HTML-Dateien aus Git.
+   ========================================================================== */
+.fu2 .rg2-eyebrow { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 0.9rem !important; color: var(--color-core-black) !important; font-size: 0.75rem !important; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.fu2 .rg2-eyebrow::before { content: ""; width: 2rem; height: 2px; background: var(--color-accent); }
+.fu2 :is(.lede, p, li, span, td, th) { text-align: left !important; hyphens: manual !important; }
+.fu2 h2 { margin-bottom: 1.25rem; }
+.fu2 .lede { max-width: 64ch; }
+
+/* Hero: Bild je Fachbereich, Titel kleiner (lange Titel), dezente Haken */
+.fu2--bauwesen .fu2-hero { --hero-bild-2000: url("../images/hero-bauwesen-baukraene-2000.webp"); --hero-bild-1000: url("../images/hero-bauwesen-baukraene-1000.webp"); }
+.fu2--gebaeudetechnik .fu2-hero { --hero-bild-2000: url("../images/hero-gebaeudetechnik-klimageraete-2000.webp"); --hero-bild-1000: url("../images/hero-gebaeudetechnik-klimageraete-1000.webp"); }
+.fu2--industrie-technik .fu2-hero { --hero-bild-2000: url("../images/hero-industrie-technik-schaltanlage-2000.webp"); --hero-bild-1000: url("../images/hero-industrie-technik-schaltanlage-1000.webp"); }
+.fu2--finanzwesen .fu2-hero { --hero-bild-2000: url("../images/hero-finanzwesen-handelsbildschirm-2000.webp"); --hero-bild-1000: url("../images/hero-finanzwesen-handelsbildschirm-1000.webp"); }
+.fu2 .fk-bw-hero .hero__title.fu2-hero__titel { font-size: clamp(2.5rem, 5.4vw, 4.6rem) !important; line-height: 1.03 !important; max-width: 18ch; }
+.fu2 .rg2-hero__punkte { gap: 0.6rem 1.5rem; margin: 1.75rem 0 clamp(1.5rem, 3vw, 2.5rem); }
+.fu2 .rg2-hero__punkte li { gap: 0.5rem; color: rgb(255 255 255 / 0.82); font-size: 0.88rem; font-weight: 500; }
+.fu2 .rg2-hero__punkte .fka2-haken { width: 1.2rem; height: 1.2rem; background: rgb(255 80 5 / 0.16); border: 1px solid rgb(255 80 5 / 0.45); color: rgb(255 170 130); font-size: 0.62rem; }
+
+/* Kopfzeile: Titel links, Knöpfe rechts */
+.fu2-kopfzeile { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 2rem; }
+.fu2-kopfzeile h2 { margin-bottom: 0 !important; }
+.fu2-kopfzeile__knoepfe { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* Wie arbeitet ScaleZ: eine Tafel, vier Zellen */
+.fu2-zahlen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); overflow: hidden; }
+.fu2-zahlen li { display: flex; flex-direction: column; gap: 0.6rem; padding: 1.75rem 1.6rem 1.8rem; }
+.fu2-zahlen li + li { border-left: 1px solid rgba(36, 33, 29, 0.1); }
+.fu2 .fu2-zahlen strong { color: var(--color-core-black); font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.1; letter-spacing: -0.02em; }
+.fu2-zahlen strong::after { content: ""; display: block; width: 1.75rem; height: 2px; margin-top: 0.75rem; background: var(--color-accent); }
+.fu2 .fu2-zahlen span { color: #5d5850; font-size: 0.95rem; line-height: 1.5; }
+
+/* Offene Mandate: weisse Zeilen */
+.fu2-jobs { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.fu2-job { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; align-items: center; gap: 1.5rem; padding: 1.15rem 1.5rem; border-radius: 1rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); color: var(--color-core-black) !important; text-decoration: none !important; transition: border-color 0.2s, transform 0.2s; }
+.fu2-job:hover, .fu2-job:focus-visible { border-color: var(--color-accent); }
+.fu2-job__info { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+.fu2 .fu2-job__tag { padding: 0.15rem 0.6rem; border: 1px solid var(--color-core-black); border-radius: 999px; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.fu2 .fu2-job__titel { font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
+.fu2 .fu2-job__meta { color: #5d5850; font-size: 0.85rem; }
+.fu2 .fu2-job__lohn { font-size: 1.05rem; font-weight: 700; }
+.fu2 .fu2-job__pfeil { color: var(--color-accent); font-size: 1.3rem; transition: transform 0.2s; }
+.fu2-job:hover .fu2-job__pfeil { transform: translateX(0.25rem); }
+.fu2-leer { padding: 2rem 1.75rem; border: 1px dashed rgba(36, 33, 29, 0.25); border-radius: 1rem; background: rgb(255 255 255 / 0.5); }
+.fu2 .fu2-leer p { margin: 0 !important; color: #4a463f; font-size: 1rem; line-height: 1.6; }
+
+/* Löhne: Tabelle in weisser Tafel */
+.fu2-lohn { margin-top: 2rem; border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); overflow-x: auto; }
+.fu2-lohn table { width: 100%; min-width: 38rem; border-collapse: collapse; }
+.fu2 .fu2-lohn th, .fu2 .fu2-lohn td { padding: 0.95rem 1.4rem; border-top: 1px solid rgba(36, 33, 29, 0.08); vertical-align: top; font-size: 0.95rem; line-height: 1.5; }
+.fu2 .fu2-lohn thead th { border-top: 0; padding-top: 1.2rem; padding-bottom: 1rem; color: #5d5850; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.fu2 .fu2-lohn tbody th { color: var(--color-core-black); font-weight: 600; }
+.fu2 .fu2-lohn__betrag { color: var(--color-core-black); font-weight: 700; white-space: nowrap; }
+.fu2 .fu2-lohn__betrag::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.6rem; border-radius: 50%; background: var(--color-accent); vertical-align: 0.08em; }
+.fu2 .fu2-lohn__quelle { color: #5d5850; font-size: 0.88rem !important; }
+.fu2 .fu2-lohn tbody tr:hover { background: #f7f3ee; }
+.fu2 .fu2-lohn__notiz { max-width: 80ch; margin: 1rem 0 0 !important; color: #5d5850 !important; font-size: 0.85rem; line-height: 1.6; }
+.fu2 .fu2-lohn-neu { margin-top: 2rem; }
+.fu2-reports { margin-top: 2rem; }
+.fu2 .fu2-reports__titel { margin: 0 0 0.75rem !important; color: #5d5850 !important; font-size: 0.75rem !important; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.fu2-reports ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.fu2-reports a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 100%; padding: 1rem 1.25rem; border-radius: 0.9rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); color: var(--color-core-black) !important; font-size: 0.95rem; font-weight: 600; text-decoration: none !important; transition: border-color 0.2s; }
+.fu2-reports a:hover { border-color: var(--color-accent); }
+.fu2 .fu2-reports__pfeil { color: var(--color-accent); }
+.fu2 .fu2-loehne .action-row { margin-top: 2rem; }
+
+/* Weiterlesen: drei Karten */
+.fu2-rat__liste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.fu2-rat__liste li { display: flex; }
+.fu2-rat { position: relative; display: flex; flex-direction: column; gap: 0.6rem; width: 100%; padding: 1.6rem 1.6rem 1.5rem; border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); color: var(--color-core-black) !important; text-decoration: none !important; transition: border-color 0.2s, transform 0.2s; }
+.fu2-rat::before { content: ""; position: absolute; left: 1.6rem; top: 0; width: 3rem; height: 3px; background: var(--color-accent); }
+.fu2-rat:hover, .fu2-rat:focus-visible { border-color: var(--color-accent); transform: translateY(-3px); }
+.fu2 .fu2-rat__nr { color: var(--color-accent); font-size: 0.75rem; font-weight: 700; }
+.fu2 .fu2-rat__tag { color: #5d5850; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.fu2 .fu2-rat__titel { font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+.fu2 .fu2-rat__text { color: #4a463f; font-size: 0.95rem; line-height: 1.55; }
+.fu2 .fu2-rat__mehr { margin-top: auto; padding-top: 0.9rem; border-top: 1px solid rgba(36, 33, 29, 0.1); font-size: 0.9rem; font-weight: 600; }
+.fu2 .fu2-ratgeber .page-autorenzeile { margin-top: clamp(3rem, 6vw, 4.5rem); }
+
+@media (max-width: 59.99em) {
+  .fu2-zahlen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fu2-zahlen li:nth-child(3) { border-left: 0; }
+  .fu2-zahlen li:nth-child(n+3) { border-top: 1px solid rgba(36, 33, 29, 0.1); }
+  .fu2-rat__liste { grid-template-columns: minmax(0, 1fr); }
+  .fu2-job { grid-template-columns: minmax(0, 1fr) auto; }
+  .fu2-job__lohn { grid-column: 1; }
+  .fu2-job__pfeil { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (max-width: 37.49em) {
+  .fu2 .fk-bw-hero .hero__title.fu2-hero__titel { font-size: clamp(1.9rem, 8.4vw, 2.3rem) !important; }
+  .fu2-zahlen { grid-template-columns: minmax(0, 1fr); }
+  .fu2-zahlen li { border-left: 0 !important; padding: 1.3rem 1.25rem; }
+  .fu2-zahlen li + li { border-top: 1px solid rgba(36, 33, 29, 0.1); }
+  .fu2-job { padding: 1rem 1.1rem; gap: 0.6rem 1rem; }
+  .fu2-kopfzeile__knoepfe, .fu2-kopfzeile__knoepfe .button { width: 100%; }
+  /* Lohntabelle: je Zeile ein Block, kein seitliches Scrollen */
+  .fu2-lohn table, .fu2-lohn tbody, .fu2-lohn tr, .fu2 .fu2-lohn th, .fu2 .fu2-lohn td { display: block; min-width: 0; }
+  .fu2-lohn thead { display: none; }
+  .fu2 .fu2-lohn tbody tr { padding: 1rem 1.2rem; border-top: 1px solid rgba(36, 33, 29, 0.08); }
+  .fu2 .fu2-lohn tbody tr:first-child { border-top: 0; }
+  .fu2 .fu2-lohn tbody th, .fu2 .fu2-lohn tbody td { padding: 0.15rem 0; border: 0; }
+  .fu2 .fu2-lohn__betrag { white-space: normal; }
+}

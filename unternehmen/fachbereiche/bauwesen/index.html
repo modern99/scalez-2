@@ -22,7 +22,6 @@
   <link rel="stylesheet" href="../../../assets/css/modul-bibliothek-sand.css">
   <!-- Vollbild-Module mit Scroll-Animation (Bibliothek 2). Ohne JavaScript oder bei «weniger Bewegung» stehen alle Inhalte sofort da. -->
   <script src="../../../assets/js/module-scroll-pin.js" defer></script>
-  <script src="../../../assets/js/abschluss-voll.js" defer></script>
   <!-- <link rel="icon" href="../../../favicon.ico"> sobald das Favicon in public/ liegt -->
 
   <!-- Strukturierte Daten: WebPage, BreadcrumbList (= sichtbare Breadcrumbs), kein FAQPage (FAQ-Abschnitt entfernt 09.12.2026).
@@ -51,7 +50,7 @@
           "@type": "Thing",
           "name": "Headhunting für Bauwesen in der Deutschschweiz"
         },
-        "dateModified": "2026-12-14",
+        "dateModified": "2026-12-16",
         "author": {
           "@type": "Person",
           "name": "Max Schönpflug",
@@ -290,238 +289,262 @@
   </header>
   <!-- HEADER:END -->
 
-  <main class="page-content fb-un-bau" id="hauptinhalt">
-    <!-- ===== INHALT: Fachbereichsseite Unternehmen «Bauwesen», Vorbild /fachkraefte/fachbereiche/bauwesen/ (06.12.2026).
-         Umbau auf Module der Modulbibliotheken 1 und 2 am 08.12.2026 (Wunsch Rollo). Sicherung der Seite davor:
-         docs/archiv/unternehmen-bauwesen-index-vor-modul-umbau.html. Belegung: /channel_private/unternehmen-modul-belegung.md.
-         Stand 09.12.2026 nachts (Rollo): Hero (Hero-Standard) · Offene Mandate (Jobcards aus der Jobbörse, 11.12.) · Löhne B2 4C · Blog B2 11C · Abschluss «contact-hero-end». Entfallen: Überblick (und davor Direktansprache, Positionen, Warum ScaleZ, Ablauf, FAQ). Sicherung davor: docs/archiv/unternehmen-bauwesen-index-vor-neue-ordnung.html.
-         Texte 1:1 aus dem Bestand, nichts Neues. Eigene Texte je Seite gibt es nicht: Sätze 1:1 aus info-unternehmen-fachbereiche.txt,
-         info-unternehmen.txt, info-warum-wir.txt und info-ablauf.txt, Löhne aus der Fachkräfte-Seite Bauwesen (gleiche Quellen), alles andere Platzhalter oder markiert «abgeleitet».
-         Notiz vor Livegang: docs/UNTERNEHMEN-FB-BAUWESEN-OFFENE-PUNKTE.md.
-         Hintergrundfolge: D W N M D, Reihenfolge Hero · Offene Mandate · Löhne · Blog · Abschluss (D Core Black, W Weiss, M Mud Green, N Neutral Grey; Slate Grey entfällt seit 09.12.2026). -->
+  <main class="page-content fb-un-bau fk-fb-neu fu2 fu2--bauwesen" id="hauptinhalt">
+    <!-- ===== INHALT: komplett neu gestaltet am 16.12.2026 (Design «Alles Sand», gleiche Bausteine wie die Fachkräfte-Fachbereiche und Leistungen, Klasse .fu2). Ansprache «Sie».
+         Roter Faden: Wen wir finden (Berufe) → Wie wir arbeiten → Offene Mandate → Löhne → Weiterlesen → Gespräch.
+         Titel, Einleitung, Jobs, Lohnwerte mit Quellen, Ratgeber und Abschluss-Texte 1:1 aus der Vorversion. Berufe und Sparten 1:1 aus der Fachkräfte-Seite Bauwesen (gleiche Fakten).
+         «Wie arbeitet ScaleZ für Sie?» fasst Fakten der Seite Leistungen zusammen. Vorversion und Notizen: Git-Verlauf, docs/UNTERNEHMEN-FB-*-OFFENE-PUNKTE.md. -->
 
-    <!-- 0 Hero · Hero-Standard (E83, Vorlage vorlagen/hero-vorlage.html, STYLEGUIDE 3.7); war B1 0A «Bild rechts» (Klassen «hero hero--intro module-demo»): Brotkrumen und Titel oben, Beschreibung links, Knöpfe rechts, Höhe = Bildschirm minus Streifen. Zweite Sektion «Das Wichtigste in Kürze» hat die Dachzeile «Überblick» (neu, E89). Kein Laufband (im Bestand gibt es keine drei Versprechen für den Hero, nichts erfunden). Orange Schrift auf Core Black erlaubt (4,7 : 1). -->
-    <section class="page-section page-section--highlight hero hero--standard hero--bild hero--bild-bauwesen" aria-labelledby="seitentitel">
+    <!-- 0 Hero mit Bild (hero-bauwesen-baukraene, abgedunkelt) -->
+    <section class="page-section page-section--highlight hero hero--standard hero--bild fk-bw-hero fu2-hero" aria-labelledby="seitentitel">
       <div class="page-section__inner">
-        <nav class="breadcrumb" aria-label="Brotkrumen">
+        <nav aria-label="Brotkrumen" class="breadcrumb">
           <ol class="breadcrumb__list">
             <li class="breadcrumb__item"><a class="breadcrumb__link" href="../../../">Start</a></li>
             <li class="breadcrumb__item"><a class="breadcrumb__link" href="../../">Unternehmen</a></li>
-            <li class="breadcrumb__item" aria-current="page">Bauwesen</li>
+            <li aria-current="page" class="breadcrumb__item">Bauwesen</li>
           </ol>
         </nav>
-        <!-- PLATZHALTER Bild entfällt in diesem Hero (kein Bildfeld). Bildidee: Foto Bauleiter auf einer Tiefbaustelle in Zürich -->
-        <!-- H1 und Akzentzeile abgeleitet (Quelle liefert Fachbereichs-Absatz und Meta-Description «per Direktansprache»), vor Livegang vom Kunden bestätigen -->
-        <h1 class="hero__title mb2-hero-mega__title" id="seitentitel">Headhunter für Bauwesen. <span class="hero__title-accent">Wir finden Fachkräfte<br class="hero__br-desktop"> per Direktansprache.</span></h1>
-        <div class="mb2-hero-mega__row">
-          <p class="hero__lede">Von der Baustelle über das Planungsbüro bis zur Immobilienverwaltung: Wir finden Fachkräfte für Bauunternehmen, Generalunternehmer, Ingenieur- und Architekturbüros sowie Immobilienfirmen.</p>
-          <div class="action-row">
-            <a class="button button--primary button--large" href="../../../kontakt/">Kostenlose Markteinschätzung anfordern</a>
-            <a class="button button--secondary button--large" href="#offene-mandate">Offene Mandate ansehen</a>
+        <p class="fk-bw-hero__eyebrow">Fachbereich für Unternehmen</p>
+        <h1 class="hero__title fk-bw-hero__titel fu2-hero__titel" id="seitentitel">Headhunter für Bauwesen. Wir finden Fachkräfte per Direktansprache.</h1>
+        <p class="hero__lede fk-bw-hero__lede">Von der Baustelle über das Planungsbüro bis zur Immobilienverwaltung: Wir finden Fachkräfte für Bauunternehmen, Generalunternehmer, Ingenieur- und Architekturbüros sowie Immobilienfirmen.</p>
+        <div class="action-row">
+          <a class="button button--primary button--large" href="../../../kontakt/">Kostenlose Markteinschätzung</a>
+          <a class="button button--secondary button--large" href="#offene-mandate">Offene Mandate ansehen</a>
+        </div>
+        <ul class="rg2-hero__punkte">
+          <li><span class="fka2-haken" aria-hidden="true">✓</span>Nur Festanstellungen</li>
+          <li><span class="fka2-haken" aria-hidden="true">✓</span>1 bis 3 geprüfte Kandidaten</li>
+          <li><span class="fka2-haken" aria-hidden="true">✓</span>Markteinschätzung in 48 Stunden</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 1 Berufe: Sparten mit Bild (gleich wie Fachkräfte) -->
+    <section class="page-section page-section--highlight fk-berufe fu2-berufe" aria-labelledby="berufe-titel">
+      <div class="page-section__inner">
+        <p class="rg2-eyebrow">Positionen</p>
+        <h2 id="berufe-titel">Welche Fachkräfte finden wir für Sie?</h2>
+        <p class="lede">Vom Polier bis zur Bereichsleitung, in vier Sparten: Hochbau, Tiefbau, Planung und Architektur sowie Immobilien. Unsere Kunden sind Bauunternehmen, Ingenieur- und Architekturbüros, General- und Totalunternehmen, Bauherren sowie Immobilienfirmen in der Deutschschweiz.</p>
+        <div class="fk-berufe__raster">
+          <article class="fk-berufe__sparte fk-berufe__sparte--bild fk-berufe__sparte--hochbau" style="--sparte-pos: 40% 45%;">
+            <header class="fk-berufe__kopf"><span class="fk-berufe__nr">01</span><div><h3>Hochbau</h3><p>Wohnbauten, Geschäftshäuser, Schulen und Industriebauten.</p></div><span class="fk-berufe__anzahl">8 Berufe</span></header>
+            <ol class="fk-berufe__liste">
+              <li class="fk-berufe__beruf fk-berufe__beruf--fa"><span class="fk-berufe__name">Polier Hochbau</span><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--dipl"><span class="fk-berufe__name">Bauführer und Bauleiter Hochbau</span><span class="fk-berufe__chip fk-berufe__chip--dipl">Diplom, HF oder FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--dipl"><span class="fk-berufe__name">Baumeister</span><span class="fk-berufe__chip fk-berufe__chip--dipl">Diplom</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--hffh"><span class="fk-berufe__name">Projektleiter Hochbau</span><span class="fk-berufe__chip fk-berufe__chip--hffh">HF oder FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--hffh"><span class="fk-berufe__name">Gesamtprojektleiter Hochbau</span><span class="fk-berufe__chip fk-berufe__chip--hffh">HF oder FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--hffh"><span class="fk-berufe__name">Bauherrenvertreter</span><span class="fk-berufe__chip fk-berufe__chip--hffh">HF oder FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Team-, Abteilungs- und Bereichsleiter</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Leiter Hochbau</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+            </ol>
+          </article>
+          <article class="fk-berufe__sparte fk-berufe__sparte--bild fk-berufe__sparte--tiefbau" style="--sparte-pos: 50% 50%;">
+            <header class="fk-berufe__kopf"><span class="fk-berufe__nr">02</span><div><h3>Tiefbau</h3><p>Strassen, Werkleitungen, Bahn, Brücken und Spezialtiefbau.</p></div><span class="fk-berufe__anzahl">8 Berufe</span></header>
+            <ol class="fk-berufe__liste">
+              <li class="fk-berufe__beruf fk-berufe__beruf--fa"><span class="fk-berufe__name">Polier Tiefbau</span><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--dipl"><span class="fk-berufe__name">Bauführer und Bauleiter Tiefbau</span><span class="fk-berufe__chip fk-berufe__chip--dipl">Diplom, HF oder FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fh"><span class="fk-berufe__name">Bauingenieur</span><span class="fk-berufe__chip fk-berufe__chip--fh">FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fh"><span class="fk-berufe__name">Projektingenieur</span><span class="fk-berufe__chip fk-berufe__chip--fh">FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--hffh"><span class="fk-berufe__name">Projektleiter Tiefbau</span><span class="fk-berufe__chip fk-berufe__chip--hffh">HF oder FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--hffh"><span class="fk-berufe__name">Gesamtprojektleiter Tiefbau</span><span class="fk-berufe__chip fk-berufe__chip--hffh">HF oder FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Team-, Abteilungs- und Bereichsleiter</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Leiter Tiefbau</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+            </ol>
+          </article>
+          <article class="fk-berufe__sparte fk-berufe__sparte--bild fk-berufe__sparte--architektur" style="--sparte-pos: 50% 40%;">
+            <header class="fk-berufe__kopf"><span class="fk-berufe__nr">03</span><div><h3>Planung und Architektur</h3><p>Architektur- und Ingenieurbüros, Generalplaner.</p></div><span class="fk-berufe__anzahl">10 Berufe</span></header>
+            <ol class="fk-berufe__liste">
+              <li class="fk-berufe__beruf fk-berufe__beruf--efz"><span class="fk-berufe__name">Zeichner Architektur / Ingenieurbau</span><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--erf"><span class="fk-berufe__name">BIM-Modellierer und BIM-Koordinator</span><span class="fk-berufe__chip fk-berufe__chip--erf">Erfahrung</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--hf"><span class="fk-berufe__name">Techniker HF Bauplanung</span><span class="fk-berufe__chip fk-berufe__chip--hf">HF</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--hffh"><span class="fk-berufe__name">Bauleitung</span><span class="fk-berufe__chip fk-berufe__chip--hffh">HF oder FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fh"><span class="fk-berufe__name">Architekt (Entwurf und Ausführung)</span><span class="fk-berufe__chip fk-berufe__chip--fh">FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fh"><span class="fk-berufe__name">Bauingenieur</span><span class="fk-berufe__chip fk-berufe__chip--fh">FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--hffh"><span class="fk-berufe__name">Projektleitung</span><span class="fk-berufe__chip fk-berufe__chip--hffh">HF oder FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--hffh"><span class="fk-berufe__name">Gesamtprojektleitung</span><span class="fk-berufe__chip fk-berufe__chip--hffh">HF oder FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Team-, Abteilungs- und Bereichsleiter</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Leiter Architektur</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+            </ol>
+          </article>
+          <article class="fk-berufe__sparte fk-berufe__sparte--bild fk-berufe__sparte--immobilien" style="--sparte-pos: 50% 55%;">
+            <header class="fk-berufe__kopf"><span class="fk-berufe__nr">04</span><div><h3>Immobilien</h3><p>Verwaltungen, Immobilienfirmen und institutionelle Eigentümer.</p></div><span class="fk-berufe__anzahl">6 Berufe</span></header>
+            <ol class="fk-berufe__liste">
+              <li class="fk-berufe__beruf fk-berufe__beruf--fa"><span class="fk-berufe__name">Immobilienbewirtschafter</span><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fa"><span class="fk-berufe__name">Immobilienbewerter</span><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fa"><span class="fk-berufe__name">Immobilienvermarkter</span><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--dipl"><span class="fk-berufe__name">Immobilientreuhänder</span><span class="fk-berufe__chip fk-berufe__chip--dipl">Diplom</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Teamleiter</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Leitung Bewirtschaftung und Portfoliomanagement</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+            </ol>
+          </article>
+        </div>
+        <div class="fk-berufe__legende"><p class="fk-berufe__legende-titel">Abschlüsse</p><ul><li><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span> Lehre</li><li><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span> eidgenössisch</li><li><span class="fk-berufe__chip fk-berufe__chip--dipl">Diplom</span> eidgenössisch</li><li><span class="fk-berufe__chip fk-berufe__chip--hf">HF</span> Höhere Fachschule</li><li><span class="fk-berufe__chip fk-berufe__chip--fh">FH</span> Fachhochschule oder Uni</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 2 Wie wir arbeiten: eine Tafel mit vier Zahlen (Fakten aus Leistungen) -->
+    <section class="page-section page-section--highlight fu2-arbeit" aria-labelledby="arbeit-titel">
+      <div class="page-section__inner">
+        <div class="fu2-kopfzeile">
+          <div>
+            <p class="rg2-eyebrow">Unsere Leistung</p>
+            <h2 id="arbeit-titel">Wie arbeitet ScaleZ für Sie?</h2>
+          </div>
+          <div class="fu2-kopfzeile__knoepfe">
+            <a class="button button--secondary button--large" href="../../leistungen/">Leistungen ansehen</a>
+            <a class="button button--secondary button--large" href="../../ablauf/">Ablauf ansehen</a>
           </div>
         </div>
-        <!-- Laufband (B2 0C): die Positionen aus dem Abschnitt «Typische Positionen» (wie im Bestand). Die zweite Hälfte ist nur die Wiederholung für die Endlosschleife (aria-hidden). -->
-        <div class="mb2-marquee">
-          <ul class="mb2-marquee__track mb2-list-reset">
-            <li class="mb2-marquee__item">Poliere</li>
-            <li class="mb2-marquee__item">Zeichner</li>
-            <li class="mb2-marquee__item">Bauleiter</li>
-            <li class="mb2-marquee__item">Bauingenieure</li>
-            <li class="mb2-marquee__item">Projektleiter</li>
-            <li class="mb2-marquee__item">Architekten</li>
-            <li class="mb2-marquee__item">Immobilienbewirtschafter</li>
-            <li class="mb2-marquee__item">Facility Manager</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Poliere</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Zeichner</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Bauleiter</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Bauingenieure</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Projektleiter</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Architekten</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Immobilienbewirtschafter</li>
-            <li class="mb2-marquee__item" aria-hidden="true">Facility Manager</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 1 Offene Mandate · echte Jobcards aus der Jobbörse (Wunsch Rollo 11.12.2026): die ersten 5 Stellen des Fachbereichs Bauwesen (Quelle tools/jobs-daten.json, Zuordnung wie tools/jobs_erzeugen.py, nur Stellen mit Bewerbungsfrist heute oder später, Reihenfolge wie in der Jobbörse), Optik wie «Aktuelle Jobs» der Startseite (.start-job, auf Weiss in eigener Variante, Block UN-BAUWESEN-JOBS).
-         Nach 5 Karten ist Schluss; darunter ein Knopf «Alle Jobs im Bauwesen anzeigen» zur Jobbörse mit Vorfilter auf die drei Branchen des Bauwesens (Bau & Infrastruktur | Architektur | Immobilien, «|» getrennt, von assets/legacy/jobs/jobs.js verstanden). Stand der Daten beim Bauen: 2026-12-11. Ersetzt B2 7B (Platzhalter). -->
-    <section class="page-section page-section--highlight fb-mandate" id="offene-mandate" aria-labelledby="mandate-titel">
-      <div class="page-section__inner">
-        <p class="eyebrow">Offene Mandate</p>
-        <h2 id="mandate-titel">Welche Stellen besetzen wir aktuell im Bauwesen?</h2>
-        <ul class="start-jobs card-grid--plain fb-mandate__liste">
-          <li class="start-job">
-            <a class="start-job__card" href="../../../jobs/immobilienbewirtschafter-zuerich/">
-              <span class="start-job__tag">Immobilien</span>
-              <h3 class="start-job__title">Immobilienbewirtschafter<span class="start-job__note">(m/w/d)</span></h3>
-              <dl class="start-job__facts">
-                <div class="start-job__fact"><dt class="visually-hidden">Ort</dt><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="start-job__icon" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><dd>Zürich</dd></div>
-                <div class="start-job__fact"><dt class="visually-hidden">Pensum</dt><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="start-job__icon" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><dd>80-100%</dd></div>
-                <div class="start-job__fact"><dt class="visually-hidden">Lohn</dt><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="start-job__icon" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg><dd>CHF 90'000 - 106'000 / Jahr</dd></div>
-              </dl>
-              <div class="start-job__foot">
-                <span class="start-job__date"><span class="visually-hidden">Publiziert am </span>09.11.2026</span>
-                <span class="start-job__more">Details<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="start-job__arrow" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
-              </div>
-            </a>
-            <p class="visually-hidden">Ein eigenes Immobilienportfolio in Zürich mit Budgetverantwortung bewirtschaften und eine Sachbearbeitung fachlich führen. Mit Du-Kultur.</p>
-          </li>
-          <li class="start-job">
-            <a class="start-job__card" href="../../../jobs/architekt-entwurfsplanung-zug/">
-              <span class="start-job__tag">Architektur</span>
-              <h3 class="start-job__title">Architekt Entwurfsplanung<span class="start-job__note">(m/w/d)</span></h3>
-              <dl class="start-job__facts">
-                <div class="start-job__fact"><dt class="visually-hidden">Ort</dt><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="start-job__icon" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><dd>Baar</dd></div>
-                <div class="start-job__fact"><dt class="visually-hidden">Pensum</dt><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="start-job__icon" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><dd>80-100%</dd></div>
-                <div class="start-job__fact"><dt class="visually-hidden">Lohn</dt><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="start-job__icon" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg><dd>CHF 105'000 - 145'000 / Jahr</dd></div>
-              </dl>
-              <div class="start-job__foot">
-                <span class="start-job__date"><span class="visually-hidden">Publiziert am </span>09.11.2026</span>
-                <span class="start-job__more">Details<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="start-job__arrow" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
-              </div>
-            </a>
-            <p class="visually-hidden">Entwürfe für architektonisch anspruchsvolle Hochbauprojekte im Kanton Zug entwickeln, mit viel Gestaltungsraum in einem grösseren Büro der Zentralschweiz.</p>
-          </li>
-          <li class="start-job">
-            <a class="start-job__card" href="../../../jobs/entwurfsarchitekt-zuerich/">
-              <span class="start-job__tag">Architektur</span>
-              <h3 class="start-job__title">Entwurfsarchitekt<span class="start-job__note">(m/w/d)</span></h3>
-              <dl class="start-job__facts">
-                <div class="start-job__fact"><dt class="visually-hidden">Ort</dt><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="start-job__icon" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><dd>Zürich</dd></div>
-                <div class="start-job__fact"><dt class="visually-hidden">Pensum</dt><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="start-job__icon" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><dd>80-100%</dd></div>
-                <div class="start-job__fact"><dt class="visually-hidden">Lohn</dt><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="start-job__icon" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg><dd>CHF 110'000 - 180'000 / Jahr</dd></div>
-              </dl>
-              <div class="start-job__foot">
-                <span class="start-job__date"><span class="visually-hidden">Publiziert am </span>09.11.2026</span>
-                <span class="start-job__more">Details<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="start-job__arrow" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
-              </div>
-            </a>
-            <p class="visually-hidden">Entwürfe für Bauten im Luxussegment in einem renommierten Zürcher Architekturbüro. Mit Erfahrung auch als Kader und bis CHF 180'000.</p>
-          </li>
-          <li class="start-job">
-            <a class="start-job__card" href="../../../jobs/projektleiter-siedlungswasserwirtschaft-werkleitungen/">
-              <span class="start-job__tag">Bau &amp; Infrastruktur</span>
-              <h3 class="start-job__title">Projektleiter Siedlungswasserwirtschaft und Werkleitungen<span class="start-job__note">(m/w/d)</span></h3>
-              <dl class="start-job__facts">
-                <div class="start-job__fact"><dt class="visually-hidden">Ort</dt><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="start-job__icon" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><dd>Zürich</dd></div>
-                <div class="start-job__fact"><dt class="visually-hidden">Pensum</dt><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="start-job__icon" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><dd>80-100%</dd></div>
-                <div class="start-job__fact"><dt class="visually-hidden">Lohn</dt><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="start-job__icon" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg><dd>CHF 110'000 - 135'000 / Jahr</dd></div>
-              </dl>
-              <div class="start-job__foot">
-                <span class="start-job__date"><span class="visually-hidden">Publiziert am </span>19.10.2026</span>
-                <span class="start-job__more">Details<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="start-job__arrow" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
-              </div>
-            </a>
-            <p class="visually-hidden">Extrem erfolgreiches Familienunternehmen, das die Energie- und Gebäudetechnik von morgen mitgestaltet, sucht eine:n Projektleiter:in Siedlungswasserwirtschaft und Werkleitungen mit echter Machermentalität.</p>
-          </li>
-          <li class="start-job">
-            <a class="start-job__card" href="../../../jobs/zeichner-tiefbau-mit-berufsbildungsfunktion/">
-              <span class="start-job__tag">Bau &amp; Infrastruktur</span>
-              <h3 class="start-job__title">Zeichner Tiefbau mit Berufsbildungsfunktion<span class="start-job__note">(m/w/d)</span></h3>
-              <dl class="start-job__facts">
-                <div class="start-job__fact"><dt class="visually-hidden">Ort</dt><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="start-job__icon" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><dd>Bern</dd></div>
-                <div class="start-job__fact"><dt class="visually-hidden">Pensum</dt><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="start-job__icon" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><dd>80-100%</dd></div>
-                <div class="start-job__fact"><dt class="visually-hidden">Lohn</dt><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="start-job__icon" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg><dd>CHF 68'000 - 80'000 / Jahr</dd></div>
-              </dl>
-              <div class="start-job__foot">
-                <span class="start-job__date"><span class="visually-hidden">Publiziert am </span>12.10.2026</span>
-                <span class="start-job__more">Details<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="start-job__arrow" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
-              </div>
-            </a>
-            <p class="visually-hidden">Du planst mit Präzision und gibst dein Wissen gerne an die nächste Generation weiter? Als Zeichner/in Tiefbau gestaltest du bei uns spannende Infrastrukturprojekte mit und begleitest gleichzeitig unsere Lernenden auf ihrem Weg ins Berufsleben. Werde Teil unseres Teams und bau mit uns an der Zukunft, im Tiefbau wie im Nachwuchs.</p>
-          </li>
+        <ul class="fu2-zahlen">
+          <li><strong>Festanstellung</strong><span>Keine Temporärstellen, kein Personalverleih. Wir suchen Menschen, die langfristig bei Ihnen bleiben.</span></li>
+          <li><strong>1 bis 3</strong><span>geprüfte Kandidaten mit Referenzen, bevor Sie jemanden treffen.</span></li>
+          <li><strong>3 Monate</strong><span>Suchfrist im Suchmandat. Ohne passende Kandidaten erhalten Sie die Anzahlung vollständig zurück.</span></li>
+          <li><strong>48 Stunden</strong><span>bis zur kostenlosen Markteinschätzung Ihrer offenen Stelle.</span></li>
         </ul>
-        <div class="action-row fb-mandate__actions">
-          <a class="button button--secondary button--large" href="../../../jobs/?branche=Bau%20%26%20Infrastruktur%7CArchitektur%7CImmobilien">Alle Jobs im Bauwesen anzeigen</a>
-        </div>
       </div>
     </section>
 
-    <!-- 2 Löhne · B2 4C «Tabellenblatt» (N). Lohnwerte und Quellen unverändert (inkl. nofollow bei kommerziellen Portalen, E35); die zwei Frage-Antwort-Paare der Bibliothek entfallen (nicht im Bestand), die Lohnreport-Links bleiben. -->
-    <section class="page-section page-section--highlight mb2 mb2-lohn-c" aria-labelledby="loehne-titel">
+    <!-- 3 Offene Mandate: Zeilen als weisse Karten (Daten aus der Vorversion / Jobbörse) -->
+    <section class="page-section page-section--highlight fu2-mandate" id="offene-mandate" aria-labelledby="mandate-titel">
       <div class="page-section__inner">
-        <p class="eyebrow">Aktuelle Löhne</p>
+        <div class="fu2-kopfzeile">
+          <div>
+            <p class="rg2-eyebrow">Offene Mandate</p>
+            <h2 id="mandate-titel">Welche Stellen besetzen wir aktuell im Bauwesen?</h2>
+          </div>
+          <div class="fu2-kopfzeile__knoepfe">
+            <a class="button button--secondary button--large" href="../../../jobs/?branche=Bau%20%26%20Infrastruktur%7CArchitektur%7CImmobilien">Alle Jobs im Bauwesen anzeigen</a>
+          </div>
+        </div>
+        <ul class="fu2-jobs">
+            <li><a class="fu2-job" href="../../../jobs/immobilienbewirtschafter-zuerich/">
+              <span class="fu2-job__info"><span class="fu2-job__tag">Immobilien</span><span class="fu2-job__titel">Immobilienbewirtschafter (m/w/d)</span><span class="fu2-job__meta">Zürich · 80-100%</span></span>
+              <span class="fu2-job__lohn">CHF 90&#x27;000 - 106&#x27;000 / Jahr</span>
+              <span class="fu2-job__pfeil" aria-hidden="true">→</span>
+            </a></li>
+            <li><a class="fu2-job" href="../../../jobs/architekt-entwurfsplanung-zug/">
+              <span class="fu2-job__info"><span class="fu2-job__tag">Architektur</span><span class="fu2-job__titel">Architekt Entwurfsplanung (m/w/d)</span><span class="fu2-job__meta">Baar · 80-100%</span></span>
+              <span class="fu2-job__lohn">CHF 105&#x27;000 - 145&#x27;000 / Jahr</span>
+              <span class="fu2-job__pfeil" aria-hidden="true">→</span>
+            </a></li>
+            <li><a class="fu2-job" href="../../../jobs/entwurfsarchitekt-zuerich/">
+              <span class="fu2-job__info"><span class="fu2-job__tag">Architektur</span><span class="fu2-job__titel">Entwurfsarchitekt (m/w/d)</span><span class="fu2-job__meta">Zürich · 80-100%</span></span>
+              <span class="fu2-job__lohn">CHF 110&#x27;000 - 180&#x27;000 / Jahr</span>
+              <span class="fu2-job__pfeil" aria-hidden="true">→</span>
+            </a></li>
+            <li><a class="fu2-job" href="../../../jobs/projektleiter-siedlungswasserwirtschaft-werkleitungen/">
+              <span class="fu2-job__info"><span class="fu2-job__tag">Bau &amp; Infrastruktur</span><span class="fu2-job__titel">Projektleiter Siedlungswasserwirtschaft und Werkleitungen (m/w/d)</span><span class="fu2-job__meta">Zürich · 80-100%</span></span>
+              <span class="fu2-job__lohn">CHF 110&#x27;000 - 135&#x27;000 / Jahr</span>
+              <span class="fu2-job__pfeil" aria-hidden="true">→</span>
+            </a></li>
+            <li><a class="fu2-job" href="../../../jobs/zeichner-tiefbau-mit-berufsbildungsfunktion/">
+              <span class="fu2-job__info"><span class="fu2-job__tag">Bau &amp; Infrastruktur</span><span class="fu2-job__titel">Zeichner Tiefbau mit Berufsbildungsfunktion (m/w/d)</span><span class="fu2-job__meta">Bern · 80-100%</span></span>
+              <span class="fu2-job__lohn">CHF 68&#x27;000 - 80&#x27;000 / Jahr</span>
+              <span class="fu2-job__pfeil" aria-hidden="true">→</span>
+            </a></li>
+          </ul>
+      </div>
+    </section>
+
+    <!-- 4 Löhne: Tabelle in weisser Tafel, Quellen unverändert -->
+    <section class="page-section page-section--highlight fu2-loehne" aria-labelledby="loehne-titel">
+      <div class="page-section__inner">
+        <p class="rg2-eyebrow">Aktuelle Löhne</p>
         <h2 id="loehne-titel">Welche Löhne sind im Bauwesen üblich?</h2>
         <p class="lede">Mit der kostenlosen Markteinschätzung erhalten Sie zudem eine Lohneinschätzung für Ihre Stelle.</p>
-        <div class="mb2-sheet" data-mb2-anim="clip">
-          <div class="mb2-sheet__scroll" tabindex="0" role="region" aria-label="Lohntabelle, seitlich scrollbar">
-            <table class="mb2-sheet__table">
-              <caption class="mb2-sheet__caption">Löhne brutto im Bauwesen, Stand 2026</caption>
-              <thead>
-                <tr><th scope="col">Funktion</th><th scope="col">Lohn brutto</th><th scope="col">Quelle</th></tr>
-              </thead>
-              <tbody>
-                  <tr><th scope="row">Baufacharbeiter EFZ mit 3 Jahren Bauerfahrung (LMV Lohnklasse Q)</th><td class="mb2-sheet__amount">ab CHF 5'830 pro Monat</td><td class="mb2-sheet__source">LMV 2026, je nach Lohnzone</td></tr>
-                  <tr><th scope="row">Vorarbeiter (LMV Lohnklasse V)</th><td class="mb2-sheet__amount">ab CHF 6'179 pro Monat</td><td class="mb2-sheet__source">LMV 2026, je nach Lohnzone</td></tr>
-                  <tr><th scope="row">Zeichner Tiefbau, Bern</th><td class="mb2-sheet__amount">CHF 68'000 - 80'000</td><td class="mb2-sheet__source">Mandat ScaleZ</td></tr>
-                  <tr><th scope="row">Zeichner Architektur oder Ingenieurbau, Zürich</th><td class="mb2-sheet__amount">CHF 75'000 - 95'000</td><td class="mb2-sheet__source">Mandat ScaleZ</td></tr>
-                  <tr><th scope="row">Architektur, Schweizer Durchschnitt</th><td class="mb2-sheet__amount">rund CHF 82'000</td><td class="mb2-sheet__source">jobs.ch Lohnangaben</td></tr>
-                  <tr><th scope="row">Immobilienbewirtschaftung, Schweiz und Kanton Zürich</th><td class="mb2-sheet__amount">rund CHF 85'000 / 92'000</td><td class="mb2-sheet__source">jobs.ch Lohnangaben</td></tr>
-                  <tr><th scope="row">Bauführung, Schweizer Median</th><td class="mb2-sheet__amount">rund CHF 89'500</td><td class="mb2-sheet__source"><a class="text-link" href="https://lohncheck.ch/de/lohn/bau/bauf%C3%BChrer" rel="nofollow">lohncheck.ch</a>, Stand 2026</td></tr>
-                  <tr><th scope="row">Architektur Entwurf, Baar</th><td class="mb2-sheet__amount">CHF 90'000 - 110'000</td><td class="mb2-sheet__source">Mandat ScaleZ</td></tr>
-                  <tr><th scope="row">Bauleitung oder Bauingenieur Infrastruktur, Zürich</th><td class="mb2-sheet__amount">CHF 90'000 - 115'000</td><td class="mb2-sheet__source">Mandate ScaleZ</td></tr>
-                  <tr><th scope="row">Polier Hochbau, Grossraum Zürich</th><td class="mb2-sheet__amount">CHF 95'000 - 125'000</td><td class="mb2-sheet__source">Mandat ScaleZ</td></tr>
-                  <tr><th scope="row">Projektleitung Architektur, Zürich</th><td class="mb2-sheet__amount">CHF 125'000 - 130'000</td><td class="mb2-sheet__source">Öffentliches Inserat, Oktober 2026</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="mb2-sheet__note">Stand 2026. Jahreslohn brutto für ein Vollzeitpensum, wenn nicht anders angegeben. Im LMV werden 13 Monatslöhne bezahlt. Welche Lohnzone gilt, hängt vom Ort der Firma ab.</p>
+        <div class="fu2-lohn" tabindex="0" role="region" aria-label="Lohntabelle, seitlich scrollbar">
+          <table>
+            <caption class="visually-hidden">Löhne brutto im Bauwesen, Stand 2026</caption>
+            <thead><tr><th scope="col">Funktion</th><th scope="col">Lohn brutto</th><th scope="col">Quelle</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Baufacharbeiter EFZ mit 3 Jahren Bauerfahrung (LMV Lohnklasse Q)</th><td class="fu2-lohn__betrag">ab CHF 5'830 pro Monat</td><td class="fu2-lohn__quelle">LMV 2026, je nach Lohnzone</td></tr>
+                <tr><th scope="row">Vorarbeiter (LMV Lohnklasse V)</th><td class="fu2-lohn__betrag">ab CHF 6'179 pro Monat</td><td class="fu2-lohn__quelle">LMV 2026, je nach Lohnzone</td></tr>
+                <tr><th scope="row">Zeichner Tiefbau, Bern</th><td class="fu2-lohn__betrag">CHF 68'000 - 80'000</td><td class="fu2-lohn__quelle">Mandat ScaleZ</td></tr>
+                <tr><th scope="row">Zeichner Architektur oder Ingenieurbau, Zürich</th><td class="fu2-lohn__betrag">CHF 75'000 - 95'000</td><td class="fu2-lohn__quelle">Mandat ScaleZ</td></tr>
+                <tr><th scope="row">Architektur, Schweizer Durchschnitt</th><td class="fu2-lohn__betrag">rund CHF 82'000</td><td class="fu2-lohn__quelle">jobs.ch Lohnangaben</td></tr>
+                <tr><th scope="row">Immobilienbewirtschaftung, Schweiz und Kanton Zürich</th><td class="fu2-lohn__betrag">rund CHF 85'000 / 92'000</td><td class="fu2-lohn__quelle">jobs.ch Lohnangaben</td></tr>
+                <tr><th scope="row">Bauführung, Schweizer Median</th><td class="fu2-lohn__betrag">rund CHF 89'500</td><td class="fu2-lohn__quelle"><a class="text-link" href="https://lohncheck.ch/de/lohn/bau/bauf%C3%BChrer" rel="nofollow">lohncheck.ch</a>, Stand 2026</td></tr>
+                <tr><th scope="row">Architektur Entwurf, Baar</th><td class="fu2-lohn__betrag">CHF 90'000 - 110'000</td><td class="fu2-lohn__quelle">Mandat ScaleZ</td></tr>
+                <tr><th scope="row">Bauleitung oder Bauingenieur Infrastruktur, Zürich</th><td class="fu2-lohn__betrag">CHF 90'000 - 115'000</td><td class="fu2-lohn__quelle">Mandate ScaleZ</td></tr>
+                <tr><th scope="row">Polier Hochbau, Grossraum Zürich</th><td class="fu2-lohn__betrag">CHF 95'000 - 125'000</td><td class="fu2-lohn__quelle">Mandat ScaleZ</td></tr>
+                <tr><th scope="row">Projektleitung Architektur, Zürich</th><td class="fu2-lohn__betrag">CHF 125'000 - 130'000</td><td class="fu2-lohn__quelle">Öffentliches Inserat, Oktober 2026</td></tr>
+            </tbody>
+          </table>
         </div>
-        <nav class="related-links related-links--jump" aria-label="Lohnreports">
-              <ul class="related-links__list">
-                <li><a class="related-links__link" href="../../../fachkraefte/ratgeber/">Lohn Architekt Schweiz 2026</a></li>
-                <li><a class="related-links__link" href="../../../fachkraefte/ratgeber/">Tiefbau Zürich 2026: Lohn und Karriere als Bauleiter</a></li>
-                <li><a class="related-links__link" href="../../../fachkraefte/ratgeber/">Lohn Immobilienbewirtschafter Schweiz 2026</a></li>
-              </ul>
-            </nav>
+        <p class="fu2-lohn__notiz">Stand 2026. Jahreslohn brutto für ein Vollzeitpensum, wenn nicht anders angegeben. Im LMV werden 13 Monatslöhne bezahlt. Welche Lohnzone gilt, hängt vom Ort der Firma ab.</p>
+        <div class="fu2-reports"><p class="fu2-reports__titel">Lohnreports</p><ul><li><a href="../../../fachkraefte/ratgeber/"><span>Lohn Architekt Schweiz 2026</span><span class="fu2-reports__pfeil" aria-hidden="true">→</span></a></li><li><a href="../../../fachkraefte/ratgeber/"><span>Tiefbau Zürich 2026: Lohn und Karriere als Bauleiter</span><span class="fu2-reports__pfeil" aria-hidden="true">→</span></a></li><li><a href="../../../fachkraefte/ratgeber/"><span>Lohn Immobilienbewirtschafter Schweiz 2026</span><span class="fu2-reports__pfeil" aria-hidden="true">→</span></a></li></ul></div>
+        <div class="action-row"><a class="button button--primary button--large" href="../../../kontakt/">Kostenlose Markteinschätzung anfordern</a></div>
       </div>
     </section>
 
-    <!-- 3 Blog «Ratgeber» · B2 11C «Zeilen mit Farbfläche» (M), Wunsch Rollo 09.12.2026 nachts: drei bestehende Beiträge aus dem Ratgeber (fachkraefte/ratgeber/index.html), Titel, Dachzeile und Teaser wortgleich von dort; die Links springen zum Beitrag auf der Ratgeber-Seite (eigene Artikelseiten gibt es noch nicht).
-         Ausgewählt sind die Beiträge, die zum Bauwesen passen (Löhne auf dem Bau, Architektur, Fachkräftemangel). Überschrift «Weiterlesen» und Dachzeile «Ratgeber» wie auf den Fachkräfte-Seiten. -->
-    <section class="page-section page-section--highlight mb2 mb2-ratgeber-c" aria-labelledby="ratgeber-titel">
+    <!-- 5 Weiterlesen: drei Beiträge aus dem Ratgeber als Karten -->
+    <section class="page-section page-section--highlight fu2-ratgeber" aria-labelledby="ratgeber-titel">
       <div class="page-section__inner">
-        <div class="preview-head">
+        <div class="fu2-kopfzeile">
           <div>
-            <p class="eyebrow">Ratgeber</p>
+            <p class="rg2-eyebrow">Ratgeber</p>
             <h2 id="ratgeber-titel">Weiterlesen</h2>
           </div>
-          <a class="button button--secondary button--large preview-head__action" href="../../../fachkraefte/ratgeber/">Zum Ratgeber</a>
+          <div class="fu2-kopfzeile__knoepfe">
+            <a class="button button--secondary button--large" href="../../../fachkraefte/ratgeber/">Zum Ratgeber</a>
+          </div>
         </div>
-        <ul class="mb2-sweep mb2-list-reset">
-          <li class="mb2-sweep__item" data-mb2-anim="up"><p class="tag">Lohn</p><h3><a class="mb2-sweep__link" href="../../../fachkraefte/ratgeber/#beitrag-loehne-bau">Löhne auf dem Bau</a></h3><p>Mindestlöhne nach LMV und was Poliere und Bauführer verdienen.</p></li>
-          <li class="mb2-sweep__item" data-mb2-anim="up"><p class="tag">Lohn</p><h3><a class="mb2-sweep__link" href="../../../fachkraefte/ratgeber/#beitrag-lohn-architekt">Lohn Architekt Schweiz</a></h3><p>Was Architektinnen und Architekten je nach Rolle verdienen.</p></li>
-          <li class="mb2-sweep__item" data-mb2-anim="up"><p class="tag">Karriere</p><h3><a class="mb2-sweep__link" href="../../../fachkraefte/ratgeber/#beitrag-fachkraeftemangel">Fachkräftemangel in der Schweiz</a></h3><p>Welche Berufe gesucht sind und was das für dich bedeutet.</p></li>
+        <ul class="fu2-rat__liste">
+          <li><a class="fu2-rat" href="../../../fachkraefte/ratgeber/#beitrag-loehne-bau">
+            <span class="fu2-rat__nr" aria-hidden="true">01</span>
+            <span class="fu2-rat__tag">Lohn</span>
+            <span class="fu2-rat__titel">Löhne auf dem Bau</span>
+            <span class="fu2-rat__text">Mindestlöhne nach LMV und was Poliere und Bauführer verdienen.</span>
+            <span class="fu2-rat__mehr">Lesen <span aria-hidden="true">→</span></span>
+          </a></li>
+          <li><a class="fu2-rat" href="../../../fachkraefte/ratgeber/#beitrag-lohn-architekt">
+            <span class="fu2-rat__nr" aria-hidden="true">02</span>
+            <span class="fu2-rat__tag">Lohn</span>
+            <span class="fu2-rat__titel">Lohn Architekt Schweiz</span>
+            <span class="fu2-rat__text">Was Architektinnen und Architekten je nach Rolle verdienen.</span>
+            <span class="fu2-rat__mehr">Lesen <span aria-hidden="true">→</span></span>
+          </a></li>
+          <li><a class="fu2-rat" href="../../../fachkraefte/ratgeber/#beitrag-fachkraeftemangel">
+            <span class="fu2-rat__nr" aria-hidden="true">03</span>
+            <span class="fu2-rat__tag">Karriere</span>
+            <span class="fu2-rat__titel">Fachkräftemangel in der Schweiz</span>
+            <span class="fu2-rat__text">Welche Berufe gesucht sind und was das für Ihre Rekrutierung bedeutet.</span>
+            <span class="fu2-rat__mehr">Lesen <span aria-hidden="true">→</span></span>
+          </a></li>
         </ul>
-        <!-- AUTORENZEILE:START autor="max" datum="2026-12-14" -->
+        <!-- AUTORENZEILE:START autor="max" datum="2026-12-16" -->
         <div class="page-autorenzeile">
           <img class="page-autorenzeile__bild" src="../../../assets/images/autor-max-160.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
           <p class="page-autorenzeile__text">
             <span class="page-autorenzeile__name">Autor: <a class="text-link" href="../../../ueber-uns/" rel="author">Max Schönpflug</a>, Gründer und Headhunter bei ScaleZ</span>
-            <span class="page-autorenzeile__datum">Zuletzt aktualisiert <time datetime="2026-12-14">14. Dezember 2026</time></span>
+            <span class="page-autorenzeile__datum">Zuletzt aktualisiert <time datetime="2026-12-16">16. Dezember 2026</time></span>
           </p>
         </div>
         <!-- AUTORENZEILE:END -->
       </div>
     </section>
 
-    <!-- Abschluss · Partial «contact-hero-end» (partials/contact-hero-end.html, Core Black, Bildschirmhöhe, Inhalt mittig; Rollo 09.12.2026): Struktur und Klassen aus dem Partial, Titel, Text und Knöpfe wie bisher auf dieser Seite (nichts neu geschrieben). abschluss-voll.js steht im head. -->
-    <section class="page-section page-section--highlight page-section--finale-voll mb2 mb2-kontakt" data-finale-bildschirm aria-labelledby="abschluss-titel">
+    <!-- ABSCHLUSS (16.12.2026): gleicher Block wie auf allen neuen Seiten (.fk-schritt), mit Max. Titel und Text wie in der Vorversion. -->
+    <section class="page-section page-section--highlight fk-schritt-bereich" aria-labelledby="abschluss-titel">
       <div class="page-section__inner">
-        <div class="mb2-contact mb2-contact--kevin">
-          <div class="mb2-contact__intro">
-            <figure class="mb2-contact__kevin" data-mb2-anim="scale">
-              <img class="mb2-contact__kevin-bild" src="../../../assets/images/max-telefon-icon-450.webp" alt="Max Schönpflug, Gründer von ScaleZ" width="450" height="450" loading="lazy" decoding="async">
-              <figcaption class="mb2-contact__kevin-name"><strong>Max Schönpflug</strong>Gründer und Headhunter</figcaption>
-            </figure>
-            <div><h2 class="mb2-contact__title" id="abschluss-titel">Ihre Position ist nicht dabei?</h2><p class="mb2-contact__text">Sprechen Sie uns trotzdem an. Wir sagen Ihnen ehrlich, ob wir die richtigen Leute finden können.</p></div>
+        <div class="fk-schritt">
+          <figure class="fk-schritt__person">
+            <img src="../../../assets/images/max-telefon-icon-450.webp" alt="Max Schönpflug, Gründer von ScaleZ" width="450" height="450" loading="lazy" decoding="async">
+            <figcaption><strong>Max Schönpflug</strong>Gründer und Headhunter</figcaption>
+          </figure>
+          <div class="fk-schritt__text">
+            <h2 id="abschluss-titel">Ihre Position ist nicht dabei?</h2>
+            <p>Sprechen Sie uns trotzdem an. Wir sagen Ihnen ehrlich, ob wir die richtigen Leute finden können.</p>
           </div>
-          <div class="mb2-contact__actions"><a class="mb2-action mb2-action--primary" data-mb2-anim="right" href="../../../kontakt/">Kostenlose Markteinschätzung</a><a class="mb2-action" data-mb2-anim="right" href="../../../jobs/">Alle offenen Stellen</a></div>
+          <div class="fk-schritt__knoepfe">
+            <a class="button button--primary button--large" href="../../../kontakt/">Kostenlose Markteinschätzung</a>
+            <a class="button button--secondary button--large" href="../../../jobs/">Alle offenen Stellen</a>
+          </div>
         </div>
       </div>
     </section>
-
     <!-- ===== ENDE INHALT ===== -->
 
     <!-- KONTAKT-UNTERNEHMEN:START -->
