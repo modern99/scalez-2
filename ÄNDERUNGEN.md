@@ -257,3 +257,18 @@ Gilt für alle vier Fachbereiche.
 - **Neu «Gut zu wissen»** mit drei kurzen Punkten, z. B. Berufsmaturität für die Fachhochschule und die Bundesbeiträge (bis zur Hälfte der Kurskosten für Kurse auf eine eidgenössische Prüfung).
 - Die bisherigen Karten «Welche Weiterbildungen lohnen sich?» sind in die Wege eingeflossen.
 - Für Quentin: Bei Bauwesen stand bisher «Beide Wege stehen dir auch ohne Matura offen». Der Hinweis «VOR LIVEGANG DRINGEND (Kundenabstimmung A3)» bleibt stehen. Der neue Text sagt jetzt korrekt, dass es für die Fachhochschule in der Regel eine Berufsmaturität braucht.
+
+### 30. Fachkräfte-Fachbereiche: Berufe vollständig nach Sparten
+Gilt für alle vier Fachbereiche. Die acht nummerierten Bildkarten sind ersetzt durch vier Sparten-Karten mit allen wichtigen Berufen.
+- **Bauwesen:** Hochbau, Tiefbau, Planung und Architektur, Immobilien (29 Berufe).
+- **Gebäudetechnik:** Heizung, Lüftung, Klima, Sanitär · Elektro · Gebäudeautomation und Sicherheit · Planung und Verkauf (28 Berufe).
+- **Industrie & Technik:** Automation und Elektrotechnik · Mechanik und Produktion · Konstruktion und Entwicklung · Service und Inbetriebnahme (26 Berufe).
+- **Finance:** Rechnungswesen · Treuhand · Steuern und Revision · Controlling und Führung (19 Berufe).
+- **Roter Faden:** In jeder Sparte stehen die Berufe als Leiter von der Lehre bis zur Führung. Jeder Beruf hat eine Marke (EFZ, Erfahrung, Fachausweis, HF, FH, Diplom, Kader), die oben in einer Legende erklärt ist. Die Stufen sind dieselben wie bei Lohn und Karriere.
+- **Geprüft:** Alle Abschlüsse sind mit berufsberatung.ch (SDBB) und den Branchenverbänden abgeglichen. Dabei korrigiert, auch in Karriere und FAQ:
+  - Bauvorarbeiter hat heute einen eidg. Fachausweis.
+  - Der Bauführer ist neu ein eidg. Diplom (Bauführer im Bauhauptgewerbe) statt Techniker HF.
+  - Die HF-Titel heissen heute Gebäudetechniker HF, Systemtechniker HF, Elektrotechniker HF und Maschinenbautechniker HF. Prozesstechniker HF ersetzt Betriebstechnik.
+  - Elektroprojektleiter wird ohne Bindestrich geschrieben.
+  - Die KV-Branche heisst «Treuhand und Immobilien».
+- Für Quentin: Der Kommentar «Kundenabstimmung C2» zur Marke «Tiefbau» ist mit den alten Karten entfallen. Die Bilder `berufe-*-800.webp` werden auf Bauwesen nicht mehr verwendet.

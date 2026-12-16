@@ -127,7 +127,7 @@
             "name": "Wie werde ich Bauführer?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Meist über eine Lehre im Bau, einige Jahre Erfahrung und danach die Höhere Fachschule als dipl. Techniker HF Bauführung. Ein anderer Weg führt über ein Studium als Bauingenieur an einer Fachhochschule."
+              "text": "Meist über eine Lehre im Bau, einige Jahre Erfahrung und danach die Weiterbildung zum Bauführer im Bauhauptgewerbe mit eidgenössischem Diplom. Sie ersetzt den früheren dipl. Techniker HF Bauführung. Ein anderer Weg führt über ein Studium als Bauingenieur an einer Fachhochschule."
             }
           },
           {
@@ -402,21 +402,62 @@
     </section>
 
     <!-- 3 Berufe · B2 3B «Karten, die sich umdrehen» (N) -->
-    <section class="page-section page-section--highlight mb2 mb2-berufe-b mb2-kompakt" aria-labelledby="berufe-titel">
+    <section class="page-section page-section--highlight fk-berufe" aria-labelledby="berufe-titel">
       <div class="page-section__inner">
         <h2 id="berufe-titel">Berufe</h2>
-        <p class="lede">Welche Jobs im Bauwesen besetzen wir? Wir besetzen Stellen auf der Baustelle, im Planungsbüro und in der Verwaltung von Liegenschaften. Unsere Kunden sind Bauunternehmen, Ingenieurbüros, Architekturbüros, General- und Totalunternehmen sowie Immobilienfirmen in der Deutschschweiz.</p>
-        <ul class="mb2-flip-grid mb2-list-reset">
-          <li class="mb2-flip mb2-tile" tabindex="0" data-mb2-anim="flip"><p class="tag">Hochbau</p><h3>Polier Hochbau</h3><p class="mb2-flip__text">Du führst die Baustelle vor Ort, teilst die Equipe ein und sorgst für Qualität und Sicherheit. Die Schlüsselfigur auf jedem Bau.</p></li>
-          <li class="mb2-flip mb2-tile" tabindex="0" data-mb2-anim="flip"><p class="tag">Hochbau</p><h3>Bauführung</h3><p class="mb2-flip__text">Du leitest Bauprojekte für das Bauunternehmen. Du planst Personal, Maschinen und Material und hältst Termine und Kosten im Griff.</p></li>
-          <li class="mb2-flip mb2-tile" tabindex="0" data-mb2-anim="flip"><p class="tag">Tiefbau</p><h3>Bauleitung Infrastruktur</h3><p class="mb2-flip__text">Strassen, Werkleitungen, Bahn und Brücken. Du überwachst die Ausführung im Auftrag von Bauherrschaft oder Ingenieurbüro.</p></li>
-          <!-- Label «Tiefbau», Text nennt Hochbau oder Tiefbau (Kundenabstimmung C2) -->
-          <li class="mb2-flip mb2-tile" tabindex="0" data-mb2-anim="flip"><p class="tag">Tiefbau</p><h3>Bauingenieur und Projektleitung</h3><p class="mb2-flip__text">Du planst und berechnest Bauwerke im Hochbau oder Tiefbau und führst Projekte von der Studie bis zur Übergabe.</p></li>
-          <li class="mb2-flip mb2-tile" tabindex="0" data-mb2-anim="flip"><p class="tag">Planung</p><h3>Zeichner Architektur und Ingenieurbau</h3><p class="mb2-flip__text">Pläne, Details und Modelle am Computer. Oft der erste Schritt in Richtung Bauleitung oder Studium.</p></li>
-          <li class="mb2-flip mb2-tile" tabindex="0" data-mb2-anim="flip"><p class="tag">Architektur</p><h3>Architektur Entwurf und Ausführung</h3><p class="mb2-flip__text">Vom ersten Entwurf bis zur Ausführungsplanung. Gesucht in Architekturbüros jeder Grösse.</p></li>
-          <li class="mb2-flip mb2-tile" tabindex="0" data-mb2-anim="flip"><p class="tag">Architektur</p><h3>Gesamtprojektleitung</h3><p class="mb2-flip__text">Du führst grosse Projekte bei einem General- oder Totalunternehmen. Dort wird ein Gebäude zum Fixpreis aus einer Hand gebaut.</p></li>
-          <li class="mb2-flip mb2-tile" tabindex="0" data-mb2-anim="flip"><p class="tag">Immobilien</p><h3>Immobilienbewirtschaftung</h3><p class="mb2-flip__text">Du betreust Liegenschaften und Mieter, erstellst Abrechnungen und planst Sanierungen.</p></li>
-        </ul>
+        <p class="lede lede--strich">Welche Jobs im Bauwesen besetzen wir? Vom Maurer bis zur Gesamtprojektleitung, in vier Sparten: Hochbau, Tiefbau, Planung und Architektur sowie Immobilien. Unsere Kunden sind Bauunternehmen, Ingenieur- und Architekturbüros, General- und Totalunternehmen sowie Immobilienfirmen in der Deutschschweiz.</p>
+        <p class="fk-berufe__legende"><span class="fk-berufe__leg"><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span> Lehre</span><span class="fk-berufe__leg"><span class="fk-berufe__chip fk-berufe__chip--erf">Erfahrung</span> Praxis im Beruf</span><span class="fk-berufe__leg"><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span> eidgenössisch</span><span class="fk-berufe__leg"><span class="fk-berufe__chip fk-berufe__chip--dipl">Diplom</span> eidgenössisch</span><span class="fk-berufe__leg"><span class="fk-berufe__chip fk-berufe__chip--hf">HF</span> Höhere Fachschule</span><span class="fk-berufe__leg"><span class="fk-berufe__chip fk-berufe__chip--fh">FH</span> Fachhochschule oder Uni</span><span class="fk-berufe__leg"><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span> Führung</span></p>
+        <div class="fk-berufe__raster">
+          <article class="fk-berufe__sparte">
+            <header class="fk-berufe__kopf"><span class="fk-berufe__nr">01</span><div><h3>Hochbau</h3><p>Wohnbauten, Geschäftshäuser, Schulen und Industriebauten.</p></div><span class="fk-berufe__anzahl">6 Berufe</span></header>
+            <ol class="fk-berufe__liste">
+              <li class="fk-berufe__beruf fk-berufe__beruf--efz"><span class="fk-berufe__name">Maurer</span><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fa"><span class="fk-berufe__name">Bauvorarbeiter Hochbau</span><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fa"><span class="fk-berufe__name">Polier Hochbau</span><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--dipl"><span class="fk-berufe__name">Bauführer Hochbau</span><span class="fk-berufe__chip fk-berufe__chip--dipl">Diplom</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--dipl"><span class="fk-berufe__name">Baumeister</span><span class="fk-berufe__chip fk-berufe__chip--dipl">Diplom</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Projektleitung General- und Totalunternehmen</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+            </ol>
+          </article>
+          <article class="fk-berufe__sparte">
+            <header class="fk-berufe__kopf"><span class="fk-berufe__nr">02</span><div><h3>Tiefbau</h3><p>Strassen, Werkleitungen, Bahn, Brücken und Spezialtiefbau.</p></div><span class="fk-berufe__anzahl">8 Berufe</span></header>
+            <ol class="fk-berufe__liste">
+              <li class="fk-berufe__beruf fk-berufe__beruf--efz"><span class="fk-berufe__name">Strassenbauer</span><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--efz"><span class="fk-berufe__name">Grundbauer</span><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--efz"><span class="fk-berufe__name">Gleisbauer</span><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fa"><span class="fk-berufe__name">Bauvorarbeiter Tiefbau</span><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fa"><span class="fk-berufe__name">Polier Tiefbau</span><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--dipl"><span class="fk-berufe__name">Bauführer Tiefbau</span><span class="fk-berufe__chip fk-berufe__chip--dipl">Diplom</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fh"><span class="fk-berufe__name">Bauingenieur Verkehr und Infrastruktur</span><span class="fk-berufe__chip fk-berufe__chip--fh">FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Bauleitung Infrastruktur</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+            </ol>
+          </article>
+          <article class="fk-berufe__sparte">
+            <header class="fk-berufe__kopf"><span class="fk-berufe__nr">03</span><div><h3>Planung und Architektur</h3><p>Architektur- und Ingenieurbüros, Generalplaner.</p></div><span class="fk-berufe__anzahl">8 Berufe</span></header>
+            <ol class="fk-berufe__liste">
+              <li class="fk-berufe__beruf fk-berufe__beruf--efz"><span class="fk-berufe__name">Zeichner Architektur</span><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--efz"><span class="fk-berufe__name">Zeichner Ingenieurbau</span><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--erf"><span class="fk-berufe__name">BIM-Modellierer und BIM-Koordinator</span><span class="fk-berufe__chip fk-berufe__chip--erf">Erfahrung</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--hf"><span class="fk-berufe__name">Techniker HF Bauplanung</span><span class="fk-berufe__chip fk-berufe__chip--hf">HF</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fh"><span class="fk-berufe__name">Architekt</span><span class="fk-berufe__chip fk-berufe__chip--fh">FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fh"><span class="fk-berufe__name">Bauingenieur Hochbau</span><span class="fk-berufe__chip fk-berufe__chip--fh">FH</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Bauleitung Architektur</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Projektleitung und Gesamtprojektleitung</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+            </ol>
+          </article>
+          <article class="fk-berufe__sparte">
+            <header class="fk-berufe__kopf"><span class="fk-berufe__nr">04</span><div><h3>Immobilien</h3><p>Verwaltungen, Immobilienfirmen und institutionelle Eigentümer.</p></div><span class="fk-berufe__anzahl">7 Berufe</span></header>
+            <ol class="fk-berufe__liste">
+              <li class="fk-berufe__beruf fk-berufe__beruf--efz"><span class="fk-berufe__name">Kaufmann Treuhand und Immobilien</span><span class="fk-berufe__chip fk-berufe__chip--efz">EFZ</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--erf"><span class="fk-berufe__name">Sachbearbeitung Bewirtschaftung</span><span class="fk-berufe__chip fk-berufe__chip--erf">Erfahrung</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fa"><span class="fk-berufe__name">Immobilienbewirtschafter</span><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fa"><span class="fk-berufe__name">Immobilienbewerter</span><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--fa"><span class="fk-berufe__name">Immobilienvermarkter</span><span class="fk-berufe__chip fk-berufe__chip--fa">Fachausweis</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--dipl"><span class="fk-berufe__name">Immobilientreuhänder</span><span class="fk-berufe__chip fk-berufe__chip--dipl">Diplom</span></li>
+              <li class="fk-berufe__beruf fk-berufe__beruf--kader"><span class="fk-berufe__name">Leitung Bewirtschaftung und Portfoliomanagement</span><span class="fk-berufe__chip fk-berufe__chip--kader">Kader</span></li>
+            </ol>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -555,9 +596,9 @@
             <h3 class="karriere-weg__titel"><span class="karriere-weg__nr">Weg 1</span>Auf der Baustelle</h3>
             <ol class="karriere-weg__schritte">
               <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Einstieg</span><h4>Maurer EFZ</h4><p>Lehre, 3 Jahre. Auch Strassenbauer EFZ im Tiefbau.</p></li>
-              <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Praxis</span><h4>Vorarbeiter</h4><p>Du führst eine Gruppe und organisierst den Tag auf der Baustelle.</p></li>
-              <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Weiterbildung</span><h4>Polier</h4><p>Polier mit eidg. Fachausweis, berufsbegleitend.</p></li>
-              <li class="karriere-weg__schritt karriere-weg__schritt--ziel"><span class="karriere-weg__stufe">Ziel</span><h4>Bauführung</h4><p>Dipl. Techniker HF Bauführung. Du führst ganze Baustellen.</p></li>
+              <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Praxis</span><h4>Vorarbeiter</h4><p>Du führst eine Gruppe auf der Baustelle. Bauvorarbeiter mit eidg. Fachausweis.</p></li>
+              <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Weiterbildung</span><h4>Polier</h4><p>Baupolier mit eidg. Fachausweis, berufsbegleitend.</p></li>
+              <li class="karriere-weg__schritt karriere-weg__schritt--ziel"><span class="karriere-weg__stufe">Ziel</span><h4>Bauführung</h4><p>Bauführer im Bauhauptgewerbe mit eidg. Diplom. Du führst ganze Baustellen.</p></li>
             </ol>
           </div>
           <div class="karriere-weg">
@@ -572,7 +613,7 @@
           <div class="karriere-weg">
             <h3 class="karriere-weg__titel"><span class="karriere-weg__nr">Weg 3</span>In der Immobilienbranche</h3>
             <ol class="karriere-weg__schritte">
-              <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Einstieg</span><h4>Kaufmann EFZ</h4><p>Lehre, 3 Jahre. Am besten in einer Immobilienfirma.</p></li>
+              <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Einstieg</span><h4>Kaufmann EFZ</h4><p>Lehre, 3 Jahre, Branche Treuhand und Immobilien.</p></li>
               <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Praxis</span><h4>Sachbearbeitung</h4><p>Mieterwechsel, Nebenkosten und Verträge.</p></li>
               <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Weiterbildung</span><h4>Bewirtschafter</h4><p>Immobilienbewirtschafter mit eidg. Fachausweis.</p></li>
               <li class="karriere-weg__schritt karriere-weg__schritt--ziel"><span class="karriere-weg__stufe">Ziel</span><h4>Leitung Bewirtschaftung</h4><p>Du betreust ein eigenes Portfolio und führst ein Team.</p></li>
@@ -756,7 +797,7 @@
           </details>
           <details class="mb2-faq__row" name="mb2-faq" data-mb2-anim="up">
             <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Wie werde ich Bauführer?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>
-            <div class="mb2-faq__answer"><p>Meist über eine Lehre im Bau, einige Jahre Erfahrung und danach die Höhere Fachschule als dipl. Techniker HF Bauführung. Ein anderer Weg führt über ein Studium als Bauingenieur an einer Fachhochschule.</p></div>
+            <div class="mb2-faq__answer"><p>Meist über eine Lehre im Bau, einige Jahre Erfahrung und danach die Weiterbildung zum Bauführer im Bauhauptgewerbe mit eidgenössischem Diplom. Sie ersetzt den früheren dipl. Techniker HF Bauführung. Ein anderer Weg führt über ein Studium als Bauingenieur an einer Fachhochschule.</p></div>
           </details>
           <details class="mb2-faq__row" name="mb2-faq" data-mb2-anim="up">
             <summary class="mb2-faq__question"><h3 class="mb2-faq__title">Was verdient ein Architekt in der Schweiz?</h3><span class="mb2-faq__arrow" aria-hidden="true"></span></summary>

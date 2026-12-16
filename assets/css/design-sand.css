@@ -1660,3 +1660,40 @@ a.ablauf-un-link:not(.button):is(:hover, :focus-visible) {
   .karriere-weg__schritt:not(:last-child)::after { content: "↓"; top: auto; bottom: -0.95rem; right: auto; left: 1.1rem; transform: none; }
   .karriere-gut__liste { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
 }
+
+/* 23g. Fachkräfte-Fachbereiche: Berufe nach Sparten (16.12.2026)
+   Vier Sparten-Karten. Jede Sparte als Leiter von der Lehre bis zum Kader,
+   mit denselben Stufen wie Lohn und Karriere. */
+.fk-berufe__legende { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.5rem; margin: 1.5rem 0 0 !important; color: #6f6a64 !important; font-size: 0.78rem !important; line-height: 1.6 !important; text-align: left !important; }
+.fk-berufe__legende .fk-berufe__chip:not(:first-child) { margin-left: 0.75rem; }
+.fk-berufe__legende .fk-berufe__chip--dipl { margin-left: 0 !important; }
+.fk-berufe__raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.fk-berufe__sparte { display: flex; flex-direction: column; padding: clamp(1.25rem, 2.5vw, 1.9rem); border: 1px solid rgba(36, 33, 29, 0.1); border-radius: 1.25rem; background: var(--color-pure-white); transition: border-color 0.25s ease, box-shadow 0.25s ease; }
+.fk-berufe__sparte:hover { border-color: rgba(36, 33, 29, 0.25); box-shadow: 0 18px 36px -26px rgba(36, 33, 29, 0.4); }
+.fk-berufe__kopf { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: start; padding-bottom: 1.1rem; margin-bottom: 0.6rem; border-bottom: 1px solid var(--color-core-black); }
+.fk-berufe__nr { color: var(--color-accent); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; line-height: 1.9; }
+.fk-berufe .fk-berufe__kopf h3 { margin: 0 0 0.3rem !important; color: var(--color-core-black) !important; font-size: clamp(1.2rem, 1.8vw, 1.45rem) !important; line-height: 1.2 !important; letter-spacing: -0.01em; text-align: left !important; }
+.fk-berufe .fk-berufe__kopf p { margin: 0 !important; color: #6f6a64 !important; font-size: 0.88rem !important; line-height: 1.5 !important; text-align: left !important; hyphens: manual !important; }
+.fk-berufe__anzahl { padding: 0.3rem 0.7rem; border-radius: 2rem; background: #f3eee8; color: #5d5850; font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
+.fk-berufe__liste { position: relative; margin: 0; padding: 0; list-style: none; }
+.fk-berufe__liste::before { content: ""; position: absolute; left: 0.3rem; top: 1.3rem; bottom: 1.3rem; width: 1px; background: rgba(36, 33, 29, 0.18); }
+.fk-berufe__beruf { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.72rem 0 0.72rem 1.6rem; border-bottom: 1px solid rgba(36, 33, 29, 0.07); }
+.fk-berufe__beruf:last-child { border-bottom: 0; }
+.fk-berufe__beruf::before { content: ""; position: absolute; left: 0; top: 50%; width: 0.65rem; height: 0.65rem; border: 2px solid var(--color-pure-white); border-radius: 50%; background: #cfc8bf; transform: translateY(-50%); box-shadow: 0 0 0 1px rgba(36,33,29,0.12); }
+.fk-berufe__beruf--erf::before { background: #a39d95; }
+.fk-berufe__beruf--fa::before, .fk-berufe__beruf--hf::before, .fk-berufe__beruf--fh::before, .fk-berufe__beruf--dipl::before { background: #5d5850; }
+.fk-berufe__beruf--kader::before { background: var(--color-accent); }
+.fk-berufe__name { color: var(--color-core-black); font-size: 0.95rem; font-weight: 600; line-height: 1.35; }
+.fk-berufe__chip { flex: none; display: inline-block; padding: 0.18rem 0.55rem; border: 1px solid rgba(36, 33, 29, 0.18); border-radius: 2rem; color: #5d5850; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; line-height: 1.5; }
+.fk-berufe__chip--fa, .fk-berufe__chip--hf, .fk-berufe__chip--fh, .fk-berufe__chip--dipl { border-color: rgba(36, 33, 29, 0.45); color: var(--color-core-black); }
+.fk-berufe__chip--kader { border-color: var(--color-core-black); background: var(--color-core-black); color: var(--color-pure-white); }
+@media (max-width: 59.99em) { .fk-berufe__raster { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 37.49em) {
+  .fk-berufe__kopf { grid-template-columns: auto minmax(0, 1fr); }
+  .fk-berufe__anzahl { grid-column: 2; justify-self: start; }
+  .fk-berufe__legende .fk-berufe__chip:not(:first-child) { margin-left: 0.4rem; }
+}
+.fk-berufe__beruf, .fk-berufe__name { text-align: left !important; hyphens: manual !important; }
+.fk-berufe__legende { gap: 0.5rem 1.1rem; }
+.fk-berufe__leg { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+.fk-berufe__legende .fk-berufe__chip:not(:first-child) { margin-left: 0 !important; }
