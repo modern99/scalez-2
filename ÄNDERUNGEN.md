@@ -312,3 +312,8 @@ Die vier Sparten-Karten haben neue Fotos, die der Kunde ausgewählt hat. Alle st
 - Projektleiter, Gesamtprojektleiter und Bauherrenvertreter sind keine Kaderstellen. Sie tragen jetzt die Marke «HF oder FH» statt «Kader». Das gilt auch für Projektleitung und Gesamtprojektleitung bei Planung und Architektur.
 - Teamleiter, Abteilungsleiter und Bereichsleiter stehen in einer Zeile: «Team-, Abteilungs- und Bereichsleiter». Das gilt für Hochbau, Tiefbau sowie Planung und Architektur. Danach folgt jeweils der Leiter Hochbau, Leiter Tiefbau oder Leiter Architektur.
 - Neue Anzahl auf den Karten: 9, 9, 11 und 6 Berufe.
+
+### 36. Bauwesen: Berufe weiter zusammengefasst
+- **Hochbau und Tiefbau:** Bauführer und Bauleiter stehen in einer Zeile, zum Beispiel «Bauführer und Bauleiter Hochbau». Die Marke lautet «Diplom, HF oder FH». Der Bauführer hat ein eidg. Diplom, der Bauleiter kommt über eine Höhere Fachschule oder ein Studium.
+- **Planung und Architektur:** Die beiden Zeichner sind zusammengefasst zu «Zeichner Architektur / Ingenieurbau» (EFZ). Der Architekt heisst jetzt «Architekt (Entwurf und Ausführung)».
+- Neue Anzahl auf den Karten: 8, 8, 10 und 6 Berufe.
