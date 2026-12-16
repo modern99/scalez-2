@@ -265,14 +265,17 @@
   </header>
   <!-- HEADER:END -->
 
-  <main class="page-content" id="hauptinhalt">
+  <main class="page-content fk-fb-neu ul2 ub2 jb3" id="hauptinhalt">
     <!-- ===== INHALT: Jobbörse, übernommen aus dem Export der früheren Version (export-statisch/jobs.html, nur Inhaltsbereich), Texte 1:1: alle 28 Stellen als flache Liste, sechs Branchen-Filter.
          Alle Stellen stehen als statisches HTML (erzeugt mit tools/jobs_erzeugen.py aus tools/jobs-daten.json, Stichtag 2026-12-06).
          Suche (Beruf, Ort mit Umkreis, Branche): public/assets/js/job-search.js (freigegeben 06.12.2026). Das Skript blendet nur vorhandene Karten aus und ein; Ortsdaten in public/assets/data/plz-*.json.
          Ohne JavaScript sind alle Stellen sichtbar, der Filterbereich (Branchen-Schaltflächen, Status) ist dann ausgeblendet (siehe docs/JOBS-OFFENE-PUNKTE.md). Dokumentation: docs/JOBS-OFFENE-PUNKTE.md, docs/KUNDENABSTIMMUNG-JOBS.md -->
 
-    <!-- Hero (Mud Green, zentriert, seit 15.12.2026): Titel, Beschreibung, Suche, Fachbereich-Pillen in einer Reihe -->
-    <section class="page-section page-section--highlight hero hero-mitte" aria-labelledby="seitentitel">
+    <!-- ===== Neu gestaltet am 16.12.2026 (Design «Alles Sand», gleiche Linie wie der Blog, Klassen .ub2 .jb3). Texte, Suche und Filter unverändert (assets/js/job-search.js),
+         neu: Bild im Hero, Titel links, Suche als weisse Leiste, Fachbereich-Filter über der Liste wie beim Blog, Abschluss mit Kevin. Vorversion: Git-Verlauf. -->
+
+    <!-- Hero mit Bild (Vorstellungsgespräch, abgedunkelt): Titel, Einleitung, Suche -->
+    <section class="page-section page-section--highlight hero hero--standard hero--bild fk-bw-hero ub2-hero jb3-hero" aria-labelledby="seitentitel">
       <div class="page-section__inner">
         <nav class="breadcrumb" aria-label="Brotkrumen">
           <ol class="breadcrumb__list">
@@ -280,23 +283,12 @@
             <li class="breadcrumb__item" aria-current="page">Jobs</li>
           </ol>
         </nav>
-        <div class="hero-mitte__head">
-          <h1 class="hero__title" id="seitentitel">Hier findest du <span class="jobs-titel-strich">deinen nächsten Job</span>.</h1>
-          <p class="hero__lede">Unsere handverlesenen Positionen in Bauwesen, Gebäudetechnik, Industrie &amp; Technik und Finanzwesen - diskret vermittelt.</p>
-        </div>
-        <div class="blog-toolbar blog-toolbar--jobs">
-          <nav class="blog-filter" data-job-filters aria-label="Fachbereiche der Jobs" hidden>
-            <ul class="blog-filter__list">
-              <li><button class="blog-chip" type="button" data-job-chip="" aria-pressed="true">Alle Fachbereiche <span class="job-search__chip-count">(<span data-job-count>28</span>)</span></button></li>
-              <li><button class="blog-chip" type="button" data-job-chip="bauwesen" aria-pressed="false">Bauwesen <span class="job-search__chip-count">(<span data-job-count>11</span>)</span></button></li>
-              <li><button class="blog-chip" type="button" data-job-chip="gebaeudetechnik" aria-pressed="false">Gebäudetechnik <span class="job-search__chip-count">(<span data-job-count>17</span>)</span></button></li>
-              <li><button class="blog-chip" type="button" data-job-chip="industrie-technik" aria-pressed="false">Industrie &amp; Technik <span class="job-search__chip-count">(<span data-job-count>0</span>)</span></button></li>
-              <li><button class="blog-chip" type="button" data-job-chip="finanzwesen" aria-pressed="false">Finanzwesen <span class="job-search__chip-count">(<span data-job-count>0</span>)</span></button></li>
-            </ul>
-          </nav>
-          <!-- Suchleiste 1:1 nach der früheren Version (Beruf, Ort, Umkreis, Branche), seit 15.12.2026 neben den Fachbereich-Filtern (vorher im Hero). Gemeinsames Bauteil .job-search (public/assets/js/job-search.js).
-               Ohne JavaScript: normales GET-Formular, alle Stellen unten bleiben sichtbar. -->
-          <form class="job-search job-search--card" data-job-search action="/jobs/" method="get" role="search" aria-label="Jobs suchen">
+        <p class="fk-bw-hero__eyebrow">Jobs</p>
+        <h1 class="hero__title fk-bw-hero__titel ub2-hero__titel" id="seitentitel">Hier findest du <span>deinen nächsten Job.</span></h1>
+        <p class="hero__lede fk-bw-hero__lede">Unsere handverlesenen Positionen in Bauwesen, Gebäudetechnik, Industrie &amp; Technik und Finanzwesen - diskret vermittelt.</p>
+        <!-- Suchleiste (Beruf, Ort, Umkreis): gemeinsames Bauteil .job-search. Ohne JavaScript normales GET-Formular, alle Stellen bleiben sichtbar. -->
+        <div class="jb3-suche">
+          <form class="job-search job-search--card jb3-suche__form" data-job-search action="/jobs/" method="get" role="search" aria-label="Jobs suchen">
             <div class="job-search__field">
               <label class="job-search__label visually-hidden" for="job-q">Beruf oder Stichwort</label>
               <input class="job-search__input" id="job-q" name="q" type="text" placeholder="Beruf, Stichwort oder Ort" autocomplete="off">
@@ -318,16 +310,31 @@
               </div>
             </div>
             <button class="button button--primary job-search__submit" type="submit">Jobs anzeigen</button>
-            <p class="job-search__note">Nichts Passendes dabei? <a class="job-search__note-link" href="../fachkraefte/bewerben/">Lebenslauf senden</a></p>
+            
           </form>
+          <p class="jb3-suche__hinweis">Nichts Passendes dabei? <a href="../fachkraefte/bewerben/">Lebenslauf senden</a></p>
         </div>
       </div>
     </section>
 
-    <!-- Stellen (G) -->
+    <!-- Stellen: Kopf mit Dachzeile und Fachbereich-Filtern wie beim Blog, Karten 3 pro Reihe -->
     <section class="page-section page-section--highlight blog-beitraege" id="stellen" aria-labelledby="stellen-titel">
       <div class="page-section__inner">
-        <h2 class="visually-hidden" id="stellen-titel">Alle Jobs.</h2>
+        <div class="ub2-kopf">
+          <div>
+            <p class="rg2-eyebrow">Stellen</p>
+            <h2 id="stellen-titel">Alle Jobs.</h2>
+          </div>
+          <nav class="blog-filter" data-job-filters aria-label="Fachbereiche der Jobs" hidden>
+            <ul class="blog-filter__list">
+              <li><button class="blog-chip" type="button" data-job-chip="" aria-pressed="true">Alle Fachbereiche <span class="job-search__chip-count">(<span data-job-count>28</span>)</span></button></li>
+              <li><button class="blog-chip" type="button" data-job-chip="bauwesen" aria-pressed="false">Bauwesen <span class="job-search__chip-count">(<span data-job-count>11</span>)</span></button></li>
+              <li><button class="blog-chip" type="button" data-job-chip="gebaeudetechnik" aria-pressed="false">Gebäudetechnik <span class="job-search__chip-count">(<span data-job-count>17</span>)</span></button></li>
+              <li><button class="blog-chip" type="button" data-job-chip="industrie-technik" aria-pressed="false">Industrie &amp; Technik <span class="job-search__chip-count">(<span data-job-count>0</span>)</span></button></li>
+              <li><button class="blog-chip" type="button" data-job-chip="finanzwesen" aria-pressed="false">Finanzwesen <span class="job-search__chip-count">(<span data-job-count>0</span>)</span></button></li>
+            </ul>
+          </nav>
+        </div>
         <div class="blog-statusbar">
           <p class="blog-status" data-job-status role="status" aria-live="polite">28 Stellen</p>
           <button class="blog-statusbar__reset" type="button" data-job-reset hidden>Filter zurücksetzen</button>
@@ -622,18 +629,25 @@
       </div>
     </section>
 
-    <!-- Abschluss (D): Text der früheren Version («Keine passenden Stellen gefunden»), Button «Initiativbewerbung» -->
-    <section class="page-section page-section--highlight" aria-label="Initiativbewerbung">
+    <!-- ABSCHLUSS (16.12.2026): gleicher Block wie auf allen neuen Seiten (.fk-schritt), mit Kevin; Text der Vorversion, Knopf «Initiativbewerbung» -->
+    <section class="page-section page-section--highlight fk-schritt-bereich" aria-labelledby="abschluss-titel">
       <div class="page-section__inner">
-        <div class="cta-panel">
-          <p class="cta-panel__text">Pass deine Suche an - oder schick uns dein Profil. Viele Positionen besetzen wir diskret, bevor sie ausgeschrieben werden.</p>
-          <div class="action-row action-row--center">
-            <a class="button button--secondary button--large" href="../fachkraefte/bewerben/">Initiativbewerbung</a>
+        <div class="fk-schritt">
+          <figure class="fk-schritt__person">
+            <img src="../assets/images/kevin-telefon-icon-450.webp" alt="Kevin Kigle, Partner bei ScaleZ" width="450" height="450" loading="lazy" decoding="async">
+            <figcaption><strong>Kevin Kigle</strong>Partner und Headhunter</figcaption>
+          </figure>
+          <div class="fk-schritt__text">
+            <h2 id="abschluss-titel">Nichts Passendes dabei?</h2>
+            <p>Pass deine Suche an - oder schick uns dein Profil. Viele Positionen besetzen wir diskret, bevor sie ausgeschrieben werden.</p>
+          </div>
+          <div class="fk-schritt__knoepfe">
+            <a class="button button--primary button--large" href="../fachkraefte/bewerben/">Initiativbewerbung</a>
+            <a class="button button--secondary button--large" href="../kontakt/">Termin buchen</a>
           </div>
         </div>
       </div>
     </section>
-
     <!-- ===== ENDE INHALT =====
 
     <!-- KONTAKT-FACHKRAEFTE:START -->

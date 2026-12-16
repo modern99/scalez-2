@@ -848,3 +848,11 @@ Quentin und wir haben parallel auf `design/startseite` gearbeitet. Beide Stände
   - **Geprüft:** Alle 28 Stellen und 17 Artikel sind neu gebaut. Der sichtbare Inhalt ist gleich wie vor der Zusammenführung, ausser Quentins gewollten Änderungen (Autorenzeile, Fachbereich-Etiketten).
 - **Steuerrechner:** Quentins automatisches Jahr (Tarife 2027 ab Januar, `sozial.json`, `stand.json`, Kurse von der eigenen Website) ist mit unserer neuen Seite verbunden. Die Umstellungsanleitung in Nr. 99 erledigt damit Quentins Skript für den Rechner. Die Kantonsliste und die Karte «Kantone» auf der Seite sind Text und müssen im Januar weiterhin von Hand nachgezogen werden.
 - **CSS:** Quentins Abschnitte 33 und 34 heissen jetzt 57 und 58, der Inhalt ist unverändert.
+
+### 109. Jobs-Übersicht (/jobs/) im Stil des Blogs neu gestaltet
+- **Hero:** Bild im Hintergrund (Vorstellungsgespräch, abgedunkelt). Der Titel steht jetzt links statt zentriert: «Hier findest du **deinen nächsten Job.**», der zweite Teil orange, darunter die Einleitung mit orangem Strich. Das Bild ist dasselbe wie bei Unternehmen › Leistungen. Ein eigenes Bild kann jederzeit ersetzt werden (Abschnitt 59 in `design-sand.css`).
+- **Suche:** Eine weisse, runde Leiste wie beim Blog mit Beruf/Stichwort, PLZ/Ort, Umkreis und dem orangen Knopf «Jobs anzeigen». Darunter steht «Nichts Passendes dabei? Lebenslauf senden». Auf dem Handy liegen die Felder untereinander.
+- **Filter:** Die Fachbereich-Chips mit Anzahl stehen jetzt wie beim Blog rechts neben «Stellen · Alle Jobs.» über der Liste. Der aktive Chip ist schwarz. Auf dem Handy lässt sich die Reihe seitlich wischen.
+- **Karten:** Weiss mit orangem Strich oben und orangem Fachbereich. Unten «Publiziert am …» und «Details» mit orangem Pfeil. Die Karte hebt sich beim Darüberfahren leicht an.
+- **Abschluss:** Derselbe Block wie überall, mit Kevin: «Nichts Passendes dabei?» und der Text der Vorversion. Die Knöpfe sind «Initiativbewerbung» und «Termin buchen».
+- **Unverändert:** Suche, Filter und Seitenwahl (`job-search.js`) sowie die Stellenkarten aus `tools/build.mjs`. Die Marken STELLEN:START/END bleiben, `node tools/build.mjs --vergleich` meldet alles aktuell.
