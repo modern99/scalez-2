@@ -435,3 +435,14 @@ Nur auf der Seite Gebäudetechnik, nach Vorgabe der Geschäftsleitung.
 - **Elektro (jetzt 8):** «Projektleiter Elektro / Elektroprojektleiter Installation und Sicherheit» ist eine Zeile. Die Karte ist jetzt gleich lang wie Heizung, Lüftung, Klima, Sanitär.
 - **Gebäudeautomation und Sicherheit (jetzt 6):** «Projektleiter Gebäudeautomation / Gebäudetechnik» ist eine Zeile mit «Fachausweis, HF oder FH». Die Karte ist gleich lang wie Verkauf.
 - **Verkauf:** Das Bild ist so verschoben, dass der Handschlag in der Mitte des Kopfs steht und die Frau im Hintergrund kaum zu sehen ist. Auf dem Handy ist es dafür etwas näher herangezoomt.
+
+### 54. Industrie und Technik sowie Finance: Berufe wie Bauwesen und Gebäudetechnik
+Jetzt sehen alle vier Fachbereiche bei Berufe gleich aus.
+- **Bilder:** Jede Sparte hat ein Hintergrundbild im Kopf der Karte. Claude hat sie selbst auf Pexels ausgewählt:
+  - Industrie und Technik: Automation (Roboterarm, Pexels 16544056), Mechanik und Produktion (Fräsmaschine, 8865189), Konstruktion und Entwicklung (Konstrukteur am CAD, 19895882), Service und Inbetriebnahme (Techniker an einer Anlage, 38291059)
+  - Finance: Rechnungswesen (Belege und Rechner, 7680736), Treuhand (Beratung am Tisch, 8112178), Steuern und Revision (Unterlagen und Rechner, 8297030), Controlling und Führung (Auswertung am Laptop, 7109314)
+- **Gleich lange Listen:** Wie bei den anderen Seiten ist pro Reihe die Anzahl gleich (Industrie 7/7/7/7, Finance 6/6/6/6).
+  - Jede Sparte hat neu «Team-, Abteilungs- und Bereichsleiter» als Kaderstufe.
+  - Industrie: «Automatiker / Automatikmonteur» und «Systemtechniker HF / Elektrotechniker HF» sind je eine Zeile. Die Projektleitungen sind nicht mehr «Kader», sondern «HF oder FH», wie bei Bauwesen festgelegt.
+  - Finance: Controlling beginnt neu mit «Junior Controller».
+- Die Einleitung von Industrie und Technik sagt jetzt «Von der Lehre bis zur Bereichsleitung».

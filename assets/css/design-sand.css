@@ -1922,3 +1922,13 @@ html body .review-controls__button:hover, html body .review-controls__button:foc
 @media (max-width: 47.99em) {
   .fk-berufe__sparte--verkauf .fk-berufe__kopf { background-size: 175% auto; background-position: 42% 66%; }
 }
+
+/* 34. Berufe: Sparten-Bilder Industrie und Technik sowie Finance (Pexels, 16.12.2026) */
+.fk-berufe__sparte--automation     { --sparte-bild: url("../images/berufe-sparte-automation-1200.webp"); }
+.fk-berufe__sparte--produktion     { --sparte-bild: url("../images/berufe-sparte-produktion-1200.webp"); }
+.fk-berufe__sparte--konstruktion   { --sparte-bild: url("../images/berufe-sparte-konstruktion-1200.webp"); }
+.fk-berufe__sparte--service        { --sparte-bild: url("../images/berufe-sparte-service-1200.webp"); }
+.fk-berufe__sparte--rechnungswesen { --sparte-bild: url("../images/berufe-sparte-rechnungswesen-1200.webp"); }
+.fk-berufe__sparte--treuhand       { --sparte-bild: url("../images/berufe-sparte-treuhand-1200.webp"); }
+.fk-berufe__sparte--steuern        { --sparte-bild: url("../images/berufe-sparte-steuern-1200.webp"); }
+.fk-berufe__sparte--controlling    { --sparte-bild: url("../images/berufe-sparte-controlling-1200.webp"); }
