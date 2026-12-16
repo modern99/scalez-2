@@ -959,3 +959,19 @@ Quentin und wir haben parallel auf `design/startseite` gearbeitet. Beide Stände
   - Steuerrechner.
 - Auf diesen Seiten machte ein Autor keinen Sinn. Die Angaben für Google im Seitenkopf bleiben.
 - **Nicht geändert:** Die Autorenzeile steht weiterhin auf den einzelnen Blogartikeln und auf den übrigen Fachkräfte- und Unternehmensseiten.
+
+### 124. Über uns: Geschichte, Mission und Vision, langfristige Ausrichtung
+Wunsch Max: Die Seite soll zeigen, dass ScaleZ eine klare Idee, eine langfristige Strategie und eine konkrete Zukunftsvision hat. Neue Reihenfolge: Hero, Haltung, **Geschichte**, Werte, Team, **Mission und Vision**, **Langfristige Ausrichtung**, Abschluss.
+- **Unsere Geschichte** (`#geschichte`, neu): «Wie ScaleZ entstanden ist.» Ein Satz Einleitung, dann ein Zeitstrahl mit drei Schritten:
+  1. **Der Auslöser:** Max erlebt die Branche von innen.
+  2. **Die Gründung:** Max gründet ScaleZ in Zürich mit dem Anspruch «ein Ansprechpartner, der mitdenkt».
+  3. **Heute:** Max und Kevin führen ScaleZ gemeinsam, in vier Fachbereichen und der ganzen Deutschschweiz.
+  - Bewusst **ohne Jahreszahlen**, weil im Projekt kein Gründungsjahr steht. Kann ergänzt werden.
+- **Mission und Vision** (`#vision`, ersetzt den bisherigen Bereich «Unsere Vision»): Titel «Recruiting, dem man wieder vertraut.» Darunter Mission und Vision als zwei Blöcke nebeneinander. Danach «Was das konkret heisst» mit den drei Spalten für Fachkräfte, Unternehmen und alle Beteiligten. Alle Blöcke haben denselben Stil.
+- **Langfristige Ausrichtung** (`#ausrichtung`, neu): «Wohin wir wollen.» mit vier Grundsätzen als Karten wie bei den Werten:
+  1. Tiefe statt Breite
+  2. Beziehungen statt Einzelfälle
+  3. Wachstum mit Haltung
+  4. Wissen teilen
+- **Texte:** Abgeleitet aus Aussagen, die schon auf der Website stehen (Haltung, Werte, Texte von Max und Kevin, Angebote wie Lohnvergleiche und Steuerrechner). Keine erfundenen Zahlen oder Daten. **Bitte von Max bestätigen.**
+- **CSS:** Abschnitt 67.

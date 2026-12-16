@@ -3704,3 +3704,34 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 .uu2 .uu2-vision__liste h3 { margin: 0 0 0.5rem !important; color: var(--color-pure-white) !important; font-size: 1.1rem !important; line-height: 1.3 !important; }
 .uu2 .uu2-vision__liste p { margin: 0 !important; color: rgb(255 255 255 / 0.8) !important; font-size: 1rem !important; line-height: 1.6 !important; text-align: left !important; hyphens: manual !important; }
 @media (max-width: 62.5em) { .uu2 .uu2-vision__liste { grid-template-columns: minmax(0, 1fr); } }
+
+/* ==========================================================================
+   67. Über uns › Geschichte, Mission und Vision, Langfristige Ausrichtung (16.12.2026, Wunsch Max)
+   Geschichte: Zeitstrahl mit drei Schritten (Punkt und Linie oben). Mission/Vision: zwei Blöcke im selben Stil wie die drei Spalten darunter.
+   Ausrichtung: nutzt die Karten der Werte (.uu2-werte__liste / .uu2-wert).
+   ========================================================================== */
+.uu2 .uu2-abschnitt__lede { max-width: 40rem; margin: 0 !important; color: #4a463f !important; font-size: 1.1rem !important; line-height: 1.65 !important; text-align: left !important; hyphens: manual !important; }
+.uu2 .uu2-geschichte h2, .uu2 .uu2-ausrichtung h2 { margin: 0 0 1rem !important; }
+.uu2 .uu2-ausrichtung .uu2-werte__liste { margin-top: clamp(2rem, 4vw, 2.75rem) !important; }
+.uu2 .uu2-zeit { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); margin: clamp(2.5rem, 5vw, 3.5rem) 0 0 !important; padding: 0 !important; list-style: none; }
+.uu2 .uu2-zeit::before { content: ""; position: absolute; left: 0; right: 0; top: 0.45rem; height: 2px; background: rgb(36 33 29 / 0.14); }
+.uu2 .uu2-zeit__schritt { position: relative; margin: 0 !important; padding: 2rem 0 0 !important; }
+.uu2 .uu2-zeit__schritt::marker { content: none; }
+.uu2 .uu2-zeit__schritt::before { content: ""; position: absolute; left: 0; top: 0; width: 0.95rem; height: 0.95rem; border-radius: 999px; background: var(--color-accent); box-shadow: 0 0 0 5px #f0eae5; }
+.uu2 .uu2-zeit__schritt:last-child::before { background: var(--color-core-black); }
+.uu2 .uu2-zeit__marke { margin: 0 0 0.5rem !important; color: #6a655f !important; font-size: 0.75rem !important; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.uu2 .uu2-zeit h3 { margin: 0 0 0.6rem !important; font-size: clamp(1.2rem, 1.8vw, 1.4rem) !important; line-height: 1.25 !important; }
+.uu2 .uu2-zeit p:not(.uu2-zeit__marke) { margin: 0 !important; color: #4a463f !important; font-size: 1rem !important; line-height: 1.6 !important; text-align: left !important; hyphens: manual !important; }
+.uu2 .uu2-vision h2 { margin-bottom: clamp(2rem, 4vw, 3rem) !important; }
+.uu2 .uu2-vision__paar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); }
+.uu2 .uu2-vision__paar > div { padding-top: 1.25rem; border-top: 2px solid var(--color-accent); }
+.uu2 .uu2-vision__paar h3 { margin: 0 0 0.5rem !important; color: var(--color-pure-white) !important; font-size: 1.1rem !important; line-height: 1.3 !important; }
+.uu2 .uu2-vision__paar p { max-width: 34rem; margin: 0 !important; color: rgb(255 255 255 / 0.85) !important; font-size: 1.1rem !important; line-height: 1.6 !important; text-align: left !important; hyphens: manual !important; }
+.uu2 .uu2-vision__zwischen { margin: clamp(2.5rem, 5vw, 3.5rem) 0 0 !important; color: rgb(255 255 255 / 0.7) !important; font-size: 0.75rem !important; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.uu2 .uu2-vision__zwischen + .uu2-vision__liste { margin-top: 1.25rem !important; }
+.uu2 .uu2-vision__liste li { border-top-color: rgb(255 255 255 / 0.25) !important; }
+@media (max-width: 62.5em) {
+  .uu2 .uu2-zeit, .uu2 .uu2-vision__paar { grid-template-columns: minmax(0, 1fr); }
+  .uu2 .uu2-zeit::before { left: 0.45rem; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
+  .uu2 .uu2-zeit__schritt { padding: 0 0 0 2.25rem !important; }
+}
