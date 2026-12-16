@@ -475,3 +475,8 @@ Die Seite ist neu aufgebaut, mit den gleichen Bausteinen wie die Fachbereich-Sei
 
 ### 58. Ablauf: neues Bild ganz oben
 Das Hauptbild der Seite «Ablauf mit ScaleZ» ist jetzt das von der Geschäftsleitung gewählte Foto: Menschen in Bewegung, verwischt (Pexels 33289065). Es ersetzt die zwei Fachkräfte an der Anlage. Wie bei den Fachbereichen ist es abgedunkelt, die Schrift ist weiss. Dateien: `hero-fk-ablauf-2000.webp` und `-1000.webp`.
+
+### 59. Startseite: neues grosses Anfangsbild
+- **Bild:** Ganz oben auf der Startseite steht jetzt das gleiche Bild wie auf «Ablauf mit ScaleZ»: Menschen in Bewegung, verwischt (Pexels 33289065). Es ersetzt das Foto von Kevin und Max hinter der Jobsuche.
+- **Technik:** Die Dateinamen (`assets/legacy/startseite/images/hero-team-*.webp`) bleiben gleich, weil das Skript der Startseite sie so lädt. Nur der Inhalt ist neu. Die Bildbeschreibung für Screenreader lautet jetzt «Menschen unterwegs in einem Bürogebäude».
+- **Zurück zum Teamfoto:** Die bisherigen Dateien liegen in `docs/backup/startseite/hero-kevin-max/`. Zurückkopieren genügt.
