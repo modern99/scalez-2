@@ -300,3 +300,10 @@ Die vier Sparten-Karten haben neue Fotos, die der Kunde ausgewählt hat. Alle st
 - Immobilien: Schlüssel mit Hausmodellen (Pexels 31424880).
 - Die Fotos liegen als `assets/images/berufe-sparte-{hochbau,tiefbau,architektur,immobilien}-1200.webp` im Projekt, je 35 bis 130 KB.
 - Der dunkle Verlauf ist oben heller, damit die Fotos besser wirken. Hinter der Schrift bleibt er dunkel, auf dem Handy etwas kräftiger.
+
+### 34. Bauwesen: Berufe mit Führungsstufen nach Kundenvorgabe
+- **Hochbau:** Bauingenieur entfernt, er steht bei Planung und Architektur.
+- **Führungsstufen:** Hochbau, Tiefbau sowie Planung und Architektur enden jetzt gleich: Teamleiter, Abteilungsleiter, Bereichsleiter, Leiter Hochbau, Leiter Tiefbau oder Leiter Architektur. Diese Stufen ersetzen die bisherige Sammelzeile «Abteilungsleiter, Leiter Bau und Bereichsleiter».
+- **Planung und Architektur:** Bauherrenvertretung entfernt.
+- **Immobilien:** Teamleiter ergänzt.
+- Die Anzahl auf den Karten ist angepasst: 11, 11, 13 und 6 Berufe.
