@@ -784,3 +784,12 @@ Texte, Eckdaten, Links und strukturierte Daten (JobPosting) sind unverändert. G
 ### 98. «Jetzt bewerben» füllt die Stelle aus, Steuerrechner-Karte auf 2026
 - **Job-Detailseiten:** «Jetzt bewerben» und «Lebenslauf hochladen» führen jetzt direkt zum Formular auf /fachkraefte/bewerben/ (Anker `#bewerbung`), nicht an den Seitenanfang. Der Stellentitel geht im Link mit (`?stelle=Projektleiter%20Gebäudeautomation`). Das neue Skript `assets/js/stelle-vorauswahl.js` trägt ihn ins Feld «Position» ein, mit dem Hinweis «Übernommen aus der Stellenanzeige. Du kannst es ändern.» Ohne JavaScript bleibt das Feld leer, das Formular funktioniert trotzdem. Es gilt für alle 28 Stellen.
 - **Steuerrechner, «Das Wichtigste in Kürze», Karte «Kantone»:** Sie nannte noch Werte aus dem Steuerjahr 2024 (Zug CHF 5'630, Neuenburg CHF 18'210). Jetzt stehen dort die Werte aus dem Quellensteuertarif 2026, gleich wie in der Kantonsliste und im Rechner: Zug rund CHF 4'430, Solothurn rund CHF 14'800.
+
+### 99. Steuerrechner: alle Zahlen geprüft, Luzern korrigiert
+- **Geprüft am 16.12.2026:** Jede Zahl auf der Seite wurde mit dem Rechner und den Quellen abgeglichen: AHV/IV/EO 5,3 %, ALV 1,1 % bis CHF 148'200, BVG-Werte, Kantonsliste, Karte «Kantone», CHF 6'400 Sozialabzüge bei CHF 100'000. Alles entspricht dem Stand 2026.
+- **Fehler korrigiert:** In der Kantonsliste stand Luzern mit CHF 11'280. Laut Rechner (Quellensteuertarif 2026) sind es CHF 12'070 (12,07 %). Luzern steht jetzt zwischen Thurgau und Appenzell Ausserrhoden. Die übrigen 18 Kantone stimmen mit dem Rechner überein.
+- **Wichtig für Quentin, Umstellung auf 2027 im Januar:** Ab 1.1.2027 gelten neue Werte. Die ESTV veröffentlicht die Quellensteuertarife 2027 seit dem 3.12.2026 gestaffelt nach Kanton, Zürich ist laut ESTV-Mitteilungen bis 14.12. noch nicht dabei. Sobald alle Kantone da sind:
+  1. Tarifdateien nach `assets/data/steuerrechner/2027/` legen und in `assets/js/steuerrechner.js` `JAHR = 2027` setzen.
+  2. BVG-Werte anpassen (Bundesrat 2.10.2026, laut Fachseiten, bitte auf Fedlex bestätigen): Eintrittsschwelle 23'040 (bisher 22'680), Koordinationsabzug 26'880 (26'460), oberer Grenzbetrag 92'160 (90'720), minimaler koordinierter Lohn neu 1/8 der Maximalrente.
+  3. AHV/IV/EO- und ALV-Sätze für 2027 beim BSV prüfen.
+  4. Kantonsliste und Karte «Kantone» neu rechnen und alle «2026» auf der Seite auf «2027» setzen.
