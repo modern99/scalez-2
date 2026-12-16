@@ -23,7 +23,6 @@
   <!-- Module aus Modulbibliothek 1 (Kontrast-Korrekturen, alles unter .module-demo) und 2 (Scroll-Animation, Klassen mb2-) -->
   <link rel="stylesheet" href="../assets/css/modul-bibliothek-1-kontrast.css">
   <script src="../assets/js/module-scroll-pin.js" defer></script>
-  <script src="../assets/js/abschluss-voll.js" defer></script>
   <script src="../assets/js/scroll-reveal.js" defer></script>
   <!-- <link rel="icon" href="../favicon.ico"> sobald das Favicon in public/ liegt -->
 
@@ -46,7 +45,7 @@
       "jobTitle": "Gründer & Geschäftsführer"
     }
   },
-  "dateModified": "2026-12-14",
+  "dateModified": "2026-12-16",
   "author": {
     "@type": "Person",
     "name": "Max Schönpflug",
@@ -258,93 +257,142 @@
   </header>
   <!-- HEADER:END -->
 
-  <main class="page-content" id="hauptinhalt">
-    <!-- Über uns auf Module umgebaut (08.12.2026). Hintergrundfolge: D W D (D Core Black, W Weiss).
-         Belegung: /channel_private/infoseiten-modul-belegung.md. Texte 1:1 aus dem Bestand, nichts dazugeschrieben. -->
+  <main class="page-content fk-fb-neu ul2 uu2" id="hauptinhalt">
+    <!-- ===== INHALT: komplett neu gestaltet am 16.12.2026 (Design «Alles Sand», gleiche Linie wie die übrigen neuen Seiten, Klasse .uu2). Texte 1:1 aus der Vorversion.
+         Neu: Dachzeilen, Knöpfe im Hero, Fotos aus dem Bestand (team-*), Zuständigkeit je Person (aus «Warum wir»). Roter Faden: Hero mit Team → Haltung → Werte → Köpfe → Gespräch. Vorversion: Git-Verlauf. -->
 
-    <!-- 0 Hero · Standard-Hero (hero--standard, STYLEGUIDE 3.7) mit den vier Werten als Punkte unten im Hero (Platz des Laufbands, Klasse hero--werte). Dachzeile «Über uns» entfällt (Rollo 11.12.2026). Texte 1:1 aus dem Bestand. -->
-    <section class="page-section page-section--highlight hero hero--standard hero--werte" aria-labelledby="seitentitel">
+    <!-- 0 Hero: links Titel und Einleitung, rechts Max und Kevin versetzt -->
+    <section class="page-section page-section--highlight hero hero--standard uu2-hero" aria-labelledby="seitentitel">
       <div class="page-section__inner">
-        <nav class="breadcrumb" aria-label="Brotkrumen">
+        <nav aria-label="Brotkrumen" class="breadcrumb">
           <ol class="breadcrumb__list">
             <li class="breadcrumb__item"><a class="breadcrumb__link" href="../">Start</a></li>
-            <li class="breadcrumb__item" aria-current="page">Über uns</li>
+            <li aria-current="page" class="breadcrumb__item">Über uns</li>
           </ol>
         </nav>
-        <h1 class="hero__title mb2-hero-mega__title" id="seitentitel">Jung. Hungrig. <span class="hero__title-accent">Verdammt gut.</span></h1>
-        <div class="mb2-hero-mega__row">
-          <div>
-            <p class="hero__lede">ScaleZ wurde gegründet, weil die Branche zu lange zu langweilig war. Wir machen das anders, ohne den Corporate-Muff, aber mit den Ergebnissen.</p>
-            <p class="hero__lede">Wir sind kein Konzern und wollen keiner sein. Unsere Grösse ist unsere Stärke: schnelle Entscheidungen, persönlicher Kontakt, null Bürokratie.</p>
+        <div class="uu2-hero__raster">
+          <div class="uu2-hero__text">
+            <p class="fk-bw-hero__eyebrow">Über uns</p>
+            <h1 class="hero__title uu2-hero__titel" id="seitentitel">Jung. Hungrig. <span>Verdammt gut.</span></h1>
+            <p class="hero__lede uu2-hero__lede">ScaleZ wurde gegründet, weil die Branche zu lange zu langweilig war. Wir machen das anders, ohne den Corporate-Muff, aber mit den Ergebnissen.</p>
+            <div class="action-row">
+              <a class="button button--primary button--large" href="#team">Das Team kennenlernen</a>
+              <a class="button button--secondary button--large" href="../kontakt/">Kontakt</a>
+            </div>
           </div>
-        </div>
-        <div class="hero-werte">
-          <p class="hero-werte__titel" id="werte-titel">Wofür wir stehen.</p>
-          <ol class="hero-werte__liste" aria-labelledby="werte-titel">
-            <li class="hero-werte__punkt"><span class="hero-werte__nr" aria-hidden="true">01</span><p class="hero-werte__name">Klartext</p><p>Wir sagen, wie es ist. Nicht, was andere hören wollen. Das spart allen Zeit.</p></li>
-            <li class="hero-werte__punkt"><span class="hero-werte__nr" aria-hidden="true">02</span><p class="hero-werte__name">Tempo</p><p>Wir sind schnell. Nicht hektisch sondern effizient. Jeder Tag zählt.</p></li>
-            <li class="hero-werte__punkt"><span class="hero-werte__nr" aria-hidden="true">03</span><p class="hero-werte__name">Augenhöhe</p><p>Ob CEO oder Berufseinsteiger: Jeder wird bei uns gleich behandelt.</p></li>
-            <li class="hero-werte__punkt"><span class="hero-werte__nr" aria-hidden="true">04</span><p class="hero-werte__name">Qualität</p><p>Masse können andere. Wir liefern die richtigen Leute, nicht die meisten.</p></li>
-          </ol>
+          <div class="uu2-hero__bilder" aria-hidden="true">
+            <img class="uu2-hero__bild uu2-hero__bild--1" src="../assets/images/team-max-frontal-720.webp" srcset="../assets/images/team-max-frontal-480.webp 480w, ../assets/images/team-max-frontal-720.webp 720w" sizes="(max-width: 60em) 50vw, 25vw" alt="" width="720" height="893" decoding="async">
+            <img class="uu2-hero__bild uu2-hero__bild--2" src="../assets/images/team-kevin-frontal-720.webp" srcset="../assets/images/team-kevin-frontal-480.webp 480w, ../assets/images/team-kevin-frontal-720.webp 720w" sizes="(max-width: 60em) 50vw, 25vw" alt="" width="720" height="929" decoding="async">
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 1 Team · Bestandslayout (Foto und Text versetzt untereinander) auf Weiss (W), je Person eine dunkle Karte (dark-panel). -->
-    <section class="page-section page-section--highlight team-section" aria-labelledby="team-titel">
+    <!-- 1 Haltung: grosse Aussage mit orangem Strich -->
+    <section class="page-section page-section--highlight uu2-haltung" aria-label="Unsere Haltung">
       <div class="page-section__inner">
-        <p class="eyebrow">Team</p>
+        <p class="rg2-eyebrow">Unsere Haltung</p>
+        <p class="uu2-haltung__satz">Wir sind kein Konzern und wollen keiner sein. Unsere Grösse ist unsere Stärke: schnelle Entscheidungen, persönlicher Kontakt, null Bürokratie.</p>
+      </div>
+    </section>
+
+    <!-- 2 Werte: vier Karten mit Nummer und orangem Strich -->
+    <section class="page-section page-section--highlight uu2-werte" aria-labelledby="werte-titel">
+      <div class="page-section__inner">
+        <p class="rg2-eyebrow">Werte</p>
+        <h2 id="werte-titel">Wofür wir stehen.</h2>
+        <ol class="uu2-werte__liste">
+          <li class="uu2-wert">
+            <span class="uu2-wert__nr" aria-hidden="true">01</span>
+            <h3>Klartext</h3>
+            <p>Wir sagen, wie es ist. Nicht, was andere hören wollen. Das spart allen Zeit.</p>
+          </li>
+          <li class="uu2-wert">
+            <span class="uu2-wert__nr" aria-hidden="true">02</span>
+            <h3>Tempo</h3>
+            <p>Wir sind schnell. Nicht hektisch sondern effizient. Jeder Tag zählt.</p>
+          </li>
+          <li class="uu2-wert">
+            <span class="uu2-wert__nr" aria-hidden="true">03</span>
+            <h3>Augenhöhe</h3>
+            <p>Ob CEO oder Berufseinsteiger: Jeder wird bei uns gleich behandelt.</p>
+          </li>
+          <li class="uu2-wert">
+            <span class="uu2-wert__nr" aria-hidden="true">04</span>
+            <h3>Qualität</h3>
+            <p>Masse können andere. Wir liefern die richtigen Leute, nicht die meisten.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3 Team: je Person grosses Foto und Text, versetzt. Anker #max-schoenpflug und #kevin-kigle bleiben (Autorenlinks). -->
+    <section class="page-section page-section--highlight uu2-team" id="team" aria-labelledby="team-titel">
+      <div class="page-section__inner">
+        <p class="rg2-eyebrow">Team</p>
         <h2 id="team-titel">Die Köpfe dahinter.</h2>
-        <div class="team-list" data-reveal>
-          <article class="team-person dark-panel" id="max-schoenpflug">
-            <img class="team-person__portrait" src="../assets/images/max-schoenpflug-portrait-zoom-900.webp" alt="Max Schönpflug - Founder von ScaleZ" width="900" height="900" loading="lazy" decoding="async">
-            <div class="team-person__text">
-              <p class="eyebrow">Founder</p>
-              <h3>Max Schönpflug</h3>
+        <div class="uu2-team__liste">
+        <article class="uu2-person" id="max-schoenpflug">
+          <figure class="uu2-person__bild">
+            <img src="../assets/images/team-max-im-buero-720.webp" srcset="../assets/images/team-max-im-buero-480.webp 480w, ../assets/images/team-max-im-buero-720.webp 720w" sizes="(max-width: 60em) 100vw, 40vw" alt="Max Schönpflug, Founder von ScaleZ, im Büro" width="720" height="1279" loading="lazy" decoding="async">
+          </figure>
+          <div class="uu2-person__text">
+            <p class="rg2-eyebrow">Founder</p>
+            <h3>Max Schönpflug</h3>
+            <p class="uu2-person__bereich">Bauwesen · Gebäudetechnik · Industrie &amp; Technik</p>
+            <div class="uu2-person__absaetze">
               <p>Ich habe hautnah miterlebt, wie es in der Branche zugeht und rasch erkannt, dass es deutlich besser geht. Vertrauensvoller, ehrlicher und direkter.</p>
               <p>Daraufhin wagte ich den Schritt zu ScaleZ, mit dem Anspruch, dass jeder Mensch und jedes Unternehmen einen Ansprechpartner verdient, der mitdenkt statt nur abarbeitet. Eine Person, die die Dinge klar anspricht, auch wenn es manchmal unbequem ist.</p>
-              <div class="action-row"><a class="button button--secondary button--large button--with-icon" href="https://www.linkedin.com/in/max-sch%C3%B6npflug-78478a20a/" target="_blank" rel="noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>LinkedIn<span class="visually-hidden"> von Max Schönpflug</span></a></div>
             </div>
-          </article>
-          <article class="team-person team-person--umgekehrt dark-panel" id="kevin-kigle">
-            <img class="team-person__portrait" src="../assets/images/kevin-kigle-frontal-quadrat-720.webp" alt="Kevin Kigle - Partner bei ScaleZ" width="720" height="720" loading="lazy" decoding="async">
-            <div class="team-person__text">
-              <p class="eyebrow">Partner</p>
-              <h3>Kevin Kigle</h3>
+          </div>
+        </article>
+        <article class="uu2-person uu2-person--umgekehrt" id="kevin-kigle">
+          <figure class="uu2-person__bild">
+            <img src="../assets/images/team-kevin-brennerei-720.webp" srcset="../assets/images/team-kevin-brennerei-480.webp 480w, ../assets/images/team-kevin-brennerei-720.webp 720w" sizes="(max-width: 60em) 100vw, 40vw" alt="Kevin Kigle, Partner bei ScaleZ, vor dem Büro" width="720" height="1279" loading="lazy" decoding="async">
+          </figure>
+          <div class="uu2-person__text">
+            <p class="rg2-eyebrow">Partner</p>
+            <h3>Kevin Kigle</h3>
+            <p class="uu2-person__bereich">Finanzwesen</p>
+            <div class="uu2-person__absaetze">
               <p>Ich kenne die Besetzung von Stellen aus drei Blickwinkeln. In der Personalabteilung eines Unternehmens, im Austausch mit den Fachabteilungen, die am Ende mit der neuen Person arbeiten und als Berater von aussen. Dabei ist mir aufgefallen, dass diese drei Seiten oft aneinander vorbeireden.</p>
-              <p>Mit ScaleZ möchte ich das ändern und Klartext reden!</p>
-              <div class="action-row"><a class="button button--secondary button--large button--with-icon" href="https://www.linkedin.com/in/kevin-kigle/" target="_blank" rel="noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>LinkedIn<span class="visually-hidden"> von Kevin Kigle</span></a></div>
+              <p class="uu2-person__zitat">Mit ScaleZ möchte ich das ändern und Klartext reden!</p>
             </div>
-          </article>
+          </div>
+        </article>
         </div>
-        <!-- AUTORENZEILE:START autor="max" datum="2026-12-14" -->
+        <!-- AUTORENZEILE:START autor="max" datum="2026-12-16" -->
         <div class="page-autorenzeile">
           <img class="page-autorenzeile__bild" src="../assets/images/autor-max-160.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
           <p class="page-autorenzeile__text">
             <span class="page-autorenzeile__name">Autor: <a class="text-link" href="./" rel="author">Max Schönpflug</a>, Gründer und Headhunter bei ScaleZ</span>
-            <span class="page-autorenzeile__datum">Zuletzt aktualisiert <time datetime="2026-12-14">14. Dezember 2026</time></span>
+            <span class="page-autorenzeile__datum">Zuletzt aktualisiert <time datetime="2026-12-16">16. Dezember 2026</time></span>
           </p>
         </div>
         <!-- AUTORENZEILE:END -->
       </div>
     </section>
 
-    <!-- 4 Abschluss · Partial partials/contact-hero-end.html (D, ganzer Bildschirm Core Black). Titel ohne Fachbereich, Pfade für /ueber-uns/. Skript abschluss-voll.js steht im head. -->
-    <section class="page-section page-section--highlight page-section--finale-voll mb2 mb2-kontakt" data-finale-bildschirm aria-labelledby="abschluss-titel">
+    <!-- ABSCHLUSS (16.12.2026): gleicher Block wie auf allen neuen Seiten (.fk-schritt), Titel, Text und Knöpfe wie bisher -->
+    <section class="page-section page-section--highlight fk-schritt-bereich" aria-labelledby="abschluss-titel">
       <div class="page-section__inner">
-        <div class="mb2-contact mb2-contact--kevin">
-          <div class="mb2-contact__intro">
-            <figure class="mb2-contact__kevin" data-mb2-anim="scale">
-              <img class="mb2-contact__kevin-bild" src="../assets/images/max-telefon-icon-450.webp" alt="Max Schönpflug, Gründer von ScaleZ" width="450" height="450" loading="lazy" decoding="async">
-              <figcaption class="mb2-contact__kevin-name"><strong>Max Schönpflug</strong>Gründer und Headhunter</figcaption>
-            </figure>
-            <div><h2 class="mb2-contact__title" id="abschluss-titel">Bereit für deinen nächsten Schritt?</h2><p class="mb2-contact__text">Lade deinen Lebenslauf hoch oder buch direkt ein kurzes Gespräch. Wir melden uns persönlich bei dir.</p></div>
+        <div class="fk-schritt">
+          <figure class="fk-schritt__person">
+            <img src="../assets/images/max-telefon-icon-450.webp" alt="Max Schönpflug, Gründer von ScaleZ" width="450" height="450" loading="lazy" decoding="async">
+            <figcaption><strong>Max Schönpflug</strong>Gründer und Headhunter</figcaption>
+          </figure>
+          <div class="fk-schritt__text">
+            <h2 id="abschluss-titel">Bereit für deinen nächsten Schritt?</h2>
+            <p>Lade deinen Lebenslauf hoch oder buch direkt ein kurzes Gespräch. Wir melden uns persönlich bei dir.</p>
           </div>
-          <div class="mb2-contact__actions"><a class="mb2-action mb2-action--primary" data-mb2-anim="right" href="../fachkraefte/bewerben/">Lebenslauf hochladen</a><a class="mb2-action" data-mb2-anim="right" href="../kontakt/">Termin buchen</a></div>
+          <div class="fk-schritt__knoepfe">
+            <a class="button button--primary button--large" href="../fachkraefte/bewerben/">Lebenslauf hochladen</a>
+            <a class="button button--secondary button--large" href="../kontakt/">Termin buchen</a>
+          </div>
         </div>
       </div>
     </section>
-
+    <!-- ===== ENDE INHALT ===== -->
 </main>
 
   <!-- FOOTER:START -->

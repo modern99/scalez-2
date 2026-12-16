@@ -659,3 +659,12 @@ Die Lohnübersicht auf allen vier Unternehmens-Fachbereichsseiten (Bauwesen, Geb
 - **Einleitung:** Der Satz unter dem Titel ist auf allen vier Seiten gleich.
 - **Handy:** «Immobilienbewirtschaftung» wird sauber getrennt (auch auf der Fachkräfte-Seite).
 - **Zurücknehmen:** HTML der vier Seiten aus Git zurückholen.
+
+### 83. Über uns: komplett neu gestaltet
+Die Seite `/ueber-uns/` hat jetzt dieselbe Linie wie die übrigen neuen Seiten. Alle Texte sind 1:1 übernommen. Die Fotos kommen aus dem Bestand.
+- **Hero (dunkel):** Links «Jung. Hungrig. Verdammt gut.», die zweite Zeile in Orange, darunter die Einleitung mit orangem Strich und die Knöpfe «Das Team kennenlernen» und «Kontakt». Rechts stehen Max und Kevin als zwei versetzte Porträts.
+- **Unsere Haltung:** Der Satz «Wir sind kein Konzern …» steht gross als eigene Aussage.
+- **Wofür wir stehen.:** Die vier Werte (Klartext, Tempo, Augenhöhe, Qualität) sind Karten mit Nummer und orangem Strich, die letzte dunkel. Sie stehen nicht mehr klein im Hero.
+- **Die Köpfe dahinter.:** Max und Kevin haben je ein grosses Foto (Max im Büro, Kevin vor dem Büro), Rolle, Name, ein Kärtchen mit ihren Fachbereichen und ihren Text. Die Anordnung wechselt (Bild links, Bild rechts). Kevins Satz «Mit ScaleZ möchte ich das ändern und Klartext reden!» ist mit orangem Strich hervorgehoben. Die Sprungmarken #max-schoenpflug und #kevin-kigle bleiben.
+- **Abschluss:** Derselbe Block mit Max wie überall, Titel, Text und Knöpfe wie bisher.
+- **Zurücknehmen:** Abschnitt 48 in `design-sand.css` löschen, HTML aus Git zurückholen.
