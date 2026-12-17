@@ -1463,3 +1463,23 @@ Die Inhalte sind unverändert, die Gestaltung ist neu. Neue Farben gibt es nicht
 - **Geprüft:**
   - Markierung auf «Warum wir» (1, 4, 7) und auf dem Ablauf (5, 8, 9) richtig.
   - Keine Konsolenfehler, keine fehlenden Bilder, kein Überlauf, keine Kontrastprobleme. Tests 11/11.
+
+### 154. IndexNow: Bing und andere Suchmaschinen erfahren Änderungen sofort
+- **Was es bringt:** Wenn eine Stelle neu ist, ein Artikel erscheint oder eine Seite sich ändert, meldet die Website das direkt an IndexNow. Bing (und damit die ChatGPT-Suche und Copilot), Yandex, Seznam, Naver und Yep holen die Seite dann innert Minuten bis Stunden statt erst nach Tagen. Google nimmt an IndexNow nicht teil, dort reicht die Sitemap.
+- **Wie es funktioniert:**
+  1. Beim Bauen auf Netlify (nur Produktion) rechnet `tools/build.mjs` für jede Seite der Sitemap einen Fingerabdruck aus (`dist/indexnow.json`). Er vergleicht ihn mit dem Stand, der gerade live ist, und schreibt die neuen, geänderten und entfernten Seiten in `dist/indexnow-melden.json`. Beim ersten Mal sind das alle Seiten.
+  2. Nach jedem erfolgreichen Deploy ruft Netlify automatisch die Funktion `netlify/functions/deploy-succeeded.mjs` auf. Sie schickt diese Liste an `api.indexnow.org`.
+  3. Der Schlüssel liegt als Datei `f08d75c11f392f1adf55d937645d640f.txt` im Hauptordner. So prüfen die Suchmaschinen, dass die Meldung wirklich von scale-z.ch kommt. Die Datei nicht löschen.
+- **Sicherungen:** Die Funktion meldet nichts
+  - bei Vorschauen und Branch-Deploys,
+  - solange die Website nicht unter www.scale-z.ch läuft,
+  - solange die Website noch «noindex» sendet (heute so in `_headers`).
+  Sie startet also von selbst beim Livegang, ohne dass jemand etwas einschalten muss.
+- **Für Quentin:** In Netlify prüfen, ob der Build-Befehl `node tools/build.mjs` ist, der Veröffentlichungsordner `dist` und der Funktionsordner `netlify/functions` (Standard). Nach dem ersten Live-Deploy im Log der Funktion «deploy-succeeded» nachsehen. Dort steht zum Beispiel «133 Seiten gemeldet, Antwort 200». Danach in Bing Webmaster Tools unter «IndexNow» kontrollieren.
+- **Nebenbei:**
+  - `netlify/` und `OFFENE-PUNKTE.md` werden nicht mehr auf die Website kopiert.
+  - Im Kopf von `build.mjs` stand noch «Cloudflare», das ist zu «Netlify» korrigiert.
+- **Geprüft:**
+  - Build lokal (0 Meldungen) und als Produktion (133 Seiten, erster Stand).
+  - Die Funktion ist mit simulierten Antworten in allen Fällen getestet: Vorschau, noindex, falsche Domain, nichts geändert und 2 Seiten gemeldet.
+  - Neuer automatischer Test, 12/12 bestanden. Eine echte Meldung an IndexNow wurde noch nicht geschickt.

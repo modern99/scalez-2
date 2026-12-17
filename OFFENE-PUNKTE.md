@@ -25,7 +25,7 @@ Reihenfolge: zuerst A (ohne das funktioniert der Livegang nicht), dann B bis E.
 |---|-----|-----|
 | B1 | **Google Search Console** einrichten (Domain bestätigen), `sitemap.xml` einreichen, nach 1–2 Wochen Fehler unter «Seiten» und «Stellenanzeigen» prüfen | Q einrichten, M Zugang |
 | B2 | **Bing Webmaster Tools** einrichten und Sitemap einreichen. ChatGPT-Suche und Copilot nutzen den Bing-Index | Q |
-| B3 | **IndexNow** einschalten (Bing/Yandex erfahren neue und geänderte Seiten sofort, gut für die Stellen). Noch offen: ja oder nein | M entscheidet, Q baut |
+| B3 | **IndexNow** ist eingebaut (ÄNDERUNGEN.md Nr. 154) und startet von selbst, sobald A1 und A3 erledigt sind. Quentin prüft nur in Netlify: Build-Befehl `node tools/build.mjs`, Veröffentlichungsordner `dist`, Funktionsordner `netlify/functions` (Standard). Nach dem ersten Deploy im Funktions-Log von «deploy-succeeded» nachsehen | Q prüfen |
 | B4 | **Google-Unternehmensprofil** (Google Maps) vollständig ausfüllen: Kategorie «Personalvermittlung», Adresse, Öffnungszeiten, Website, Fotos, Leistungen. Wöchentlich einen kurzen Beitrag | M |
 | B5 | **Google-Bewertungen** aktiv sammeln: nach jeder erfolgreichen Vermittlung beide Seiten um eine Bewertung bitten (Link per WhatsApp/Mail) und jede Bewertung beantworten | M |
 | B6 | Google-Stellenanzeigen testen: in der Search Console bzw. mit dem «Test für Rich-Suchergebnisse» eine Stelle prüfen | Q |
@@ -64,4 +64,4 @@ Bereits erledigt: `robots.txt` lässt alle KI-Crawler zu, `llms.txt` ist da, str
 ## E. Noch offen aus unseren Runden
 
 - Pull Request für Quentin, sobald Max «fertig» sagt.
-- IndexNow ja/nein (siehe B3).
+- IndexNow: entschieden und eingebaut (siehe B3).

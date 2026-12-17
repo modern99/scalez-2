@@ -1,6 +1,6 @@
 /* build.mjs: baut aus content/ die fertigen Seiten für Stellen und Blog.
 
-   node tools/build.mjs              ganze Website nach dist/ (so veröffentlicht Cloudflare sie)
+   node tools/build.mjs              ganze Website nach dist/ (so veröffentlicht Netlify sie), dazu die IndexNow-Liste
    node tools/build.mjs --hier       schreibt Stellen- und Blogseiten direkt in diesen Ordner (Vorschau, auch abgelaufene Stellen)
    node tools/build.mjs --vergleich  schreibt nichts, vergleicht mit den Seiten in diesem Ordner
    Zusatz: --stichtag=JJJJ-MM-TT     rechnet mit diesem Tag statt mit heute
@@ -12,11 +12,12 @@ import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BASIS, BRANCHEN, FACHBEREICHE, chf, esc, heuteCH, istOffen, jobPosting, lohnKurz, lohnLang, pensumText, pruefeStelle, verlaengert } from '../lib/job-schema.mjs';
 import { KANTONE, NACHBARN, rechne, steuerDaten } from '../lib/steuer.mjs';
+import { fingerabdruck, geaendert, sitemapPfade } from '../lib/indexnow.mjs';
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ORG = `${BASIS}/#organization`;
 /* alles, was nicht auf die Website gehört */
-const NICHT_AUSLIEFERN = new Set(['.git', '.github', '.claude', '.gitignore', 'content', 'vorlagen', 'lib', 'tools', 'dist', 'node_modules', 'CLAUDE.md', 'STYLEGUIDE.md', 'ÄNDERUNGEN.md', 'README.md']);
+const NICHT_AUSLIEFERN = new Set(['.git', '.github', '.claude', '.gitignore', 'content', 'vorlagen', 'lib', 'tools', 'dist', 'node_modules', 'netlify', 'OFFENE-PUNKTE.md', 'CLAUDE.md', 'STYLEGUIDE.md', 'ÄNDERUNGEN.md', 'README.md']);
 const AUTOREN = {
   max: { name: 'Max Schönpflug', rolle: 'Managing Partner bei ScaleZ', beruf: 'Managing Partner', zeile: 'Managing Partner', alt: 'Max Schönpflug, Managing Partner bei ScaleZ', bild: 'assets/images/max-schoenpflug-portrait-450.webp' },
   kevin: { name: 'Kevin Kigle', rolle: 'Managing Director bei ScaleZ', beruf: 'Managing Director', zeile: 'Managing Director', alt: 'Kevin Kigle, Managing Director bei ScaleZ', bild: 'assets/images/kevin-kigle-portrait-gross-450.webp' }
@@ -560,7 +561,30 @@ function schreibe(ziel, seiten) {
   return neu;
 }
 
-function los() {
+/* IndexNow (lib/indexnow.mjs): Fingerabdrücke aller Sitemap-Seiten und die Liste der Änderungen seit dem letzten Livestand.
+   Nur auf Netlify in der Produktion (CONTEXT=production) wird der Livestand abgeholt, sonst bleibt die Liste leer. */
+async function indexnowDateien(dist) {
+  const seiten = {};
+  for (const p of sitemapPfade(readFileSync(join(dist, 'sitemap.xml'), 'utf8'), BASIS)) {
+    const datei = join(dist, p, 'index.html');
+    if (existsSync(datei)) seiten[p] = fingerabdruck(readFileSync(datei, 'utf8'));
+  }
+  const erstellt = new Date().toISOString();
+  writeFileSync(join(dist, 'indexnow.json'), JSON.stringify({ erstellt, seiten }));
+  let pfade = [], hinweis = 'kein Produktions-Build, nichts zu melden';
+  if (process.env.CONTEXT === 'production') {
+    try {
+      const r = await fetch(`${BASIS}/indexnow.json`, { signal: AbortSignal.timeout(10000), headers: { 'Cache-Control': 'no-cache' } });
+      if (r.status === 404) { pfade = geaendert(null, seiten); hinweis = 'erster Stand, alle Seiten'; }
+      else if (r.ok) { pfade = geaendert((await r.json()).seiten, seiten); hinweis = 'geändert seit dem letzten Livestand'; }
+      else hinweis = `Livestand nicht lesbar (${r.status}), nichts gemeldet`;
+    } catch (f) { hinweis = `Livestand nicht erreichbar (${f.message}), nichts gemeldet`; }
+  }
+  writeFileSync(join(dist, 'indexnow-melden.json'), JSON.stringify({ erstellt, hinweis, pfade }));
+  return `IndexNow: ${pfade.length} Seiten zum Melden (${hinweis}).`;
+}
+
+async function los() {
   const arg = process.argv.slice(2), hat = (n) => arg.includes(n);
   const stichtag = arg.find((a) => a.startsWith('--stichtag='))?.slice(11) || heuteCH();
   if (!/^\d{4}-\d{2}-\d{2}$/.test(stichtag)) throw new Error('Stichtag bitte als JJJJ-MM-TT');
@@ -583,8 +607,10 @@ function los() {
   }
   schreibe(dist, seiten);
   const lose = loseLinks(dist);
+  const indexnow = await indexnowDateien(dist);
   console.log(`dist/ fertig (Stichtag ${stichtag}): ${stellen.length} Stellen, ${artikel.length} Artikel.`);
   if (abgelaufen.length) console.log(`Abgelaufen, nicht auf der Website: ${abgelaufen.map((j) => j.slug).join(', ')}`);
   if (lose.length) console.log(`Hinweis, Links führen jetzt auf die Übersicht:\n- ${lose.join('\n- ')}`);
+  console.log(indexnow);
 }
-if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === process.argv[1].replace(/\//g, sep).toLowerCase()) los();
+if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === process.argv[1].replace(/\//g, sep).toLowerCase()) los().catch((f) => { console.error(f.message); process.exitCode = 1; });

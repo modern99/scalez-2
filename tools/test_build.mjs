@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { fuelle, klartext, pruefeArtikel } from './build.mjs';
 import { jobPosting, pruefeStelle, verlaengert } from '../lib/job-schema.mjs';
 import { rechne, steuerDaten } from '../lib/steuer.mjs';
+import { SCHLUESSEL, geaendert, melden, sitemapPfade } from '../lib/indexnow.mjs';
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), '..');
 const stelle = () => JSON.parse(readFileSync(join(WURZEL, 'content/jobs/projektleiter-gebaeudeautomation.json'), 'utf8'));
@@ -116,4 +117,16 @@ test('Build: fehlende Angaben stoppen ihn mit klarer Meldung', () => {
 test('Build: zweiter Lauf ändert nichts', () => {
   const k = kopie();
   try { k.baue('--hier'); assert.match(k.baue('--hier'), /^0 von/); k.baue('--vergleich'); } finally { k.weg(); }
+});
+
+test('IndexNow: nur Geändertes melden, Schlüsseldatei vorhanden', async () => {
+  assert.deepEqual(geaendert(null, { '/b/': '2', '/a/': '1' }), ['/a/', '/b/']); /* erster Stand: alles */
+  assert.deepEqual(geaendert({ '/a/': '1', '/b/': '2', '/weg/': '3' }, { '/a/': '1', '/b/': 'x', '/neu/': '4' }), ['/b/', '/neu/', '/weg/']);
+  assert.deepEqual(sitemapPfade('<loc>https://www.scale-z.ch/</loc><loc>https://www.scale-z.ch/jobs/x/</loc><loc>https://fremd.ch/y/</loc>', 'https://www.scale-z.ch'), ['/', '/jobs/x/']);
+  assert.equal(readFileSync(join(WURZEL, `${SCHLUESSEL}.txt`), 'utf8').trim(), SCHLUESSEL);
+  let gesendet;
+  const status = await melden('https://www.scale-z.ch', ['/', '/jobs/x/'], { abrufen: async (url, o) => { gesendet = { url, ...JSON.parse(o.body) }; return { status: 202 }; } });
+  assert.deepEqual(status, [202]);
+  assert.equal(gesendet.host, 'www.scale-z.ch');
+  assert.deepEqual(gesendet.urlList, ['https://www.scale-z.ch/', 'https://www.scale-z.ch/jobs/x/']);
 });
