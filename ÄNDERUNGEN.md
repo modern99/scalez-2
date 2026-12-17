@@ -1408,3 +1408,15 @@ Die Inhalte sind unverändert, die Gestaltung ist neu. Neue Farben gibt es nicht
 - **Geprüft:**
   - Ablauf beider Seiten, alle acht Fachbereichsseiten und die Leistungsseite auf Desktop und Handy: keine Konsolenfehler, keine fehlenden Bilder, kein Überlauf, keine Kontrastprobleme.
   - Tests 11/11.
+
+### 150. «Warum reichen Stelleninserate oft nicht aus?» neu, Platzhalter entfernt, Porträt von Max korrigiert
+- **Unternehmen › Warum wir, «Warum reichen Stelleninserate oft nicht aus?»:**
+  - Der graue Platzhalter für ein Zitat von Max ist entfernt. Auf der ganzen Website gibt es jetzt keinen sichtbaren Platzhalter mehr, die internen Modulbibliotheken ausgenommen.
+  - Statt der dunklen Sektion stehen jetzt auf Sand links Titel und Einleitung, der Wortlaut ist wie vorher.
+  - Rechts steht eine Karte mit einer Gegenüberstellung. Oben hell und zurückhaltend «Stelleninserat: Erreicht nur Menschen, die gerade aktiv suchen.» Unten dunkel «Direktansprache durch ScaleZ» mit dem bisherigen Satz und den drei Beispielen aus der Einleitung (Projektleiter Gebäudeautomation, Bauherrenvertreterin, CFO) als Chips.
+  - Es gibt keine neuen Aussagen.
+- **Kleines Porträt von Max** (Unternehmen › Ablauf neben der Navigation, Unternehmen › Leistungen bei «Was ist in jeder Suche enthalten?»): Statt des Ganzkörperfotos aus dem Büro, bei dem das Gesicht im Kreis klein und am Rand war, steht jetzt dasselbe Porträt wie in der Autorenzeile unten auf den Seiten (`autor-max-160.webp`), mit dem Gesicht mittig.
+- **Technisch:** Abschnitt 83 in `design-sand.css` ist neu, die alten Regeln `.uw2-inserate` sind entfernt.
+- **Geprüft:**
+  - Warum wir, Leistungen und Ablauf (Unternehmen) auf Desktop und Handy: keine Konsolenfehler, keine fehlenden Bilder, kein Überlauf, keine Kontrastprobleme.
+  - Tests 11/11.

@@ -2927,11 +2927,6 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 .uw2 .fk-bw-hero .action-row { margin-top: 0.5rem; }
 .uw2 .ul2-kurz__text .lede { margin-bottom: 0 !important; }
 /* Inserate (dunkel) */
-.uw2 .uw2-inserate .ul2-markt__raster { align-items: start; }
-.uw2-inserate__rechts { display: grid; gap: 1.25rem; }
-.uw2 .uw2-inserate__satz { margin: 0 !important; padding-left: 1.1rem; border-left: 2px solid var(--color-accent); color: var(--color-pure-white) !important; font-size: clamp(1.1rem, 1.6vw, 1.35rem); font-weight: 500; line-height: 1.5; }
-.uw2 .uw2-inserate .content-placeholder { border-color: rgb(255 255 255 / 0.25); background: rgb(255 255 255 / 0.04); }
-.uw2 .uw2-inserate .content-placeholder__text { color: rgb(255 255 255 / 0.75) !important; }
 /* Unterschiede: 4 x 2 Karten */
 .uw2-karten { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 0; padding: 0; list-style: none; }
 .uw2-karte { position: relative; display: flex; flex-direction: column; gap: 0.6rem; padding: 1.6rem 1.5rem 1.7rem; border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); }
@@ -3799,7 +3794,7 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
      Zahlen, Dachzeilen, Kacheln mit Links, grosse Schrift. Listenpunkte nur, wenn sie selbst nur Text enthalten (sonst würde der Blocksatz
      an Titel in Kacheln vererbt, z.B. «Alles für Fachkräfte im Überblick»). */
   /* Einleitungen (.lede) sind immer Fliesstext */
-  main p.lede, main :is(p, dd, figcaption, li:not([class]):not(:has(p, div, h2, h3, h4, img, button, figure, ul, ol, a[class]:only-child, a[class*="button"]))):not(.fk-bw-leer__text, .job-detail__note, .job-detail__contact, .uu2-vergleich *, .uu3-vs *, .ba3-kurz *, .ba3-quellen *, .ab3-person *, .ab4-person *, .ul3-wahl *, .ul3-umfang__tafel *, .ab3-schritt__titel *, .ab3-schritt__teil *, .ab4 *, .kr4 *, .karriere-gut *, .lohn-tipps *, .fk-warum *, [class*="titel"], [class*="title"], [class*="name"], [class*="wert"], [class*="role"], [class*="rolle"], [class*="eyebrow"], [class*="label"], [class*="datum"], [class*="date"], [class*="pill"], [class*="kopf"], [class*="head"], [class*="meta"], [class*="kicker"], [class*="aussage"], [class*="zitat__autor"], [class*="author"], [class*="lohn"], [class*="wort"], [class*="__satz"], [class*="chip"], [class*="__zeit"], [class*="zitat"], [class*="wahl__hinweis"], .fk-leistung__fuss > p, .uw2-karte--aktion > p, [class*="haken"] > li, [class*="punkte"] > li, .breadcrumb *, nav *) {
+  main p.lede, main :is(p, dd, figcaption, li:not([class]):not(:has(p, div, h2, h3, h4, img, button, figure, ul, ol, a[class]:only-child, a[class*="button"]))):not(.fk-bw-leer__text, .job-detail__note, .job-detail__contact, .uu2-vergleich *, .uu3-vs *, .ba3-kurz *, .ba3-quellen *, .ab3-person *, .ab4-person *, .ul3-wahl *, .uw3-vergleich *, .ul3-umfang__tafel *, .ab3-schritt__titel *, .ab3-schritt__teil *, .ab4 *, .kr4 *, .karriere-gut *, .lohn-tipps *, .fk-warum *, [class*="titel"], [class*="title"], [class*="name"], [class*="wert"], [class*="role"], [class*="rolle"], [class*="eyebrow"], [class*="label"], [class*="datum"], [class*="date"], [class*="pill"], [class*="kopf"], [class*="head"], [class*="meta"], [class*="kicker"], [class*="aussage"], [class*="zitat__autor"], [class*="author"], [class*="lohn"], [class*="wort"], [class*="__satz"], [class*="chip"], [class*="__zeit"], [class*="zitat"], [class*="wahl__hinweis"], .fk-leistung__fuss > p, .uw2-karte--aktion > p, [class*="haken"] > li, [class*="punkte"] > li, .breadcrumb *, nav *) {
     text-align: justify !important;
     text-justify: inter-word;
     -webkit-hyphens: auto !important;
@@ -4183,7 +4178,7 @@ main .ko2-hero__titel > span { display: inline; }
 .ab4-nav__liste a[aria-current] { border-left-color: var(--color-accent); color: var(--color-core-black); font-weight: 600; }
 .ab4-nav__liste a[aria-current] span { color: var(--color-core-black); }
 .ab4-person { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr); gap: 0.9rem; align-items: center; margin: 0; padding: 0.9rem; border-radius: 1.1rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); }
-.ab4-person img { display: block; width: 3.75rem; height: 3.75rem; border-radius: 50%; object-fit: cover; object-position: 50% 14%; }
+.ab4-person img { display: block; width: 3.75rem; height: 3.75rem; border-radius: 50%; object-fit: cover; object-position: 50% 50%; } /* Porträt wie in der Autorenzeile (autor-max-160.webp), Gesicht mittig */
 .ab4-person figcaption { color: #5d5850; font-size: 0.85rem; line-height: 1.45; }
 .ab4-person figcaption strong { display: block; color: var(--color-core-black); }
 .ab4-person figcaption .text-link { display: inline-block; margin-top: 0.3rem; font-weight: 600; }
@@ -4274,3 +4269,25 @@ main .ko2-hero__titel > span { display: inline; }
   .ul3-umfang__feld, .ul3-umfang__feld:nth-child(n) { border-right: 0; border-bottom: 1px solid rgba(36, 33, 29, 0.1); }
   .ul3-umfang__feld:last-child { border-bottom: 0; }
 }
+
+
+/* 83. Unternehmen › Warum wir, «Warum reichen Stelleninserate oft nicht aus?» neu (17.12.2026, Wunsch Max «komplett neu, ohne Platzhalter»)
+   Vorher: dunkle Sektion mit Satz und grauem Platzhalter für ein Zitat. Jetzt auf Sand: links Titel und Einleitung, rechts eine Gegenüberstellung
+   in einer Karte, oben hell und zurückhaltend «Stelleninserat», unten dunkel «Direktansprache durch ScaleZ» mit drei Beispielrollen als Chips. */
+.uw3-inserate__raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.uw3-inserate__text h2 { margin-bottom: 0 !important; }
+.uw3-inserate__text .lede { margin-top: 1.5rem !important; }
+.uw3-vergleich { border-radius: 1.25rem; overflow: hidden; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); }
+.uw3-vergleich__zeile { padding: clamp(1.5rem, 3vw, 2.25rem); }
+.uw2 .uw3-vergleich__label { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.6rem !important; color: #6f6a64 !important; font-size: 0.6875rem !important; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.uw3-vergleich__label::before { content: ""; width: 0.6rem; height: 0.6rem; border-radius: 50%; border: 2px solid #a39d95; }
+.uw2 .uw3-vergleich__aussage { margin: 0 !important; color: #6f6a64 !important; font-size: clamp(1.1rem, 1.8vw, 1.3rem) !important; line-height: 1.45 !important; text-align: left !important; hyphens: manual !important; }
+.uw3-vergleich__zeile--scalez { background: var(--color-core-black); }
+.uw2 .uw3-vergleich__zeile--scalez .uw3-vergleich__label { color: var(--color-accent) !important; }
+.uw3-vergleich__zeile--scalez .uw3-vergleich__label::before { border-color: var(--color-accent); background: var(--color-accent); }
+.uw2 .uw3-vergleich__zeile--scalez .uw3-vergleich__aussage { color: var(--color-pure-white) !important; }
+.uw2 .uw3-vergleich__bsp-titel { margin: 1.5rem 0 0.6rem !important; color: rgb(255 255 255 / 0.6) !important; font-size: 0.75rem !important; font-weight: 600; }
+.uw3-vergleich__bsp { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 !important; padding: 0 !important; list-style: none; }
+.uw2 .uw3-vergleich__bsp li { margin: 0 !important; padding: 0.4rem 0.85rem !important; border: 1px solid rgb(255 255 255 / 0.22); border-radius: 999px; color: var(--color-pure-white) !important; font-size: 0.85rem !important; line-height: 1.3 !important; }
+.uw3-vergleich__bsp li::before, .uw3-vergleich__bsp li::marker { content: none !important; }
+@media (max-width: 59.99em) { .uw3-inserate__raster { grid-template-columns: minmax(0, 1fr); } }
