@@ -1,0 +1,75 @@
+# ScaleZ
+
+> ScaleZ ist eine Personalvermittlung (Headhunter) aus Zürich für Festanstellungen in vier Fachbereichen: Bauwesen, Gebäudetechnik, Industrie & Technik und Finanzwesen. Tätig in der ganzen Deutschschweiz, persönlich geführt von Max Schönpflug (Managing Partner) und Kevin Kigle (Managing Director). Für Fachkräfte ist die Vermittlung kostenlos und diskret.
+
+ScaleZ GmbH, Frankentalerstrasse 54, 8049 Zürich, Schweiz. Telefon +41 79 704 60 00, E-Mail info@scale-z.ch.
+Arbeitsweise: ein fester Ansprechpartner vom ersten Gespräch bis zum Vertrag, wenige geprüfte Profile statt Massenversand, Profile nur mit Zustimmung der Fachkraft.
+
+## Für Fachkräfte
+- [Offene Stellen](https://www.scale-z.ch/jobs/): 22 offene Festanstellungen mit Lohnangabe
+- [Jobwechsel mit ScaleZ](https://www.scale-z.ch/fachkraefte/): so begleitet ScaleZ Fachkräfte beim Jobwechsel
+- [Ablauf in 5 Schritten](https://www.scale-z.ch/fachkraefte/ablauf/)
+- [Lebenslauf senden](https://www.scale-z.ch/fachkraefte/bewerben/)
+- [FAQ für Fachkräfte](https://www.scale-z.ch/fachkraefte/faq/): Kosten, Diskretion, Lohn, Kündigung
+- [Ratgeber](https://www.scale-z.ch/fachkraefte/ratgeber/): Lohn, Bewerbung, Kündigung in der Schweiz
+
+## Steuerrechner Schweiz 2026
+- [Steuerrechner](https://www.scale-z.ch/fachkraefte/steuerrechner/): Nettolohn nach AHV, ALV, Pensionskasse und Steuern für alle 26 Kantone, mit den offiziellen Quellensteuertarifen der ESTV
+- [Steuern Kanton Zug](https://www.scale-z.ch/fachkraefte/steuerrechner/zug/): Platz 1 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 4'430 Steuern und CHF 84'757 netto pro Jahr
+- [Steuern Kanton Schwyz](https://www.scale-z.ch/fachkraefte/steuerrechner/schwyz/): Platz 2 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 5'970 Steuern und CHF 83'217 netto pro Jahr
+- [Steuern Kanton Zürich](https://www.scale-z.ch/fachkraefte/steuerrechner/zuerich/): Platz 3 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 8'950 Steuern und CHF 80'237 netto pro Jahr
+- [Steuern Kanton Nidwalden](https://www.scale-z.ch/fachkraefte/steuerrechner/nidwalden/): Platz 4 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 9'380 Steuern und CHF 79'807 netto pro Jahr
+- [Steuern Kanton Uri](https://www.scale-z.ch/fachkraefte/steuerrechner/uri/): Platz 5 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 10'050 Steuern und CHF 79'137 netto pro Jahr
+- [Steuern Kanton Appenzell Innerrhoden](https://www.scale-z.ch/fachkraefte/steuerrechner/appenzell-innerrhoden/): Platz 6 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 10'390 Steuern und CHF 78'797 netto pro Jahr
+- [Steuern Kanton Aargau](https://www.scale-z.ch/fachkraefte/steuerrechner/aargau/): Platz 7 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 10'700 Steuern und CHF 78'487 netto pro Jahr
+- [Steuern Kanton Obwalden](https://www.scale-z.ch/fachkraefte/steuerrechner/obwalden/): Platz 8 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 10'790 Steuern und CHF 78'397 netto pro Jahr
+- [Steuern Kanton Graubünden](https://www.scale-z.ch/fachkraefte/steuerrechner/graubuenden/): Platz 9 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 10'850 Steuern und CHF 78'337 netto pro Jahr
+- [Steuern Kanton Schaffhausen](https://www.scale-z.ch/fachkraefte/steuerrechner/schaffhausen/): Platz 10 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 11'210 Steuern und CHF 77'977 netto pro Jahr
+- [Steuern Kanton Luzern](https://www.scale-z.ch/fachkraefte/steuerrechner/luzern/): Platz 11 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 11'280 Steuern und CHF 77'907 netto pro Jahr
+- [Steuern Kanton Glarus](https://www.scale-z.ch/fachkraefte/steuerrechner/glarus/): Platz 12 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 11'480 Steuern und CHF 77'707 netto pro Jahr
+- [Steuern Kanton Thurgau](https://www.scale-z.ch/fachkraefte/steuerrechner/thurgau/): Platz 13 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 11'620 Steuern und CHF 77'567 netto pro Jahr
+- [Steuern Kanton Appenzell Ausserrhoden](https://www.scale-z.ch/fachkraefte/steuerrechner/appenzell-ausserrhoden/): Platz 14 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 12'310 Steuern und CHF 76'877 netto pro Jahr
+- [Steuern Kanton Wallis](https://www.scale-z.ch/fachkraefte/steuerrechner/wallis/): Platz 15 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 12'430 Steuern und CHF 76'757 netto pro Jahr
+- [Steuern Kanton St. Gallen](https://www.scale-z.ch/fachkraefte/steuerrechner/st-gallen/): Platz 16 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 12'470 Steuern und CHF 76'717 netto pro Jahr
+- [Steuern Kanton Tessin](https://www.scale-z.ch/fachkraefte/steuerrechner/tessin/): Platz 17 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 13'100 Steuern und CHF 76'087 netto pro Jahr
+- [Steuern Kanton Genf](https://www.scale-z.ch/fachkraefte/steuerrechner/genf/): Platz 18 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 13'310 Steuern und CHF 75'877 netto pro Jahr
+- [Steuern Kanton Basel-Stadt](https://www.scale-z.ch/fachkraefte/steuerrechner/basel-stadt/): Platz 19 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 13'430 Steuern und CHF 75'757 netto pro Jahr
+- [Steuern Kanton Basel-Landschaft](https://www.scale-z.ch/fachkraefte/steuerrechner/basel-landschaft/): Platz 20 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 13'470 Steuern und CHF 75'717 netto pro Jahr
+- [Steuern Kanton Waadt](https://www.scale-z.ch/fachkraefte/steuerrechner/waadt/): Platz 21 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 13'790 Steuern und CHF 75'397 netto pro Jahr
+- [Steuern Kanton Bern](https://www.scale-z.ch/fachkraefte/steuerrechner/bern/): Platz 22 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 14'300 Steuern und CHF 74'887 netto pro Jahr
+- [Steuern Kanton Solothurn](https://www.scale-z.ch/fachkraefte/steuerrechner/solothurn/): Platz 23 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 14'800 Steuern und CHF 74'387 netto pro Jahr
+- [Steuern Kanton Freiburg](https://www.scale-z.ch/fachkraefte/steuerrechner/freiburg/): Platz 24 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 14'970 Steuern und CHF 74'217 netto pro Jahr
+- [Steuern Kanton Jura](https://www.scale-z.ch/fachkraefte/steuerrechner/jura/): Platz 25 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 15'620 Steuern und CHF 73'567 netto pro Jahr
+- [Steuern Kanton Neuenburg](https://www.scale-z.ch/fachkraefte/steuerrechner/neuenburg/): Platz 26 von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF 15'830 Steuern und CHF 73'357 netto pro Jahr
+
+## Fachbereiche
+- [Jobs Bauwesen](https://www.scale-z.ch/fachkraefte/fachbereiche/bauwesen/): Bauleitung, Polier, Tiefbau, Architektur
+- [Jobs Gebäudetechnik](https://www.scale-z.ch/fachkraefte/fachbereiche/gebaeudetechnik/): Elektro, HLKS, Gebäudeautomation
+- [Jobs Industrie & Technik](https://www.scale-z.ch/fachkraefte/fachbereiche/industrie-technik/): Automation, SPS, Maschinenbau
+- [Jobs Finanzwesen](https://www.scale-z.ch/fachkraefte/fachbereiche/finance/): Buchhaltung, Treuhand, Controlling
+
+## Für Unternehmen
+- [Fachkräfte finden](https://www.scale-z.ch/unternehmen/): Headhunting für Festanstellungen
+- [Leistungen](https://www.scale-z.ch/unternehmen/leistungen/)
+- [Ablauf Suchmandat](https://www.scale-z.ch/unternehmen/ablauf/)
+- [Warum ScaleZ](https://www.scale-z.ch/unternehmen/warum-wir/)
+- [FAQ für Unternehmen](https://www.scale-z.ch/unternehmen/faq/): Kosten, Garantie, Diskretion, Dauer
+
+## Über ScaleZ
+- [Über uns](https://www.scale-z.ch/ueber-uns/): Geschichte, Team, Arbeitsweise, Mission und Vision
+- [Bewertungen](https://www.scale-z.ch/fachkraefte/bewertungen/)
+- [Kontakt](https://www.scale-z.ch/kontakt/)
+
+## Blog
+- [Tiefbau Zürich 2026 Lohn und Karriere als Bauleiter](https://www.scale-z.ch/blog/tiefbau-zuerich-karriere-lohn-2026/): Bauleiter im Tiefbau verdienen in Zürich meist CHF 90'000 bis 115'000, Projektleiter CHF 95'000 bis 135'000. Die Stufen und was den Sprung ausmacht.
+- [Lohnverhandlung Schweiz so verhandelst du deinen Lohn richtig](https://www.scale-z.ch/blog/gehalt-verhandeln-schweiz/): So bereitest du deine Lohnverhandlung in der Schweiz vor, nennst die richtige Zahl und holst mehr heraus als nur den Grundlohn. Ehrlich und konkret.
+- [Lohn Projektleiter Gebäudeautomation Schweiz 2026](https://www.scale-z.ch/blog/lohn-projektleiter-gebaeudeautomation-schweiz/): Projektleiter Gebäudeautomation verdienen in der Schweiz meist CHF 90'000 bis 125'000, in Senior- und Leitungsrollen bis über 160'000. Mit Quellen.
+- [Lohn Elektroinstallateur und Elektroplaner Schweiz 2026](https://www.scale-z.ch/blog/loehne-elektrobranche-schweiz-2026/): Als Elektroinstallateur EFZ verdienst du meist CHF 64'000 bis 88'000 im Jahr. Dazu alle Löhne 2026 für Elektroplaner, Projektleiter und Sicherheitsberater.
+- [Fachkräftemangel Schweiz 2026 welche Berufe wirklich gesucht sind](https://www.scale-z.ch/blog/fachkraeftemangel-schweiz-2026-berufe/): Gesundheit, Bauführung, Technik und Elektro bleiben 2026 Mangelberufe. Im Büro und in der IT gibt es mehr Bewerbende als Stellen. Was das für dich heisst.
+- [GAV Elektro 2026 Mindestlöhne bis 2029 im Überblick](https://www.scale-z.ch/blog/gav-elektrobranche-2026-2029/): Elektroinstallateur EFZ ab CHF 4'500, nach einem Branchenjahr CHF 5'000. Alle GAV Mindestlöhne 2026 bis 2029, Spesen, Ferien und wer nicht unterstellt ist.
+- [Warum sollten wir ausgerechnet Dich einstellen?](https://www.scale-z.ch/blog/warum-sollten-wir-ausgerechnet-dich-einstellen/): Warum sollten wir ausgerechnet Dich einstellen? Das ist die überheblichste Frage, die man in einem Bewerbungsgespräch stellen kann.
+- [12 Jahre Erfahrung. Aber bitte nicht über 29.](https://www.scale-z.ch/blog/12-jahre-erfahrung-aber-nicht-ueber-29/): Ein Unternehmen sucht jemanden mit 12 Jahren Erfahrung - Bedingung: nicht älter als 29. Vier Sprachen, vier Programme, sofort einsatzbereit, günstig. Und wundert sich, warum die Stelle seit einem halben Jahr offen ist.
+- [Es hat gematcht. Nein, das hier ist keine Dating-App.](https://www.scale-z.ch/blog/es-hat-gematcht/): Eine Fachkraft, die seit Monaten unterfordert war. Eine Firma, die seit Monaten die falsche Person gesucht hat. Beide wussten nichts voneinander - bis wir sie verbunden haben.
+- [2025 war das beste Lohnjahr seit 2009 - zumindest auf dem Papier.](https://www.scale-z.ch/blog/lohnjahr-2025-baugewerbe-realitaetscheck/): Reallohnplus von 1,6 Prozent, der stärkste Anstieg seit 16 Jahren - die Schlagzeilen feiern das historische Lohnjahr. Am Bau kommt davon fast nichts an.
+- [2,9 Prozent Arbeitslosigkeit - klingt gut. Ist aber keine gute Nachricht.](https://www.scale-z.ch/blog/arbeitslosenquote-sinkt-realitaetscheck/): Die Arbeitslosenquote sinkt auf 2,9 Prozent - die Schlagzeile klingt nach Entspannung. Die SECO-Zahlen vom 6. Juli erzählen darunter eine ganz andere Geschichte.
+- [Die eine Frage, vor der Arbeitgeber wirklich Angst haben](https://www.scale-z.ch/blog/die-frage-vor-der-arbeitgeber-angst-haben/): Am Ende eines Gesprächs fragen die meisten nach Ferientagen oder Homeoffice. Es gibt eine Frage, die viel mehr über einen Arbeitgeber verrät - und fast niemand stellt sie.
