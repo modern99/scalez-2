@@ -1420,3 +1420,22 @@ Die Inhalte sind unverändert, die Gestaltung ist neu. Neue Farben gibt es nicht
 - **Geprüft:**
   - Warum wir, Leistungen und Ablauf (Unternehmen) auf Desktop und Handy: keine Konsolenfehler, keine fehlenden Bilder, kein Überlauf, keine Kontrastprobleme.
   - Tests 11/11.
+
+### 151. «Warum wir» (Unternehmen): Direktansprache, Unterschiede und Vergleich überarbeitet
+- **«Warum reichen Stelleninserate oft nicht aus?»**
+  - Die Karte rechts beginnt jetzt auf genau derselben Höhe wie die Dachzeile links (vorher etwas höher), so dass beide Spalten oben bündig sind.
+  - Die Karte ist verständlicher formuliert.
+    - Oben: «Mit einem Stelleninserat: Sie warten auf Bewerbungen. Es melden sich nur Menschen, die gerade aktiv suchen.»
+    - Unten, dunkel: «Mit ScaleZ: Wir warten nicht auf Bewerbungen, sondern gehen auf die Fachkräfte zu.» Danach folgen drei nummerierte Schritte: finden (auch wenn sie nicht suchen), persönlich ansprechen, zeigen, warum sich der Wechsel lohnt.
+  - Die Rollen-Chips sind weg, die Beispiele stehen weiterhin in der Einleitung links.
+- **«Was unterscheidet ScaleZ von einer grossen Personalberatung?»**
+  - Statt acht gleich grosser Karten mit Blocksatz gibt es eine weisse Tafel mit sieben Zeilen: links die Nummer und der Titel gross, rechts der Erklärtext kleiner und grau, damit er nicht im Vordergrund steht.
+  - Der Knopf «Kostenlose Markteinschätzung anfordern» steht im hellen Fuss der Tafel.
+  - Die Texte sind unverändert.
+- **«ScaleZ und klassische Personalberatung im Vergleich»**
+  - Statt zweier getrennter Blöcke (schwarz und weiss) und Merkmalen in Grossbuchstaben gibt es eine einzige weisse Tabelle.
+  - Die Spalte ScaleZ ist hell hinterlegt, mit orangem Haken und fettem Text. Die Spalte «Andere Personalberatungen» ist grau mit Strich.
+  - Auf dem Handy wird jede Zeile zum Block: das Merkmal als Titel, darunter «ScaleZ» und «Andere Personalberatungen» jeweils mit kleiner Bezeichnung.
+  - Die Inhalte sind unverändert.
+- **Technisch:** CSS-Abschnitt 84 ist neu, die alten Regeln `.uw2-karte` sind entfernt, und die Vergleichsregeln in Abschnitt 83 sind angepasst.
+- **Geprüft:** «Warum wir» auf Desktop und Handy: keine Konsolenfehler, keine fehlenden Bilder, kein Überlauf, keine Kontrastprobleme. Tests 11/11.

@@ -2928,15 +2928,6 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 .uw2 .ul2-kurz__text .lede { margin-bottom: 0 !important; }
 /* Inserate (dunkel) */
 /* Unterschiede: 4 x 2 Karten */
-.uw2-karten { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 0; padding: 0; list-style: none; }
-.uw2-karte { position: relative; display: flex; flex-direction: column; gap: 0.6rem; padding: 1.6rem 1.5rem 1.7rem; border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); }
-.uw2-karte::before { content: ""; position: absolute; left: 1.5rem; top: 0; width: 3rem; height: 3px; background: var(--color-accent); }
-.uw2 .uw2-karte__nr { color: var(--color-accent); font-size: 0.75rem; font-weight: 700; }
-.uw2 .uw2-karte h3 { margin: 0 !important; font-size: 1.12rem !important; line-height: 1.3 !important; }
-.uw2 .uw2-karte p { margin: 0 !important; color: #4a463f; font-size: 0.93rem; line-height: 1.6; }
-.uw2 .uw2-karte--aktion { justify-content: space-between; gap: 1.5rem; background: var(--color-core-black); border-color: var(--color-core-black); }
-.uw2 .uw2-karte--aktion p { color: var(--color-pure-white) !important; font-size: 1.15rem; font-weight: 600; line-height: 1.4; }
-.uw2 .uw2-karte--aktion .button { white-space: normal; text-align: center; }
 /* Vergleich: lange Texte in der dunklen Spalte gut lesbar */
 .uw2 .ul2-tabelle td:nth-child(2) { font-weight: 500; }
 /* Stimmen */
@@ -2951,9 +2942,7 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
 .uw2 .uw2-review:first-child figcaption { color: rgb(255 255 255 / 0.7); border-top-color: rgb(255 255 255 / 0.15); }
 .uw2 .uw2-stimmen__notiz { margin: 1.25rem 0 0 !important; color: #5d5850 !important; font-size: 0.92rem; }
 .uw2 .ul2-faq .button { margin-top: 1.5rem; }
-@media (max-width: 74.99em) { .uw2-karten { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 59.99em) { .uw2-stimmen__raster { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 37.49em) { .uw2-karten { grid-template-columns: minmax(0, 1fr); } }
 
 
 /* ==========================================================================
@@ -3794,7 +3783,7 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
      Zahlen, Dachzeilen, Kacheln mit Links, grosse Schrift. Listenpunkte nur, wenn sie selbst nur Text enthalten (sonst würde der Blocksatz
      an Titel in Kacheln vererbt, z.B. «Alles für Fachkräfte im Überblick»). */
   /* Einleitungen (.lede) sind immer Fliesstext */
-  main p.lede, main :is(p, dd, figcaption, li:not([class]):not(:has(p, div, h2, h3, h4, img, button, figure, ul, ol, a[class]:only-child, a[class*="button"]))):not(.fk-bw-leer__text, .job-detail__note, .job-detail__contact, .uu2-vergleich *, .uu3-vs *, .ba3-kurz *, .ba3-quellen *, .ab3-person *, .ab4-person *, .ul3-wahl *, .uw3-vergleich *, .ul3-umfang__tafel *, .ab3-schritt__titel *, .ab3-schritt__teil *, .ab4 *, .kr4 *, .karriere-gut *, .lohn-tipps *, .fk-warum *, [class*="titel"], [class*="title"], [class*="name"], [class*="wert"], [class*="role"], [class*="rolle"], [class*="eyebrow"], [class*="label"], [class*="datum"], [class*="date"], [class*="pill"], [class*="kopf"], [class*="head"], [class*="meta"], [class*="kicker"], [class*="aussage"], [class*="zitat__autor"], [class*="author"], [class*="lohn"], [class*="wort"], [class*="__satz"], [class*="chip"], [class*="__zeit"], [class*="zitat"], [class*="wahl__hinweis"], .fk-leistung__fuss > p, .uw2-karte--aktion > p, [class*="haken"] > li, [class*="punkte"] > li, .breadcrumb *, nav *) {
+  main p.lede, main :is(p, dd, figcaption, li:not([class]):not(:has(p, div, h2, h3, h4, img, button, figure, ul, ol, a[class]:only-child, a[class*="button"]))):not(.fk-bw-leer__text, .job-detail__note, .job-detail__contact, .uu2-vergleich *, .uu3-vs *, .ba3-kurz *, .ba3-quellen *, .ab3-person *, .ab4-person *, .ul3-wahl *, .uw3-vergleich *, .uw3-tafel *, .uw3-vgl *, .ul3-umfang__tafel *, .ab3-schritt__titel *, .ab3-schritt__teil *, .ab4 *, .kr4 *, .karriere-gut *, .lohn-tipps *, .fk-warum *, [class*="titel"], [class*="title"], [class*="name"], [class*="wert"], [class*="role"], [class*="rolle"], [class*="eyebrow"], [class*="label"], [class*="datum"], [class*="date"], [class*="pill"], [class*="kopf"], [class*="head"], [class*="meta"], [class*="kicker"], [class*="aussage"], [class*="zitat__autor"], [class*="author"], [class*="lohn"], [class*="wort"], [class*="__satz"], [class*="chip"], [class*="__zeit"], [class*="zitat"], [class*="wahl__hinweis"], .fk-leistung__fuss > p, .uw2-karte--aktion > p, [class*="haken"] > li, [class*="punkte"] > li, .breadcrumb *, nav *) {
     text-align: justify !important;
     text-justify: inter-word;
     -webkit-hyphens: auto !important;
@@ -4274,7 +4263,7 @@ main .ko2-hero__titel > span { display: inline; }
 /* 83. Unternehmen › Warum wir, «Warum reichen Stelleninserate oft nicht aus?» neu (17.12.2026, Wunsch Max «komplett neu, ohne Platzhalter»)
    Vorher: dunkle Sektion mit Satz und grauem Platzhalter für ein Zitat. Jetzt auf Sand: links Titel und Einleitung, rechts eine Gegenüberstellung
    in einer Karte, oben hell und zurückhaltend «Stelleninserat», unten dunkel «Direktansprache durch ScaleZ» mit drei Beispielrollen als Chips. */
-.uw3-inserate__raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.uw3-inserate__raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; } /* oben bündig mit der Dachzeile (Wunsch Max «fluchten») */
 .uw3-inserate__text h2 { margin-bottom: 0 !important; }
 .uw3-inserate__text .lede { margin-top: 1.5rem !important; }
 .uw3-vergleich { border-radius: 1.25rem; overflow: hidden; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); }
@@ -4286,8 +4275,62 @@ main .ko2-hero__titel > span { display: inline; }
 .uw2 .uw3-vergleich__zeile--scalez .uw3-vergleich__label { color: var(--color-accent) !important; }
 .uw3-vergleich__zeile--scalez .uw3-vergleich__label::before { border-color: var(--color-accent); background: var(--color-accent); }
 .uw2 .uw3-vergleich__zeile--scalez .uw3-vergleich__aussage { color: var(--color-pure-white) !important; }
-.uw2 .uw3-vergleich__bsp-titel { margin: 1.5rem 0 0.6rem !important; color: rgb(255 255 255 / 0.6) !important; font-size: 0.75rem !important; font-weight: 600; }
-.uw3-vergleich__bsp { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 !important; padding: 0 !important; list-style: none; }
-.uw2 .uw3-vergleich__bsp li { margin: 0 !important; padding: 0.4rem 0.85rem !important; border: 1px solid rgb(255 255 255 / 0.22); border-radius: 999px; color: var(--color-pure-white) !important; font-size: 0.85rem !important; line-height: 1.3 !important; }
-.uw3-vergleich__bsp li::before, .uw3-vergleich__bsp li::marker { content: none !important; }
 @media (max-width: 59.99em) { .uw3-inserate__raster { grid-template-columns: minmax(0, 1fr); } }
+
+/* Direktansprache: drei Schritte statt Beispiel-Chips (17.12.2026, «verständlicher») */
+.uw3-vergleich__schritte { display: grid; gap: 0.75rem; margin: 1.4rem 0 0 !important; padding: 1.25rem 0 0 !important; list-style: none; border-top: 1px solid rgb(255 255 255 / 0.15); }
+.uw2 .uw3-vergleich__schritte li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); align-items: baseline; margin: 0 !important; color: rgb(255 255 255 / 0.85) !important; font-size: 0.98rem !important; line-height: 1.5 !important; text-align: left !important; }
+.uw3-vergleich__schritte li::before, .uw3-vergleich__schritte li::marker { content: none !important; }
+.uw3-vergleich__schritte span { color: var(--color-accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* 84. Unternehmen › Warum wir: «Was unterscheidet ScaleZ …» und Vergleich neu (17.12.2026, Wunsch Max «übersichtlicher, cleaner»)
+   a) Sieben Punkte als Zeilen einer weissen Tafel: links Nummer und Titel (gross, schwarz), rechts der Text (kleiner, grau), feine Linien.
+      Der Knopf steht im hellen Fuss der Tafel. Vorher: acht gleich gewichtete Karten mit Blocksatz.
+   b) Vergleich als eine weisse Tabelle: Spalte ScaleZ hell hinterlegt, Haken in Orange, Spalte «Andere» grau mit Strich.
+      Vorher: zwei getrennte Blöcke (dunkel/weiss) und Merkmale in Grossbuchstaben daneben. */
+.uw3-tafel { margin-top: var(--space-xl); border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); overflow: hidden; }
+.uw3-punkte { margin: 0; padding: 0 clamp(1.25rem, 3vw, 2.5rem); list-style: none; }
+.uw3-punkt { display: grid; grid-template-columns: 2.75rem minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 0 clamp(1rem, 3vw, 2.5rem); align-items: baseline; padding: clamp(1.15rem, 2vw, 1.5rem) 0; }
+.uw3-punkt + .uw3-punkt { border-top: 1px solid rgba(36, 33, 29, 0.12); }
+.uw3-punkt::before, .uw3-punkt::marker { content: none !important; }
+.uw3-punkt__nr { color: var(--color-accent); font-size: 0.875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.uw2 .uw3-punkt h3 { margin: 0 !important; color: var(--color-core-black) !important; font-size: clamp(1.1rem, 1.7vw, 1.3rem) !important; line-height: 1.3 !important; text-align: left !important; }
+.uw2 .uw3-punkt p { margin: 0 !important; color: #6f6a64 !important; font-size: 0.9rem !important; line-height: 1.6 !important; text-align: left !important; hyphens: manual !important; }
+.uw3-tafel__fuss { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: clamp(1.25rem, 2.5vw, 1.6rem) clamp(1.25rem, 3vw, 2.5rem); background: #f7f3ee; border-top: 1px solid rgba(36, 33, 29, 0.08); }
+.uw2 .uw3-tafel__fuss p { margin: 0 !important; color: var(--color-core-black) !important; font-size: 1.05rem !important; font-weight: 600; line-height: 1.4 !important; text-align: left !important; }
+.uw3-tafel__fuss .button { flex: none; }
+
+.uw3-vgl { margin-top: var(--space-xl); border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); overflow: hidden; }
+.uw3-vgl table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.uw3-vgl th, .uw3-vgl td { padding: 1.05rem clamp(1rem, 2.2vw, 1.75rem); border: 0; border-bottom: 1px solid rgba(36, 33, 29, 0.1); text-align: left !important; vertical-align: top; hyphens: manual !important; }
+.uw3-vgl tbody tr:last-child > * { border-bottom: 0; }
+.uw3-vgl thead th { padding-top: 1.4rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--color-core-black); color: #6f6a64; font-size: 0.95rem; font-weight: 600; }
+.uw3-vgl thead th:first-child { width: 24%; }
+.uw3-vgl__marke { display: inline-block; padding: 0.35rem 0.9rem; border-radius: 999px; background: var(--color-core-black); color: var(--color-pure-white); font-size: 0.95rem; font-weight: 700; }
+.uw3-vgl__oft { display: block; margin-top: 0.2rem; color: #6f6a64; font-size: 0.75rem; font-weight: 500; }
+.uw3-vgl tbody th { color: var(--color-core-black); font-size: 0.95rem; font-weight: 700; line-height: 1.4; }
+.uw3-vgl td { font-size: 0.95rem; line-height: 1.5; }
+.uw3-vgl .uw3-vgl__wir { background: #f7f3ee; }
+.uw3-vgl td.uw3-vgl__wir { position: relative; padding-left: calc(clamp(1rem, 2.2vw, 1.75rem) + 1.5rem); color: var(--color-core-black); font-weight: 600; }
+.uw3-vgl td.uw3-vgl__wir::before { content: ""; position: absolute; left: clamp(1rem, 2.2vw, 1.75rem); top: 1.3rem; width: 0.4rem; height: 0.75rem; border: solid var(--color-accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.uw3-vgl td.uw3-vgl__andere { position: relative; padding-left: calc(clamp(1rem, 2.2vw, 1.75rem) + 1.5rem); color: #6f6a64; }
+.uw3-vgl td.uw3-vgl__andere::before { content: ""; position: absolute; left: clamp(1rem, 2.2vw, 1.75rem); top: 1.65rem; width: 0.75rem; height: 2px; background: #a39d95; }
+@media (max-width: 59.99em) {
+  .uw3-punkt { grid-template-columns: 2.25rem minmax(0, 1fr); }
+  .uw3-punkt p { grid-column: 2; margin-top: 0.4rem !important; }
+  .uw3-tafel__fuss { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 47.99em) {
+  .uw3-vgl table, .uw3-vgl tbody, .uw3-vgl tr, .uw3-vgl th, .uw3-vgl td { display: block; width: auto; }
+  .uw3-vgl thead { display: none; }
+  .uw3-vgl tbody tr { padding: 0.4rem 0; border-bottom: 1px solid rgba(36, 33, 29, 0.12); }
+  .uw3-vgl tbody tr:last-child { border-bottom: 0; }
+  .uw3-vgl tbody th, .uw3-vgl td { border-bottom: 0 !important; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  .uw3-vgl tbody th { padding-top: 0.9rem; }
+  .uw3-vgl td { display: flex; flex-direction: column; }
+  .uw3-vgl td::after { content: attr(data-modell); display: block; order: -1; margin-bottom: 0.15rem; color: #6f6a64; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .uw3-vgl .uw3-vgl__wir { background: none; }
+  .uw3-vgl td.uw3-vgl__wir::before { top: 1.75rem; }
+  .uw3-vgl td.uw3-vgl__andere::before { top: 2.05rem; }
+  .uw3-tafel__fuss .button { align-self: stretch; justify-content: center; }
+}
