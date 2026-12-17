@@ -1449,3 +1449,17 @@ Die Inhalte sind unverändert, die Gestaltung ist neu. Neue Farben gibt es nicht
 - Der Knopf «Kostenlose Markteinschätzung anfordern» bleibt im Fuss der Tafel. Die Texte sind unverändert.
 - Auf dem Handy stehen Nummer, Titel und Text untereinander, alle bündig auf derselben Linie.
 - Geprüft auf Desktop und Handy: keine Konsolenfehler, keine fehlenden Bilder, kein Überlauf, keine Kontrastprobleme. Tests 11/11.
+
+### 153. «Was unterscheidet ScaleZ von einer grossen Personalberatung?» im Stil des Ablaufs
+- Die Tafel aus Eintrag 152 ist ersetzt. Der Bereich hat jetzt genau denselben Aufbau wie «Wie arbeitet ein Headhunter im Suchmandat?» auf Unternehmen › Ablauf, damit die Seiten zusammenpassen.
+  - **Links, mitlaufend:** die Liste «Sieben Unterschiede» mit den sieben Titeln als Sprunglinks. Der Punkt, der gerade gelesen wird, ist orange markiert. Darunter steht die Karte von Max mit Kontaktlink.
+  - **Rechts:** je Unterschied eine weisse Karte mit grosser oranger Nummer, Titel und Text.
+  - **Zum Schluss:** eine dunkle Karte mit «Wissen, worauf Sie sich einlassen, bevor Sie etwas unterschreiben.» und dem Knopf «Kostenlose Markteinschätzung anfordern».
+- **Handy:** Wie beim Ablauf ist die Liste ausgeblendet. Max steht oben, darunter folgen die Karten.
+- Die Texte sind unverändert.
+- **Technisch:**
+  - Bausteine `.ab4` aus Abschnitt 81, dazu der neue CSS-Abschnitt 85 für die Abschlusskarte. Die Regeln aus Eintrag 151/152 (`.uw3-punkt`, `.uw3-tafel`) sind entfernt.
+  - `ablauf-navi.js` arbeitet jetzt mit jeder Liste `.ab4-nav`. Mit `data-lesemarke="0.4"` wird bei kurzen Karten früher markiert, auf dem Ablauf bleibt alles wie bisher.
+- **Geprüft:**
+  - Markierung auf «Warum wir» (1, 4, 7) und auf dem Ablauf (5, 8, 9) richtig.
+  - Keine Konsolenfehler, keine fehlenden Bilder, kein Überlauf, keine Kontrastprobleme. Tests 11/11.
