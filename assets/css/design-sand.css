@@ -3830,3 +3830,11 @@ main .ko2-hero__titel > span { display: inline; }
 @media (max-width: 39.99em) { main .hero__title br.br-gross { display: none; } } /* Umbruch nur auf grossen Bildschirmen */
 /* Lange Hero-Titel der Unternehmen-Fachbereiche (SEO-Titel mit vielen Wörtern): auf dem Handy etwas kleiner, sonst 5 bis 6 Zeilen */
 @layer titel { @media (max-width: 39.99em) { main .fu2-hero__titel, main .ul2-hero__titel { font-size: 2rem !important; } } }
+
+/* 73. Startseite, Suchkarte im Hero (17.12.2026, Wunsch Max): «Job finden», «Fachkräfte finden» und «Jobs anzeigen» standen
+   linksbündig ohne Innenabstand, der erste Buchstabe klebte am Rand. Jetzt mittig mit etwas Innenabstand, wie bei einem Knopf üblich. */
+#legacy-startseite [role="group"][aria-label="Ich suche"] > button,
+#legacy-startseite form button[type="submit"] {
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+  padding-inline: 1rem; white-space: nowrap;
+}

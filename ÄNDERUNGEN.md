@@ -1073,3 +1073,14 @@ Korrektur Max: Der Blocksatz hatte sich auch auf Titel übertragen, z.B. die Kac
   - Die langen SEO-Titel der Unternehmen-Seiten sind 2 rem gross.
   - Lange Titel brechen dort ohne die zusätzlichen Computer-Umbrüche um (`br.br-gross`).
 - Alle Seiten geprüft: keine Fehler, kein Überlauf, Kontrast in Ordnung. Build `--vergleich` ist aktuell.
+
+### 133. Startseite: Knöpfe der Suchkarte zentriert, Jobs-Suche mit «Beruf oder Stichwort»
+- **Startseite, Suchkarte im Hero:**
+  - «Job finden», «Fachkräfte finden», «Jobs anzeigen» und «Fachkräfte anfragen» standen bisher linksbündig ohne Innenabstand. Der erste Buchstabe klebte dadurch am Rand.
+  - Die Beschriftungen stehen jetzt mittig im Knopf und haben links und rechts Innenabstand.
+  - Datei: `assets/css/design-sand.css`, Abschnitt 73.
+- **Jobs-Seite, Suchfeld:**
+  - Der Platzhalter heisst jetzt «Beruf oder Stichwort» statt «Beruf, Stichwort oder Ort».
+  - Den Ort gibt man im Feld rechts daneben ein.
+  - Datei: `jobs/index.html`.
+- Geprüft auf Computer und Handy: keine Konsolenfehler.
