@@ -1244,3 +1244,14 @@ Korrektur Max: Der Blocksatz hatte sich auch auf Titel übertragen, z.B. die Kac
 - **FAQ für Unternehmen:** Die bestehende Frage «In welchen Regionen sucht ihr?» hat zusätzlich den Knopf «Wo wir vermitteln».
 - **CSS:** Abschnitt 78.
 - **Geprüft:** Ablauf-Seiten, beide FAQ, Regionen, Jobs, ein Artikel und eine Kantonsseite: keine Fehler, kein Überlauf, Kontrast in Ordnung. Tests 11/11.
+
+### 142. «Wo wir vermitteln» wieder aus dem Menü, dafür mehr Regionen auf den Ablauf-Seiten
+- **Menü:** Der Punkt «Wo wir vermitteln» aus Eintrag 141 ist aus «Für Fachkräfte» und «Für Unternehmen» wieder entfernt, auf allen 109 Seiten. Wunsch von Max: Das Menü bleibt wie vorher.
+- **Ablauf-Seiten** (Fachkräfte und Unternehmen), Abschnitt «Wo wir Fachkräfte vermitteln»:
+  - Neben den 7 Regionen mit eigener Seite (weisse Punkte mit Link) stehen jetzt auch St. Gallen, Thurgau, Schaffhausen, Appenzell, Graubünden, Glarus, Schwyz, Uri, Obwalden und Nidwalden.
+  - Diese Regionen haben noch keine eigene Seite. Sie erscheinen deshalb als Punkte mit Rand, ohne Fläche und ohne Link (CSS Abschnitt 78b).
+  - Darunter steht wie bisher der Knopf «Alle Regionen ansehen».
+- **Unverändert:** Die Fragen mit Knopf in beiden FAQ bleiben.
+- **Geprüft:**
+  - Alle 102 öffentlichen Seiten sind von der Startseite aus mit höchstens zwei Klicks erreichbar.
+  - Keine Fehler, kein Überlauf.

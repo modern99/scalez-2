@@ -4041,3 +4041,5 @@ main .ko2-hero__titel > span { display: inline; }
 .wo2 .wo2-link:hover { border-color: var(--color-accent); }
 .wo2 .wo2-knopf { margin-top: 1.75rem; }
 .fq2-frage .fq2-frage__antwort p.wo2-faqknopf { margin: 1.25rem 0 0.25rem !important; padding-top: 0.25rem; text-align: left !important; }
+/* 78b. Weitere Regionen ohne eigene Seite: gleiche Form, ohne Fläche und ohne Link (17.12.2026) */
+.wo2 .wo2-punkt { display: inline-block; padding: 0.55rem 1rem; border: 1px solid rgba(36, 33, 29, 0.16); border-radius: 999px; color: var(--color-core-black); font-size: 0.92rem; font-weight: 500; }
