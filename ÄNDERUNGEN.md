@@ -1267,3 +1267,35 @@ Korrektur Max: Der Blocksatz hatte sich auch auf Titel übertragen, z.B. die Kac
 - **Immer aktuell:** Die Zeilen mit der Zahl der offenen Stellen erzeugt `tools/build.mjs`, zwischen den Markierungen `WO-REGIONEN` auf beiden Ablauf-Seiten.
 - **CSS:** Abschnitt 78 ersetzt, 78b entfällt.
 - **Geprüft:** keine Fehler, kein Überlauf. Tests 11/11.
+
+### 144. Alle 21 Blogartikel überarbeitet: Kurz gesagt, Fragen, Quellen, Knöpfe, Bilder
+- **Neu in jedem Artikel** (Vorlage `vorlagen/artikel.html`, Daten in `content/blog/<slug>.json`):
+  - **Kasten «Kurz gesagt»** oben (Feld `kurz`): 3 bis 4 Kernaussagen, sandfarben mit orangem Strich links.
+  - **«Häufige Fragen»** unten (Feld `fragen`): 3 Fragen zum Aufklappen, gleiche Optik wie die FAQ-Seiten. Geht zusätzlich als FAQPage-Daten an Google.
+  - **«Wie geht es weiter?»** (Feld `weiter`): 3 Knöpfe, z.B. «Lebenslauf senden», «Offene Stellen ansehen», «Netto vom Brutto berechnen».
+  - **«Quellen»** (Feld `quellen`): nummerierte Liste mit Herausgeber (BFS, SECO, ch.ch, Fedlex, EIT.swiss, UZH, SRF usw.). Alte Quellenabschnitte im Text sind dorthin verschoben.
+  - **Titelbild** von Pexels (freie Lizenz), 16:9, als `assets/images/blog/<slug>-1600.webp` und `-800.webp`. Auch die Blog-Karten zeigen das Bild.
+  - Inhaltsverzeichnis führt «Häufige Fragen» und «Quellen» mit.
+- **Texte:**
+  - Die 11 kurzen Artikel (unter 250 Wörter) auf rund 600 bis 680 Wörter ausgebaut, die übrigen gezielt ergänzt. Alle Originalabsätze bleiben stehen.
+  - Ergänzt wurde nur, was sich belegen lässt (OR, Gleichstellungsgesetz, BFS-Lohnstrukturerhebung, SECO, GAV-Lohnvereinbarung, LMV, Fachkräftemangel-Index 2026) oder allgemein gültige Praxistipps.
+  - Eigene ScaleZ-Zahl, wo sie passt: Wer über ScaleZ wechselt, verdient im Schnitt mehr als vorher, Bauwesen 12 %, Gebäudetechnik 11 %, Finanzwesen 14 %, Industrie & Technik 9 %. Steht auch in `llms.txt`.
+  - 2 bis 8 interne Links pro Artikel (Jobs, Bewerben, Steuerrechner, Fachbereiche, Regionen, andere Artikel).
+  - Schweizer Schreibweise: «…» statt „…“, keine Gedankenstriche.
+- **Korrekturen an bestehenden Aussagen:**
+  - «Was kostet ein Headhunter»: «marktüblich 20 bis 30 Prozent» ersetzt durch die belegte Spanne von Germany Trade & Invest (10 bis 25 %, Führungskräfte 20 bis 35 %).
+  - «Fachkräftemangel 2026»: Titel, Auszug und Einleitung auf den neuen Index vom 26.11.2026 (national 2 statt 4 Mangelberufe, Deutschschweiz 6). «Pflege» als ScaleZ-Bereich entfernt.
+  - «Löhne Elektrobranche»: Lehre Elektroinstallateur EFZ dauert 4 Jahre, nicht 3.
+  - «Realitätscheck Baulohn»: «fast 24'000» → «rund 24'000» (Differenz laut BFS CHF 408), «Median ist ein Durchschnittswert» → «Mittelwert: die eine Hälfte verdient mehr, die andere weniger».
+  - «Lohnjahr 2025»: «am Bau bleibt real fast nichts» stimmt nicht (Teuerung 0,2 %), neu «gut 1 Prozent, deutlich weniger als die 1,6 Prozent».
+  - Bei «12 Jahre Erfahrung» und «Lohn nach Vereinbarung» den ersten Absatz gestrichen, der die Einleitung wörtlich wiederholte.
+  - Titel mit fehlendem Doppelpunkt korrigiert (GAV, Lohnverhandlung, Tiefbau, Fachkräftemangel).
+- **Bitte noch prüfen (nicht belegt, stehen gelassen):**
+  - «Arbeitslosenquote»: «22'896 Langzeitarbeitslose, +31,8 %» (SECO-Monatsbericht Juni nicht abrufbar; Mai: 22'847).
+  - «Löhne Elektrobranche»: Kasten «rund 90'000 scheiden aus, etwa 75'000 rücken nach», CHF 5'182 Elektrokontrolleur, 5 bis 10 % Zuschlag Zürich/Zug/Genf, CHF 300 bis 800 für Spezialisierungen.
+  - «Gebäudeautomation» und «Tiefbau»: einzelne Inserate und Portalzahlen (Indeed, jobs.ch, jobup.ch) sind nicht mehr abrufbar.
+  - «Es hat gematcht»: «Viele Firmen besetzen Stellen diskret» ist Erfahrungswert.
+  - LMV-Details stammen aus einer Unia-Publikation, nicht aus dem Vertragstext.
+- **Bilder (Pexels-ID):** es-hat-gematcht 9870144, was-kostet 7731402, guten-personalvermittler 5439436, headhunter-unterschied 17797264, lohnt-sich 7256456, die-frage 5439141, drei-zeichen 5439368, immer-schneller 8636626, warum-sollten 5336956, gav 442160, loehne-elektro 27928760, gebaeudeautomation 39174676, tiefbau 8961146, fachkraeftemangel 30719069, 12-jahre 5439157, lohn-nach-vereinbarung 6368831, gehalt-verhandeln 18848926, realitaetscheck-baulohn 15406034, lohnjahr-2025 7054416, arbeitslosenquote 16368435, benzin 4212617. Fotoseite jeweils `https://www.pexels.com/de-de/foto/<ID>/`.
+- **Technik:** `tools/build.mjs` prüft die neuen Felder, schreibt `image`, `abstract`, `citation` und FAQPage ins Schema. CSS Abschnitt 79. Die Testkopie nimmt `assets/images/blog` mit.
+- **Geprüft:** alle 21 Artikel und die Blog-Übersicht auf Desktop und Handy: keine Konsolenfehler, keine fehlenden Bilder, kein Überlauf, keine Kontrastprobleme. Tests 11/11.

@@ -91,6 +91,11 @@ export function pruefeArtikel(a, kategorien) {
   if (a.bild && !a.bildAlt) f.push('Beschreibung zum Titelbild fehlt');
   for (const [, src] of (a.html || '').matchAll(/<img\b[^>]*\ssrc="([^"]*)"/gi)) if (!bildOk(src.replace(/^\//, ''))) f.push(`Bild im Text ${src} fehlt oder liegt nicht unter /assets/images/blog/`);
   if (/<img\b(?![^>]*\salt="[^"]+")[^>]*>/i.test(a.html || '')) f.push('Ein Bild im Text hat keine Beschreibung (alt)');
+  /* Zusätze (17.12.2026): Kurz gesagt, Fragen, Knöpfe, Quellen */
+  if (a.kurz && (!Array.isArray(a.kurz) || a.kurz.some((k) => typeof k !== 'string' || !k.trim()))) f.push('«Kurz gesagt» ist ungültig');
+  if (a.fragen && (!Array.isArray(a.fragen) || a.fragen.some((q) => !q.frage || !q.antwort))) f.push('Eine Frage hat keine Antwort');
+  if (a.weiter && (!Array.isArray(a.weiter) || a.weiter.length > 3 || a.weiter.some((w) => !w.text || !/^\/[a-z0-9\/-]*$/.test(w.href || '') || !['primary', 'secondary'].includes(w.art)))) f.push('Ein Knopf am Ende ist ungültig (Text, Pfad ab /, Art primary oder secondary)');
+  if (a.quellen && (!Array.isArray(a.quellen) || a.quellen.some((q) => !q.titel || !/^https:\/\/[^\s"<>]+$/.test(q.url || '')))) f.push('Eine Quelle ist ungültig (Titel und https-Adresse)');
   return f;
 }
 
@@ -168,13 +173,16 @@ function ankerId(text, vergeben) {
 }
 const BLOG_KARTE = `          <li class="blog-grid__item" data-blog-card data-kategorie="{{kategorie}}" data-id="{{slug}}">
             <article class="blog-card{{zusatz}}">
-              <p class="blog-card__pill">{{kategorieName}}</p>
+{{{bildHtml}}}              <p class="blog-card__pill">{{kategorieName}}</p>
               <h3 class="blog-card__title"><a class="blog-card__link" href="{{pfad}}{{slug}}/" data-blog-titel>{{titel}}</a></h3>
               <p class="blog-card__text" data-blog-text>{{auszug}}</p>
               <div class="ub2-karte__fuss"><p class="blog-card__date"><time datetime="{{publiziert}}">{{datum}}</time></p><span class="ub2-karte__lesen" aria-hidden="true">Lesen <span class="ub2-karte__pfeil">→</span></span></div>
             </article>
           </li>`;
-const blogKarte = (a, pfad, zusatz, katName) => fuelle(BLOG_KARTE, { ...a, pfad, zusatz, kategorieName: katName(a.kategorie), datum: datumDe(a.publiziert) });
+/* Kartenbild (17.12.2026): kleine Fassung «-800» neben dem Titelbild «-1600», sonst das Titelbild selbst */
+const kartenBild = (a) => { const klein = a.bild && a.bild.replace(/-1600\.(webp|jpe?g|png)$/, '-800.$1'); return a.bild ? (existsSync(join(WURZEL, klein)) ? klein : a.bild) : ''; };
+const blogKarte = (a, pfad, zusatz, katName) => fuelle(BLOG_KARTE, { ...a, pfad, zusatz, kategorieName: katName(a.kategorie), datum: datumDe(a.publiziert),
+  bildHtml: a.bild ? `              <img class="blog-card__bild" src="${pfad}../${kartenBild(a)}" alt="" width="800" height="450" loading="lazy" decoding="async">\n` : '' });
 
 /* Passende Stellen unter einem Artikel (16.12.2026, Wunsch Max): Wörter aus dem Stellentitel, die im Artikel vorkommen,
    zählen je nach Ort (Titel 4, Kurztext/Einleitung 2, Text 1); passt die Branche zu den Fachbereichen des Artikels, gibt es 2 dazu.
@@ -213,17 +221,26 @@ function artikelSeite(a, alle, vorlage, teile, katName, offene) {
   const text = a.html
     .replace(/<h2>([\s\S]*?)<\/h2>/g, (x, innen) => { const t = klartext(innen), id = ankerId(t, vergeben); inhalt.push({ id, text: t }); return `<h2 id="${id}">${innen}</h2>`; })
     .replace(/href="\/(?!\/)/g, 'href="../../').replace(/href="\.\.\/\.\.\/blog\//g, 'href="../').replace(/src="\/assets\//g, 'src="../../assets/').replace(/<img\b(?![^>]*\sloading=)/g, '<img loading="lazy" decoding="async"');
+  const fragen = a.fragen || [], quellen = a.quellen || [], weiter = (a.weiter || []).map((w) => ({ knopf: w.text, art: w.art, href: `../../${w.href.slice(1)}` }));
+  if (fragen.length) inhalt.push({ id: 'haeufige-fragen', text: 'Häufige Fragen' });
+  if (quellen.length) inhalt.push({ id: 'quellen', text: 'Quellen' });
   const andere = alle.filter((b) => b !== a), mehr = [...andere.filter((b) => b.kategorie === a.kategorie), ...andere.filter((b) => b.kategorie !== a.kategorie)].slice(0, 3);
   const schlagworte = a.fachbereiche.length ? { keywords: [...a.fachbereiche, katName(a.kategorie)].join(', ') } : {};
   const beitrag = {
     '@type': 'BlogPosting', '@id': `${url}#beitrag`, headline: a.titel, description: a.auszug, inLanguage: 'de-CH', datePublished: a.publiziert, dateModified: geaendert,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url }, url, articleSection: katName(a.kategorie), wordCount: woerter, timeRequired: `PT${minuten}M`,
     author: { '@type': 'Person', name: autor.name, url: `${BASIS}/ueber-uns/`, jobTitle: autor.beruf, image: `${BASIS}/${autor.bild}`, worksFor: { '@id': ORG } },
-    publisher: { '@id': ORG }, isPartOf: { '@type': 'Blog', '@id': `${BASIS}/blog/#blog`, name: 'ScaleZ Blog', url: `${BASIS}/blog/` }, ...schlagworte
+    publisher: { '@id': ORG }, isPartOf: { '@type': 'Blog', '@id': `${BASIS}/blog/#blog`, name: 'ScaleZ Blog', url: `${BASIS}/blog/` }, ...schlagworte,
+    ...(a.bild ? { image: { '@type': 'ImageObject', url: `${BASIS}/${a.bild}`, width: a.bildBreite || 1600, height: a.bildHoehe || 900 } } : {}),
+    ...(a.kurz?.length ? { abstract: a.kurz.join(' ') } : {}),
+    ...(quellen.length ? { citation: quellen.map((q) => ({ '@type': 'CreativeWork', name: q.titel, url: q.url, ...(q.herausgeber ? { publisher: { '@type': 'Organization', name: q.herausgeber } } : {}) })) } : {})
   };
+  const faq = fragen.length ? [{ '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: fragen.map((q) => ({ '@type': 'Question', name: q.frage, acceptedAnswer: { '@type': 'Answer', text: q.antwort } })) }] : [];
   return fuelle(vorlage, {
     ...teile, ...a, url, seitentitel, beschreibung: a.auszug, text, inhalt, hatInhalt: inhalt.length >= 5, geaendert, minuten,
-    schema: json({ '@context': 'https://schema.org', '@graph': [beitrag, krumen(url, ['Start', '/'], ['Blog', '/blog/'], [a.titel, `/blog/${a.slug}/`])] }),
+    schema: json({ '@context': 'https://schema.org', '@graph': [beitrag, krumen(url, ['Start', '/'], ['Blog', '/blog/'], [a.titel, `/blog/${a.slug}/`]), ...faq] }),
+    kurz: a.kurz || [], hatKurz: !!a.kurz?.length, fragen, hatFragen: fragen.length > 0, weiter, hatWeiter: weiter.length > 0,
+    quellen: quellen.map((q) => ({ quelle: q.titel, adresse: q.url, herausgeber: q.herausgeber ? [q.herausgeber] : [] })), hatQuellen: quellen.length > 0,
     kategorieName: katName(a.kategorie), autorName: autor.name, autorRolle: autor.rolle, autorZeile: autor.zeile, autorBild: autor.bild,
     kontakt, kontaktName: AUTOREN[kontakt].name, kontaktZeile: AUTOREN[kontakt].zeile, kontaktAlt: AUTOREN[kontakt].alt,
     publiziertDe: datumDe(a.publiziert), geaendertDe: datumDe(geaendert), mehr: mehr.map((b) => blogKarte(b, '../', '', katName)).join('\n'),
@@ -443,6 +460,7 @@ function llmsText(offene, artikel, { reihe, jahr }) {
 
 ScaleZ GmbH, Frankentalerstrasse 54, 8049 Zürich, Schweiz. Telefon +41 79 704 60 00, E-Mail info@scale-z.ch.
 Arbeitsweise: ein fester Ansprechpartner vom ersten Gespräch bis zum Vertrag, wenige geprüfte Profile statt Massenversand, Profile nur mit Zustimmung der Fachkraft.
+Lohnplus beim Wechsel über ScaleZ (Durchschnitt, Angaben von ScaleZ): Bauwesen 12 %, Gebäudetechnik 11 %, Finanzwesen 14 %, Industrie & Technik 9 % mehr Lohn als in der bisherigen Stelle.
 
 ## Für Fachkräfte
 ${l('Offene Stellen', '/jobs/', `${anzahl(offene.length, 'offene Festanstellung', 'offene Festanstellungen')} mit Lohnangabe`)}

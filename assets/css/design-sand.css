@@ -3756,7 +3756,7 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
      Zahlen, Dachzeilen, Kacheln mit Links, grosse Schrift. Listenpunkte nur, wenn sie selbst nur Text enthalten (sonst würde der Blocksatz
      an Titel in Kacheln vererbt, z.B. «Alles für Fachkräfte im Überblick»). */
   /* Einleitungen (.lede) sind immer Fliesstext */
-  main p.lede, main :is(p, dd, figcaption, li:not([class]):not(:has(p, div, h2, h3, h4, img, button, figure, ul, ol, a[class]:only-child, a[class*="button"]))):not(.fk-bw-leer__text, .job-detail__note, .job-detail__contact, .uu2-vergleich *, .uu3-vs *, [class*="titel"], [class*="title"], [class*="name"], [class*="wert"], [class*="role"], [class*="rolle"], [class*="eyebrow"], [class*="label"], [class*="datum"], [class*="date"], [class*="pill"], [class*="kopf"], [class*="head"], [class*="meta"], [class*="kicker"], [class*="aussage"], [class*="zitat__autor"], [class*="author"], [class*="lohn"], [class*="wort"], [class*="__satz"], [class*="chip"], [class*="__zeit"], [class*="zitat"], [class*="wahl__hinweis"], .fk-leistung__fuss > p, .uw2-karte--aktion > p, [class*="haken"] > li, [class*="punkte"] > li, .breadcrumb *, nav *) {
+  main p.lede, main :is(p, dd, figcaption, li:not([class]):not(:has(p, div, h2, h3, h4, img, button, figure, ul, ol, a[class]:only-child, a[class*="button"]))):not(.fk-bw-leer__text, .job-detail__note, .job-detail__contact, .uu2-vergleich *, .uu3-vs *, .ba3-kurz *, .ba3-quellen *, [class*="titel"], [class*="title"], [class*="name"], [class*="wert"], [class*="role"], [class*="rolle"], [class*="eyebrow"], [class*="label"], [class*="datum"], [class*="date"], [class*="pill"], [class*="kopf"], [class*="head"], [class*="meta"], [class*="kicker"], [class*="aussage"], [class*="zitat__autor"], [class*="author"], [class*="lohn"], [class*="wort"], [class*="__satz"], [class*="chip"], [class*="__zeit"], [class*="zitat"], [class*="wahl__hinweis"], .fk-leistung__fuss > p, .uw2-karte--aktion > p, [class*="haken"] > li, [class*="punkte"] > li, .breadcrumb *, nav *) {
     text-align: justify !important;
     text-justify: inter-word;
     -webkit-hyphens: auto !important;
@@ -4055,3 +4055,26 @@ main .ko2-hero__titel > span { display: inline; }
 @media (prefers-reduced-motion: reduce) { .wo2 .wo2-region__pfeil { transition: none; } }
 @media (max-width: 62.5em) { .wo2 .wo2-raster { grid-template-columns: minmax(0, 1fr); } }
 .fq2-frage .fq2-frage__antwort p.wo2-faqknopf { margin: 1.25rem 0 0.25rem !important; padding-top: 0.25rem; text-align: left !important; }
+
+/* 79. Blogartikel (17.12.2026): «Kurz gesagt», Häufige Fragen, Knöpfe «Wie geht es weiter?», Quellen, Bilder auf den Karten.
+   Alles in der weissen Tafel des Artikels (.ba2 .blog-artikel__text), Farben und Striche wie auf den übrigen Seiten. */
+.ba2 .ba3-kurz { position: relative; margin: 0 0 2.25rem; padding: 1.4rem 1.5rem 1.3rem 1.6rem; border-radius: 1rem; background: var(--color-surface-sand, #f0eae5); }
+.ba2 .ba3-kurz::before { content: ""; position: absolute; left: 0; top: 1.2rem; bottom: 1.2rem; width: 3px; border-radius: 3px; background: var(--color-accent); }
+.ba2 .ba3-kurz__titel { margin: 0 0 0.6rem !important; color: var(--color-core-black) !important; font-size: 0.75rem !important; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.ba2 .ba3-kurz__liste { margin: 0 !important; padding: 0 0 0 1.1rem !important; }
+.ba2 .ba3-kurz__liste li { margin: 0 0 0.45rem !important; color: var(--color-core-black) !important; font-size: 1rem; line-height: 1.6; }
+.ba2 .ba3-kurz__liste li:last-child { margin-bottom: 0 !important; }
+.ba2 .ba3-kurz__liste li::marker { color: var(--color-accent); }
+@media (max-width: 640px) { .ba2 .ba3-kurz { padding: 1.1rem 1rem 1rem 1.15rem; } .ba2 .ba3-kurz__liste { padding-left: 1rem !important; } .ba2 .ba3-kurz__liste li { font-size: 0.95rem; } }
+.ba2 .ba3-fragen { display: grid; gap: 0.6rem; margin: 0 0 0.5rem; }
+.ba2 .ba3-fragen .fq2-frage { background: var(--color-surface-sand, #f0eae5); border-color: transparent; }
+.ba2 .ba3-fragen .fq2-frage__titel { margin: 0 !important; padding: 0 !important; font-size: 1rem !important; line-height: 1.4 !important; }
+.ba2 .ba3-fragen .fq2-frage__titel::before { content: none !important; }
+.ba2 .ba3-fragen .fq2-frage__antwort p { margin: 0 !important; font-size: 0.98rem; }
+.ba2 .ba3-weiter { margin: 2.5rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid rgb(36 33 29 / 0.1); }
+.ba2 .ba3-weiter__titel { margin: 0 0 1rem !important; color: var(--color-core-black) !important; font-size: 1.15rem !important; font-weight: 700; }
+.ba2 .ba3-weiter__knoepfe { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.ba2 .ba3-quellen { margin: 0 !important; padding: 0 0 0 1.25rem !important; }
+.ba2 .ba3-quellen li { margin: 0 0 0.4rem !important; font-size: 0.9rem; line-height: 1.55; overflow-wrap: anywhere; }
+.ba2 .ba3-quellen__von { color: #6b665d; }
+.ub2 .blog-card__bild { display: block; width: calc(100% + 3.2rem); max-width: none; height: auto; aspect-ratio: 16 / 9; margin: -1.75rem -1.6rem 0.4rem; object-fit: cover; border-radius: 1.25rem 1.25rem 0 0; }

@@ -18,7 +18,7 @@ const kategorien = JSON.parse(readFileSync(join(WURZEL, 'content/kategorien.json
 /* kleine Kopie der Website, damit die Tests nichts im echten Ordner verändern */
 function kopie() {
   const ziel = mkdtempSync(join(tmpdir(), 'scalez-build-'));
-  for (const o of ['content', 'vorlagen', 'lib', 'tools', 'jobs', 'blog', 'fachkraefte', 'unternehmen', 'index.html', 'CLAUDE.md', 'assets/data/steuerrechner']) if (existsSync(join(WURZEL, o))) cpSync(join(WURZEL, o), join(ziel, o), { recursive: true });
+  for (const o of ['content', 'vorlagen', 'lib', 'tools', 'jobs', 'blog', 'fachkraefte', 'unternehmen', 'index.html', 'CLAUDE.md', 'assets/data/steuerrechner', 'assets/images/blog']) if (existsSync(join(WURZEL, o))) cpSync(join(WURZEL, o), join(ziel, o), { recursive: true });
   const json = (pfad, daten) => writeFileSync(join(ziel, pfad), JSON.stringify(daten));
   const baue = (...a) => execFileSync(process.execPath, [join(ziel, 'tools/build.mjs'), ...a], { encoding: 'utf8', stdio: 'pipe' });
   const lies = (pfad) => readFileSync(join(ziel, pfad), 'utf8');

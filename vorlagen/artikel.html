@@ -78,7 +78,48 @@
 {{#hatBild}}
             <figure class="blog-artikel__titelbild"><img src="../../{{bild}}" alt="{{bildAlt}}" width="{{bildBreite}}" height="{{bildHoehe}}" decoding="async"></figure>
 {{/hatBild}}
+{{#hatKurz}}
+            <!-- Kurz gesagt (17.12.2026): die wichtigsten Antworten zuerst, für Leser und KI-Systeme (CSS Abschnitt 79) -->
+            <aside class="ba3-kurz" aria-labelledby="kurz-titel">
+              <p class="ba3-kurz__titel" id="kurz-titel">Kurz gesagt</p>
+              <ul class="ba3-kurz__liste">
+{{#kurz}}
+                <li>{{.}}</li>
+{{/kurz}}
+              </ul>
+            </aside>
+{{/hatKurz}}
 {{{text}}}
+{{#hatFragen}}
+            <!-- Häufige Fragen, wortgleich im FAQPage-JSON-LD -->
+            <h2 id="haeufige-fragen">Häufige Fragen</h2>
+            <div class="fq2-liste ba3-fragen">
+{{#fragen}}
+              <details class="fq2-frage" name="faq-artikel">
+                <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">{{frage}}</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+                <div class="fq2-frage__antwort"><p>{{antwort}}</p></div>
+              </details>
+{{/fragen}}
+            </div>
+{{/hatFragen}}
+{{#hatWeiter}}
+            <div class="ba3-weiter">
+              <p class="ba3-weiter__titel">Wie geht es weiter?</p>
+              <div class="action-row ba3-weiter__knoepfe">
+{{#weiter}}
+                <a class="button button--{{art}} button--large" href="{{href}}">{{knopf}}</a>
+{{/weiter}}
+              </div>
+            </div>
+{{/hatWeiter}}
+{{#hatQuellen}}
+            <h2 id="quellen">Quellen</h2>
+            <ol class="ba3-quellen">
+{{#quellen}}
+              <li><a class="text-link" href="{{adresse}}" target="_blank" rel="noopener">{{quelle}}</a>{{#herausgeber}}<span class="ba3-quellen__von"> · {{.}}</span>{{/herausgeber}}</li>
+{{/quellen}}
+            </ol>
+{{/hatQuellen}}
             </div>
           </div>
         </div>
