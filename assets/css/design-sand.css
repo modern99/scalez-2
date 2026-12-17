@@ -3838,3 +3838,66 @@ main .ko2-hero__titel > span { display: inline; }
   display: inline-flex; align-items: center; justify-content: center; text-align: center;
   padding-inline: 1rem; white-space: nowrap;
 }
+
+/* ==========================================================================
+   74. Über uns komplett neu aufgebaut (17.12.2026, Wunsch Max). Klasse .uu3 am <main> (dazu .uu2 für die bestehenden Bausteine).
+   Vier Kapitel mit rotem Faden: 01 Woher wir kommen → 02 Wer dahinter steht → 03 Wie wir arbeiten → 04 Wohin wir wollen.
+   Gleiche Linie wie die übrigen Seiten: Dachzeile mit oranger Linie, Überschrift h2 in der Standardgrösse der Website, Einleitung in Light.
+   Wenige Schriftgrössen: h2 (Standard), Zwischentitel h3, Karten-/Schritt-Titel, Fliesstext. Keine neuen Farben.
+   ========================================================================== */
+.uu3 .uu3-kapitel-bereich { scroll-margin-top: 4.5rem; }
+
+/* Hero: vier Kapitel als Sprungmarken unter Titel und Bild */
+.uu3 .uu3-kapitel { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.uu3 .uu3-kapitel__liste { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(1rem, 3vw, 2.5rem); margin: 0 !important; padding: 0 !important; list-style: none; }
+.uu3 .uu3-kapitel__liste li { margin: 0 !important; padding: 0 !important; }
+.uu3 .uu3-kapitel__liste li::before, .uu3 .uu3-kapitel__liste li::marker { content: none !important; }
+.uu3 .uu3-kapitel__link { position: relative; display: flex; align-items: baseline; gap: 0.75rem; padding: 1.1rem 0 0.25rem; border-top: 1px solid rgb(255 255 255 / 0.2); color: var(--color-pure-white) !important; text-decoration: none !important; }
+.uu3 .uu3-kapitel__link::before { content: ""; position: absolute; left: 0; top: -1px; width: 0; height: 2px; background: var(--color-accent); transition: width 0.3s ease; }
+.uu3 .uu3-kapitel__link:hover::before, .uu3 .uu3-kapitel__link:focus-visible::before { width: 100%; }
+.uu3 .uu3-kapitel__nr { color: var(--color-accent); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; }
+.uu3 .uu3-kapitel__name { font-size: 1rem; font-weight: 600; line-height: 1.3; }
+@media (prefers-reduced-motion: reduce) { .uu3 .uu3-kapitel__link::before { transition: none; } }
+
+/* Kapitelkopf: Dachzeile mit Nummer und Titel links, Einleitung rechts (auf dem Handy untereinander) */
+.uu3 .uu3-kopf { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: end; margin-bottom: clamp(2.5rem, 5vw, 3.75rem); }
+.uu3 .uu3-dach__nr { font-weight: 700; }
+.uu3 .uu3-dach__nr::after { content: "/"; margin-left: 0.6rem; opacity: 0.45; }
+.uu3 .uu3-kapitel-bereich h2 { margin: 0 !important; max-width: 14em; }
+.uu3 .uu3-lede { max-width: 36rem; margin: 0 !important; color: #4a463f !important; font-size: 1.15rem !important; font-weight: 300; line-height: 1.65 !important; }
+.uu3 .uu2-haltung__inhalt h2 { margin: 0 0 1.25rem !important; }
+.uu3 .uu2-haltung__inhalt .uu3-lede { margin: 0 0 2rem !important; }
+
+/* Zwischentitel innerhalb eines Kapitels (z.B. «Vier Werte …»): gross, mit Linie abgesetzt */
+.uu3 .uu3-unterkopf { margin: clamp(3.5rem, 7vw, 5.5rem) 0 1.75rem !important; padding-top: clamp(2rem, 4vw, 2.75rem); border-top: 1px solid rgb(36 33 29 / 0.14); font-size: clamp(1.6rem, 2.6vw, 2.1rem) !important; font-weight: 700; line-height: 1.15 !important; letter-spacing: -0.02em; }
+
+/* Titel von Schritten und Karten: alle gleich gross */
+.uu3 .uu2-zeit h3, .uu3 .uu2-wert h4, .uu3 .uu3-grundsaetze h4 { margin: 0 0 0.6rem !important; font-size: clamp(1.25rem, 1.7vw, 1.4rem) !important; font-weight: 700; line-height: 1.25 !important; letter-spacing: -0.01em; }
+.uu3 .uu2-wert h4 { margin: 0 !important; color: var(--color-core-black); }
+.uu3 .uu2-wert:last-child h4 { color: var(--color-pure-white) !important; }
+.uu3 .uu2-wert p { font-size: 1rem; }
+.uu3 .uu2-werte__liste { margin-top: 0 !important; }
+
+/* Kapitel 04 dunkel: Mission und Vision als zwei Tafeln, darunter vier Grundsätze */
+.uu3 .uu2-vision .uu3-lede { color: rgb(255 255 255 / 0.8) !important; }
+.uu3 .uu2-vision .uu3-dach__nr { color: var(--color-accent); }
+.uu3 .uu2-vision .uu3-unterkopf { border-top-color: rgb(255 255 255 / 0.18); color: var(--color-pure-white) !important; }
+.uu3 .uu3-mv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.uu3 .uu3-mv__teil { position: relative; padding: clamp(1.75rem, 3vw, 2.5rem); border: 1px solid rgb(255 255 255 / 0.12); border-radius: 1.25rem; background: rgb(255 255 255 / 0.04); }
+.uu3 .uu3-mv__teil::before { content: ""; position: absolute; left: clamp(1.75rem, 3vw, 2.5rem); top: -1px; width: 3rem; height: 3px; background: var(--color-accent); }
+.uu3 .uu3-mv__marke { margin: 0 0 0.75rem !important; color: var(--color-accent) !important; font-size: 0.75rem !important; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.uu3 .uu3-mv h3 { margin: 0 0 1rem !important; color: var(--color-pure-white) !important; font-size: clamp(1.6rem, 2.6vw, 2.1rem) !important; line-height: 1.15 !important; letter-spacing: -0.02em; }
+.uu3 .uu3-mv p:not(.uu3-mv__marke) { margin: 0 !important; color: rgb(255 255 255 / 0.85) !important; font-size: 1.05rem !important; line-height: 1.65 !important; }
+.uu3 .uu3-grundsaetze { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 2.75rem) clamp(2rem, 6vw, 5rem); margin: 0 !important; padding: 0 !important; list-style: none; }
+.uu3 .uu3-grundsaetze li { margin: 0 !important; padding: 1.25rem 0 0 !important; border-top: 2px solid rgb(255 255 255 / 0.2); }
+.uu3 .uu3-grundsaetze li::before, .uu3 .uu3-grundsaetze li::marker { content: none !important; }
+.uu3 .uu3-grundsaetze__nr { display: block; margin-bottom: 0.75rem; color: var(--color-accent); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; }
+.uu3 .uu3-grundsaetze h4 { color: var(--color-pure-white) !important; }
+.uu3 .uu3-grundsaetze p { max-width: 34rem; margin: 0 !important; color: rgb(255 255 255 / 0.78) !important; font-size: 1rem !important; line-height: 1.6 !important; }
+
+@media (max-width: 39.99em) { .uu3 .uu3-lede { font-size: 1.05rem !important; } }
+@media (max-width: 62.5em) {
+  .uu3 .uu3-kopf, .uu3 .uu3-mv { grid-template-columns: minmax(0, 1fr); }
+  .uu3 .uu3-kapitel__liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 37.49em) { .uu3 .uu3-grundsaetze { grid-template-columns: minmax(0, 1fr); } }

@@ -1084,3 +1084,34 @@ Korrektur Max: Der Blocksatz hatte sich auch auf Titel übertragen, z.B. die Kac
   - Den Ort gibt man im Feld rechts daneben ein.
   - Datei: `jobs/index.html`.
 - Geprüft auf Computer und Handy: keine Konsolenfehler.
+
+### 134. Über uns komplett neu aufgebaut: vier Kapitel mit rotem Faden
+- **Neue Reihenfolge.** Die Seite erzählt in vier nummerierten Kapiteln:
+  - 01 Woher wir kommen (Geschichte)
+  - 02 Wer dahinter steht (Team)
+  - 03 Wie wir arbeiten (Haltung und Werte)
+  - 04 Wohin wir wollen (Mission, Vision und Grundsätze)
+  - Vorher waren Mission, Vision und «Langfristige Ausrichtung» drei getrennte Bereiche. Jetzt sind sie ein gemeinsames Kapitel.
+- **Hero:**
+  - Die Einleitung sagt sachlich, wer ScaleZ ist: Personalvermittlung aus Zürich, vier Fachbereiche, geführt von Max und Kevin. «Corporate-Muff» ist raus.
+  - Unter Titel und Bild steht eine Kapitel-Leiste mit vier Sprungmarken.
+- **Einheitliche Kapitelköpfe:**
+  - Jedes Kapitel hat eine Dachzeile mit Nummer, z.B. «01 / Woher wir kommen», und eine grosse Überschrift in der Standardgrösse der Website.
+  - Rechts daneben steht eine Einleitung, auf dem Handy darunter.
+- **Grössere Zwischenüberschriften:**
+  - «Vier Werte, an denen du uns messen kannst.» und «Vier Grundsätze für den Weg dorthin.» sind jetzt grosse, mit einer Linie abgesetzte Zwischentitel.
+  - «Unsere Mission» und «Unsere Vision» sind gross statt klein.
+  - Alle Titel von Schritten und Karten sind gleich gross.
+- **Mehr Inhalt:**
+  - Die Texte zu Geschichte, Werten, Mission, Vision und Grundsätzen sind ausführlicher.
+  - Neue Einleitungen bei Geschichte, Team und «Wohin wir wollen».
+- **Mission und Vision:**
+  - Zwei dunkle Tafeln mit den Marken «Heute» und «Morgen».
+  - Darunter stehen die vier Grundsätze in zwei ruhigen Spalten.
+- **Abschluss:** «Lernen wir uns kennen.» spricht Fachkräfte und Unternehmen an, mit den Knöpfen «Lebenslauf hochladen» und «Stelle besetzen».
+- **Entfallen:**
+  - Die drei kurzen Spalten «Für Fachkräfte / Für Unternehmen / Für alle Beteiligten». Ihr Inhalt steckt jetzt in Mission, Vergleich und Abschluss.
+  - Der Anker `#ausrichtung`. Keine Seite verlinkt darauf.
+- **Dateien:** `ueber-uns/index.html` und `assets/css/design-sand.css`, Abschnitt 74.
+- **Geprüft** auf Computer und Handy: keine Fehler, Kontrast in Ordnung, kein Überlauf, alle Bilder vorhanden.
+- **Bitte von Max bestätigen:** die neuen und längeren Texte.

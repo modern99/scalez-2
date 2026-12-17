@@ -258,11 +258,12 @@
   </header>
   <!-- HEADER:END -->
 
-  <main class="page-content fk-fb-neu ul2 uu2" id="hauptinhalt">
-    <!-- ===== INHALT: komplett neu gestaltet am 16.12.2026 (Design «Alles Sand», gleiche Linie wie die übrigen neuen Seiten, Klasse .uu2). Texte 1:1 aus der Vorversion.
-         Neu: Dachzeilen, Knöpfe im Hero, Fotos aus dem Bestand. Roter Faden: Hero mit Team → Haltung → Werte → Köpfe → Gespräch. Vorversion: Git-Verlauf. -->
+  <main class="page-content fk-fb-neu ul2 uu2 uu3" id="hauptinhalt">
+    <!-- ===== INHALT: Über uns, komplett neu aufgebaut am 17.12.2026 (Wunsch Max). Klassen .uu2 (bestehende Bausteine) und .uu3 (neu) am <main>.
+         Roter Faden in vier Kapiteln: 01 Woher wir kommen (Geschichte) → 02 Wer dahinter steht (Team) → 03 Wie wir arbeiten (Haltung und Werte)
+         → 04 Wohin wir wollen (Mission, Vision, Grundsätze). Jedes Kapitel: Dachzeile mit Nummer, grosse Überschrift, Einleitung. Vorversion: Git-Verlauf. -->
 
-    <!-- 0 Hero: links Titel und Einleitung, rechts Max und Kevin versetzt -->
+    <!-- Hero: links Titel, Einleitung und Knöpfe, rechts Max und Kevin; darunter die vier Kapitel als Sprungmarken -->
     <section class="page-section page-section--highlight hero hero--standard uu2-hero" aria-labelledby="seitentitel">
       <div class="page-section__inner">
         <nav aria-label="Brotkrumen" class="breadcrumb">
@@ -275,7 +276,7 @@
           <div class="uu2-hero__text">
             <p class="fk-bw-hero__eyebrow">Über uns</p>
             <h1 class="hero__title uu2-hero__titel" id="seitentitel">Spezialisiert. Persönlich. <span>Verlässlich.</span></h1>
-            <p class="hero__lede uu2-hero__lede">ScaleZ wurde gegründet, weil die Branche zu lange zu langweilig war. Wir machen das anders, ohne den Corporate-Muff, aber mit den Ergebnissen.</p>
+            <p class="hero__lede uu2-hero__lede">ScaleZ ist eine Personalvermittlung aus Zürich für Festanstellungen in Bauwesen, Gebäudetechnik, Industrie &amp; Technik und Finanzwesen. Persönlich geführt von Max Schönpflug und Kevin Kigle, mit Klartext statt Floskeln.</p>
             <div class="action-row">
               <a class="button button--primary button--large" href="#team">Das Team kennenlernen</a>
               <a class="button button--secondary button--large" href="../kontakt/">Kontakt</a>
@@ -285,111 +286,57 @@
             <img class="uu2-hero__bild uu2-hero__bild--duo" src="../assets/images/team-max-kevin-1100.webp" srcset="../assets/images/team-max-kevin-700.webp 700w, ../assets/images/team-max-kevin-1100.webp 1100w" sizes="(max-width: 60em) 100vw, 45vw" alt="Max Schönpflug und Kevin Kigle von ScaleZ, nebeneinander im Büro" width="1100" height="1363" fetchpriority="high" decoding="async">
           </figure>
         </div>
+        <nav class="uu3-kapitel" aria-label="Kapitel auf dieser Seite">
+          <ol class="uu3-kapitel__liste">
+            <li><a class="uu3-kapitel__link" href="#geschichte"><span class="uu3-kapitel__nr" aria-hidden="true">01</span><span class="uu3-kapitel__name">Woher wir kommen</span></a></li>
+            <li><a class="uu3-kapitel__link" href="#team"><span class="uu3-kapitel__nr" aria-hidden="true">02</span><span class="uu3-kapitel__name">Wer dahinter steht</span></a></li>
+            <li><a class="uu3-kapitel__link" href="#haltung"><span class="uu3-kapitel__nr" aria-hidden="true">03</span><span class="uu3-kapitel__name">Wie wir arbeiten</span></a></li>
+            <li><a class="uu3-kapitel__link" href="#vision"><span class="uu3-kapitel__nr" aria-hidden="true">04</span><span class="uu3-kapitel__name">Wohin wir wollen</span></a></li>
+          </ol>
+        </nav>
       </div>
     </section>
 
-    <!-- 1 Haltung (16.12.2026, Wunsch Max «aussagelos, neu machen»): Bild links (Pexels, persönliches Gespräch), rechts der Unterschied zu grossen Agenturen
-         in vier Punkten (Kontakt, Entscheidungen, Vorgehen, Fokus). Aussagen aus dem bisherigen Satz und den Texten der Website abgeleitet. -->
-    <section class="page-section page-section--highlight uu2-haltung uu2-haltung--neu" aria-labelledby="haltung-titel">
-      <div class="page-section__inner uu2-haltung__raster">
-        <figure class="uu2-haltung__bild">
-          <!-- Pexels-Foto 8124251 (freie Pexels-Lizenz), auf 4:5 zugeschnitten: zwei Männer im persönlichen Gespräch mit Kaffee am Fenster -->
-          <img src="../assets/images/haltung-gespraech-720.webp" srcset="../assets/images/haltung-gespraech-480.webp 480w, ../assets/images/haltung-gespraech-720.webp 720w, ../assets/images/haltung-gespraech-1100.webp 1100w" sizes="(max-width: 62.5em) 100vw, 34vw" alt="Zwei Männer im persönlichen Gespräch mit Kaffee am Bürofenster" width="1100" height="1375" loading="lazy" decoding="async">
-        </figure>
-        <div class="uu2-haltung__inhalt">
-          <p class="rg2-eyebrow">Unsere Haltung</p>
-          <h2 id="haltung-titel">Kein Konzern. <span>Mit Absicht.</span></h2>
-          <p class="uu2-abschnitt__lede">Unsere Grösse ist kein Zwischenschritt, sie ist unser Modell. Was das im Alltag bedeutet, zeigt der direkte Vergleich.</p>
-          <div class="uu2-vergleich">
-            <p class="uu2-vergleich__kopf" aria-hidden="true"><span></span><span>Grosse Agentur</span><span>ScaleZ</span></p>
-            <ul class="uu2-vergleich__liste">
-            <li class="uu2-vergleich__zeile">
-              <p class="uu2-vergleich__thema"><span class="uu2-vergleich__nr" aria-hidden="true">01</span>Kontakt</p>
-              <p class="uu2-vergleich__gross"><span class="uu2-vergleich__zeichen" aria-hidden="true">×</span><span class="visually-hidden">Bei grossen Agenturen: </span>Hotline und wechselnde Berater.</p>
-              <p class="uu2-vergleich__wir"><span class="uu2-vergleich__zeichen" aria-hidden="true">✓</span><span class="visually-hidden">Bei ScaleZ: </span>Max oder Kevin, vom ersten Gespräch bis zum Vertrag.</p>
-            </li>
-            <li class="uu2-vergleich__zeile">
-              <p class="uu2-vergleich__thema"><span class="uu2-vergleich__nr" aria-hidden="true">02</span>Entscheidungen</p>
-              <p class="uu2-vergleich__gross"><span class="uu2-vergleich__zeichen" aria-hidden="true">×</span><span class="visually-hidden">Bei grossen Agenturen: </span>Freigaben über mehrere Stufen.</p>
-              <p class="uu2-vergleich__wir"><span class="uu2-vergleich__zeichen" aria-hidden="true">✓</span><span class="visually-hidden">Bei ScaleZ: </span>Kurze Wege: Wer mit dir spricht, entscheidet auch.</p>
-            </li>
-            <li class="uu2-vergleich__zeile">
-              <p class="uu2-vergleich__thema"><span class="uu2-vergleich__nr" aria-hidden="true">03</span>Vorgehen</p>
-              <p class="uu2-vergleich__gross"><span class="uu2-vergleich__zeichen" aria-hidden="true">×</span><span class="visually-hidden">Bei grossen Agenturen: </span>Lebensläufe im Massenversand.</p>
-              <p class="uu2-vergleich__wir"><span class="uu2-vergleich__zeichen" aria-hidden="true">✓</span><span class="visually-hidden">Bei ScaleZ: </span>Wenige, geprüfte Profile, nur mit deinem Okay.</p>
-            </li>
-            <li class="uu2-vergleich__zeile">
-              <p class="uu2-vergleich__thema"><span class="uu2-vergleich__nr" aria-hidden="true">04</span>Fokus</p>
-              <p class="uu2-vergleich__gross"><span class="uu2-vergleich__zeichen" aria-hidden="true">×</span><span class="visually-hidden">Bei grossen Agenturen: </span>Jede Branche, jede Stelle.</p>
-              <p class="uu2-vergleich__wir"><span class="uu2-vergleich__zeichen" aria-hidden="true">✓</span><span class="visually-hidden">Bei ScaleZ: </span>Vier Fachbereiche, die wir wirklich kennen.</p>
-            </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 1b Geschichte (16.12.2026, Wunsch Max): drei Schritte als Zeitstrahl. Texte aus den Aussagen von Max und Kevin auf dieser Seite abgeleitet, bewusst ohne Jahreszahlen. Bitte von Max bestätigen. -->
-    <section class="page-section page-section--highlight uu2-geschichte" id="geschichte" aria-labelledby="geschichte-titel">
+    <!-- 01 Woher wir kommen: Kopf zweispaltig (Titel links, Einleitung rechts), darunter der Zeitstrahl in drei Schritten. Bitte von Max bestätigen. -->
+    <section class="page-section page-section--highlight uu3-kapitel-bereich uu2-geschichte" id="geschichte" aria-labelledby="geschichte-titel">
       <div class="page-section__inner">
-        <p class="rg2-eyebrow">Unsere Geschichte</p>
-        <h2 id="geschichte-titel">Wie ScaleZ entstanden ist.</h2>
-        <p class="uu2-abschnitt__lede">ScaleZ ist nicht am Reissbrett entstanden, sondern aus Erfahrung. Aus Jahren in der Branche, in denen wir gesehen haben, was nicht funktioniert und wie es besser geht.</p>
-        <ol class="uu2-zeit">
+        <div class="uu3-kopf">
+          <div>
+            <p class="rg2-eyebrow uu3-dach"><span class="uu3-dach__nr">01</span>Woher wir kommen</p>
+            <h2 id="geschichte-titel">Entstanden aus Erfahrung, nicht am Reissbrett.</h2>
+          </div>
+          <p class="uu3-lede">Hinter ScaleZ stehen Jahre in der Branche. Jahre, in denen wir gesehen haben, was nicht funktioniert: Massenmails, wechselnde Ansprechpartner, leere Versprechen. Und in denen wir gelernt haben, wie es besser geht.</p>
+        </div>
+        <ol class="uu2-zeit uu3-zeit">
           <li class="uu2-zeit__schritt">
             <p class="uu2-zeit__marke">Der Auslöser</p>
             <h3>Recruiting, wie es nicht sein sollte.</h3>
-            <p>Max erlebt die Personalvermittlung von innen. Viel Tempo, wenig Ehrlichkeit: Lebensläufe werden verschickt statt Menschen beraten. Für ihn ist klar, dass es vertrauensvoller, ehrlicher und direkter geht.</p>
+            <p>Max erlebt die Personalvermittlung von innen. Viel Tempo, wenig Ehrlichkeit: Lebensläufe werden verschickt, statt Menschen zu beraten. Fachkräfte erfahren nie, warum es nicht geklappt hat, Unternehmen bekommen Stapel statt Auswahl. Für ihn ist klar, dass es vertrauensvoller, ehrlicher und direkter geht.</p>
           </li>
           <li class="uu2-zeit__schritt">
             <p class="uu2-zeit__marke">Die Gründung</p>
             <h3>Ein Ansprechpartner, der mitdenkt.</h3>
-            <p>Max gründet ScaleZ in Zürich, mit einem klaren Anspruch: Jeder Mensch und jedes Unternehmen verdient einen Ansprechpartner, der mitdenkt, statt nur abzuarbeiten. Auch wenn es manchmal unbequem ist.</p>
+            <p>Max gründet ScaleZ in Zürich, mit einem klaren Anspruch: Jeder Mensch und jedes Unternehmen verdient einen Ansprechpartner, der mitdenkt, statt nur abzuarbeiten. Von Anfang an gilt: lieber wenige Mandate, dafür richtig. Und Klartext, auch wenn es manchmal unbequem ist.</p>
           </li>
           <li class="uu2-zeit__schritt">
             <p class="uu2-zeit__marke">Heute</p>
             <h3>Zu zweit, in vier Fachbereichen.</h3>
-            <p>Max und Kevin führen ScaleZ gemeinsam. Kevin kennt Stellenbesetzungen aus Personalabteilung, Fachabteilung und Beratung. Zusammen besetzen wir Festanstellungen in Bauwesen, Gebäudetechnik, Industrie &amp; Technik und Finanzwesen, in der ganzen Deutschschweiz.</p>
+            <p>Mit Kevin kommt ein Partner dazu, der Stellenbesetzungen aus Personalabteilung, Fachabteilung und Beratung kennt. Gemeinsam besetzen Max und Kevin Festanstellungen in Bauwesen, Gebäudetechnik, Industrie &amp; Technik und Finanzwesen, in der ganzen Deutschschweiz.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- 2 Werte: vier Karten mit Nummer und orangem Strich -->
-    <section class="page-section page-section--highlight uu2-werte" aria-labelledby="werte-titel">
+    <!-- 02 Wer dahinter steht: je Person grosses Foto und Text, versetzt. Anker #max-schoenpflug und #kevin-kigle bleiben (Autorenlinks). -->
+    <section class="page-section page-section--highlight uu3-kapitel-bereich uu2-team" id="team" aria-labelledby="team-titel">
       <div class="page-section__inner">
-        <p class="rg2-eyebrow">Werte</p>
-        <h2 id="werte-titel">Wofür wir stehen.</h2>
-        <ol class="uu2-werte__liste">
-          <li class="uu2-wert">
-            <span class="uu2-wert__nr" aria-hidden="true">01</span>
-            <h3>Klartext</h3>
-            <p>Wir sagen, wie es ist. Nicht, was andere hören wollen. Das spart allen Zeit.</p>
-          </li>
-          <li class="uu2-wert">
-            <span class="uu2-wert__nr" aria-hidden="true">02</span>
-            <h3>Tempo</h3>
-            <p>Wir sind schnell. Nicht hektisch sondern effizient. Jeder Tag zählt.</p>
-          </li>
-          <li class="uu2-wert">
-            <span class="uu2-wert__nr" aria-hidden="true">03</span>
-            <h3>Augenhöhe</h3>
-            <p>Ob CEO oder Berufseinsteiger: Jeder wird bei uns gleich behandelt.</p>
-          </li>
-          <li class="uu2-wert">
-            <span class="uu2-wert__nr" aria-hidden="true">04</span>
-            <h3>Qualität</h3>
-            <p>Masse können andere. Wir liefern die richtigen Leute, nicht die meisten.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 3 Team: je Person grosses Foto und Text, versetzt. Anker #max-schoenpflug und #kevin-kigle bleiben (Autorenlinks). -->
-    <section class="page-section page-section--highlight uu2-team" id="team" aria-labelledby="team-titel">
-      <div class="page-section__inner">
-        <p class="rg2-eyebrow">Team</p>
-        <h2 id="team-titel">Die Köpfe dahinter.</h2>
+        <div class="uu3-kopf">
+          <div>
+            <p class="rg2-eyebrow uu3-dach"><span class="uu3-dach__nr">02</span>Wer dahinter steht</p>
+            <h2 id="team-titel">Die Köpfe hinter ScaleZ.</h2>
+          </div>
+          <p class="uu3-lede">Bei uns gibt es keine Hotline und keine wechselnden Berater. Du sprichst mit Max oder Kevin, vom ersten Gespräch bis zur Unterschrift und darüber hinaus. Zwei unterschiedliche Werdegänge, ein gemeinsamer Anspruch.</p>
+        </div>
         <div class="uu2-team__liste">
         <article class="uu2-person" id="max-schoenpflug">
           <figure class="uu2-person__bild">
@@ -431,72 +378,120 @@
       </div>
     </section>
 
-    <!-- 3b Mission und Vision (16.12.2026, Wunsch Max): dunkle Sektion. Titel, dann Mission und Vision nebeneinander, darunter was das für wen heisst.
-         Alle Textblöcke im gleichen Stil (orange Linie, Titel, ein Satz). Texte aus den bestehenden Aussagen der Website abgeleitet, bitte von Max bestätigen. -->
-    <section class="page-section page-section--highlight uu2-vision" id="vision" aria-labelledby="vision-titel">
+    <!-- 03 Wie wir arbeiten: Bild links (Pexels 8124251), rechts der Vergleich «Grosse Agentur / ScaleZ»; darunter die vier Werte. -->
+    <section class="page-section page-section--highlight uu3-kapitel-bereich uu2-haltung uu2-haltung--neu" id="haltung" aria-labelledby="haltung-titel">
       <div class="page-section__inner">
-        <p class="rg2-eyebrow">Mission und Vision</p>
-        <h2 id="vision-titel">Recruiting, dem man wieder <span>vertraut.</span></h2>
-        <div class="uu2-vision__paar">
-          <div>
-            <h3>Unsere Mission</h3>
-            <p>Wir bringen Fachkräfte und Unternehmen zusammen, die wirklich zueinander passen. Ehrlich beraten, schnell umgesetzt, diskret behandelt.</p>
-          </div>
-          <div>
-            <h3>Unsere Vision</h3>
-            <p>Wer in der Deutschschweiz an Recruiting denkt, denkt nicht mehr an Massenmails, sondern an einen Menschen, der zuhört, ehrlich ist und die richtigen Leute zusammenbringt.</p>
+        <div class="uu2-haltung__raster">
+          <figure class="uu2-haltung__bild">
+            <!-- Pexels-Foto 8124251 (freie Pexels-Lizenz), auf 4:5 zugeschnitten: zwei Männer im persönlichen Gespräch mit Kaffee am Fenster -->
+            <img src="../assets/images/haltung-gespraech-720.webp" srcset="../assets/images/haltung-gespraech-480.webp 480w, ../assets/images/haltung-gespraech-720.webp 720w, ../assets/images/haltung-gespraech-1100.webp 1100w" sizes="(max-width: 62.5em) 100vw, 34vw" alt="Zwei Männer im persönlichen Gespräch mit Kaffee am Bürofenster" width="1100" height="1375" loading="lazy" decoding="async">
+          </figure>
+          <div class="uu2-haltung__inhalt">
+            <p class="rg2-eyebrow uu3-dach"><span class="uu3-dach__nr">03</span>Wie wir arbeiten</p>
+            <h2 id="haltung-titel">Kein Konzern. <span>Mit Absicht.</span></h2>
+            <p class="uu3-lede">Unsere Grösse ist kein Zwischenschritt, sie ist unser Modell. Sie macht uns schnell, persönlich und ehrlich. Was das im Alltag bedeutet, zeigt der direkte Vergleich.</p>
+            <div class="uu2-vergleich">
+              <p class="uu2-vergleich__kopf" aria-hidden="true"><span></span><span>Grosse Agentur</span><span>ScaleZ</span></p>
+              <ul class="uu2-vergleich__liste">
+              <li class="uu2-vergleich__zeile">
+                <p class="uu2-vergleich__thema"><span class="uu2-vergleich__nr" aria-hidden="true">01</span>Kontakt</p>
+                <p class="uu2-vergleich__gross"><span class="uu2-vergleich__zeichen" aria-hidden="true">×</span><span class="visually-hidden">Bei grossen Agenturen: </span>Hotline und wechselnde Berater.</p>
+                <p class="uu2-vergleich__wir"><span class="uu2-vergleich__zeichen" aria-hidden="true">✓</span><span class="visually-hidden">Bei ScaleZ: </span>Max oder Kevin, vom ersten Gespräch bis zum Vertrag.</p>
+              </li>
+              <li class="uu2-vergleich__zeile">
+                <p class="uu2-vergleich__thema"><span class="uu2-vergleich__nr" aria-hidden="true">02</span>Entscheidungen</p>
+                <p class="uu2-vergleich__gross"><span class="uu2-vergleich__zeichen" aria-hidden="true">×</span><span class="visually-hidden">Bei grossen Agenturen: </span>Freigaben über mehrere Stufen.</p>
+                <p class="uu2-vergleich__wir"><span class="uu2-vergleich__zeichen" aria-hidden="true">✓</span><span class="visually-hidden">Bei ScaleZ: </span>Kurze Wege: Wer mit dir spricht, entscheidet auch.</p>
+              </li>
+              <li class="uu2-vergleich__zeile">
+                <p class="uu2-vergleich__thema"><span class="uu2-vergleich__nr" aria-hidden="true">03</span>Vorgehen</p>
+                <p class="uu2-vergleich__gross"><span class="uu2-vergleich__zeichen" aria-hidden="true">×</span><span class="visually-hidden">Bei grossen Agenturen: </span>Lebensläufe im Massenversand.</p>
+                <p class="uu2-vergleich__wir"><span class="uu2-vergleich__zeichen" aria-hidden="true">✓</span><span class="visually-hidden">Bei ScaleZ: </span>Wenige, geprüfte Profile, nur mit deinem Okay.</p>
+              </li>
+              <li class="uu2-vergleich__zeile">
+                <p class="uu2-vergleich__thema"><span class="uu2-vergleich__nr" aria-hidden="true">04</span>Fokus</p>
+                <p class="uu2-vergleich__gross"><span class="uu2-vergleich__zeichen" aria-hidden="true">×</span><span class="visually-hidden">Bei grossen Agenturen: </span>Jede Branche, jede Stelle.</p>
+                <p class="uu2-vergleich__wir"><span class="uu2-vergleich__zeichen" aria-hidden="true">✓</span><span class="visually-hidden">Bei ScaleZ: </span>Vier Fachbereiche, die wir wirklich kennen.</p>
+              </li>
+              </ul>
+            </div>
           </div>
         </div>
-        <p class="uu2-vision__zwischen">Was das konkret heisst:</p>
-        <ul class="uu2-vision__liste">
-          <li>
-            <h3>Für Fachkräfte</h3>
-            <p>Ein Ansprechpartner, der deinen Markt kennt und sich nur meldet, wenn es wirklich passt.</p>
-          </li>
-          <li>
-            <h3>Für Unternehmen</h3>
-            <p>Wenige, passende Kandidaten, ehrlich eingeschätzt und schnell besetzt.</p>
-          </li>
-          <li>
-            <h3>Für alle Beteiligten</h3>
-            <p>Personalabteilung, Fachabteilung und wir am selben Tisch, mit Klartext statt Floskeln.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 3c Langfristige Ausrichtung (16.12.2026, Wunsch Max): vier Grundsätze als weisse Karten wie bei den Werten. Bitte von Max bestätigen. -->
-    <section class="page-section page-section--highlight uu2-werte uu2-ausrichtung" id="ausrichtung" aria-labelledby="ausrichtung-titel">
-      <div class="page-section__inner">
-        <p class="rg2-eyebrow">Langfristige Ausrichtung</p>
-        <h2 id="ausrichtung-titel">Wohin wir wollen.</h2>
-        <p class="uu2-abschnitt__lede">Wir denken nicht in Quartalen, sondern in Beziehungen. Diese vier Grundsätze bestimmen, wie ScaleZ wächst.</p>
-        <ol class="uu2-werte__liste">
+        <h3 class="uu3-unterkopf">Vier Werte, an denen du uns messen kannst.</h3>
+        <ol class="uu2-werte__liste uu3-karten">
           <li class="uu2-wert">
             <span class="uu2-wert__nr" aria-hidden="true">01</span>
-            <h3>Tiefe statt Breite</h3>
-            <p>Wir bleiben bei vier Fachbereichen und kennen diese Märkte genau: Berufe, Löhne, Unternehmen. Ein neuer Bereich kommt nur dazu, wenn wir ihn genauso gut verstehen.</p>
+            <h4>Klartext</h4>
+            <p>Wir sagen, wie es ist, nicht was andere hören wollen. Auch wenn eine Stelle nicht passt oder eine Erwartung nicht realistisch ist. Das spart allen Zeit und schafft Vertrauen.</p>
           </li>
           <li class="uu2-wert">
             <span class="uu2-wert__nr" aria-hidden="true">02</span>
-            <h3>Beziehungen statt Einzelfälle</h3>
-            <p>Eine Besetzung ist für uns kein Abschluss. Wir begleiten Fachkräfte über mehrere Karriereschritte und Unternehmen über viele Jahre.</p>
+            <h4>Tempo</h4>
+            <p>Wir sind schnell, nicht hektisch, sondern effizient. Rückmeldungen kommen rasch und verbindlich, ohne lange Umwege. Jeder Tag zählt, für dich und für das Unternehmen.</p>
           </li>
           <li class="uu2-wert">
             <span class="uu2-wert__nr" aria-hidden="true">03</span>
-            <h3>Wachstum mit Haltung</h3>
-            <p>Wenn ScaleZ wächst, dann mit Menschen, die unsere Werte teilen. Grösse ist kein Ziel, wenn dabei Klartext und Tempo verloren gehen.</p>
+            <h4>Augenhöhe</h4>
+            <p>Ob CEO oder Berufseinsteiger: Jeder wird bei uns gleich behandelt. Wir hören zu, nehmen Anliegen ernst und begegnen allen mit demselben Respekt.</p>
           </li>
           <li class="uu2-wert">
             <span class="uu2-wert__nr" aria-hidden="true">04</span>
-            <h3>Wissen teilen</h3>
+            <h4>Qualität</h4>
+            <p>Masse können andere. Wir liefern die richtigen Leute, nicht die meisten. Jedes Profil, das wir vorstellen, haben wir vorher persönlich geprüft.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 04 Wohin wir wollen (dunkel): Mission und Vision nebeneinander, darunter die vier Grundsätze für den Weg dorthin. Bitte von Max bestätigen. -->
+    <section class="page-section page-section--highlight uu3-kapitel-bereich uu2-vision" id="vision" aria-labelledby="vision-titel">
+      <div class="page-section__inner">
+        <div class="uu3-kopf">
+          <div>
+            <p class="rg2-eyebrow uu3-dach"><span class="uu3-dach__nr">04</span>Wohin wir wollen</p>
+            <h2 id="vision-titel">Recruiting, dem man wieder <span>vertraut.</span></h2>
+          </div>
+          <p class="uu3-lede">Wir denken nicht in Quartalen, sondern in Beziehungen. Unsere Mission beschreibt, was wir jeden Tag tun. Unsere Vision, wo wir damit hinwollen.</p>
+        </div>
+        <div class="uu3-mv">
+          <div class="uu3-mv__teil">
+            <p class="uu3-mv__marke">Heute</p>
+            <h3>Unsere Mission</h3>
+            <p>Wir bringen Fachkräfte und Unternehmen zusammen, die wirklich zueinander passen. Dafür hören wir zuerst zu, prüfen genau und stellen nur vor, was passt. Ehrlich beraten, schnell umgesetzt, diskret behandelt.</p>
+          </div>
+          <div class="uu3-mv__teil">
+            <p class="uu3-mv__marke">Morgen</p>
+            <h3>Unsere Vision</h3>
+            <p>Wer in der Deutschschweiz an Recruiting denkt, denkt nicht mehr an Massenmails, sondern an einen Menschen, der zuhört, ehrlich ist und die richtigen Leute zusammenbringt. Wir wollen der Ansprechpartner sein, den Fachkräfte weiterempfehlen und Unternehmen zuerst anrufen.</p>
+          </div>
+        </div>
+        <h3 class="uu3-unterkopf">Vier Grundsätze für den Weg dorthin.</h3>
+        <ol class="uu3-grundsaetze">
+          <li>
+            <span class="uu3-grundsaetze__nr" aria-hidden="true">01</span>
+            <h4>Tiefe statt Breite</h4>
+            <p>Wir bleiben bei vier Fachbereichen und kennen diese Märkte genau: Berufe, Löhne, Unternehmen. Ein neuer Bereich kommt erst dazu, wenn wir ihn genauso gut verstehen.</p>
+          </li>
+          <li>
+            <span class="uu3-grundsaetze__nr" aria-hidden="true">02</span>
+            <h4>Beziehungen statt Einzelfälle</h4>
+            <p>Eine Besetzung ist für uns kein Abschluss, sondern ein Anfang. Wir begleiten Fachkräfte über mehrere Karriereschritte und Unternehmen über viele Jahre.</p>
+          </li>
+          <li>
+            <span class="uu3-grundsaetze__nr" aria-hidden="true">03</span>
+            <h4>Wachstum mit Haltung</h4>
+            <p>Wenn ScaleZ wächst, dann mit Menschen, die unsere Werte teilen. Grösse ist kein Ziel, wenn dabei Klartext, Tempo und der persönliche Kontakt verloren gehen.</p>
+          </li>
+          <li>
+            <span class="uu3-grundsaetze__nr" aria-hidden="true">04</span>
+            <h4>Wissen teilen</h4>
             <p>Mit Lohnvergleichen, Steuerrechner und Ratgebern machen wir den Arbeitsmarkt der Deutschschweiz verständlicher. Für alle, nicht nur für unsere Kunden.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- ABSCHLUSS (16.12.2026): gleicher Block wie auf allen neuen Seiten (.fk-schritt), Titel, Text und Knöpfe wie bisher -->
+    <!-- ABSCHLUSS: gleicher Block wie auf allen neuen Seiten (.fk-schritt); spricht Fachkräfte und Unternehmen an -->
     <section class="page-section page-section--highlight fk-schritt-bereich" aria-labelledby="abschluss-titel">
       <div class="page-section__inner">
         <div class="fk-schritt">
@@ -505,17 +500,18 @@
             <figcaption><strong>Max Schönpflug</strong>Managing Partner</figcaption>
           </figure>
           <div class="fk-schritt__text">
-            <h2 id="abschluss-titel">Bereit für deinen nächsten Schritt?</h2>
-            <p>Lade deinen Lebenslauf hoch oder buch direkt ein kurzes Gespräch. Wir melden uns persönlich bei dir.</p>
+            <h2 id="abschluss-titel">Lernen wir uns kennen.</h2>
+            <p>Ob du deinen nächsten Karriereschritt planst oder eine Stelle besetzen willst: Ein kurzes Gespräch zeigt schnell, ob wir zusammenpassen.</p>
           </div>
           <div class="fk-schritt__knoepfe">
             <a class="button button--primary button--large" href="../fachkraefte/bewerben/">Lebenslauf hochladen</a>
-            <a class="button button--secondary button--large" href="../kontakt/">Termin buchen</a>
+            <a class="button button--secondary button--large" href="../kontakt/">Stelle besetzen</a>
           </div>
         </div>
       </div>
     </section>
     <!-- ===== ENDE INHALT ===== -->
+
 </main>
 
   <!-- FOOTER:START -->
