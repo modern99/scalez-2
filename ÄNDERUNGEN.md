@@ -1128,3 +1128,10 @@ Korrektur Max: Der Blocksatz hatte sich auch auf Titel übertragen, z.B. die Kac
   - Die vier Werte darunter bleiben wie bisher.
 - **Dateien:** `ueber-uns/index.html` und `assets/css/design-sand.css`, Abschnitt 75. Im Blocksatz-Abschnitt 69 ist `.uu3-vs` ausgenommen.
 - **Geprüft** auf Computer und Handy: keine Fehler, Kontrast in Ordnung, kein Überlauf.
+
+### 136. Steuerrechner: Kantonsvergleich eins nach oben
+- Der Bereich «Wie stark unterscheiden sich die Steuern nach Kanton?» steht jetzt direkt nach «Das Wichtigste in Kürze», also vor «Wie viel bleibt von meinem Bruttolohn?».
+- Neue Reihenfolge: Rechner, Das Wichtigste in Kürze, Kantone, Bruttolohn, Quellensteuer, anderer Kanton, So rechnen wir, Abschluss, FAQ.
+- Inhalt und Gestaltung sind unverändert.
+- Datei: `fachkraefte/steuerrechner/index.html`.
+- Geprüft: keine Fehler, kein Überlauf auf dem Handy.

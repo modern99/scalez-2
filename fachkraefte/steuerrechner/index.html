@@ -566,45 +566,7 @@
       </div>
     </section>
 
-    <!-- 3 Bruttolohn: links Erklärung, rechts die vier Abzüge als Tafel -->
-    <section class="page-section page-section--highlight st2-abzuege" aria-labelledby="lohnabzuege-titel">
-      <div class="page-section__inner">
-        <div class="st2-zwei">
-          <div>
-            <p class="rg2-eyebrow">Lohnabzüge</p>
-            <h2 id="lohnabzuege-titel">Wie viel bleibt von meinem Bruttolohn?</h2>
-            <p class="lede">Vor den Steuern gehen beim Lohn die Sozialversicherungen ab. Bei einem Bruttolohn von CHF 100'000 sind das für AHV, IV, EO und ALV zusammen CHF 6'400. Pensionskasse und Unfallversicherung kommen je nach Arbeitgeber dazu.</p>
-          </div>
-          <div>
-            <ul class="st2-tafel" aria-label="Lohnabzüge für Angestellte, Stand 2026">
-            <li class="st2-abzug">
-              <span class="st2-abzug__name">AHV, IV und EO</span>
-              <span class="st2-abzug__satz">5,3 %</span>
-              <span class="st2-abzug__text">Gleich hoch für alle Angestellten, ohne Obergrenze. Der Arbeitgeber zahlt nochmals gleich viel.</span>
-            </li>
-            <li class="st2-abzug">
-              <span class="st2-abzug__name">Arbeitslosenversicherung (ALV)</span>
-              <span class="st2-abzug__satz">1,1 %</span>
-              <span class="st2-abzug__text">Nur auf den Lohn bis CHF 148'200 im Jahr.</span>
-            </li>
-            <li class="st2-abzug">
-              <span class="st2-abzug__name">Pensionskasse (BVG)</span>
-              <span class="st2-abzug__satz st2-abzug__satz--text">je nach Kasse</span>
-              <span class="st2-abzug__text">Hängt von Alter und Reglement ab. Der Arbeitgeber zahlt mindestens die Hälfte.</span>
-            </li>
-            <li class="st2-abzug">
-              <span class="st2-abzug__name">Nichtberufsunfall (NBU)</span>
-              <span class="st2-abzug__satz st2-abzug__satz--text">je nach Branche</span>
-              <span class="st2-abzug__text">Gilt, wenn du mindestens 8 Stunden pro Woche beim selben Arbeitgeber arbeitest.</span>
-            </li>
-            </ul>
-            <p class="st2-quelle">Stand 2026. Quellen <a class="text-link" href="https://www.swissmem.ch/de/wissen/personalwesen/arbeitsrecht/sozialversicherungsbeitraege-2026.html">Swissmem</a> und <a class="text-link" href="https://www.bsv.admin.ch/de/beitraege-im-ueberblick">Bundesamt für Sozialversicherungen</a>.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4 Kantone: Balken je Kanton (Länge = Steuern pro Jahr, Achse bis CHF 15'000), Werte am 16.12.2026 mit dem Rechner gegengeprüft -->
+    <!-- 3 Kantone (17.12.2026, Wunsch Max: eins nach oben, vor den Bruttolohn): Balken je Kanton (Länge = Steuern pro Jahr, Achse bis CHF 15'000), Werte am 16.12.2026 mit dem Rechner gegengeprüft -->
     <section class="page-section page-section--highlight st2-kantone" aria-labelledby="kantone-titel">
       <div class="page-section__inner">
         <!-- Kantone (16.12.2026, Wunsch Max): alle 19 Kantone der Deutschschweiz, Werte aus den Quellensteuertarifen 2026 im Projekt (assets/data/steuerrechner/2026, Tarif A0N, Monatslohn 8333.33), gleich wie der Rechner. Ersetzt die 9 Kantonshauptorte (ESTV-Steuerbelastung 2024). -->
@@ -736,6 +698,44 @@
         </div>
         <p class="st2-platz-hinweis"><strong>Die Zahl im Kreis ist der Platz unter allen 26 Kantonen der Schweiz:</strong> 1 = tiefste Steuern, 26 = höchste. Nicht in der Liste und deshalb als Nummern übersprungen: Wallis (15), Tessin (17), Genf (18), Waadt (21), Freiburg (24), Jura (25) und Neuenburg (26). Deinen Wert für deinen Lohn und Wohnort zeigt dir der Rechner oben.</p>
         <p class="st2-quelle">Steuern von Bund, Kanton und Gemeinde mit durchschnittlichem Gemeindesteuerfuss. Gerechnet wie im Rechner oben mit dem Quellensteuertarif 2026 des Kantons (Tarif A0, <a class="text-link" href="https://www.estv.admin.ch/de/quellensteuertarife-import-in-lohnbuchhaltungssysteme">ESTV</a>). Innerhalb eines Kantons unterscheiden sich die Gemeinden zum Teil deutlich.</p>
+      </div>
+    </section>
+
+    <!-- 4 Bruttolohn: links Erklärung, rechts die vier Abzüge als Tafel -->
+    <section class="page-section page-section--highlight st2-abzuege" aria-labelledby="lohnabzuege-titel">
+      <div class="page-section__inner">
+        <div class="st2-zwei">
+          <div>
+            <p class="rg2-eyebrow">Lohnabzüge</p>
+            <h2 id="lohnabzuege-titel">Wie viel bleibt von meinem Bruttolohn?</h2>
+            <p class="lede">Vor den Steuern gehen beim Lohn die Sozialversicherungen ab. Bei einem Bruttolohn von CHF 100'000 sind das für AHV, IV, EO und ALV zusammen CHF 6'400. Pensionskasse und Unfallversicherung kommen je nach Arbeitgeber dazu.</p>
+          </div>
+          <div>
+            <ul class="st2-tafel" aria-label="Lohnabzüge für Angestellte, Stand 2026">
+            <li class="st2-abzug">
+              <span class="st2-abzug__name">AHV, IV und EO</span>
+              <span class="st2-abzug__satz">5,3 %</span>
+              <span class="st2-abzug__text">Gleich hoch für alle Angestellten, ohne Obergrenze. Der Arbeitgeber zahlt nochmals gleich viel.</span>
+            </li>
+            <li class="st2-abzug">
+              <span class="st2-abzug__name">Arbeitslosenversicherung (ALV)</span>
+              <span class="st2-abzug__satz">1,1 %</span>
+              <span class="st2-abzug__text">Nur auf den Lohn bis CHF 148'200 im Jahr.</span>
+            </li>
+            <li class="st2-abzug">
+              <span class="st2-abzug__name">Pensionskasse (BVG)</span>
+              <span class="st2-abzug__satz st2-abzug__satz--text">je nach Kasse</span>
+              <span class="st2-abzug__text">Hängt von Alter und Reglement ab. Der Arbeitgeber zahlt mindestens die Hälfte.</span>
+            </li>
+            <li class="st2-abzug">
+              <span class="st2-abzug__name">Nichtberufsunfall (NBU)</span>
+              <span class="st2-abzug__satz st2-abzug__satz--text">je nach Branche</span>
+              <span class="st2-abzug__text">Gilt, wenn du mindestens 8 Stunden pro Woche beim selben Arbeitgeber arbeitest.</span>
+            </li>
+            </ul>
+            <p class="st2-quelle">Stand 2026. Quellen <a class="text-link" href="https://www.swissmem.ch/de/wissen/personalwesen/arbeitsrecht/sozialversicherungsbeitraege-2026.html">Swissmem</a> und <a class="text-link" href="https://www.bsv.admin.ch/de/beitraege-im-ueberblick">Bundesamt für Sozialversicherungen</a>.</p>
+          </div>
+        </div>
       </div>
     </section>
 
