@@ -4032,14 +4032,26 @@ main .ko2-hero__titel > span { display: inline; }
 @media (max-width: 40em) { .rg3 .sk2-jobs.rg3-vier { grid-template-columns: minmax(0, 1fr); } }
 .sk2 .rg3-hinweis { margin-top: 1.5rem !important; }
 
-/* 78. «Wo wir Fachkräfte vermitteln» (17.12.2026): kurzer Überblick auf beiden Ablauf-Seiten und Knopf in den FAQ-Antworten, führt zu /regionen/. */
-.wo2 .wo2-lede { max-width: 42rem; margin: 0 !important; }
-.wo2 .wo2-liste { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 0 !important; padding: 0 !important; list-style: none; }
-.wo2 .wo2-liste li { margin: 0 !important; padding: 0 !important; }
-.wo2 .wo2-liste li::before, .wo2 .wo2-liste li::marker { content: none !important; }
-.wo2 .wo2-link { display: inline-block; padding: 0.55rem 1rem; border: 1px solid rgba(36, 33, 29, 0.12); border-radius: 999px; background: var(--color-pure-white); color: var(--color-core-black) !important; font-size: 0.92rem; font-weight: 600; text-decoration: none !important; }
-.wo2 .wo2-link:hover { border-color: var(--color-accent); }
+/* 78. «Wo wir Fachkräfte vermitteln» auf beiden Ablauf-Seiten (17.12.2026, überarbeitet):
+   links Titel, Einleitung mit orangem Strich und Knopf, rechts eine weisse Karte (oranger Strich oben wie die übrigen Karten)
+   mit den Regionen als Zeilen. Knopf in den FAQ-Antworten führt ebenfalls zu /regionen/. */
+.wo2 .wo2-raster { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.wo2 .wo2-text h2 { margin-top: 0 !important; }
 .wo2 .wo2-knopf { margin-top: 1.75rem; }
+.wo2 .wo2-karte { position: relative; padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid rgba(36, 33, 29, 0.08); border-radius: 1.25rem; background: var(--color-pure-white); }
+.wo2 .wo2-karte::before { content: ""; position: absolute; left: clamp(1.5rem, 3vw, 2.25rem); top: 0; width: 3rem; height: 3px; background: var(--color-accent); }
+.wo2 .wo2-karte__titel { margin: 0 0 0.5rem !important; color: #b33c06; font-size: 0.7rem !important; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.wo2 .wo2-liste { margin: 0 !important; padding: 0 !important; list-style: none; }
+.wo2 .wo2-liste li { margin: 0 !important; padding: 0 !important; border-bottom: 1px solid rgb(36 33 29 / 0.1); }
+.wo2 .wo2-liste li::before, .wo2 .wo2-liste li::marker { content: none !important; }
+.wo2 .wo2-region { display: flex; align-items: center; gap: 1rem; padding: 0.8rem 0; color: var(--color-core-black) !important; text-decoration: none !important; }
+.wo2 .wo2-region__name { flex: 1; font-size: 1.05rem; font-weight: 700; }
+.wo2 .wo2-region__info { color: #5c574f; font-size: 0.88rem; }
+.wo2 .wo2-region__pfeil { display: grid; flex: none; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--color-accent); color: var(--color-core-black); font-size: 0.9rem; font-weight: 700; transition: transform 0.25s ease; }
+.wo2 .wo2-region:is(:hover, :focus-visible) .wo2-region__pfeil { transform: translateX(3px); }
+.wo2 .wo2-region:is(:hover, :focus-visible) .wo2-region__name { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.2em; }
+.wo2 .wo2-weitere { margin: 1.1rem 0 0 !important; color: #5c574f; font-size: 0.9rem; line-height: 1.6; text-align: left !important; }
+.wo2 .wo2-weitere strong { color: var(--color-core-black); }
+@media (prefers-reduced-motion: reduce) { .wo2 .wo2-region__pfeil { transition: none; } }
+@media (max-width: 62.5em) { .wo2 .wo2-raster { grid-template-columns: minmax(0, 1fr); } }
 .fq2-frage .fq2-frage__antwort p.wo2-faqknopf { margin: 1.25rem 0 0.25rem !important; padding-top: 0.25rem; text-align: left !important; }
-/* 78b. Weitere Regionen ohne eigene Seite: gleiche Form, ohne Fläche und ohne Link (17.12.2026) */
-.wo2 .wo2-punkt { display: inline-block; padding: 0.55rem 1rem; border: 1px solid rgba(36, 33, 29, 0.16); border-radius: 999px; color: var(--color-core-black); font-size: 0.92rem; font-weight: 500; }

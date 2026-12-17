@@ -505,6 +505,10 @@ export function erzeuge({ stichtag, auchAbgelaufene }) {
   const regionVorlage = lies('vorlagen/region.html'), regionTeile = rahmenFuer(2);
   for (const r of REGIONEN) seiten.set(`regionen/${r.slug}/index.html`, regionSeite(r, steuer, offene, regionVorlage, regionTeile));
   seiten.set('regionen/index.html', regionenUebersicht(offene, lies('vorlagen/regionen.html'), rahmenFuer(1)));
+  /* Ablauf-Seiten: Abschnitt «Wo wir Fachkräfte vermitteln» mit den Regionen und der Zahl offener Stellen */
+  const woZeilen = `          <ul class="wo2-liste">\n${REGIONEN.map((r) => { const n = offene.filter((j) => r.kantone.includes(j.kanton)).length;
+    return `            <li><a class="wo2-region" href="../../regionen/${r.slug}/"><span class="wo2-region__name">${r.name}</span><span class="wo2-region__info">${n ? anzahl(n, 'offene Stelle', 'offene Stellen') : 'Stellen in der Nähe'}</span><span class="wo2-region__pfeil" aria-hidden="true">→</span></a></li>`; }).join('\n')}\n          </ul>`;
+  for (const s of ['fachkraefte/ablauf/index.html', 'unternehmen/ablauf/index.html']) seiten.set(s, zwischen(lies(s), 'WO-REGIONEN', woZeilen));
   seiten.set('sitemap.xml', sitemap(statischeSeiten(), offene, artikel));
   seiten.set('llms.txt', llmsText(offene, artikel, steuer));
   seiten.set('blog/suche.json', JSON.stringify(Object.fromEntries(artikel.map((a) => [a.slug, klartext(a.html)]))));

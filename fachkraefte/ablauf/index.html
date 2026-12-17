@@ -439,32 +439,31 @@
       </div>
     </section>
 
-    <!-- Wo wir vermitteln (17.12.2026): kurzer Überblick, Knopf zur Seite /regionen/ (CSS Abschnitt 78) -->
+    <!-- Wo wir vermitteln (17.12.2026, überarbeitet): links Titel, Einleitung mit Strich und Knopf, rechts Karte mit den Regionen (CSS Abschnitt 78).
+         Die Zeilen zwischen WO-REGIONEN erzeugt tools/build.mjs (mit der Zahl der offenen Stellen). -->
     <section class="page-section page-section--highlight wo2" aria-labelledby="regionen-titel">
-      <div class="page-section__inner">
-        <h2 id="regionen-titel">Wo wir Fachkräfte vermitteln</h2>
-        <p class="lede lede--strich"><strong>In der ganzen Deutschschweiz.</strong> Von Basel bis St. Gallen und von Schaffhausen bis Graubünden. Für die Regionen mit Link siehst du die offenen Stellen und was dir vom Lohn bleibt.</p>
-        <ul class="wo2-liste">
-          <li><a class="wo2-link" href="../../regionen/zuerich/">Zürich</a></li>
-          <li><a class="wo2-link" href="../../regionen/basel/">Basel</a></li>
-          <li><a class="wo2-link" href="../../regionen/bern/">Bern</a></li>
-          <li><a class="wo2-link" href="../../regionen/aargau/">Aargau</a></li>
-          <li><a class="wo2-link" href="../../regionen/solothurn/">Solothurn</a></li>
-          <li><a class="wo2-link" href="../../regionen/zug/">Zug</a></li>
-          <li><a class="wo2-link" href="../../regionen/luzern/">Luzern</a></li>
-          <li><span class="wo2-punkt">St. Gallen</span></li>
-          <li><span class="wo2-punkt">Thurgau</span></li>
-          <li><span class="wo2-punkt">Schaffhausen</span></li>
-          <li><span class="wo2-punkt">Appenzell</span></li>
-          <li><span class="wo2-punkt">Graubünden</span></li>
-          <li><span class="wo2-punkt">Glarus</span></li>
-          <li><span class="wo2-punkt">Schwyz</span></li>
-          <li><span class="wo2-punkt">Uri</span></li>
-          <li><span class="wo2-punkt">Obwalden</span></li>
-          <li><span class="wo2-punkt">Nidwalden</span></li>
-        </ul>
-        <div class="action-row wo2-knopf">
-          <a class="button button--primary button--large" href="../../regionen/">Alle Regionen ansehen</a>
+      <div class="page-section__inner wo2-raster">
+        <div class="wo2-text">
+          <h2 id="regionen-titel">Wo wir Fachkräfte vermitteln</h2>
+          <p class="lede lede--strich"><strong>In der ganzen Deutschschweiz.</strong> Für sieben Regionen gibt es eine eigene Seite mit den offenen Stellen und dem, was dir dort vom Lohn bleibt.</p>
+          <div class="action-row wo2-knopf">
+            <a class="button button--primary button--large" href="../../regionen/">Alle Regionen ansehen</a>
+          </div>
+        </div>
+        <div class="wo2-karte">
+          <p class="wo2-karte__titel">Regionen mit eigener Seite</p>
+          <!-- WO-REGIONEN:START erzeugt mit tools/build.mjs, nicht von Hand ändern -->
+          <ul class="wo2-liste">
+            <li><a class="wo2-region" href="../../regionen/zuerich/"><span class="wo2-region__name">Zürich</span><span class="wo2-region__info">14 offene Stellen</span><span class="wo2-region__pfeil" aria-hidden="true">→</span></a></li>
+            <li><a class="wo2-region" href="../../regionen/basel/"><span class="wo2-region__name">Basel</span><span class="wo2-region__info">5 offene Stellen</span><span class="wo2-region__pfeil" aria-hidden="true">→</span></a></li>
+            <li><a class="wo2-region" href="../../regionen/bern/"><span class="wo2-region__name">Bern</span><span class="wo2-region__info">1 offene Stelle</span><span class="wo2-region__pfeil" aria-hidden="true">→</span></a></li>
+            <li><a class="wo2-region" href="../../regionen/aargau/"><span class="wo2-region__name">Aargau</span><span class="wo2-region__info">Stellen in der Nähe</span><span class="wo2-region__pfeil" aria-hidden="true">→</span></a></li>
+            <li><a class="wo2-region" href="../../regionen/solothurn/"><span class="wo2-region__name">Solothurn</span><span class="wo2-region__info">Stellen in der Nähe</span><span class="wo2-region__pfeil" aria-hidden="true">→</span></a></li>
+            <li><a class="wo2-region" href="../../regionen/zug/"><span class="wo2-region__name">Zug</span><span class="wo2-region__info">1 offene Stelle</span><span class="wo2-region__pfeil" aria-hidden="true">→</span></a></li>
+            <li><a class="wo2-region" href="../../regionen/luzern/"><span class="wo2-region__name">Luzern</span><span class="wo2-region__info">1 offene Stelle</span><span class="wo2-region__pfeil" aria-hidden="true">→</span></a></li>
+          </ul>
+          <!-- WO-REGIONEN:END -->
+          <p class="wo2-weitere"><strong>Ausserdem:</strong> St. Gallen, Thurgau, Schaffhausen, Appenzell, Graubünden, Glarus, Schwyz, Uri, Obwalden und Nidwalden.</p>
         </div>
       </div>
     </section>

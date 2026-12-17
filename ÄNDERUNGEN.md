@@ -1255,3 +1255,15 @@ Korrektur Max: Der Blocksatz hatte sich auch auf Titel übertragen, z.B. die Kac
 - **Geprüft:**
   - Alle 102 öffentlichen Seiten sind von der Startseite aus mit höchstens zwei Klicks erreichbar.
   - Keine Fehler, kein Überlauf.
+
+### 143. «Wo wir Fachkräfte vermitteln» neu gestaltet (beide Ablauf-Seiten)
+- **Vorher:** eine Reihe runder Knöpfe mit Regionsnamen. Gefiel nicht und passte nicht zum Rest der Seite.
+- **Jetzt** wie die übrigen Abschnitte aufgebaut:
+  - **Links:** Titel, für Unternehmen mit der Überschrift «Regionen» darüber, dann die Einleitung mit dem orangen Strich und der Knopf «Alle Regionen ansehen».
+  - **Rechts:** eine weisse Karte mit dem orangen Strich oben, wie die übrigen Karten der Seite.
+    - Darin die 7 Regionen mit eigener Seite als Zeilen: Name, Zahl der offenen Stellen und oranger Pfeil.
+    - Darunter «Ausserdem: St. Gallen, Thurgau, Schaffhausen, Appenzell, Graubünden, Glarus, Schwyz, Uri, Obwalden und Nidwalden».
+  - **Handy:** Text und Karte stehen untereinander.
+- **Immer aktuell:** Die Zeilen mit der Zahl der offenen Stellen erzeugt `tools/build.mjs`, zwischen den Markierungen `WO-REGIONEN` auf beiden Ablauf-Seiten.
+- **CSS:** Abschnitt 78 ersetzt, 78b entfällt.
+- **Geprüft:** keine Fehler, kein Überlauf. Tests 11/11.
