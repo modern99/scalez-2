@@ -1439,3 +1439,13 @@ Die Inhalte sind unverändert, die Gestaltung ist neu. Neue Farben gibt es nicht
   - Die Inhalte sind unverändert.
 - **Technisch:** CSS-Abschnitt 84 ist neu, die alten Regeln `.uw2-karte` sind entfernt, und die Vergleichsregeln in Abschnitt 83 sind angepasst.
 - **Geprüft:** «Warum wir» auf Desktop und Handy: keine Konsolenfehler, keine fehlenden Bilder, kein Überlauf, keine Kontrastprobleme. Tests 11/11.
+
+### 152. «Was unterscheidet ScaleZ von einer grossen Personalberatung?» nochmals neu gestaltet
+- Aufbau wie gewünscht: links die Punkte, rechts die kleinen Texte.
+- Jede Zeile ist jetzt zweigeteilt wie ein Datenblatt.
+  - Links, auf hellem Sand: eine grosse, feine Nummer in Orange (01 bis 07) mit dem Titel darunter, immer vertikal mittig.
+  - Rechts, auf Weiss: der Erklärtext, klein und grau, ebenfalls mittig.
+  - Eine feine senkrechte Linie trennt die Spalten, waagrechte Linien trennen die Zeilen.
+- Der Knopf «Kostenlose Markteinschätzung anfordern» bleibt im Fuss der Tafel. Die Texte sind unverändert.
+- Auf dem Handy stehen Nummer, Titel und Text untereinander, alle bündig auf derselben Linie.
+- Geprüft auf Desktop und Handy: keine Konsolenfehler, keine fehlenden Bilder, kein Überlauf, keine Kontrastprobleme. Tests 11/11.
