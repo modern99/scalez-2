@@ -4066,6 +4066,8 @@ main .ko2-hero__titel > span { display: inline; }
 .ba2 .ba3-kurz__liste li:last-child { margin-bottom: 0 !important; }
 .ba2 .ba3-kurz__liste li::marker { color: var(--color-accent); }
 @media (max-width: 640px) { .ba2 .ba3-kurz { padding: 1.1rem 1rem 1rem 1.15rem; } .ba2 .ba3-kurz__liste { padding-left: 1rem !important; } .ba2 .ba3-kurz__liste li { font-size: 0.95rem; } }
+/* Tabellen im Artikel auf dem Handy (17.12.2026): kleiner, und breite Tabellen lassen sich seitlich wischen statt abgeschnitten zu werden */
+@media (max-width: 640px) { .ba2 .blog-artikel__text table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 0.8rem; } .ba2 .blog-artikel__text thead th { padding: 0.55rem 0.5rem; -webkit-hyphens: auto; hyphens: auto; } .ba2 .blog-artikel__text td { padding: 0.5rem 0.5rem; } }
 .ba2 .ba3-fragen { display: grid; gap: 0.6rem; margin: 0 0 0.5rem; }
 .ba2 .ba3-fragen .fq2-frage { background: var(--color-surface-sand, #f0eae5); border-color: transparent; }
 .ba2 .ba3-fragen .fq2-frage__titel { margin: 0 !important; padding: 0 !important; font-size: 1rem !important; line-height: 1.4 !important; }
