@@ -1323,3 +1323,33 @@ Korrektur Max: Der Blocksatz hatte sich auch auf Titel übertragen, z.B. die Kac
 ### 146. Stelle «Polier Hochbau» (Wallisellen): Fachausweis statt Diplom
 - In den Anforderungen stand «Polier:in Hochbau mit eidg. Diplom». Die Berufsprüfung für Poliere schliesst mit dem **eidg. Fachausweis** ab (ein eidg. Diplom gibt es erst bei Bauführer:in oder Baumeister:in HFP). Korrigiert in `content/jobs/polier-hochbau.json`, Seite neu gebaut.
 - **Geprüft:** keine Fehler auf der Stellenseite.
+
+### 147. Ablauf und Fachbereiche: sechs Bereiche ruhiger und klarer gestaltet (Wunsch Max/Kevin «cleaner»)
+Die Texte sind unverändert, ausser wo unten genannt. Es gibt keine neuen Farben. In schmalen Spalten steht der Text jetzt linksbündig statt im Blocksatz, weil der Blocksatz dort grosse Wortlücken riss.
+- **Fachkräfte › Ablauf, «Wie läuft ein Jobwechsel bei ScaleZ ab?»**
+  - Vorher: Karten an einer orangen Zeitleiste, Pillen und in jeder Karte die Köpfe «Das machen wir / Das machst du».
+  - Jetzt: eine weisse Tafel mit einer Zeile pro Schritt (Nummer und Titel, Das machen wir, Das machst du). Die Spaltenköpfe stehen nur einmal oben, die Dauer steht als graue Zeile unter dem Titel.
+  - Kevins Foto ist jetzt eine kleine Karte neben dem Titel.
+- **Unternehmen › Ablauf, «Wie arbeitet ein Headhunter im Suchmandat?»**
+  - Gleicher Aufbau mit zwei Spalten: Nummer und Titel, daneben der Text.
+  - Das grosse Foto von Max mit viel Leerraum daneben ist jetzt eine kleine Karte oben rechts. Der Kontaktlink «Weitere Fragen? Kontaktieren Sie uns hier.» steht darin.
+  - In Schritt 3 stehen die sechs Kanäle als ruhige Liste in zwei Spalten statt in orange umrandeten Kästen.
+- **Fachkräfte › Fachbereiche › Karriere (alle vier):**
+  - Vorher: vier Kästen pro Weg mit Pfeilen und einer dunklen Zielkarte.
+  - Jetzt: eine weisse Tafel mit einer Zeile pro Weg. Die vier Stufen hängen an einer feinen Linie mit Punkten, das Ziel hat einen orangen Punkt.
+  - «Gut zu wissen» bildet den hellen Fuss der Tafel. Auf dem Handy stehen die Stufen untereinander an einer senkrechten Linie.
+- **Fachkräfte › Fachbereiche › Lohn:**
+  - «Mindestlohn nach Gesamtarbeitsvertrag» ist jetzt eine Liste mit feinen Linien wie der Marktlohn darüber (Funktion links, Betrag rechts), statt grauer Kacheln.
+  - «Gut zu wissen» und «Unsere Hilfe»: Die Nummern «01 ·» und «02 ·» sind weg, die Dachzeilen sind grau.
+  - «Unsere Hilfe» steht auf hellem Sand, und der Knopf «Termin buchen» sitzt direkt darunter. Der separate Fussbalken mit dem Satz «Wir sagen dir, was für dich realistisch ist.» ist entfallen.
+- **Unternehmen › Fachbereiche › Lohn:** Der Mindestlohn ist gleich wie bei den Fachkräften gestaltet (gemeinsame Gestaltung).
+- **Fachkräfte › Fachbereiche › Warum ScaleZ (alle vier):**
+  - Foto und die drei Punkte bilden jetzt eine gemeinsame weisse Karte: links Kevins Foto randlos mit dem Namen unten im Bild, rechts die Punkte und der Knopf.
+  - Die Unterzeile «Warum gerade wir?» ist entfernt, weil sie nur den Titel wiederholte.
+- **Technisch:**
+  - CSS-Abschnitte 23c, 23d und 23f in `assets/css/design-sand.css` wurden ersetzt, Abschnitt 80 ist neu (Ablauf).
+  - Die neuen Bereiche sind in der Blocksatz-Regel (Abschnitt 69) ausgenommen.
+  - Die alten Regeln für `.fka2-schritt` und `.ua2-schritte` greifen nicht mehr und könnten später gelöscht werden.
+- **Geprüft:**
+  - Beide Ablauf-Seiten und alle acht Fachbereich-Seiten auf Desktop und Handy: keine Konsolenfehler, keine fehlenden Bilder, kein Überlauf, keine Kontrastprobleme.
+  - Tests 11/11.
