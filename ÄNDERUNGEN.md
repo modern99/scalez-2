@@ -1204,3 +1204,33 @@ Korrektur Max: Der Blocksatz hatte sich auch auf Titel übertragen, z.B. die Kac
 - **Admin:** Die Texte zur Automatik beschreiben jetzt die neue Regel. Vorher stand dort: «30 Tage dazu, alle 60 Tage nachfragen».
 - **Wichtig:** Besetzte Stellen im Admin offline nehmen oder die Automatik ausschalten. Sonst bleiben sie für immer online, und Google wertet dauerhaft wiederkehrende Stellen, die es nicht mehr gibt, negativ.
 - **Tests:** neuer Test für die Verlängerung, 11/11 bestanden.
+
+### 140. Regionen-Seiten und vier Antwortartikel für Google und KI
+- **Regionen-Seiten:**
+  - Neu sind `/regionen/` als Übersicht und eine Seite pro Region: Zürich, Basel, Bern, Aargau, Solothurn, Zug und Luzern.
+  - Ziel: bei Suchen wie «Headhunter Zürich» oder «Personalvermittlung Basel» bei Google und in KI-Antworten erscheinen.
+- **Inhalt jeder Region:**
+  - Hero mit einer Antwort in einem Satz und den offenen Stellen.
+  - Ein kurzer Text zum Arbeitsmarkt der Region. Er enthält nur allgemein Bekanntes, keine eigenen Zahlen.
+  - Die vier Fachbereiche als Karten.
+  - Offene Stellen der Region, sonst aus den Nachbarkantonen.
+  - Netto bei CHF 100'000 in den Kantonen der Region mit Link zur Kantonsseite.
+  - Vier Fragen und Antworten. Die Aussagen sind wortgleich zur Unternehmens-FAQ: Honorar als Prozentsatz, erste Profile ab Woche 2, 23 Tage.
+  - Links auf die anderen Regionen und ein Abschluss mit Max.
+- **Strukturierte Daten:** WebPage, Brotkrumen, Service mit Einzugsgebiet (Kanton) und FAQPage.
+- **Immer aktuell:** Die Seiten erzeugt `tools/build.mjs` aus `vorlagen/region.html` und `vorlagen/regionen.html`. Die Regionen und ihre Texte stehen in `REGIONEN` in `tools/build.mjs`.
+- **Verlinkt:**
+  - Unternehmens-FAQ («In welchen Regionen sucht ihr?»): jede Region ist ein Link.
+  - Die Kantonsseiten der 8 betroffenen Kantone zeigen «Personalvermittlung in der Region …».
+  - Die Regionen stehen auch in Sitemap und `llms.txt`.
+- **Vier neue Blogartikel**, jeweils mit der Antwort direkt in der Einleitung:
+  - «Was kostet ein Headhunter in der Schweiz?» (Max, Für Unternehmen). **Bitte prüfen:** Der Artikel nennt «marktüblich etwa 20 bis 30 Prozent» des Bruttojahreslohns. Das ist eine allgemeine Marktspanne, keine ScaleZ-Zahl. Die Konditionen von ScaleZ sind wie in der FAQ beschrieben, ohne Prozentzahl.
+  - «Lohnt sich ein Headhunter für Fachkräfte?» (Kevin, Headhunting)
+  - «Wie finde ich einen guten Personalvermittler?» (Max, Für Unternehmen)
+  - «Headhunter, Personalvermittler oder Temporärbüro: Was ist der Unterschied?» (Kevin, Headhunting)
+- **CSS:** Abschnitt 77, vier Karten pro Reihe für Fachbereiche und Regionen.
+- **Test repariert:**
+  - Der Test «Abgelaufene verschwinden» übernahm seit Eintrag 139 die eingeschaltete Automatik einer echten Stelle. Die Automatik ist im Test jetzt ausgeschaltet.
+  - Die Testkopie enthält jetzt auch `unternehmen/`.
+  - Tests 11/11.
+- **Geprüft:** Regionen, Übersicht, Artikel, Blog und Unternehmens-FAQ: keine Fehler, kein Überlauf, alle Bilder da, Kontrast in Ordnung.

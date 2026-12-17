@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Erzeugt mit tools/build.mjs aus vorlagen/regionen.html (Regionen-Daten in REGIONEN, tools/build.mjs). Nicht von Hand ändern. -->
+  <title>{{seitentitel}}</title>
+  <meta name="description" content="{{beschreibung}}">
+  <link rel="canonical" href="{{url}}">
+
+  <!-- Open Graph (Vorschau beim Teilen) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ScaleZ">
+  <meta property="og:locale" content="de_CH">
+  <meta property="og:title" content="{{ogTitel}}">
+  <meta property="og:description" content="{{beschreibung}}">
+  <meta property="og:url" content="{{url}}">
+
+  <link rel="stylesheet" href="{{p}}assets/css/styles.css">
+  <link rel="stylesheet" href="{{p}}assets/css/modul-bibliothek-sand.css">
+
+  <!-- Strukturierte Daten: WebPage, BreadcrumbList, Service (Einzugsgebiet), FAQPage (wortgleich zum sichtbaren Text) -->
+  <script type="application/ld+json">
+{{{schema}}}
+  </script>
+<link rel="stylesheet" href="{{p}}assets/css/design-sand.css">
+</head>
+<body>
+  {{{kopfzeile}}}
+
+    <main class="page-content fk-fb-neu ul2 st2 sk2 rg3" id="hauptinhalt">
+    <!-- ===== INHALT: Übersicht der Regionen, erzeugt mit tools/build.mjs (17.12.2026). Eine Karte pro Region aus REGIONEN. -->
+    <section class="page-section page-section--highlight hero hero--standard hero--bild fk-bw-hero st2-hero sk2-hero" aria-labelledby="seitentitel">
+      <div class="page-section__inner">
+        <nav class="breadcrumb" aria-label="Brotkrumen">
+          <ol class="breadcrumb__list">
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="{{p}}">Start</a></li>
+            <li class="breadcrumb__item" aria-current="page">Regionen</li>
+          </ol>
+        </nav>
+        <p class="fk-bw-hero__eyebrow">Personalvermittlung · Deutschschweiz</p>
+        <h1 class="hero__title st2-hero__titel sk2-hero__titel" id="seitentitel">Headhunter für die ganze <span>Deutschschweiz</span></h1>
+        <p class="hero__lede sk2-hero__lede">{{antwort}}</p>
+        <div class="action-row sk2-hero__knoepfe">
+          <a class="button button--primary button--large" href="{{p}}kontakt/">Fachkräfte finden</a>
+          <a class="button button--secondary button--large" href="{{p}}jobs/">Offene Stellen</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section page-section--highlight sk2-bereich" aria-labelledby="regionen-titel">
+      <div class="page-section__inner">
+        <p class="rg2-eyebrow">Regionen</p>
+        <h2 id="regionen-titel">Wo wir Fachkräfte vermitteln</h2>
+        <p class="sk2-lede">Wir arbeiten von Zürich aus und kennen die Arbeitsmärkte der Deutschschweiz. Auf jeder Regionsseite finden Sie die offenen Stellen, was vom Lohn bleibt und Antworten auf häufige Fragen.</p>
+        <ul class="sk2-jobs rg3-vier">
+{{#regionen}}
+          <li class="sk2-job"><a class="sk2-job__link" href="{{slug}}/"><span class="sk2-job__branche">Region</span><span class="sk2-job__titel">{{name}}</span><span class="sk2-job__ort">{{orte}}</span><span class="sk2-job__fuss"><span class="sk2-job__lohn">{{stellen}}</span><span class="sk2-job__pfeil" aria-hidden="true">→</span></span></a></li>
+{{/regionen}}
+          <li class="sk2-job"><a class="sk2-job__link" href="{{p}}kontakt/"><span class="sk2-job__branche">Ihre Region fehlt?</span><span class="sk2-job__titel">Weitere Regionen</span><span class="sk2-job__ort">St. Gallen, Thurgau, Schwyz, Schaffhausen und die ganze Deutschschweiz</span><span class="sk2-job__fuss"><span class="sk2-job__lohn">Fragen Sie uns</span><span class="sk2-job__pfeil" aria-hidden="true">→</span></span></a></li>
+        </ul>
+      </div>
+    </section>
+    <!-- ===== ENDE INHALT ===== -->
+  </main>
+
+  {{{fusszeile}}}
+<script src="{{p}}assets/js/wort-passt.js" defer></script>
+</body>
+</html>

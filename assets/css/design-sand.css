@@ -4025,3 +4025,9 @@ main .ko2-hero__titel > span { display: inline; }
 @media (max-width: 22.5em) {
   #legacy-startseite [role="group"][aria-label="Ich suche"] > button { padding-inline: 0.25rem; font-size: 12.5px; }
 }
+
+/* 77. Regionen-Seiten /regionen/ (17.12.2026): Aufbau und Karten wie die Kantonsseiten (.sk2), hier nur die vier Fachbereiche in einer Reihe. */
+.rg3 .sk2-jobs.rg3-vier { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 62.5em) { .rg3 .sk2-jobs.rg3-vier { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40em) { .rg3 .sk2-jobs.rg3-vier { grid-template-columns: minmax(0, 1fr); } }
+.sk2 .rg3-hinweis { margin-top: 1.5rem !important; }

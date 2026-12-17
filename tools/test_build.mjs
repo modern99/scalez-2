@@ -18,7 +18,7 @@ const kategorien = JSON.parse(readFileSync(join(WURZEL, 'content/kategorien.json
 /* kleine Kopie der Website, damit die Tests nichts im echten Ordner verändern */
 function kopie() {
   const ziel = mkdtempSync(join(tmpdir(), 'scalez-build-'));
-  for (const o of ['content', 'vorlagen', 'lib', 'tools', 'jobs', 'blog', 'fachkraefte', 'index.html', 'CLAUDE.md', 'assets/data/steuerrechner']) if (existsSync(join(WURZEL, o))) cpSync(join(WURZEL, o), join(ziel, o), { recursive: true });
+  for (const o of ['content', 'vorlagen', 'lib', 'tools', 'jobs', 'blog', 'fachkraefte', 'unternehmen', 'index.html', 'CLAUDE.md', 'assets/data/steuerrechner']) if (existsSync(join(WURZEL, o))) cpSync(join(WURZEL, o), join(ziel, o), { recursive: true });
   const json = (pfad, daten) => writeFileSync(join(ziel, pfad), JSON.stringify(daten));
   const baue = (...a) => execFileSync(process.execPath, [join(ziel, 'tools/build.mjs'), ...a], { encoding: 'utf8', stdio: 'pipe' });
   const lies = (pfad) => readFileSync(join(ziel, pfad), 'utf8');
@@ -80,7 +80,7 @@ test('Build: Entwürfe bleiben unsichtbar, Abgelaufene verschwinden, interne Dat
   try {
     k.json('content/entwuerfe/jobs/geheime-stelle.json', { ...stelle(), slug: 'geheime-stelle', titel: 'GEHEIMER ENTWURF' });
     k.json('content/entwuerfe/blog/geheimer-text.json', { ...artikel(), slug: 'geheimer-text', titel: 'GEHEIMER ENTWURF' });
-    k.json('content/jobs/neue-stelle.json', { ...stelle(), slug: 'neue-stelle', titel: 'Testbauer <b> & Co (m/w/d)', google: 'Eigene Beschreibung', publiziert: '2026-12-16', frist: '2026-12-20' });
+    k.json('content/jobs/neue-stelle.json', { ...stelle(), slug: 'neue-stelle', titel: 'Testbauer <b> & Co (m/w/d)', google: 'Eigene Beschreibung', publiziert: '2026-12-16', frist: '2026-12-20', autoVerlaengern: false });
     k.baue('--stichtag=2026-12-20');
     const dateien = readdirSync(join(k.ziel, 'dist'), { recursive: true, withFileTypes: true }).filter((d) => d.isFile()).map((d) => join(d.parentPath, d.name));
     assert.ok(dateien.filter((d) => /\.(html|json)$/.test(d)).every((d) => !readFileSync(d, 'utf8').includes('GEHEIMER ENTWURF')));

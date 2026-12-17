@@ -324,9 +324,96 @@ function kantonSeite(k, uebersicht, offene, vorlage, teile) {
     schema: json({ '@context': 'https://schema.org', '@graph': graph }),
     antwort: `Bei CHF 100'000 Bruttolohn bleiben einer ledigen Person ohne Kinder im Kanton ${k.name} rund CHF ${zahl(r100.netto)} netto im Jahr. Die Steuern von Bund, Kanton und Gemeinde betragen rund CHF ${zahl(r100.steuer)}, das ist Platz ${r100.rang} von 26 Kantonen.`,
     nettoMonat: zahl(r100.netto / 12), steuer: zahl(r100.steuer), rang: r100.rang, zeilen, familie, nachbarn, vergleichSatz,
-    stellenTitel, stellenSatz, hatStellen: gezeigt.length > 0,
+    stellenTitel, stellenSatz, hatStellen: gezeigt.length > 0, region: regionVon(k.code) ? [regionVon(k.code)] : [],
     stellen: gezeigt.map((j) => { const [, titelKurz] = j.titel.match(/^(.*?)\s*(\(m\/w\/d\))$/i) || [null, j.titel]; return fuelle(KANTON_JOB, { slug: j.slug, titelKurz, branche: BRANCHEN[j.branche].name, ort: j.ort, pensum: pensumText(j), lohn: lohnKurz(j) }); }).join('\n'),
     fragen, alleKantone: KANTONE.filter((x) => x.code !== k.code).map((x) => `          <li><a class="sk2-alle__link" href="../${x.slug}/">${esc(x.name)}</a></li>`).join('\n')
+  });
+}
+
+/* ---------- Regionen (17.12.2026): eine Seite pro Region für Suchen wie «Headhunter Zürich» oder «Personalvermittlung Basel» ----------
+   /regionen/ (Übersicht) und /regionen/<slug>/. Stellen aus content/jobs (im Kanton, sonst in den Nachbarkantonen), Steuerzahlen wie auf den
+   Kantonsseiten. Der Text «markt» ist von Hand geschrieben und soll nur Allgemeingültiges über die Region sagen, keine eigenen Kennzahlen. */
+const REGIONEN = [
+  { slug: 'zuerich', name: 'Zürich', kantone: ['ZH'], orte: 'Zürich, Winterthur, Uster und dem Glattal',
+    markt: 'Der Kanton Zürich ist der grösste Arbeitsmarkt der Schweiz. Wohn-, Infrastruktur- und Gewerbebauten entstehen laufend, Banken, Versicherungen und Treuhandfirmen suchen Fachleute im Finanzwesen. Entsprechend gross ist die Konkurrenz um gute Fachkräfte, und viele von ihnen suchen nicht aktiv. Wir sprechen sie direkt an.' },
+  { slug: 'basel', name: 'Basel', kantone: ['BS', 'BL'], orte: 'Basel, Münchenstein, Liestal und Pratteln',
+    markt: 'In der Region Basel prägen Pharma, Chemie und Life Sciences den Arbeitsmarkt. Labor-, Produktions- und Bürobauten brauchen Elektro- und HLKS-Fachleute mit Erfahrung in anspruchsvollen Anlagen, dazu kommen Bau- und Industriebetriebe in beiden Basel.' },
+  { slug: 'bern', name: 'Bern', kantone: ['BE'], orte: 'Bern, Thun, Biel und Burgdorf',
+    markt: 'Bern ist Sitz der Bundesverwaltung und einer der grössten Kantone der Schweiz. Infrastruktur-, Verkehrs- und Tiefbauprojekte sind hier besonders zahlreich, dazu kommen Industrie- und Präzisionsbetriebe im Raum Biel und Thun.' },
+  { slug: 'aargau', name: 'Aargau', kantone: ['AG'], orte: 'Aarau, Baden, Brugg und Lenzburg',
+    markt: 'Der Aargau liegt zwischen Zürich, Basel und Bern und ist ein Industrie- und Energiekanton. Maschinenbau, Energietechnik und Bauunternehmen suchen hier Fachleute, die nahe am Wohnort arbeiten und nicht täglich in die Städte pendeln möchten.' },
+  { slug: 'solothurn', name: 'Solothurn', kantone: ['SO'], orte: 'Solothurn, Olten und Grenchen',
+    markt: 'Solothurn liegt mitten in der Deutschschweiz, Olten ist einer der wichtigsten Verkehrsknoten des Landes. Präzisionsindustrie, Logistik, Bau und Gebäudetechnik prägen die Region, und Fachleute aus Bern, Basel und dem Aargau sind schnell vor Ort.' },
+  { slug: 'zug', name: 'Zug', kantone: ['ZG'], orte: 'Zug, Baar, Cham und Rotkreuz',
+    markt: 'Zug zieht dank tiefer Steuern viele internationale Firmen, Handelsunternehmen und Finanzdienstleister an. Gefragt sind Fachleute im Finanzwesen, aber auch in Bau und Gebäudetechnik, weil laufend neue Büro- und Wohnbauten entstehen.' },
+  { slug: 'luzern', name: 'Luzern', kantone: ['LU'], orte: 'Luzern, Kriens, Emmen und Sursee',
+    markt: 'Luzern ist das Zentrum der Zentralschweiz. Bau- und Gebäudetechnikfirmen, Industriebetriebe und Dienstleister aus der ganzen Region suchen hier Fachkräfte, oft auch für Standorte in Zug, Schwyz und Nidwalden.' }
+];
+const REGION_FACHBEREICHE = [
+  { ordner: 'bauwesen', titel: 'Bauwesen', beispiele: 'Bauleitung, Polier, Tiefbau, Architektur' },
+  { ordner: 'gebaeudetechnik', titel: 'Gebäudetechnik', beispiele: 'Elektro, Heizung, Lüftung, Sanitär, Automation' },
+  { ordner: 'industrie-technik', titel: 'Industrie & Technik', beispiele: 'Automation, SPS, Maschinenbau, Service' },
+  { ordner: 'finanzwesen', titel: 'Finanzwesen', beispiele: 'Buchhaltung, Treuhand, Controlling' }
+];
+const regionVon = (code) => REGIONEN.find((r) => r.kantone.includes(code));
+/* Kopf- und Fusszeile aus der Unternehmensseite für eine Seite «tiefe» Ordner unter der Wurzel; «Unternehmen» ist dort nicht markiert */
+function rahmenFuer(tiefe) {
+  const teil = (name) => lies('unternehmen/index.html').match(new RegExp(`<!-- ${name}:START -->[\\s\\S]*?<!-- ${name}:END -->`))[0]
+    .replace(/(href|src)="\.\.\//g, `$1="${'../'.repeat(tiefe)}`).replace(/href="\.\/" aria-current="page"/g, `href="${'../'.repeat(tiefe)}unternehmen/"`);
+  return { kopfzeile: teil('HEADER'), fusszeile: teil('FOOTER') };
+}
+function regionStellen(r, offene) {
+  let liste = offene.filter((j) => r.kantone.includes(j.kanton)), titel = `Offene Stellen in der Region ${r.name}`, inRegion = liste.length;
+  if (!liste.length) { liste = offene.filter((j) => r.kantone.some((c) => NACHBARN[c].includes(j.kanton))); titel = `Offene Stellen in der Nähe der Region ${r.name}`; }
+  if (!liste.length) { liste = offene; titel = 'Offene Stellen in der Deutschschweiz'; }
+  return { liste, titel, inRegion };
+}
+function regionSeite(r, steuer, offene, vorlage, teile) {
+  const url = `${BASIS}/regionen/${r.slug}/`, p = '../../';
+  const { liste, titel: stellenTitel, inRegion } = regionStellen(r, offene), gezeigt = liste.slice(0, 6), mehr = liste.length - gezeigt.length;
+  const kantone = r.kantone.map((c) => steuer.nach[c]).map((k) => ({ slug: k.slug, kanton: k.name, rang: k.rang, steuer: zahl(k.steuer), monat: zahl(k.netto / 12) }));
+  const stellenSatz = inRegion
+    ? `Zurzeit ${inRegion === 1 ? 'ist 1 Festanstellung' : `sind ${inRegion} Festanstellungen`} in der Region ${r.name} ausgeschrieben, alle mit Lohnangabe. Für dich ist die Vermittlung kostenlos und diskret.${mehr > 0 ? ` ${anzahl(mehr, 'weitere Stelle', 'weitere Stellen')} findest du in der Übersicht.` : ''}`
+    : `Zurzeit ist in der Region ${r.name} keine Stelle öffentlich ausgeschrieben. Viele Stellen besetzen wir diskret, ohne Inserat: Schick uns deinen Lebenslauf, und wir melden uns, sobald etwas passt.`;
+  const nettoSatz = kantone.length === 1
+    ? `Bei CHF 100'000 Bruttolohn bleiben einer ledigen Person ohne Kinder im Kanton ${kantone[0].kanton} rund CHF ${kantone[0].monat} netto pro Monat. Das ist Platz ${kantone[0].rang} von 26 Kantonen (1 = tiefste Steuern).`
+    : `Bei CHF 100'000 Bruttolohn bleiben einer ledigen Person ohne Kinder ${kantone.map((k) => `im Kanton ${k.kanton} rund CHF ${k.monat}`).join(', ').replace(/, ([^,]*)$/, ' und $1')} netto pro Monat.${Math.max(...r.kantone.map((c) => steuer.nach[c].netto)) - Math.min(...r.kantone.map((c) => steuer.nach[c].netto)) > 1200 ? ' Wo du wohnst, macht also einen Unterschied.' : ' Die beiden Kantone liegen fast gleichauf.'}`;
+  const fragen = [
+    [`Was kostet ein Headhunter in der Region ${r.name}?`, 'Für Unternehmen ist das Honorar ein Prozentsatz des Jahreslohns der besetzten Stelle, entweder als Suchmandat mit Anzahlung oder auf Erfolgsbasis, bei der Sie erst nach der Vertragsunterzeichnung zahlen. Recherche, Direktansprache, Gespräche und Referenzen sind enthalten. Die genauen Konditionen stehen in Ihrer Offerte. Für Fachkräfte ist die Vermittlung kostenlos.'],
+    [`Wie schnell findet ScaleZ Fachkräfte in der Region ${r.name}?`, 'Erste passende Profile erhalten Sie in der Regel ab der zweiten Woche. Die meisten Suchen schliessen wir innerhalb von 23 Tagen mit einem unterschriebenen Arbeitsvertrag ab, spätestens bis zum Ende der Suchfrist von drei Monaten.'],
+    [`Welche Fachkräfte vermittelt ScaleZ in der Region ${r.name}?`, `Festanstellungen in vier Fachbereichen: Bauwesen (zum Beispiel Bauleitung, Polier, Tiefbau), Gebäudetechnik (Elektro, Heizung, Lüftung, Sanitär, Gebäudeautomation), Industrie & Technik (Automation, Maschinenbau) und Finanzwesen (Buchhaltung, Treuhand, Controlling). Wir arbeiten in ${r.orte} und der ganzen Deutschschweiz.`],
+    [`Ich suche einen Job in der Region ${r.name}. Kostet mich ScaleZ etwas?`, 'Nein. Für Fachkräfte ist unser Service komplett kostenlos, bezahlt wird er von der Firma, die uns beauftragt. Dein Profil geht nur an Firmen, denen du vorher zugestimmt hast, auf Wunsch zuerst ohne Namen.']
+  ].map(([frage, antwort]) => ({ frage, antwort }));
+  const seitentitel = `Headhunter ${r.name}: Personalvermittlung | ScaleZ`;
+  const beschreibung = `Personalvermittlung in ${r.orte}: ScaleZ findet Fachkräfte für Bauwesen, Gebäudetechnik, Industrie und Finanzwesen. Festanstellung, für Fachkräfte kostenlos.`;
+  const graph = [
+    { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: seitentitel, description: beschreibung, inLanguage: 'de-CH', isPartOf: { '@id': `${BASIS}/#website` }, publisher: { '@id': ORG }, breadcrumb: { '@id': `${url}#breadcrumb` } },
+    krumen(url, ['Start', '/'], ['Regionen', '/regionen/'], [r.name, `/regionen/${r.slug}/`]),
+    { '@type': 'Service', '@id': `${url}#service`, name: `Personalvermittlung und Headhunting in der Region ${r.name}`, serviceType: 'Personalvermittlung', provider: { '@id': ORG },
+      areaServed: r.kantone.map((c) => ({ '@type': 'AdministrativeArea', name: `Kanton ${steuer.nach[c].name}` })), audience: { '@type': 'BusinessAudience', name: 'Unternehmen in Bauwesen, Gebäudetechnik, Industrie und Finanzwesen' } },
+    { '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: fragen.map((f) => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: f.antwort } })) }
+  ];
+  return fuelle(vorlage, {
+    ...teile, p, slug: r.slug, name: r.name, orte: r.orte, markt: r.markt, url, seitentitel, beschreibung, ogTitel: `Headhunter in der Region ${r.name}`,
+    schema: json({ '@context': 'https://schema.org', '@graph': graph }),
+    antwort: `ScaleZ vermittelt Fachkräfte in Festanstellung in ${r.orte}: für Bauwesen, Gebäudetechnik, Industrie & Technik und Finanzwesen. Persönlich geführt aus Zürich, mit einem festen Ansprechpartner und nur wenigen, geprüften Profilen.`,
+    anzahlStellen: inRegion, fachbereiche: REGION_FACHBEREICHE, kantone, nettoSatz, stellenTitel, stellenSatz, hatStellen: gezeigt.length > 0,
+    stellen: gezeigt.map((j) => { const [, titelKurz] = j.titel.match(/^(.*?)\s*(\(m\/w\/d\))$/i) || [null, j.titel]; return fuelle(KANTON_JOB.replace('../../../', p), { slug: j.slug, titelKurz, branche: BRANCHEN[j.branche].name, ort: j.ort, pensum: pensumText(j), lohn: lohnKurz(j) }); }).join('\n'),
+    fragen, andere: REGIONEN.filter((x) => x !== r).map(({ slug, name }) => ({ slug, name }))
+  });
+}
+function regionenUebersicht(offene, vorlage, teile) {
+  const url = `${BASIS}/regionen/`, seitentitel = 'Personalvermittlung Deutschschweiz: Regionen | ScaleZ';
+  const beschreibung = 'ScaleZ vermittelt Fachkräfte in Zürich, Basel, Bern, Aargau, Solothurn, Zug und Luzern: Bauwesen, Gebäudetechnik, Industrie & Technik und Finanzwesen.';
+  const regionen = REGIONEN.map((r) => { const n = offene.filter((j) => r.kantone.includes(j.kanton)).length; return { slug: r.slug, name: r.name, orte: r.orte, stellen: n ? anzahl(n, 'offene Stelle', 'offene Stellen') : 'Stellen in der Nähe' }; });
+  const graph = [
+    { '@type': 'CollectionPage', '@id': `${url}#webpage`, url, name: seitentitel, description: beschreibung, inLanguage: 'de-CH', isPartOf: { '@id': `${BASIS}/#website` }, publisher: { '@id': ORG }, breadcrumb: { '@id': `${url}#breadcrumb` },
+      hasPart: REGIONEN.map((r) => ({ '@id': `${url}${r.slug}/#webpage` })) },
+    krumen(url, ['Start', '/'], ['Regionen', '/regionen/'])
+  ];
+  return fuelle(vorlage, {
+    ...teile, p: '../', slug: 'regionen', url, seitentitel, beschreibung, ogTitel: 'Headhunter für die ganze Deutschschweiz', schema: json({ '@context': 'https://schema.org', '@graph': graph }),
+    antwort: 'ScaleZ vermittelt Fachkräfte in Festanstellung in Zürich, Basel, Bern, dem Aargau, Solothurn, Zug und Luzern, für Bauwesen, Gebäudetechnik, Industrie & Technik und Finanzwesen.', regionen
   });
 }
 
@@ -335,7 +422,7 @@ function kantonSeite(k, uebersicht, offene, vorlage, teile) {
    llms.txt: Kurzbeschreibung von ScaleZ mit den wichtigsten Seiten für KI-Systeme (Format nach llmstxt.org). */
 const NICHT_IN_SITEMAP = /^(admin|modul|docs|vorlagen|content|lib|tools|dist|node_modules|assets|\.)/;
 function statischeSeiten() {
-  return readdirSync(WURZEL, { recursive: true }).map((d) => d.split(sep).join('/')).filter((d) => d.endsWith('index.html') && !NICHT_IN_SITEMAP.test(d) && !/^(jobs|blog)\/[^/]+\/|^fachkraefte\/steuerrechner\/[^/]+\//.test(d))
+  return readdirSync(WURZEL, { recursive: true }).map((d) => d.split(sep).join('/')).filter((d) => d.endsWith('index.html') && !NICHT_IN_SITEMAP.test(d) && !/^(jobs|blog|regionen)\/[^/]+\/|^fachkraefte\/steuerrechner\/[^/]+\/|^regionen\/index/.test(d))
     .filter((d) => !/<meta name="robots" content="[^"]*noindex/.test(lies(d))).map((d) => `/${d.replace(/index\.html$/, '')}`).sort();
 }
 function sitemap(statisch, offene, artikel) {
@@ -343,7 +430,7 @@ function sitemap(statisch, offene, artikel) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Erzeugt mit tools/build.mjs. Nicht von Hand ändern. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[...statisch.map((p) => eintrag(p)), ...KANTONE.map((k) => eintrag(`/fachkraefte/steuerrechner/${k.slug}/`)),
+${[...statisch.map((p) => eintrag(p)), eintrag('/regionen/'), ...REGIONEN.map((r) => eintrag(`/regionen/${r.slug}/`)), ...KANTONE.map((k) => eintrag(`/fachkraefte/steuerrechner/${k.slug}/`)),
   ...offene.map((j) => eintrag(`/jobs/${j.slug}/`, j.publiziert)), ...artikel.map((a) => eintrag(`/blog/${a.slug}/`, a.geaendert || a.publiziert))].join('\n')}
 </urlset>
 `;
@@ -374,6 +461,10 @@ ${l('Jobs Bauwesen', '/fachkraefte/fachbereiche/bauwesen/', 'Bauleitung, Polier,
 ${l('Jobs Gebäudetechnik', '/fachkraefte/fachbereiche/gebaeudetechnik/', 'Elektro, HLKS, Gebäudeautomation')}
 ${l('Jobs Industrie & Technik', '/fachkraefte/fachbereiche/industrie-technik/', 'Automation, SPS, Maschinenbau')}
 ${l('Jobs Finanzwesen', '/fachkraefte/fachbereiche/finance/', 'Buchhaltung, Treuhand, Controlling')}
+
+## Regionen
+${l('Regionen', '/regionen/', 'Personalvermittlung in der ganzen Deutschschweiz')}
+${REGIONEN.map((r) => l(`Headhunter ${r.name}`, `/regionen/${r.slug}/`, `Personalvermittlung in ${r.orte}`)).join('\n')}
 
 ## Für Unternehmen
 ${l('Fachkräfte finden', '/unternehmen/', 'Headhunting für Festanstellungen')}
@@ -411,6 +502,9 @@ export function erzeuge({ stichtag, auchAbgelaufene }) {
   const steuer = steuerUebersicht(stichtag), kantonVorlage = lies('vorlagen/steuer-kanton.html'), kantonTeile = rahmen('fachkraefte/steuerrechner/index.html');
   for (const k of KANTONE) seiten.set(`fachkraefte/steuerrechner/${k.slug}/index.html`, kantonSeite(k, steuer, offene, kantonVorlage, kantonTeile));
   seiten.set('fachkraefte/steuerrechner/index.html', kantonsliste(lies('fachkraefte/steuerrechner/index.html'), steuer));
+  const regionVorlage = lies('vorlagen/region.html'), regionTeile = rahmenFuer(2);
+  for (const r of REGIONEN) seiten.set(`regionen/${r.slug}/index.html`, regionSeite(r, steuer, offene, regionVorlage, regionTeile));
+  seiten.set('regionen/index.html', regionenUebersicht(offene, lies('vorlagen/regionen.html'), rahmenFuer(1)));
   seiten.set('sitemap.xml', sitemap(statischeSeiten(), offene, artikel));
   seiten.set('llms.txt', llmsText(offene, artikel, steuer));
   seiten.set('blog/suche.json', JSON.stringify(Object.fromEntries(artikel.map((a) => [a.slug, klartext(a.html)]))));

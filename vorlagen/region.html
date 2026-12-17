@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Erzeugt mit tools/build.mjs aus vorlagen/region.html (Regionen-Daten in REGIONEN, tools/build.mjs). Nicht von Hand ändern. -->
+  <title>{{seitentitel}}</title>
+  <meta name="description" content="{{beschreibung}}">
+  <link rel="canonical" href="{{url}}">
+
+  <!-- Open Graph (Vorschau beim Teilen) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ScaleZ">
+  <meta property="og:locale" content="de_CH">
+  <meta property="og:title" content="{{ogTitel}}">
+  <meta property="og:description" content="{{beschreibung}}">
+  <meta property="og:url" content="{{url}}">
+
+  <link rel="stylesheet" href="{{p}}assets/css/styles.css">
+  <link rel="stylesheet" href="{{p}}assets/css/modul-bibliothek-sand.css">
+
+  <!-- Strukturierte Daten: WebPage, BreadcrumbList, Service (Einzugsgebiet), FAQPage (wortgleich zum sichtbaren Text) -->
+  <script type="application/ld+json">
+{{{schema}}}
+  </script>
+<link rel="stylesheet" href="{{p}}assets/css/design-sand.css">
+</head>
+<body>
+  {{{kopfzeile}}}
+
+    <main class="page-content fk-fb-neu ul2 st2 sk2 rg3" id="hauptinhalt">
+    <!-- ===== INHALT: Personalvermittlung in der Region {{name}}, erzeugt mit tools/build.mjs (17.12.2026).
+         Stellen aus content/jobs, Steuerzahlen wie auf den Kantonsseiten (lib/steuer.mjs). Design wie die Kantonsseiten (.st2, .sk2), eigene Teile .rg3 (CSS Abschnitt 77). -->
+
+    <!-- Hero: Titel, Antwort in einem Satz, Kennzahlen -->
+    <section class="page-section page-section--highlight hero hero--standard hero--bild fk-bw-hero st2-hero sk2-hero" aria-labelledby="seitentitel">
+      <div class="page-section__inner">
+        <nav class="breadcrumb" aria-label="Brotkrumen">
+          <ol class="breadcrumb__list">
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="{{p}}">Start</a></li>
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="../">Regionen</a></li>
+            <li class="breadcrumb__item" aria-current="page">{{name}}</li>
+          </ol>
+        </nav>
+        <p class="fk-bw-hero__eyebrow">Personalvermittlung · Region {{name}}</p>
+        <h1 class="hero__title st2-hero__titel sk2-hero__titel" id="seitentitel">Headhunter in der <span>Region {{name}}</span></h1>
+        <p class="hero__lede sk2-hero__lede">{{antwort}}</p>
+        <dl class="sk2-fakten">
+          <div class="sk2-fakt"><dt>Offene Stellen in der Region</dt><dd>{{anzahlStellen}}</dd></div>
+          <div class="sk2-fakt"><dt>Fachbereiche</dt><dd>4</dd></div>
+          <div class="sk2-fakt"><dt>Für Fachkräfte</dt><dd>kostenlos</dd></div>
+        </dl>
+        <div class="action-row sk2-hero__knoepfe">
+          <a class="button button--primary button--large" href="{{p}}kontakt/">Fachkräfte finden</a>
+          <a class="button button--secondary button--large" href="#stellen">Offene Stellen</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Region: kurze Einordnung des Arbeitsmarkts, Fachbereiche für Unternehmen -->
+    <section class="page-section page-section--highlight sk2-bereich" aria-labelledby="markt-titel">
+      <div class="page-section__inner">
+        <p class="rg2-eyebrow">Für Unternehmen</p>
+        <h2 id="markt-titel">Fachkräfte finden in {{orte}}</h2>
+        <p class="sk2-lede">{{markt}}</p>
+        <ul class="sk2-jobs rg3-vier">
+{{#fachbereiche}}
+          <li class="sk2-job"><a class="sk2-job__link" href="{{p}}unternehmen/fachbereiche/{{ordner}}/"><span class="sk2-job__branche">Fachbereich</span><span class="sk2-job__titel">{{titel}}</span><span class="sk2-job__ort">{{beispiele}}</span><span class="sk2-job__fuss"><span class="sk2-job__lohn">Mehr erfahren</span><span class="sk2-job__pfeil" aria-hidden="true">→</span></span></a></li>
+{{/fachbereiche}}
+        </ul>
+        <p class="sk2-lede">So arbeiten wir: ein fester Ansprechpartner vom ersten Gespräch bis zum Vertrag, Direktansprache von Fachleuten, die nicht aktiv suchen, und wenige geprüfte Profile statt Massenversand. <a class="text-link" href="{{p}}unternehmen/ablauf/">Ablauf eines Suchmandats</a></p>
+      </div>
+    </section>
+
+    <!-- Offene Stellen in der Region (sonst in der Nähe), aus content/jobs -->
+    <section class="page-section page-section--highlight sk2-bereich sk2-stellen" id="stellen" aria-labelledby="stellen-titel">
+      <div class="page-section__inner">
+        <p class="rg2-eyebrow">Für Fachkräfte</p>
+        <h2 id="stellen-titel">{{stellenTitel}}</h2>
+        <p class="sk2-lede">{{stellenSatz}}</p>
+{{#hatStellen}}
+        <ul class="sk2-jobs">
+{{{stellen}}}
+        </ul>
+{{/hatStellen}}
+        <div class="action-row sk2-stellen__knoepfe">
+          <a class="button button--primary button--large" href="{{p}}jobs/">Alle offenen Stellen</a>
+          <a class="button button--secondary button--large" href="{{p}}fachkraefte/bewerben/">Lebenslauf hochladen</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Netto in den Kantonen der Region: Zahlen wie auf den Kantonsseiten -->
+    <section class="page-section page-section--highlight sk2-bereich" aria-labelledby="netto-titel">
+      <div class="page-section__inner">
+        <p class="rg2-eyebrow">Steuerrechner</p>
+        <h2 id="netto-titel">Was bleibt vom Lohn in der Region {{name}}?</h2>
+        <p class="sk2-lede">{{nettoSatz}}</p>
+        <ul class="sk2-jobs">
+{{#kantone}}
+          <li class="sk2-job"><a class="sk2-job__link" href="{{p}}fachkraefte/steuerrechner/{{slug}}/"><span class="sk2-job__branche">Platz {{rang}} von 26</span><span class="sk2-job__titel">Kanton {{kanton}}</span><span class="sk2-job__ort">Steuern CHF {{steuer}} pro Jahr</span><span class="sk2-job__fuss"><span class="sk2-job__lohn">CHF {{monat}} netto / Monat</span><span class="sk2-job__pfeil" aria-hidden="true">→</span></span></a></li>
+{{/kantone}}
+          <li class="sk2-job"><a class="sk2-job__link" href="{{p}}fachkraefte/steuerrechner/#rechner"><span class="sk2-job__branche">Steuerrechner</span><span class="sk2-job__titel">Mit deinen Zahlen rechnen</span><span class="sk2-job__ort">Alle 26 Kantone, Familie, Kirchensteuer</span><span class="sk2-job__fuss"><span class="sk2-job__lohn">Zum Rechner</span><span class="sk2-job__pfeil" aria-hidden="true">→</span></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ, Antworten wortgleich im FAQPage-JSON-LD -->
+    <section class="page-section page-section--highlight ul2-faq" aria-labelledby="faq-titel">
+      <div class="page-section__inner">
+        <div class="fk2-faq__raster">
+          <div>
+            <p class="rg2-eyebrow">FAQ</p>
+            <h2 id="faq-titel">Häufige Fragen zur Region {{name}}</h2>
+          </div>
+          <div class="fq2-liste">
+{{#fragen}}
+            <details class="fq2-frage" name="faq-region">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">{{frage}}</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort"><p>{{antwort}}</p></div>
+            </details>
+{{/fragen}}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Andere Regionen -->
+    <section class="page-section page-section--highlight sk2-bereich sk2-alle" aria-labelledby="alle-titel">
+      <div class="page-section__inner">
+        <p class="rg2-eyebrow">Weitere Regionen</p>
+        <h2 id="alle-titel">Personalvermittlung in anderen Regionen</h2>
+        <ul class="sk2-alle__liste">
+{{#andere}}
+          <li><a class="sk2-alle__link" href="../{{slug}}/">{{name}}</a></li>
+{{/andere}}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ABSCHLUSS: wie auf der Unternehmensseite, mit Max -->
+    <section class="page-section page-section--highlight fk-schritt-bereich" aria-labelledby="abschluss-titel">
+      <div class="page-section__inner">
+        <div class="fk-schritt">
+          <figure class="fk-schritt__person">
+            <img src="{{p}}assets/images/max-schoenpflug-portrait-450.webp" alt="Max Schönpflug, Managing Partner bei ScaleZ" width="450" height="450" loading="lazy" decoding="async">
+            <figcaption><strong>Max Schönpflug</strong>Managing Partner</figcaption>
+          </figure>
+          <div class="fk-schritt__text">
+            <h2 id="abschluss-titel">Sie suchen Fachkräfte in der Region {{name}}?</h2>
+            <p>Innert 48 Stunden erhalten Sie eine kostenlose Einschätzung: wie viele passende Fachleute es gibt, welcher Lohn realistisch ist und wie lange die Suche dauert.</p>
+          </div>
+          <div class="fk-schritt__knoepfe">
+            <a class="button button--primary button--large" href="{{p}}kontakt/">Gespräch vereinbaren</a>
+            <a class="button button--secondary button--large" href="{{p}}unternehmen/leistungen/">Leistungen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ===== ENDE INHALT ===== -->
+  </main>
+
+  {{{fusszeile}}}
+<script src="{{p}}assets/js/wort-passt.js" defer></script>
+</body>
+</html>

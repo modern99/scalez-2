@@ -48,6 +48,16 @@ Arbeitsweise: ein fester Ansprechpartner vom ersten Gespräch bis zum Vertrag, w
 - [Jobs Industrie & Technik](https://www.scale-z.ch/fachkraefte/fachbereiche/industrie-technik/): Automation, SPS, Maschinenbau
 - [Jobs Finanzwesen](https://www.scale-z.ch/fachkraefte/fachbereiche/finance/): Buchhaltung, Treuhand, Controlling
 
+## Regionen
+- [Regionen](https://www.scale-z.ch/regionen/): Personalvermittlung in der ganzen Deutschschweiz
+- [Headhunter Zürich](https://www.scale-z.ch/regionen/zuerich/): Personalvermittlung in Zürich, Winterthur, Uster und dem Glattal
+- [Headhunter Basel](https://www.scale-z.ch/regionen/basel/): Personalvermittlung in Basel, Münchenstein, Liestal und Pratteln
+- [Headhunter Bern](https://www.scale-z.ch/regionen/bern/): Personalvermittlung in Bern, Thun, Biel und Burgdorf
+- [Headhunter Aargau](https://www.scale-z.ch/regionen/aargau/): Personalvermittlung in Aarau, Baden, Brugg und Lenzburg
+- [Headhunter Solothurn](https://www.scale-z.ch/regionen/solothurn/): Personalvermittlung in Solothurn, Olten und Grenchen
+- [Headhunter Zug](https://www.scale-z.ch/regionen/zug/): Personalvermittlung in Zug, Baar, Cham und Rotkreuz
+- [Headhunter Luzern](https://www.scale-z.ch/regionen/luzern/): Personalvermittlung in Luzern, Kriens, Emmen und Sursee
+
 ## Für Unternehmen
 - [Fachkräfte finden](https://www.scale-z.ch/unternehmen/): Headhunting für Festanstellungen
 - [Leistungen](https://www.scale-z.ch/unternehmen/leistungen/)
@@ -61,6 +71,10 @@ Arbeitsweise: ein fester Ansprechpartner vom ersten Gespräch bis zum Vertrag, w
 - [Kontakt](https://www.scale-z.ch/kontakt/)
 
 ## Blog
+- [Was kostet ein Headhunter in der Schweiz?](https://www.scale-z.ch/blog/was-kostet-ein-headhunter-schweiz/): Wie Headhunter in der Schweiz abrechnen, was im Honorar steckt, wann sich Erfolgsbasis oder Suchmandat lohnt und worauf Sie bei der Offerte achten sollten.
+- [Lohnt sich ein Headhunter für Fachkräfte?](https://www.scale-z.ch/blog/lohnt-sich-ein-headhunter-fuer-fachkraefte/): Was dir ein Headhunter bei der Jobsuche bringt, was er dich kostet (nichts) und woran du einen guten erkennst. Ehrlich, auch wann es sich nicht lohnt.
+- [Wie finde ich einen guten Personalvermittler?](https://www.scale-z.ch/blog/guten-personalvermittler-finden/): Sieben Punkte, an denen Sie einen guten Personalvermittler in der Schweiz erkennen, und die Fragen, die Sie im ersten Gespräch stellen sollten.
+- [Headhunter, Personalvermittler oder Temporärbüro: Was ist der Unterschied?](https://www.scale-z.ch/blog/headhunter-personalvermittler-temporaerbuero-unterschied/): Personalvermittlung, Headhunting und Temporärarbeit einfach erklärt: wer dein Arbeitgeber ist, wer bezahlt und was für dich am besten passt.
 - [Tiefbau Zürich 2026 Lohn und Karriere als Bauleiter](https://www.scale-z.ch/blog/tiefbau-zuerich-karriere-lohn-2026/): Bauleiter im Tiefbau verdienen in Zürich meist CHF 90'000 bis 115'000, Projektleiter CHF 95'000 bis 135'000. Die Stufen und was den Sprung ausmacht.
 - [Lohnverhandlung Schweiz so verhandelst du deinen Lohn richtig](https://www.scale-z.ch/blog/gehalt-verhandeln-schweiz/): So bereitest du deine Lohnverhandlung in der Schweiz vor, nennst die richtige Zahl und holst mehr heraus als nur den Grundlohn. Ehrlich und konkret.
 - [Lohn Projektleiter Gebäudeautomation Schweiz 2026](https://www.scale-z.ch/blog/lohn-projektleiter-gebaeudeautomation-schweiz/): Projektleiter Gebäudeautomation verdienen in der Schweiz meist CHF 90'000 bis 125'000, in Senior- und Leitungsrollen bis über 160'000. Mit Quellen.
@@ -69,7 +83,3 @@ Arbeitsweise: ein fester Ansprechpartner vom ersten Gespräch bis zum Vertrag, w
 - [GAV Elektro 2026 Mindestlöhne bis 2029 im Überblick](https://www.scale-z.ch/blog/gav-elektrobranche-2026-2029/): Elektroinstallateur EFZ ab CHF 4'500, nach einem Branchenjahr CHF 5'000. Alle GAV Mindestlöhne 2026 bis 2029, Spesen, Ferien und wer nicht unterstellt ist.
 - [Warum sollten wir ausgerechnet Dich einstellen?](https://www.scale-z.ch/blog/warum-sollten-wir-ausgerechnet-dich-einstellen/): Warum sollten wir ausgerechnet Dich einstellen? Das ist die überheblichste Frage, die man in einem Bewerbungsgespräch stellen kann.
 - [12 Jahre Erfahrung. Aber bitte nicht über 29.](https://www.scale-z.ch/blog/12-jahre-erfahrung-aber-nicht-ueber-29/): Ein Unternehmen sucht jemanden mit 12 Jahren Erfahrung - Bedingung: nicht älter als 29. Vier Sprachen, vier Programme, sofort einsatzbereit, günstig. Und wundert sich, warum die Stelle seit einem halben Jahr offen ist.
-- [Es hat gematcht. Nein, das hier ist keine Dating-App.](https://www.scale-z.ch/blog/es-hat-gematcht/): Eine Fachkraft, die seit Monaten unterfordert war. Eine Firma, die seit Monaten die falsche Person gesucht hat. Beide wussten nichts voneinander - bis wir sie verbunden haben.
-- [2025 war das beste Lohnjahr seit 2009 - zumindest auf dem Papier.](https://www.scale-z.ch/blog/lohnjahr-2025-baugewerbe-realitaetscheck/): Reallohnplus von 1,6 Prozent, der stärkste Anstieg seit 16 Jahren - die Schlagzeilen feiern das historische Lohnjahr. Am Bau kommt davon fast nichts an.
-- [2,9 Prozent Arbeitslosigkeit - klingt gut. Ist aber keine gute Nachricht.](https://www.scale-z.ch/blog/arbeitslosenquote-sinkt-realitaetscheck/): Die Arbeitslosenquote sinkt auf 2,9 Prozent - die Schlagzeile klingt nach Entspannung. Die SECO-Zahlen vom 6. Juli erzählen darunter eine ganz andere Geschichte.
-- [Die eine Frage, vor der Arbeitgeber wirklich Angst haben](https://www.scale-z.ch/blog/die-frage-vor-der-arbeitgeber-angst-haben/): Am Ende eines Gesprächs fragen die meisten nach Ferientagen oder Homeoffice. Es gibt eine Frage, die viel mehr über einen Arbeitgeber verrät - und fast niemand stellt sie.
