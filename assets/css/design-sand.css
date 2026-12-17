@@ -1569,12 +1569,13 @@ a.ablauf-un-link:not(.button):is(:hover, :focus-visible) {
 .lohn-neu__gav-item:hover { background: #2e2a25; }
 @media (max-width: 37.49em) { .lohn-neu__gav-item { gap: 0.8rem; padding: 1.1rem 1.2rem 1.2rem; } }
 .lohn-neu__gav-item::before, .lohn-neu__gav-item::marker { content: none !important; }
-.lohn-neu__gav-name { color: rgb(255 255 255 / 0.72); font-size: 0.85rem; line-height: 1.45; }
+.lohn-neu__gav-name { color: var(--color-pure-white); font-size: 1rem; font-weight: 600; line-height: 1.35; }
 .lohn-neu__gav-wert { display: block; color: var(--color-pure-white); font-size: clamp(1.45rem, 2.4vw, 1.9rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .lohn-neu__gav-wert small { display: block; margin-top: 0.4rem; color: rgb(255 255 255 / 0.6); font-size: 0.8rem; font-weight: 500; letter-spacing: 0; }
 .lohn-neu__gav-wert::before { content: ""; display: block; width: 1.5rem; height: 2px; margin-bottom: 0.8rem; background: var(--color-accent); }
-.lohn-neu .lohn-neu__gav .lohn-neu__quelle { margin: 1.25rem 0 0 !important; color: rgb(255 255 255 / 0.6) !important; font-size: 0.8rem !important; line-height: 1.55 !important; }
-.lohn-neu__gav .lohn-neu__quelle a { color: var(--color-pure-white) !important; }
+.lohn-neu .lohn-neu__gav .lohn-neu__quelle { margin: 1.25rem 0 0 !important; color: rgb(255 255 255 / 0.55) !important; font-size: 0.75rem !important; font-weight: 400 !important; line-height: 1.55 !important; }
+/* Quellen bewusst leise (Wunsch Max): normal statt fett, gleiche Farbe wie der Text, nur dünn unterstrichen */
+.lohn-neu .lohn-neu__gav .lohn-neu__quelle a { color: inherit !important; font-weight: 400 !important; text-decoration: underline !important; text-decoration-thickness: 1px !important; text-decoration-color: rgb(255 255 255 / 0.35) !important; text-underline-offset: 0.2em; background-image: none !important; border-bottom: 0 !important; }
 
 /* Marktlöhne: Liste mit Spannen-Balken */
 .lohn-neu__markt { padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.25rem, 2.5vw, 1.75rem) 0.5rem; border: 1px solid var(--ln-linie); border-radius: 1.25rem; background: var(--color-pure-white); }
@@ -1669,16 +1670,29 @@ a.ablauf-un-link:not(.button):is(:hover, :focus-visible) {
 @media (prefers-reduced-motion: no-preference) {
   .kr4--js .kr4-weg:not([hidden]) .kr4-stufe { animation: kr4-steigen 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 80ms); }
 }
-/* Gut zu wissen: drei helle Kacheln */
-.karriere-gut { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.5rem; align-items: start; margin-top: 2.5rem; }
-.fk-karriere .karriere-gut__titel { margin: 0.9rem 0 0 !important; color: var(--color-core-black) !important; font-size: 1.05rem !important; text-align: left !important; }
-.karriere-gut__liste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
-.karriere-gut__liste li { padding: 1.1rem 1.25rem 1.2rem; border-radius: 1rem; background: rgb(255 255 255 / 0.6); border: 1px solid rgba(36, 33, 29, 0.08); color: #4a463f; font-size: 0.9rem; line-height: 1.55; text-align: left; }
-.karriere-gut__liste li::before { content: ""; display: block; width: 1.25rem; height: 2px; margin-bottom: 0.75rem; background: var(--color-accent); }
-.karriere-gut__liste li::marker { content: none; }
-@media (max-width: 69.99em) {
-  .karriere-gut { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
-  .fk-karriere .karriere-gut__titel { margin-top: 0 !important; }
+/* Einstieg als Beispiel (17.12.2026, Wunsch Max): gestrichelter Rand, «Einstieg, zum Beispiel» und «oder eine andere Lehre (EFZ)»,
+   dazu ein Satz unter dem Umschalter. So ist klar, dass auch andere Lehren zum Ziel führen. */
+.fk-karriere .kr4-hinweis { margin: -0.75rem 0 1.5rem !important; max-width: 40rem; color: #5d5850 !important; font-size: 0.92rem !important; line-height: 1.55 !important; text-align: left !important; hyphens: manual !important; }
+.kr4-stufe--beispiel { border: 1.5px dashed rgba(36, 33, 29, 0.32); background: rgb(255 255 255 / 0.7); }
+.fk-karriere .kr4-stufe .kr4-stufe__auch { margin-top: auto !important; padding-top: 0.6rem; color: var(--color-core-black) !important; font-size: 0.82rem !important; font-weight: 600; }
+.kr4-stufe--beispiel .kr4-stufe__auch::before { content: "+ "; color: var(--color-accent); font-weight: 700; }
+/* Gut zu wissen (neu 17.12.2026): eine weisse Leiste direkt unter der Treppe, drei Spalten mit fettem Stichwort und Erklärung,
+   getrennt durch feine Linien. Titel als kleine Dachzeile. */
+.karriere-gut { margin-top: 1.25rem; padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.25rem, 3vw, 2rem); border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); }
+.fk-karriere .karriere-gut__titel { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1.1rem !important; color: #6f6a64 !important; font-size: 0.6875rem !important; font-weight: 700 !important; letter-spacing: 0.12em; line-height: 1.2 !important; text-transform: uppercase; text-align: left !important; }
+.fk-karriere .karriere-gut__titel::before { content: ""; width: 1.5rem; height: 2px; background: var(--color-accent); }
+.karriere-gut__liste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.karriere-gut__liste li { display: flex; flex-direction: column; gap: 0.35rem; padding: 0 1.5rem; }
+.karriere-gut__liste li:first-child { padding-left: 0; }
+.karriere-gut__liste li:last-child { padding-right: 0; }
+.karriere-gut__liste li + li { border-left: 1px solid rgba(36, 33, 29, 0.12); }
+.karriere-gut__liste li::before, .karriere-gut__liste li::marker { content: none; }
+.karriere-gut__liste strong { color: var(--color-core-black); font-size: 1rem; line-height: 1.3; }
+.karriere-gut__liste span { color: #5d5850; font-size: 0.9rem; line-height: 1.55; text-align: left; }
+@media (max-width: 59.99em) {
+  .karriere-gut__liste { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .karriere-gut__liste li { padding: 0; }
+  .karriere-gut__liste li + li { padding-top: 1rem; border-left: 0; border-top: 1px solid rgba(36, 33, 29, 0.12); }
 }
 @media (max-width: 59.99em) {
   .kr4-treppe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1690,7 +1704,6 @@ a.ablauf-un-link:not(.button):is(:hover, :focus-visible) {
   .kr4-treppe { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
   .kr4-stufe { margin-left: calc(var(--i) * 0.9rem); padding-bottom: 1.4rem; }
   .kr4-stufe__nr { font-size: 4.5rem; bottom: -0.6rem; }
-  .karriere-gut__liste { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* 23g. Fachkräfte-Fachbereiche: Berufe nach Sparten (16.12.2026)
@@ -3786,7 +3799,7 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
      Zahlen, Dachzeilen, Kacheln mit Links, grosse Schrift. Listenpunkte nur, wenn sie selbst nur Text enthalten (sonst würde der Blocksatz
      an Titel in Kacheln vererbt, z.B. «Alles für Fachkräfte im Überblick»). */
   /* Einleitungen (.lede) sind immer Fliesstext */
-  main p.lede, main :is(p, dd, figcaption, li:not([class]):not(:has(p, div, h2, h3, h4, img, button, figure, ul, ol, a[class]:only-child, a[class*="button"]))):not(.fk-bw-leer__text, .job-detail__note, .job-detail__contact, .uu2-vergleich *, .uu3-vs *, .ba3-kurz *, .ba3-quellen *, .ab3-person *, .ab3-schritt__titel *, .ab3-schritt__teil *, .ab4 *, .kr4 *, .karriere-gut *, .lohn-tipps *, .fk-warum *, [class*="titel"], [class*="title"], [class*="name"], [class*="wert"], [class*="role"], [class*="rolle"], [class*="eyebrow"], [class*="label"], [class*="datum"], [class*="date"], [class*="pill"], [class*="kopf"], [class*="head"], [class*="meta"], [class*="kicker"], [class*="aussage"], [class*="zitat__autor"], [class*="author"], [class*="lohn"], [class*="wort"], [class*="__satz"], [class*="chip"], [class*="__zeit"], [class*="zitat"], [class*="wahl__hinweis"], .fk-leistung__fuss > p, .uw2-karte--aktion > p, [class*="haken"] > li, [class*="punkte"] > li, .breadcrumb *, nav *) {
+  main p.lede, main :is(p, dd, figcaption, li:not([class]):not(:has(p, div, h2, h3, h4, img, button, figure, ul, ol, a[class]:only-child, a[class*="button"]))):not(.fk-bw-leer__text, .job-detail__note, .job-detail__contact, .uu2-vergleich *, .uu3-vs *, .ba3-kurz *, .ba3-quellen *, .ab3-person *, .ab4-person *, .ul3-wahl *, .ul3-umfang__tafel *, .ab3-schritt__titel *, .ab3-schritt__teil *, .ab4 *, .kr4 *, .karriere-gut *, .lohn-tipps *, .fk-warum *, [class*="titel"], [class*="title"], [class*="name"], [class*="wert"], [class*="role"], [class*="rolle"], [class*="eyebrow"], [class*="label"], [class*="datum"], [class*="date"], [class*="pill"], [class*="kopf"], [class*="head"], [class*="meta"], [class*="kicker"], [class*="aussage"], [class*="zitat__autor"], [class*="author"], [class*="lohn"], [class*="wort"], [class*="__satz"], [class*="chip"], [class*="__zeit"], [class*="zitat"], [class*="wahl__hinweis"], .fk-leistung__fuss > p, .uw2-karte--aktion > p, [class*="haken"] > li, [class*="punkte"] > li, .breadcrumb *, nav *) {
     text-align: justify !important;
     text-justify: inter-word;
     -webkit-hyphens: auto !important;
@@ -4187,10 +4200,12 @@ main .ko2-hero__titel > span { display: inline; }
 .ab4 .ab4-schritt h3 { margin: 0 0 0.6rem !important; color: var(--color-core-black) !important; font-size: clamp(1.2rem, 2vw, 1.45rem) !important; line-height: 1.25 !important; text-align: left !important; }
 .ab4 .ab4-schritt__text p, .ab4 .ab4-kanaele li { margin: 0 !important; max-width: 46rem; color: #4a463f !important; font-size: 0.98rem !important; line-height: 1.65 !important; text-align: left !important; hyphens: manual !important; }
 .ab4 .ab4-schritt__text p + p, .ab4 .ab4-kanaele + p { margin-top: 0.8rem !important; }
-.ab4 .ab4-kanaele { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin: 1.1rem 0 0 !important; padding: 0 !important; list-style: none; }
-.ab4 .ab4-kanaele li { max-width: none; padding: 1rem 1.1rem !important; border-radius: 0.9rem; background: #f7f3ee; font-size: 0.9rem !important; line-height: 1.55 !important; }
+/* Schritt 3: die Kanäle als ruhige Liste in Fliesstextgrösse, Kanal links, Erklärung rechts, feine Linien (17.12.2026, Wunsch Max «als Einheit») */
+.ab4 .ab4-kanaele { margin: 1.25rem 0 0 !important; padding: 0 !important; list-style: none; border-top: 1px solid var(--color-core-black); }
+.ab4 .ab4-kanaele li { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 1.5rem; max-width: none; padding: 1rem 0 !important; border-bottom: 1px solid rgba(36, 33, 29, 0.12); }
 .ab4 .ab4-kanaele li::before, .ab4 .ab4-kanaele li::marker { content: none !important; display: none !important; }
-.ab4 .ab4-kanaele li strong { display: block; margin-bottom: 0.2rem; color: var(--color-core-black); }
+.ab4 .ab4-kanaele li strong { color: var(--color-core-black); font-weight: 700; }
+.ab4 .ab4-kanaele + p { margin-top: 1.1rem !important; }
 /* Letzter Schritt dunkel */
 .ab4-schritt--ziel { background: var(--color-core-black); border-color: var(--color-core-black); }
 .ab4-schritt--ziel .ab4-schritt__zeit { background: rgb(255 255 255 / 0.1); color: rgb(255 255 255 / 0.85); }
@@ -4203,6 +4218,59 @@ main .ko2-hero__titel > span { display: inline; }
   .ab4-person { max-width: 26rem; }
 }
 @media (max-width: 37.49em) {
-  .ab4 .ab4-kanaele { grid-template-columns: minmax(0, 1fr); }
+  .ab4 .ab4-kanaele li { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
   .ab4-schritt__kopf { align-items: flex-start; }
+}
+
+/* 82. Unternehmen › Leistungen (17.12.2026, Wunsch Max «cleaner, aufgeräumt»)
+   a) «Welches Modell passt zu Ihrer Stelle?»: Vorher zwei Kärtchen, die wie Knöpfe wirkten, und eine Empfehlung mit Strich.
+      Jetzt eine weisse Tafel mit zwei Spalten «Suchmandat, wenn …» / «Erfolgsbasis, wenn …» als Häkchenlisten,
+      die Empfehlung mit Knopf als heller Fuss der Tafel.
+   b) «Was ist in jeder Suche enthalten?»: Vorher Zeitstrahl mit orangen Kreisen und grossem Foto mit Leerraum.
+      Jetzt Titel und Einleitung mit Max als kleiner Karte daneben, darunter eine weisse Tafel mit sechs Feldern (3 × 2), feine Linien. */
+.ul3-wahl { margin-top: var(--space-xl); }
+.ul2 .ul3-wahl__titel { margin: 0 0 1.25rem !important; color: var(--color-core-black) !important; font-size: clamp(1.4rem, 2.4vw, 1.85rem) !important; line-height: 1.2 !important; letter-spacing: -0.01em; text-align: left !important; }
+.ul3-wahl__tafel { border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); overflow: hidden; }
+.ul3-wahl__spalten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ul3-wahl__spalte { padding: clamp(1.5rem, 3vw, 2.25rem); }
+.ul3-wahl__spalte + .ul3-wahl__spalte { border-left: 1px solid rgba(36, 33, 29, 0.1); }
+.ul2 .ul3-wahl__modell { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1rem !important; padding-bottom: 0.9rem; border-bottom: 1px solid var(--color-core-black); color: var(--color-core-black) !important; font-size: 1.15rem !important; font-weight: 700; line-height: 1.3 !important; text-align: left !important; }
+.ul3-wahl__punkt { flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; border: 2px solid var(--color-core-black); }
+.ul3-wahl__punkt--dunkel { background: var(--color-core-black); }
+.ul3-wahl__liste { display: grid; gap: 0.7rem; margin: 0 !important; padding: 0 !important; list-style: none; }
+.ul2 .ul3-wahl__liste li { position: relative; margin: 0 !important; padding-left: 1.75rem !important; color: #4a463f !important; font-size: 0.98rem !important; line-height: 1.5 !important; text-align: left !important; hyphens: manual !important; }
+.ul3-wahl__liste li::marker { content: none; }
+.ul3-wahl__liste li::before { content: ""; position: absolute; left: 0.15rem; top: 0.3em; width: 0.4rem; height: 0.75rem; border: solid var(--color-accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.ul3-wahl__fuss { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2.5rem; padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.5rem, 3vw, 2.25rem); background: #f7f3ee; border-top: 1px solid rgba(36, 33, 29, 0.08); }
+.ul2 .ul3-wahl__empfehlung { margin: 0 !important; max-width: 46rem; color: #4a463f !important; font-size: 0.95rem !important; line-height: 1.6 !important; text-align: left !important; hyphens: manual !important; }
+.ul3-wahl__empfehlung strong { color: var(--color-core-black); }
+.ul3-wahl__fuss .button { flex: none; }
+
+.ul3-umfang__kopf { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem clamp(2rem, 5vw, 4.5rem); align-items: end; }
+.ul3-umfang__kopf h2 { margin-bottom: 0 !important; }
+.ul3-umfang__kopf .lede { margin-top: 1.5rem !important; max-width: 44rem; }
+.ul3-umfang__person { max-width: 22rem; }
+.ul3-umfang__tafel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: var(--space-xl) 0 0; padding: 0; list-style: none; border-radius: 1.25rem; background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); overflow: hidden; }
+.ul3-umfang__feld { display: flex; flex-direction: column; gap: 0.5rem; padding: clamp(1.5rem, 3vw, 2.25rem); border-right: 1px solid rgba(36, 33, 29, 0.1); border-bottom: 1px solid rgba(36, 33, 29, 0.1); }
+.ul3-umfang__feld:nth-child(3n) { border-right: 0; }
+.ul3-umfang__feld:nth-last-child(-n+3) { border-bottom: 0; }
+.ul3-umfang__feld::before, .ul3-umfang__feld::marker { content: none !important; }
+.ul3-umfang__nr { margin-bottom: 0.4rem; color: var(--color-accent); font-size: 1.75rem; font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.ul2 .ul3-umfang__feld h3 { margin: 0 !important; color: var(--color-core-black) !important; font-size: 1.15rem !important; line-height: 1.3 !important; text-align: left !important; }
+.ul2 .ul3-umfang__feld p { margin: 0 !important; color: #4a463f !important; font-size: 0.95rem !important; line-height: 1.6 !important; text-align: left !important; hyphens: manual !important; }
+@media (max-width: 59.99em) {
+  .ul3-umfang__kopf { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .ul3-umfang__tafel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ul3-umfang__feld, .ul3-umfang__feld:nth-child(3n), .ul3-umfang__feld:nth-last-child(-n+3) { border-right: 1px solid rgba(36, 33, 29, 0.1); border-bottom: 1px solid rgba(36, 33, 29, 0.1); }
+  .ul3-umfang__feld:nth-child(2n) { border-right: 0; }
+  .ul3-umfang__feld:nth-last-child(-n+2) { border-bottom: 0; }
+  .ul3-wahl__fuss { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 47.99em) {
+  .ul3-wahl__spalten { grid-template-columns: minmax(0, 1fr); }
+  .ul3-wahl__spalte + .ul3-wahl__spalte { border-left: 0; border-top: 1px solid rgba(36, 33, 29, 0.1); }
+  .ul3-wahl__fuss .button { align-self: stretch; justify-content: center; }
+  .ul3-umfang__tafel { grid-template-columns: minmax(0, 1fr); }
+  .ul3-umfang__feld, .ul3-umfang__feld:nth-child(n) { border-right: 0; border-bottom: 1px solid rgba(36, 33, 29, 0.1); }
+  .ul3-umfang__feld:last-child { border-bottom: 0; }
 }

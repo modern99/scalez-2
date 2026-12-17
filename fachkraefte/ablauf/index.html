@@ -359,7 +359,21 @@
       </div>
     </section>
 
-    <!-- 1 Ablauf neu (17.12.2026, Wunsch Max/Kevin «cleaner»): eine weisse Tafel, pro Schritt eine Zeile mit Titel, «Das machen wir» und
+    <!-- 1 Auf einen Blick (Titel als Frage, 16.12.2026; seit 17.12.2026 auf Wunsch Max zuoberst, vor dem Ablauf): vier Fakten, alle aus der bisherigen Seite -->
+    <section class="page-section page-section--highlight fka2-blick" aria-labelledby="blick-titel">
+      <div class="page-section__inner">
+        <h2 id="blick-titel">Was erwartet dich bei ScaleZ?</h2>
+        <p class="lede lede--strich"><strong>Das Wichtigste auf einen Blick.</strong> Eine feste Ansprechperson, klare Schritte und keine Überraschungen.</p>
+        <ul class="fka2-blick__liste" data-reveal>
+          <li><strong>5 Schritte</strong><span>Kennenlernen, passende Stellen, Gespräche, Vertrag und Begleitung nach dem Start.</span></li>
+          <li><strong>CHF 0</strong><span>Für dich ist alles kostenlos. Bezahlt werden wir von der Firma.</span></li>
+          <li><strong>100 % diskret</strong><span>Ohne dein Okay geht dein Profil an keine Firma.</span></li>
+          <li><strong>2 Arbeitstage</strong><span>So schnell bekommst du eine Antwort, auch wenn sie Nein lautet.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2 Ablauf neu (17.12.2026, Wunsch Max/Kevin «cleaner»): eine weisse Tafel, pro Schritt eine Zeile mit Titel, «Das machen wir» und
          «Das machst du». Spaltenköpfe nur einmal oben, keine Pillen, keine orange Zeitleiste. Texte unverändert. -->
     <section class="page-section page-section--highlight ab3" aria-labelledby="schritte-titel">
       <div class="page-section__inner">
@@ -406,49 +420,6 @@
       </div>
     </section>
 
-    <!-- 2 Auf einen Blick (Titel als Frage, 16.12.2026): vier Fakten, alle aus der bisherigen Seite -->
-    <section class="page-section page-section--highlight fka2-blick" aria-labelledby="blick-titel">
-      <div class="page-section__inner">
-        <h2 id="blick-titel">Was erwartet dich bei ScaleZ?</h2>
-        <p class="lede lede--strich"><strong>Das Wichtigste auf einen Blick.</strong> Eine feste Ansprechperson, klare Schritte und keine Überraschungen.</p>
-        <ul class="fka2-blick__liste" data-reveal>
-          <li><strong>5 Schritte</strong><span>Kennenlernen, passende Stellen, Gespräche, Vertrag und Begleitung nach dem Start.</span></li>
-          <li><strong>CHF 0</strong><span>Für dich ist alles kostenlos. Bezahlt werden wir von der Firma.</span></li>
-          <li><strong>100 % diskret</strong><span>Ohne dein Okay geht dein Profil an keine Firma.</span></li>
-          <li><strong>2 Arbeitstage</strong><span>So schnell bekommst du eine Antwort, auch wenn sie Nein lautet.</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Wo wir vermitteln (17.12.2026, überarbeitet): links Titel, Einleitung mit Strich und Knopf, rechts Karte mit den Regionen (CSS Abschnitt 78).
-         Die Zeilen zwischen WO-REGIONEN erzeugt tools/build.mjs (mit der Zahl der offenen Stellen). -->
-    <section class="page-section page-section--highlight wo2" aria-labelledby="regionen-titel">
-      <div class="page-section__inner wo2-raster">
-        <div class="wo2-text">
-          <h2 id="regionen-titel">Wo wir Fachkräfte vermitteln</h2>
-          <p class="lede lede--strich"><strong>In der ganzen Deutschschweiz.</strong> Für sieben Regionen gibt es eine eigene Seite mit den offenen Stellen und dem, was dir dort vom Lohn bleibt.</p>
-          <div class="action-row wo2-knopf">
-            <a class="button button--primary button--large" href="../../regionen/">Alle Regionen ansehen</a>
-          </div>
-        </div>
-        <div class="wo2-karte">
-          <p class="wo2-karte__titel">Regionen mit eigener Seite</p>
-          <!-- WO-REGIONEN:START erzeugt mit tools/build.mjs, nicht von Hand ändern -->
-          <ul class="wo2-liste">
-            <li><a class="wo2-region" href="../../regionen/zuerich/"><span class="wo2-region__name">Zürich</span><span class="wo2-region__info">14 offene Stellen</span><span class="wo2-region__pfeil" aria-hidden="true">→</span></a></li>
-            <li><a class="wo2-region" href="../../regionen/basel/"><span class="wo2-region__name">Basel</span><span class="wo2-region__info">5 offene Stellen</span><span class="wo2-region__pfeil" aria-hidden="true">→</span></a></li>
-            <li><a class="wo2-region" href="../../regionen/bern/"><span class="wo2-region__name">Bern</span><span class="wo2-region__info">1 offene Stelle</span><span class="wo2-region__pfeil" aria-hidden="true">→</span></a></li>
-            <li><a class="wo2-region" href="../../regionen/aargau/"><span class="wo2-region__name">Aargau</span><span class="wo2-region__info">Stellen in der Nähe</span><span class="wo2-region__pfeil" aria-hidden="true">→</span></a></li>
-            <li><a class="wo2-region" href="../../regionen/solothurn/"><span class="wo2-region__name">Solothurn</span><span class="wo2-region__info">Stellen in der Nähe</span><span class="wo2-region__pfeil" aria-hidden="true">→</span></a></li>
-            <li><a class="wo2-region" href="../../regionen/zug/"><span class="wo2-region__name">Zug</span><span class="wo2-region__info">1 offene Stelle</span><span class="wo2-region__pfeil" aria-hidden="true">→</span></a></li>
-            <li><a class="wo2-region" href="../../regionen/luzern/"><span class="wo2-region__name">Luzern</span><span class="wo2-region__info">1 offene Stelle</span><span class="wo2-region__pfeil" aria-hidden="true">→</span></a></li>
-          </ul>
-          <!-- WO-REGIONEN:END -->
-          <p class="wo2-weitere"><strong>Ausserdem:</strong> St. Gallen, Thurgau, Schaffhausen, Appenzell, Graubünden, Glarus, Schwyz, Uri, Obwalden und Nidwalden.</p>
-        </div>
-      </div>
-    </section>
-
     <!-- 3 Kosten und Diskretion: zwei gleich gebaute Karten -->
     <section class="page-section page-section--highlight fka2-kd" aria-labelledby="kd-titel">
       <div class="page-section__inner">
@@ -487,6 +458,35 @@
         <div class="fka2-team__bilder">
           <figure><img src="../../assets/images/team-kevin-frontal-720.webp" alt="Kevin Kigle, Managing Director bei ScaleZ" width="720" height="929" loading="lazy" decoding="async"><figcaption><strong>Kevin Kigle</strong>Managing Director</figcaption></figure>
           <figure><img src="../../assets/images/team-max-frontal-720.webp" alt="Max Schönpflug, Managing Partner bei ScaleZ" width="720" height="893" loading="lazy" decoding="async"><figcaption><strong>Max Schönpflug</strong>Managing Partner</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wo wir vermitteln (17.12.2026, überarbeitet): links Titel, Einleitung mit Strich und Knopf, rechts Karte mit den Regionen (CSS Abschnitt 78).
+         Die Zeilen zwischen WO-REGIONEN erzeugt tools/build.mjs (mit der Zahl der offenen Stellen). -->
+    <section class="page-section page-section--highlight wo2" aria-labelledby="regionen-titel">
+      <div class="page-section__inner wo2-raster">
+        <div class="wo2-text">
+          <h2 id="regionen-titel">Wo wir Fachkräfte vermitteln</h2>
+          <p class="lede lede--strich"><strong>In der ganzen Deutschschweiz.</strong> Für sieben Regionen gibt es eine eigene Seite mit den offenen Stellen und dem, was dir dort vom Lohn bleibt.</p>
+          <div class="action-row wo2-knopf">
+            <a class="button button--primary button--large" href="../../regionen/">Alle Regionen ansehen</a>
+          </div>
+        </div>
+        <div class="wo2-karte">
+          <p class="wo2-karte__titel">Regionen mit eigener Seite</p>
+          <!-- WO-REGIONEN:START erzeugt mit tools/build.mjs, nicht von Hand ändern -->
+          <ul class="wo2-liste">
+            <li><a class="wo2-region" href="../../regionen/zuerich/"><span class="wo2-region__name">Zürich</span><span class="wo2-region__info">14 offene Stellen</span><span class="wo2-region__pfeil" aria-hidden="true">→</span></a></li>
+            <li><a class="wo2-region" href="../../regionen/basel/"><span class="wo2-region__name">Basel</span><span class="wo2-region__info">5 offene Stellen</span><span class="wo2-region__pfeil" aria-hidden="true">→</span></a></li>
+            <li><a class="wo2-region" href="../../regionen/bern/"><span class="wo2-region__name">Bern</span><span class="wo2-region__info">1 offene Stelle</span><span class="wo2-region__pfeil" aria-hidden="true">→</span></a></li>
+            <li><a class="wo2-region" href="../../regionen/aargau/"><span class="wo2-region__name">Aargau</span><span class="wo2-region__info">Stellen in der Nähe</span><span class="wo2-region__pfeil" aria-hidden="true">→</span></a></li>
+            <li><a class="wo2-region" href="../../regionen/solothurn/"><span class="wo2-region__name">Solothurn</span><span class="wo2-region__info">Stellen in der Nähe</span><span class="wo2-region__pfeil" aria-hidden="true">→</span></a></li>
+            <li><a class="wo2-region" href="../../regionen/zug/"><span class="wo2-region__name">Zug</span><span class="wo2-region__info">1 offene Stelle</span><span class="wo2-region__pfeil" aria-hidden="true">→</span></a></li>
+            <li><a class="wo2-region" href="../../regionen/luzern/"><span class="wo2-region__name">Luzern</span><span class="wo2-region__info">1 offene Stelle</span><span class="wo2-region__pfeil" aria-hidden="true">→</span></a></li>
+          </ul>
+          <!-- WO-REGIONEN:END -->
+          <p class="wo2-weitere"><strong>Ausserdem:</strong> St. Gallen, Thurgau, Schaffhausen, Appenzell, Graubünden, Glarus, Schwyz, Uri, Obwalden und Nidwalden.</p>
         </div>
       </div>
     </section>

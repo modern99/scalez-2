@@ -1381,3 +1381,30 @@ Die Inhalte sind unverändert, die Gestaltung ist neu. Neue Farben gibt es nicht
   - Beide Ablauf-Seiten und alle acht Fachbereichsseiten auf Desktop und Handy: keine Konsolenfehler, keine fehlenden Bilder, kein Überlauf, keine Kontrastprobleme.
   - Umschalter (Klick und Tastatur) und Navigation per Testskript geprüft.
   - Tests 11/11.
+
+### 149. Feinschliff Ablauf, Mindestlohn, Karriere und Leistungen (Wünsche Max)
+- **Unternehmen › Ablauf, Schritt 3 (Kanäle):** Statt kleiner Kacheln steht jetzt eine Liste in normaler Textgrösse. Der Kanal steht links, die Erklärung rechts, getrennt durch feine Linien, damit Schritt 3 als eine Einheit wirkt.
+- **Fachkräfte › Ablauf:** Neue Reihenfolge:
+  1. «Was erwartet dich bei ScaleZ?» direkt unter dem Seitenkopf
+  2. «Wie läuft ein Jobwechsel bei ScaleZ ab?»
+  3. Kosten und Diskretion
+  4. «Wer dich begleitet»
+  5. «Wo wir Fachkräfte vermitteln» (vorher weiter oben)
+- **Mindestlohn (alle acht Fachbereichsseiten):**
+  - Die Funktionen (z.B. «Gelernter Bau-Facharbeiter (LMV Lohnklasse Q)») stehen weiss und fett als Überschrift jeder Kachel.
+  - Die Quellenzeile ist bewusst leise: kleiner, grau, normal statt fett, nur dünn unterstrichen.
+- **Karriere (alle vier Fachbereiche für Fachkräfte):**
+  - Die Einstiegsstufe ist als Beispiel erkennbar: gestrichelter Rand, die Bezeichnung «Einstieg, zum Beispiel» und der Zusatz «+ oder eine andere Lehre (EFZ)».
+  - Unter dem Umschalter steht neu: «Ein typischer Weg als Beispiel. Einsteigen kannst du mit vielen verschiedenen Lehren (EFZ), nicht nur mit der genannten.»
+  - «Gut zu wissen» ist jetzt eine weisse Leiste direkt unter der Treppe. Sie hat drei Spalten, jede mit einem fetten Stichwort und dem bisherigen Text. Die Stichwörter sind neu, z.B. «Bund zahlt bis zur Hälfte», «Fachhochschule mit Berufsmaturität».
+  - Korrektur Finance: «Die Zahlen dazu findest du oben bei Lohn» heisst jetzt «weiter unten bei Lohn», weil der Lohnbereich unter der Karriere steht.
+- **Unternehmen › Leistungen, «Welches Modell passt zu Ihrer Stelle?»:**
+  - Statt zweier Kärtchen, die wie Knöpfe wirkten, gibt es eine weisse Tafel mit «Suchmandat, wenn …» und «Erfolgsbasis, wenn …». Die Kriterien stehen als Häkchenliste, der Wortlaut ist wie vorher, nur in einzelne Punkte aufgeteilt.
+  - Darunter steht «Unsere Empfehlung» mit dem Knopf «Erstgespräch vereinbaren» als heller Fuss der Tafel. Er ersetzt den Textlink «Erstgespräch».
+- **Unternehmen › Leistungen, «Was ist in jeder Suche enthalten?»:**
+  - Statt des Zeitstrahls mit orangen Kreisen und dem grossen Foto stehen oben Titel und Einleitung, daneben Max als kleine Karte.
+  - Darunter sind die sechs Leistungen eine weisse Tafel mit sechs Feldern (3 × 2) mit Nummer, Titel und Text. Die Texte sind unverändert.
+- **Technisch:** CSS-Abschnitte 23d, 23f und 81 sind angepasst, Abschnitt 82 ist neu (Leistungen).
+- **Geprüft:**
+  - Ablauf beider Seiten, alle acht Fachbereichsseiten und die Leistungsseite auf Desktop und Handy: keine Konsolenfehler, keine fehlenden Bilder, kein Überlauf, keine Kontrastprobleme.
+  - Tests 11/11.
