@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Erzeugt mit tools/build.mjs aus vorlagen/steuer-kanton.html und den Tarifdaten in assets/data/steuerrechner/ (Rechenkern lib/steuer.mjs). Nicht von Hand ändern. -->
+  <title>Steuern Kanton Basel-Stadt 2026: Netto vom Bruttolohn | ScaleZ</title>
+  <meta name="description" content="Steuerrechner Basel-Stadt: Bei CHF 100'000 Bruttolohn bleiben ledig rund CHF 75'757 netto, die Steuern betragen CHF 13'430 (Platz 19 von 26). Lohntabelle, Familie, Nachbarkantone.">
+  <link rel="canonical" href="https://www.scale-z.ch/fachkraefte/steuerrechner/basel-stadt/">
+
+  <!-- Open Graph (Vorschau beim Teilen) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ScaleZ">
+  <meta property="og:locale" content="de_CH">
+  <meta property="og:title" content="Steuern im Kanton Basel-Stadt: Was bleibt vom Lohn?">
+  <meta property="og:description" content="Steuerrechner Basel-Stadt: Bei CHF 100'000 Bruttolohn bleiben ledig rund CHF 75'757 netto, die Steuern betragen CHF 13'430 (Platz 19 von 26). Lohntabelle, Familie, Nachbarkantone.">
+  <meta property="og:url" content="https://www.scale-z.ch/fachkraefte/steuerrechner/basel-stadt/">
+
+  <link rel="stylesheet" href="../../../assets/css/styles.css">
+  <link rel="stylesheet" href="../../../assets/css/modul-bibliothek-sand.css">
+
+  <!-- Strukturierte Daten: WebPage, BreadcrumbList, FAQPage (wortgleich zum sichtbaren Text) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.scale-z.ch/fachkraefte/steuerrechner/basel-stadt/#webpage",
+        "url": "https://www.scale-z.ch/fachkraefte/steuerrechner/basel-stadt/",
+        "name": "Steuern Kanton Basel-Stadt 2026: Netto vom Bruttolohn | ScaleZ",
+        "description": "Steuerrechner Basel-Stadt: Bei CHF 100'000 Bruttolohn bleiben ledig rund CHF 75'757 netto, die Steuern betragen CHF 13'430 (Platz 19 von 26). Lohntabelle, Familie, Nachbarkantone.",
+        "inLanguage": "de-CH",
+        "isPartOf": {
+          "@id": "https://www.scale-z.ch/#website"
+        },
+        "publisher": {
+          "@id": "https://www.scale-z.ch/#organization"
+        },
+        "breadcrumb": {
+          "@id": "https://www.scale-z.ch/fachkraefte/steuerrechner/basel-stadt/#breadcrumb"
+        },
+        "about": {
+          "@type": "AdministrativeArea",
+          "name": "Kanton Basel-Stadt"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.scale-z.ch/fachkraefte/steuerrechner/basel-stadt/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Start",
+            "item": "https://www.scale-z.ch/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Fachkräfte",
+            "item": "https://www.scale-z.ch/fachkraefte/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Steuerrechner",
+            "item": "https://www.scale-z.ch/fachkraefte/steuerrechner/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "Kanton Basel-Stadt",
+            "item": "https://www.scale-z.ch/fachkraefte/steuerrechner/basel-stadt/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.scale-z.ch/fachkraefte/steuerrechner/basel-stadt/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Wie viel Steuern zahle ich im Kanton Basel-Stadt bei CHF 100'000 Lohn?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Als ledige Person ohne Kinder rund CHF 13'430 pro Jahr (13,43 % des Lohns), ohne Kirchensteuer. Nach Sozialabzügen und Steuern bleiben dir rund CHF 75'757 im Jahr oder CHF 6'313 pro Monat."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Wie viel bleibt netto von CHF 80'000 im Kanton Basel-Stadt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bei CHF 80'000 Bruttolohn bleiben einer ledigen Person ohne Kinder rund CHF 61'955 im Jahr, also CHF 5'163 pro Monat. Davon gehen CHF 8'757 an Sozialabzügen und CHF 9'288 an Steuern ab."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Ist der Kanton Basel-Stadt steuergünstig?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Basel-Stadt liegt bei CHF 100'000 Bruttolohn auf Platz 19 von 26 Kantonen (1 = tiefste Steuern). Damit gehört Basel-Stadt zu den teureren Kantonen. Am tiefsten sind die Steuern im Kanton Zug, am höchsten im Kanton Neuenburg."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Gilt die Rechnung auch, wenn ich keine Quellensteuer zahle?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja, als gute Schätzung. Die Quellensteuertarife bilden die ordentliche Steuer mit einem durchschnittlichen Gemeindesteuerfuss ab. Wer ordentlich besteuert wird, kann eigene Abzüge geltend machen, zum Beispiel für die Säule 3a, und zahlt deshalb oft etwas weniger. Je nach Gemeinde liegt der Betrag höher oder tiefer."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+<link rel="stylesheet" href="../../../assets/css/design-sand.css">
+</head>
+<body>
+  <!-- HEADER:START -->
+  <!-- TEMPORÄR: Inter für den Schriftvergleich, von Google Fonts geladen. Wird mit dem Schrift-Button entfernt
+       (bei endgültiger Wahl von Inter: Schriftdateien selbst in public/assets/fonts/ hosten, Datenschutz). -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+  <header class="site-header">
+    <a class="skip-link" href="#hauptinhalt">Zum Inhalt springen</a>
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="../../../">
+        <img class="site-header__logo-image" src="../../../assets/logos/scalez-logo-weiss.svg" alt="ScaleZ, zur Startseite" width="126" height="28">
+      </a>
+
+      <!-- Mobilmenü ohne JavaScript (Entwurf, mobile Ansicht folgt später, PLAN F13) -->
+      <input class="site-nav__toggle" type="checkbox" id="navigation-umschalter">
+      <label class="site-nav__toggle-label" for="navigation-umschalter">Menü</label>
+
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <ul class="site-nav__list">
+          <li class="site-nav__item site-nav__item--has-submenu">
+            <!-- Öffnet per Klick ohne JavaScript (<details>). name="hauptmenue": es ist immer nur ein Menü offen. -->
+            <details class="site-nav__dropdown" name="hauptmenue">
+              <summary class="site-nav__link">Für Fachkräfte<svg class="site-nav__chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="site-nav__panel mega-menu mega-menu--zeilen">
+                <div class="mega-menu__column">
+                  <ul class="mega-menu__list">
+                    <li class="mega-menu__item">
+                      <a class="mega-menu__link" href="../../../jobs/">
+                        <span class="mega-menu__title">Alle Jobs</span>
+                        <span class="mega-menu__description">Alle offenen Stellen auf einen Blick</span>
+                      </a>
+                    </li>
+                    <li class="mega-menu__item">
+                      <!-- Fachbereiche: wie im Unternehmen-Menü immer zu, öffnet per Klick als Dropdown (<details>, ohne JavaScript). navigation.js klappt es beim Schliessen des Menüs wieder zu. -->
+                      <details class="mega-menu__fold">
+                        <summary class="mega-menu__link">
+                          <span class="mega-menu__title">Fachbereiche<svg class="mega-menu__chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+                          <span class="mega-menu__description">Löhne, Berufe und Karrierewege</span>
+                        </summary>
+                        <ul class="mega-menu__sublist">
+                          <li><a class="mega-menu__sublink" href="../../fachbereiche/bauwesen/">Bauwesen</a></li>
+                          <li><a class="mega-menu__sublink" href="../../fachbereiche/gebaeudetechnik/">Gebäudetechnik</a></li>
+                          <li><a class="mega-menu__sublink" href="../../fachbereiche/industrie-technik/">Industrie &amp; Technik</a></li>
+                          <li><a class="mega-menu__sublink" href="../../fachbereiche/finance/">Finance</a></li>
+                        </ul>
+                      </details>
+                    </li>
+                  </ul>
+                </div>
+                <div class="mega-menu__column">
+                  <ul class="mega-menu__list">
+                    <li class="mega-menu__item">
+                      <a class="mega-menu__link" href="../../ablauf/">
+                        <span class="mega-menu__title">Ablauf mit ScaleZ</span>
+                        <span class="mega-menu__description">Vom ersten Anruf bis zum Vertrag</span>
+                      </a>
+                    </li>
+                    <li class="mega-menu__item">
+                      <a class="mega-menu__link" href="../../ratgeber/">
+                        <span class="mega-menu__title">Ratgeber</span>
+                        <span class="mega-menu__description">Lohn, Bewerbung, Kündigung und Karriere</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+                <div class="mega-menu__column">
+                  <ul class="mega-menu__list">
+                    <li class="mega-menu__item">
+                      <a class="mega-menu__link" href="../../bewertungen/">
+                        <span class="mega-menu__title">Bewertungen</span>
+                        <span class="mega-menu__description">Was Fachkräfte über uns sagen</span>
+                      </a>
+                    </li>
+                    <li class="mega-menu__item">
+                      <a class="mega-menu__link" href="../../faq/">
+                        <span class="mega-menu__title">FAQ</span>
+                        <span class="mega-menu__description">Kosten, Diskretion und alle anderen Fragen</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+  <aside class="mega-menu__card mega-menu__card--kompakt" aria-label="Bewerben und direkter Kontakt">
+                  <div class="mega-menu__card-block mega-menu__card-block--direkt">
+                    <div class="mega-menu__card-rechts">
+                      <p class="mega-menu__card-title">Direkt mit uns reden</p>
+                      <a class="button button--primary" href="../../../kontakt/">Termin buchen</a>
+                    </div>
+                    <img class="mega-menu__card-image" src="../../../assets/images/kevin-telefon-icon-160.webp" alt="Kevin Kigle, Managing Director bei ScaleZ" width="64" height="64">
+                  </div>
+                  <div class="mega-menu__card-block">
+                    <p class="mega-menu__card-title">Bei uns bewerben</p>
+                    <a class="button button--secondary" href="../../../kontakt/">Jetzt bewerben</a>
+                  </div>
+                </aside>
+                <a class="mega-menu__overview" href="../../">Alles für Fachkräfte im Überblick</a>
+              </div>
+            </details>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="../../../jobs/">Jobs</a>
+          </li>
+          <li class="site-nav__item site-nav__item--has-submenu">
+            <!-- Öffnet per Klick ohne JavaScript (<details>). name="hauptmenue": es ist immer nur ein Menü offen. -->
+            <details class="site-nav__dropdown" name="hauptmenue">
+              <summary class="site-nav__link">Für Unternehmen<svg class="site-nav__chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="site-nav__panel mega-menu mega-menu--zeilen">
+                <!-- Beschreibungstexte für Unternehmen sind Entwürfe von Claude (Textvorschlag), der Nutzer liefert die finalen Texte (PLAN F16) -->
+                <div class="mega-menu__column">
+                  <ul class="mega-menu__list">
+                    <li class="mega-menu__item">
+                      <a class="mega-menu__link" href="../../../unternehmen/leistungen/">
+                        <span class="mega-menu__title">Leistungen</span>
+                        <span class="mega-menu__description">Was wir bei der Suche übernehmen</span>
+                      </a>
+                    </li>
+                    <li class="mega-menu__item">
+                      <!-- Fachbereiche: immer zu, öffnet per Klick (<details>, ohne JavaScript). navigation.js klappt es beim Schliessen des Menüs wieder zu. -->
+                      <details class="mega-menu__fold">
+                        <summary class="mega-menu__link">
+                          <span class="mega-menu__title">Fachbereiche<svg class="mega-menu__chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+                          <span class="mega-menu__description">Die Bereiche, in denen wir Fachkräfte vermitteln</span>
+                        </summary>
+                        <ul class="mega-menu__sublist">
+                          <li><a class="mega-menu__sublink" href="../../../unternehmen/fachbereiche/bauwesen/">Bauwesen</a></li>
+                          <li><a class="mega-menu__sublink" href="../../../unternehmen/fachbereiche/gebaeudetechnik/">Gebäudetechnik</a></li>
+                          <li><a class="mega-menu__sublink" href="../../../unternehmen/fachbereiche/industrie-technik/">Industrie &amp; Technik</a></li>
+                          <li><a class="mega-menu__sublink" href="../../../unternehmen/fachbereiche/finanzwesen/">Finanzwesen</a></li>
+                        </ul>
+                      </details>
+                    </li>
+                  </ul>
+                </div>
+                <div class="mega-menu__column">
+                  <ul class="mega-menu__list">
+                    <li class="mega-menu__item">
+                      <a class="mega-menu__link" href="../../../unternehmen/ablauf/">
+                        <span class="mega-menu__title">Ablauf mit ScaleZ</span>
+                        <span class="mega-menu__description">Vom ersten Gespräch bis zur besetzten Stelle</span>
+                      </a>
+                    </li>
+                    <li class="mega-menu__item">
+                      <a class="mega-menu__link" href="../../../unternehmen/warum-wir/">
+                        <span class="mega-menu__title">Warum wir</span>
+                        <span class="mega-menu__description">Was Sie von uns erwarten können</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+                <div class="mega-menu__column">
+                  <ul class="mega-menu__list">
+                    <li class="mega-menu__item">
+                      <a class="mega-menu__link" href="../../bewertungen/">
+                        <span class="mega-menu__title">Bewertungen</span>
+                        <span class="mega-menu__description">Was Fachkräfte über uns sagen</span>
+                      </a>
+                    </li>
+                    <li class="mega-menu__item">
+                      <a class="mega-menu__link" href="../../../unternehmen/faq/">
+                        <span class="mega-menu__title">FAQ</span>
+                        <span class="mega-menu__description">Kosten, Ablauf und alle anderen Fragen</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+  <aside class="mega-menu__card mega-menu__card--kompakt" aria-label="Anfragen und direkter Kontakt">
+                  <div class="mega-menu__card-block mega-menu__card-block--direkt">
+                    <div class="mega-menu__card-rechts">
+                      <p class="mega-menu__card-title">Direkt mit uns reden</p>
+                      <a class="button button--primary" href="../../../kontakt/">Termin buchen</a>
+                    </div>
+                    <img class="mega-menu__card-image" src="../../../assets/images/max-telefon-icon-160.webp" alt="Max Schönpflug, Managing Partner bei ScaleZ" width="64" height="64">
+                  </div>
+                  <div class="mega-menu__card-block">
+                    <p class="mega-menu__card-title">Ich suche Fachkräfte</p>
+                    <a class="button button--secondary" href="../../../kontakt/#unternehmen">Kontaktiere uns</a>
+                  </div>
+                </aside>
+                <a class="mega-menu__overview" href="../../../unternehmen/">Alles für Unternehmen im Überblick</a>
+              </div>
+            </details>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="../../../ueber-uns/">Über uns</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="../../../blog/">Blog</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="../">Steuerrechner</a>
+          </li>
+          <li class="site-nav__item site-nav__item--cta">
+            <a class="button button--primary" href="../../../kontakt/">Kontakt</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- HEADER:END -->
+
+  <main class="page-content fk-fb-neu ul2 st2 sk2" id="hauptinhalt">
+    <!-- ===== INHALT: Steuern im Kanton Basel-Stadt, erzeugt mit tools/build.mjs (17.12.2026). Zahlen aus dem Quellensteuertarif 2026 des Kantons,
+         gerechnet wie der Steuerrechner (lib/steuer.mjs = assets/js/steuerrechner.js). Design wie die Steuerrechner-Seite (.st2), eigene Teile .sk2 (CSS Abschnitt 76). -->
+
+    <!-- Hero: Titel, Antwort in einem Satz, drei Kennzahlen -->
+    <section class="page-section page-section--highlight hero hero--standard hero--bild fk-bw-hero st2-hero sk2-hero" aria-labelledby="seitentitel">
+      <div class="page-section__inner">
+        <nav class="breadcrumb" aria-label="Brotkrumen">
+          <ol class="breadcrumb__list">
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="../../../">Start</a></li>
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="../../">Fachkräfte</a></li>
+            <li class="breadcrumb__item"><a class="breadcrumb__link" href="../">Steuerrechner</a></li>
+            <li class="breadcrumb__item" aria-current="page">Kanton Basel-Stadt</li>
+          </ol>
+        </nav>
+        <p class="fk-bw-hero__eyebrow">Steuerrechner 2026 · Kanton Basel-Stadt</p>
+        <h1 class="hero__title st2-hero__titel sk2-hero__titel" id="seitentitel">Steuern im Kanton Basel-Stadt: <span>Was bleibt vom Lohn?</span></h1>
+        <p class="hero__lede sk2-hero__lede">Bei CHF 100'000 Bruttolohn bleiben einer ledigen Person ohne Kinder im Kanton Basel-Stadt rund CHF 75'757 netto im Jahr. Die Steuern von Bund, Kanton und Gemeinde betragen rund CHF 13'430, das ist Platz 19 von 26 Kantonen.</p>
+        <dl class="sk2-fakten">
+          <div class="sk2-fakt"><dt>Netto pro Monat</dt><dd>CHF 6'313</dd></div>
+          <div class="sk2-fakt"><dt>Steuern pro Jahr</dt><dd>CHF 13'430</dd></div>
+          <div class="sk2-fakt"><dt>Platz unter 26 Kantonen</dt><dd>19<span class="sk2-fakt__klein"> von 26</span></dd></div>
+        </dl>
+        <p class="sk2-fakten__hinweis">Bei CHF 100'000 Bruttolohn, ledig, ohne Kinder, ohne Kirchensteuer. Platz 1 = tiefste Steuern.</p>
+        <div class="action-row sk2-hero__knoepfe">
+          <a class="button button--primary button--large" href="../#rechner">Mit deinen Zahlen rechnen</a>
+          <a class="button button--secondary button--large" href="#stellen">Offene Stellen</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lohntabelle: ledig, ohne Kinder, 35 bis 44 Jahre -->
+    <section class="page-section page-section--highlight sk2-bereich" aria-labelledby="tabelle-titel">
+      <div class="page-section__inner">
+        <p class="rg2-eyebrow">Lohntabelle 2026</p>
+        <h2 id="tabelle-titel">Wie viel bleibt netto im Kanton Basel-Stadt?</h2>
+        <p class="sk2-lede">Netto nach Sozialabzügen (AHV, IV, EO, ALV, Nichtberufsunfall, Pensionskasse) und Steuern. Für eine ledige Person ohne Kinder, 35 bis 44 Jahre, ohne Kirchensteuer.</p>
+        <div class="sk2-tabelle-rahmen" role="region" aria-labelledby="tabelle-titel" tabindex="0">
+          <table class="sk2-tabelle">
+            <thead>
+              <tr><th scope="col">Bruttolohn pro Jahr</th><th scope="col">Sozialabzüge</th><th scope="col">Steuern</th><th scope="col">Netto pro Jahr</th><th scope="col">Netto pro Monat</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">CHF 60'000</th><td data-label="Sozialabzüge">CHF 6'237</td><td data-label="Steuern"><span>CHF 5'190 <span class="sk2-tabelle__satz">(8,65 %)</span></span></td><td data-label="Netto pro Jahr">CHF 48'573</td><td data-label="Netto pro Monat">CHF 4'048</td></tr>
+              <tr><th scope="row">CHF 70'000</th><td data-label="Sozialabzüge">CHF 7'497</td><td data-label="Steuern"><span>CHF 7'231 <span class="sk2-tabelle__satz">(10,33 %)</span></span></td><td data-label="Netto pro Jahr">CHF 55'272</td><td data-label="Netto pro Monat">CHF 4'606</td></tr>
+              <tr><th scope="row">CHF 80'000</th><td data-label="Sozialabzüge">CHF 8'757</td><td data-label="Steuern"><span>CHF 9'288 <span class="sk2-tabelle__satz">(11,61 %)</span></span></td><td data-label="Netto pro Jahr">CHF 61'955</td><td data-label="Netto pro Monat">CHF 5'163</td></tr>
+              <tr><th scope="row">CHF 90'000</th><td data-label="Sozialabzüge">CHF 10'017</td><td data-label="Steuern"><span>CHF 11'322 <span class="sk2-tabelle__satz">(12,58 %)</span></span></td><td data-label="Netto pro Jahr">CHF 68'661</td><td data-label="Netto pro Monat">CHF 5'722</td></tr>
+              <tr class="sk2-tabelle__markiert"><th scope="row">CHF 100'000</th><td data-label="Sozialabzüge">CHF 10'813</td><td data-label="Steuern"><span>CHF 13'430 <span class="sk2-tabelle__satz">(13,43 %)</span></span></td><td data-label="Netto pro Jahr">CHF 75'757</td><td data-label="Netto pro Monat">CHF 6'313</td></tr>
+              <tr><th scope="row">CHF 120'000</th><td data-label="Sozialabzüge">CHF 12'333</td><td data-label="Steuern"><span>CHF 18'084 <span class="sk2-tabelle__satz">(15,07 %)</span></span></td><td data-label="Netto pro Jahr">CHF 89'583</td><td data-label="Netto pro Monat">CHF 7'465</td></tr>
+              <tr><th scope="row">CHF 150'000</th><td data-label="Sozialabzüge">CHF 14'572</td><td data-label="Steuern"><span>CHF 25'425 <span class="sk2-tabelle__satz">(16,95 %)</span></span></td><td data-label="Netto pro Jahr">CHF 110'003</td><td data-label="Netto pro Monat">CHF 9'167</td></tr>
+              <tr><th scope="row">CHF 200'000</th><td data-label="Sozialabzüge">CHF 17'222</td><td data-label="Steuern"><span>CHF 39'080 <span class="sk2-tabelle__satz">(19,54 %)</span></span></td><td data-label="Netto pro Jahr">CHF 143'698</td><td data-label="Netto pro Monat">CHF 11'975</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Familie: gleicher Lohn, verschiedene Tarife -->
+    <section class="page-section page-section--highlight sk2-bereich" aria-labelledby="familie-titel">
+      <div class="page-section__inner">
+        <p class="rg2-eyebrow">Familie</p>
+        <h2 id="familie-titel">Mit Partner oder Kindern im Kanton Basel-Stadt</h2>
+        <p class="sk2-lede">Gleicher Bruttolohn von CHF 100'000, je nach Familiensituation. Verheiratete mit nur einem Einkommen und Familien mit Kindern zahlen deutlich weniger Steuern.</p>
+        <div class="sk2-tabelle-rahmen" role="region" aria-labelledby="familie-titel" tabindex="0">
+          <table class="sk2-tabelle">
+            <thead>
+              <tr><th scope="col">Situation</th><th scope="col">Steuern pro Jahr</th><th scope="col">Netto pro Jahr</th><th scope="col">Netto pro Monat</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Ledig, ohne Kinder (Tarif A0)</th><td data-label="Steuern pro Jahr">CHF 13'430</td><td data-label="Netto pro Jahr">CHF 75'757</td><td data-label="Netto pro Monat">CHF 6'313</td></tr>
+              <tr><th scope="row">Alleinerziehend, 1 Kind (Tarif H1)</th><td data-label="Steuern pro Jahr">CHF 7'950</td><td data-label="Netto pro Jahr">CHF 81'237</td><td data-label="Netto pro Monat">CHF 6'770</td></tr>
+              <tr><th scope="row">Verheiratet, ein Einkommen (Tarif B0)</th><td data-label="Steuern pro Jahr">CHF 8'170</td><td data-label="Netto pro Jahr">CHF 81'017</td><td data-label="Netto pro Monat">CHF 6'751</td></tr>
+              <tr><th scope="row">Verheiratet, ein Einkommen, 2 Kinder (Tarif B2)</th><td data-label="Steuern pro Jahr">CHF 3'660</td><td data-label="Netto pro Jahr">CHF 85'527</td><td data-label="Netto pro Monat">CHF 7'127</td></tr>
+              <tr><th scope="row">Verheiratet, beide berufstätig (Tarif C0)</th><td data-label="Steuern pro Jahr">CHF 13'720</td><td data-label="Netto pro Jahr">CHF 75'467</td><td data-label="Netto pro Monat">CHF 6'289</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vergleich mit den Nachbarkantonen: Balken wie auf der Steuerrechner-Seite, Achse bis CHF 16'000 -->
+    <section class="page-section page-section--highlight st2-kantone sk2-bereich" aria-labelledby="nachbarn-titel">
+      <div class="page-section__inner">
+        <p class="rg2-eyebrow">Vergleich</p>
+        <h2 id="nachbarn-titel">Basel-Stadt im Vergleich mit den Nachbarkantonen</h2>
+        <p class="sk2-lede">Gegenüber dem Kanton Zug mit den tiefsten Steuern zahlst du im Kanton Basel-Stadt CHF 9'000 mehr pro Jahr, gegenüber dem Kanton Neuenburg mit den höchsten Steuern CHF 2'400 weniger. Unter den Nachbarkantonen ist Aargau am günstigsten (CHF 2'730 weniger).</p>
+        <div class="st2-vergleich" role="region" aria-label="Steuern pro Jahr bei CHF 100'000 Bruttolohn, Basel-Stadt und Nachbarkantone">
+          <p class="st2-vergleich__titel">Steuern pro Jahr bei CHF 100'000 Bruttolohn, ledig, ohne Kinder, ohne Kirchensteuer</p>
+          <ol class="st2-vergleich__liste">
+            <li class="st2-kanton">
+              <span class="st2-kanton__name"><span class="st2-kanton__platz" title="Platz 7 von 26 Kantonen"><span class="visually-hidden">Platz </span>7<span class="visually-hidden"> von 26</span></span> <a class="st2-kanton__link" href="../aargau/">Aargau</a></span>
+              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:66.9%"></span></span>
+              <span class="st2-kanton__betrag">CHF 10'700</span>
+              <span class="st2-kanton__rang">10,70 % vom Lohn</span>
+            </li>
+            <li class="st2-kanton sk2-kanton--hier">
+              <span class="st2-kanton__name"><span class="st2-kanton__platz" title="Platz 19 von 26 Kantonen"><span class="visually-hidden">Platz </span>19<span class="visually-hidden"> von 26</span></span> <strong>Basel-Stadt</strong></span>
+              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:83.9%"></span></span>
+              <span class="st2-kanton__betrag">CHF 13'430</span>
+              <span class="st2-kanton__rang">13,43 % vom Lohn</span>
+            </li>
+            <li class="st2-kanton">
+              <span class="st2-kanton__name"><span class="st2-kanton__platz" title="Platz 20 von 26 Kantonen"><span class="visually-hidden">Platz </span>20<span class="visually-hidden"> von 26</span></span> <a class="st2-kanton__link" href="../basel-landschaft/">Basel-Landschaft</a></span>
+              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:84.2%"></span></span>
+              <span class="st2-kanton__betrag">CHF 13'470</span>
+              <span class="st2-kanton__rang">13,47 % vom Lohn</span>
+            </li>
+            <li class="st2-kanton">
+              <span class="st2-kanton__name"><span class="st2-kanton__platz" title="Platz 23 von 26 Kantonen"><span class="visually-hidden">Platz </span>23<span class="visually-hidden"> von 26</span></span> <a class="st2-kanton__link" href="../solothurn/">Solothurn</a></span>
+              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:92.5%"></span></span>
+              <span class="st2-kanton__betrag">CHF 14'800</span>
+              <span class="st2-kanton__rang">14,80 % vom Lohn</span>
+            </li>
+          </ol>
+        </div>
+        <p class="st2-quelle">Steuern von Bund, Kanton und Gemeinde mit durchschnittlichem Gemeindesteuerfuss, gerechnet mit dem Quellensteuertarif 2026 (Tarif A0, <a class="text-link" href="https://www.estv.admin.ch/de/quellensteuertarife-import-in-lohnbuchhaltungssysteme" target="_blank" rel="noopener noreferrer">ESTV<span class="visually-hidden"> (öffnet in neuem Tab)</span></a>). Innerhalb des Kantons unterscheiden sich die Gemeinden zum Teil deutlich. Deinen Wert für Lohn, Familie und Kirchensteuer zeigt dir der <a class="text-link" href="../#rechner">Steuerrechner</a>.</p>
+      </div>
+    </section>
+
+    <!-- Offene Stellen im Kanton (sonst in den Nachbarkantonen), aus content/jobs -->
+    <section class="page-section page-section--highlight sk2-bereich sk2-stellen" id="stellen" aria-labelledby="stellen-titel">
+      <div class="page-section__inner">
+        <p class="rg2-eyebrow">Jobs</p>
+        <h2 id="stellen-titel">Offene Stellen in der Nähe des Kantons Basel-Stadt</h2>
+        <p class="sk2-lede">Festanstellungen in Bauwesen, Gebäudetechnik, Industrie &amp; Technik und Finanzwesen, diskret vermittelt von ScaleZ.</p>
+        <ul class="sk2-jobs">
+          <li class="sk2-job"><a class="sk2-job__link" href="../../../jobs/elektro-sicherheitsberater-muenchenstein/"><span class="sk2-job__branche">Elektro &amp; Automation</span><span class="sk2-job__titel">Elektro-Sicherheitsberater:in mit Kontrollkompetenz</span><span class="sk2-job__ort">Münchenstein · 80-100%</span><span class="sk2-job__fuss"><span class="sk2-job__lohn">CHF 95'000 - 120'000 / Jahr</span><span class="sk2-job__pfeil" aria-hidden="true">→</span></span></a></li>
+          <li class="sk2-job"><a class="sk2-job__link" href="../../../jobs/projektleiter-elektroengineering-muenchenstein/"><span class="sk2-job__branche">Elektro &amp; Automation</span><span class="sk2-job__titel">Projektleiter:in Elektroengineering und Elektroplanung</span><span class="sk2-job__ort">Münchenstein · 80-100%</span><span class="sk2-job__fuss"><span class="sk2-job__lohn">CHF 105'000 - 135'000 / Jahr</span><span class="sk2-job__pfeil" aria-hidden="true">→</span></span></a></li>
+          <li class="sk2-job"><a class="sk2-job__link" href="../../../jobs/elektro-baustellenleiter-gebaeudeinstallation-muenchenstein/"><span class="sk2-job__branche">Elektro &amp; Automation</span><span class="sk2-job__titel">Elektro-Baustellenleiter:in Gebäudeinstallation</span><span class="sk2-job__ort">Münchenstein · 80-100%</span><span class="sk2-job__fuss"><span class="sk2-job__lohn">CHF 90'000 - 115'000 / Jahr</span><span class="sk2-job__pfeil" aria-hidden="true">→</span></span></a></li>
+          <li class="sk2-job"><a class="sk2-job__link" href="../../../jobs/elektro-projektleiter-ladenbau-muenchenstein/"><span class="sk2-job__branche">Elektro &amp; Automation</span><span class="sk2-job__titel">Elektro-Projektleiter:in mit Schwerpunkt Ladenbau und Mieterausbau</span><span class="sk2-job__ort">Münchenstein · 80-100%</span><span class="sk2-job__fuss"><span class="sk2-job__lohn">CHF 100'000 - 130'000 / Jahr</span><span class="sk2-job__pfeil" aria-hidden="true">→</span></span></a></li>
+          <li class="sk2-job"><a class="sk2-job__link" href="../../../jobs/elektro-grossprojektleiter-pharma-muenchenstein/"><span class="sk2-job__branche">Elektro &amp; Automation</span><span class="sk2-job__titel">Elektro-Grossprojektleiter:in für Pharma und Life Sciences</span><span class="sk2-job__ort">Münchenstein · 100%</span><span class="sk2-job__fuss"><span class="sk2-job__lohn">CHF 120'000 - 155'000 / Jahr</span><span class="sk2-job__pfeil" aria-hidden="true">→</span></span></a></li>
+        </ul>
+        <div class="action-row sk2-stellen__knoepfe">
+          <a class="button button--primary button--large" href="../../../jobs/">Alle offenen Stellen</a>
+          <a class="button button--secondary button--large" href="../../bewerben/">Lebenslauf hochladen</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ, Antworten wortgleich im FAQPage-JSON-LD -->
+    <section class="page-section page-section--highlight ul2-faq" aria-labelledby="faq-titel">
+      <div class="page-section__inner">
+        <div class="fk2-faq__raster">
+          <div>
+            <p class="rg2-eyebrow">FAQ</p>
+            <h2 id="faq-titel">Häufige Fragen zu den Steuern im Kanton Basel-Stadt</h2>
+          </div>
+          <div class="fq2-liste">
+            <details class="fq2-frage" name="faq-kanton">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Wie viel Steuern zahle ich im Kanton Basel-Stadt bei CHF 100'000 Lohn?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort"><p>Als ledige Person ohne Kinder rund CHF 13'430 pro Jahr (13,43 % des Lohns), ohne Kirchensteuer. Nach Sozialabzügen und Steuern bleiben dir rund CHF 75'757 im Jahr oder CHF 6'313 pro Monat.</p></div>
+            </details>
+            <details class="fq2-frage" name="faq-kanton">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Wie viel bleibt netto von CHF 80'000 im Kanton Basel-Stadt?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort"><p>Bei CHF 80'000 Bruttolohn bleiben einer ledigen Person ohne Kinder rund CHF 61'955 im Jahr, also CHF 5'163 pro Monat. Davon gehen CHF 8'757 an Sozialabzügen und CHF 9'288 an Steuern ab.</p></div>
+            </details>
+            <details class="fq2-frage" name="faq-kanton">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Ist der Kanton Basel-Stadt steuergünstig?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort"><p>Basel-Stadt liegt bei CHF 100'000 Bruttolohn auf Platz 19 von 26 Kantonen (1 = tiefste Steuern). Damit gehört Basel-Stadt zu den teureren Kantonen. Am tiefsten sind die Steuern im Kanton Zug, am höchsten im Kanton Neuenburg.</p></div>
+            </details>
+            <details class="fq2-frage" name="faq-kanton">
+              <summary class="fq2-frage__kopf"><h3 class="fq2-frage__titel">Gilt die Rechnung auch, wenn ich keine Quellensteuer zahle?</h3><span class="fq2-frage__icon" aria-hidden="true"></span></summary>
+              <div class="fq2-frage__antwort"><p>Ja, als gute Schätzung. Die Quellensteuertarife bilden die ordentliche Steuer mit einem durchschnittlichen Gemeindesteuerfuss ab. Wer ordentlich besteuert wird, kann eigene Abzüge geltend machen, zum Beispiel für die Säule 3a, und zahlt deshalb oft etwas weniger. Je nach Gemeinde liegt der Betrag höher oder tiefer.</p></div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alle Kantone: Links auf die übrigen Kantonsseiten -->
+    <section class="page-section page-section--highlight sk2-bereich sk2-alle" aria-labelledby="alle-titel">
+      <div class="page-section__inner">
+        <p class="rg2-eyebrow">Alle Kantone</p>
+        <h2 id="alle-titel">Steuern in anderen Kantonen</h2>
+        <ul class="sk2-alle__liste">
+          <li><a class="sk2-alle__link" href="../zuerich/">Zürich</a></li>
+          <li><a class="sk2-alle__link" href="../bern/">Bern</a></li>
+          <li><a class="sk2-alle__link" href="../luzern/">Luzern</a></li>
+          <li><a class="sk2-alle__link" href="../uri/">Uri</a></li>
+          <li><a class="sk2-alle__link" href="../schwyz/">Schwyz</a></li>
+          <li><a class="sk2-alle__link" href="../obwalden/">Obwalden</a></li>
+          <li><a class="sk2-alle__link" href="../nidwalden/">Nidwalden</a></li>
+          <li><a class="sk2-alle__link" href="../glarus/">Glarus</a></li>
+          <li><a class="sk2-alle__link" href="../zug/">Zug</a></li>
+          <li><a class="sk2-alle__link" href="../freiburg/">Freiburg</a></li>
+          <li><a class="sk2-alle__link" href="../solothurn/">Solothurn</a></li>
+          <li><a class="sk2-alle__link" href="../basel-landschaft/">Basel-Landschaft</a></li>
+          <li><a class="sk2-alle__link" href="../schaffhausen/">Schaffhausen</a></li>
+          <li><a class="sk2-alle__link" href="../appenzell-ausserrhoden/">Appenzell Ausserrhoden</a></li>
+          <li><a class="sk2-alle__link" href="../appenzell-innerrhoden/">Appenzell Innerrhoden</a></li>
+          <li><a class="sk2-alle__link" href="../st-gallen/">St. Gallen</a></li>
+          <li><a class="sk2-alle__link" href="../graubuenden/">Graubünden</a></li>
+          <li><a class="sk2-alle__link" href="../aargau/">Aargau</a></li>
+          <li><a class="sk2-alle__link" href="../thurgau/">Thurgau</a></li>
+          <li><a class="sk2-alle__link" href="../tessin/">Tessin</a></li>
+          <li><a class="sk2-alle__link" href="../waadt/">Waadt</a></li>
+          <li><a class="sk2-alle__link" href="../wallis/">Wallis</a></li>
+          <li><a class="sk2-alle__link" href="../neuenburg/">Neuenburg</a></li>
+          <li><a class="sk2-alle__link" href="../genf/">Genf</a></li>
+          <li><a class="sk2-alle__link" href="../jura/">Jura</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ABSCHLUSS: gleicher Block wie auf der Steuerrechner-Seite (.fk-schritt), mit Kevin -->
+    <section class="page-section page-section--highlight fk-schritt-bereich" aria-labelledby="abschluss-titel">
+      <div class="page-section__inner">
+        <div class="fk-schritt">
+          <figure class="fk-schritt__person">
+            <img src="../../../assets/images/kevin-telefon-icon-450.webp" alt="Kevin Kigle, Managing Director bei ScaleZ" width="450" height="450" loading="lazy" decoding="async">
+            <figcaption><strong>Kevin Kigle</strong>Managing Director</figcaption>
+          </figure>
+          <div class="fk-schritt__text">
+            <h2 id="abschluss-titel">Willst du wissen, was dir ein Wechsel netto bringt?</h2>
+            <p>15 Minuten mit Kevin - kostenlos, diskret und unverbindlich.</p>
+          </div>
+          <div class="fk-schritt__knoepfe">
+            <a class="button button--primary button--large" href="../../../kontakt/">Termin buchen</a>
+            <a class="button button--secondary button--large" href="../../bewerben/">Lebenslauf hochladen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ===== ENDE INHALT ===== -->
+  </main>
+
+  <!-- FOOTER:START -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <address class="site-footer__contact">
+        <ul class="site-footer__contact-list">
+          <li class="site-footer__contact-item">
+            <svg class="site-footer__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Frankentalerstrasse 54, 8049 Zürich, Schweiz</span>
+          </li>
+          <li class="site-footer__contact-item">
+            <svg class="site-footer__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <a class="site-footer__link" href="tel:+41797046000">+41 79 704 60 00</a>
+          </li>
+          <li class="site-footer__contact-item">
+            <svg class="site-footer__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <a class="site-footer__link" href="mailto:info@scale-z.ch">info@scale-z.ch</a>
+          </li>
+        </ul>
+      </address>
+
+      <nav aria-label="Rechtliches">
+        <ul class="site-footer__legal-list">
+          <li><a class="site-footer__pill" href="../../../impressum/">Impressum</a></li>
+          <li><a class="site-footer__pill" href="../../../datenschutz/">Datenschutz</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Strukturierte Daten für die ganze Website (E43): Organisation und Website. Seiten verweisen per @id darauf.
+       Angaben wie im sichtbaren Footer. Logo: später eine Rastergrafik (PNG/WebP, mind. 112 px) statt des weissen SVG. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["Organization", "EmploymentAgency"],
+        "@id": "https://www.scale-z.ch/#organization",
+        "name": "ScaleZ",
+        "url": "https://www.scale-z.ch/",
+        "logo": "https://www.scale-z.ch/assets/logos/scalez-logo-weiss.svg",
+        "email": "info@scale-z.ch",
+        "telephone": "+41 79 704 60 00",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Frankentalerstrasse 54",
+          "postalCode": "8049",
+          "addressLocality": "Zürich",
+          "addressCountry": "CH"
+        },
+        "areaServed": "Deutschschweiz"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.scale-z.ch/#website",
+        "url": "https://www.scale-z.ch/",
+        "name": "ScaleZ",
+        "inLanguage": "de-CH",
+        "publisher": { "@id": "https://www.scale-z.ch/#organization" }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Verhalten der Navigation (Zusatz, Seite funktioniert auch ohne, CLAUDE.md 4.5) -->
+  <script src="../../../assets/js/navigation.js" defer></script>
+  <!-- FAQ: Platz für die grösste Antwort reservieren (Inhalt oben, Leerraum unten), tut nichts ohne FAQ-Abschnitt -->
+  <script src="../../../assets/js/faq-platz-reserve.js" defer></script>
+  <!-- TEMPORÄR: Schriftvergleich -->
+  <script src="../../../assets/js/font-switch.js" defer></script>
+  <!-- FOOTER:END -->
+<script src="../../../assets/js/wort-passt.js" defer></script>
+</body>
+</html>

@@ -8,6 +8,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fuelle, klartext, pruefeArtikel } from './build.mjs';
 import { jobPosting, pruefeStelle } from '../lib/job-schema.mjs';
+import { rechne, steuerDaten } from '../lib/steuer.mjs';
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), '..');
 const stelle = () => JSON.parse(readFileSync(join(WURZEL, 'content/jobs/projektleiter-gebaeudeautomation.json'), 'utf8'));
@@ -17,7 +18,7 @@ const kategorien = JSON.parse(readFileSync(join(WURZEL, 'content/kategorien.json
 /* kleine Kopie der Website, damit die Tests nichts im echten Ordner verändern */
 function kopie() {
   const ziel = mkdtempSync(join(tmpdir(), 'scalez-build-'));
-  for (const o of ['content', 'vorlagen', 'lib', 'tools', 'jobs', 'blog', 'fachkraefte', 'index.html', 'CLAUDE.md']) if (existsSync(join(WURZEL, o))) cpSync(join(WURZEL, o), join(ziel, o), { recursive: true });
+  for (const o of ['content', 'vorlagen', 'lib', 'tools', 'jobs', 'blog', 'fachkraefte', 'index.html', 'CLAUDE.md', 'assets/data/steuerrechner']) if (existsSync(join(WURZEL, o))) cpSync(join(WURZEL, o), join(ziel, o), { recursive: true });
   const json = (pfad, daten) => writeFileSync(join(ziel, pfad), JSON.stringify(daten));
   const baue = (...a) => execFileSync(process.execPath, [join(ziel, 'tools/build.mjs'), ...a], { encoding: 'utf8', stdio: 'pipe' });
   const lies = (pfad) => readFileSync(join(ziel, pfad), 'utf8');
@@ -34,6 +35,17 @@ test('Vorlagensprache: sicher, roh, Liste, Bedingung', () => {
   assert.throws(() => fuelle('{{fehlt}}', {}), /fehlt/);
 });
 test('klartext trennt Tabellenzellen', () => assert.equal(klartext('<table><tr><td>a</td><td>b &amp; c</td></tr></table>'), 'a b & c'));
+
+/* Rechenkern der Kantonsseiten = Rechner im Browser (Werte am 17.12.2026 im Rechner abgelesen: CHF 100'000, ledig, 35-44, ohne Kirchensteuer) */
+test('Steuern: Kantonsseiten rechnen wie der Rechner', () => {
+  const d = steuerDaten(WURZEL, 2026);
+  for (const [k, steuer, netto] of [['ZH', 8950, 80237], ['LU', 11280, 77907], ['GL', 11480, 77707]]) {
+    const r = rechne(d, k, 100000);
+    assert.equal(Math.round(r.steuer), steuer, k);
+    assert.equal(Math.round(r.netto), netto, k);
+  }
+  assert.ok(rechne(d, 'ZH', 100000, { kirche: true }).steuer > rechne(d, 'ZH', 100000).steuer);
+});
 
 test('Pflichtangaben einer Stelle', () => {
   assert.deepEqual(pruefeStelle(stelle()), []);

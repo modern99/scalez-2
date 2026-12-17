@@ -11,6 +11,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, write
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BASIS, BRANCHEN, FACHBEREICHE, chf, esc, heuteCH, istOffen, jobPosting, lohnKurz, lohnLang, pensumText, pruefeStelle } from '../lib/job-schema.mjs';
+import { KANTONE, NACHBARN, rechne, steuerDaten } from '../lib/steuer.mjs';
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ORG = `${BASIS}/#organization`;
@@ -111,7 +112,9 @@ function stelleSeite(j, vorlage, teile, stichtag) {
     region: j.region || j.ort, start: j.start || 'Nach Vereinbarung', notiz: j.notiz || 'Diskrete Besetzung · Alle Angaben vertraulich',
     hatBenefits: j.benefits.length > 0, hatWeiter: j.weiter.length > 0, publiziertDe: datumDe(j.publiziert), fristDe: datumDe(j.frist),
     /* Design «Alles Sand» (16.12.2026): Hero-Bild je Fachbereich; «Jetzt bewerben» trägt den Titel ins Feld «Position» der Bewerben-Seite */
-    heroVariante: fach.ordner === 'gebaeudetechnik' ? 'gt' : 'bau', stelleLink: linkText(titelKurz)
+    heroVariante: fach.ordner === 'gebaeudetechnik' ? 'gt' : 'bau', stelleLink: linkText(titelKurz),
+    /* 17.12.2026: «Netto im Kanton …» führt auf die Steuerseite des Kantons der Stelle */
+    kantonSlug: KANTONE.find((k) => k.code === j.kanton).slug, kantonName: KANTONE.find((k) => k.code === j.kanton).name
   });
 }
 const STELLEN_KARTE = `            <li class="info-card info-card--link job-card" data-job-card="{{fachbereich}}" data-job-ort="{{ort}}">
@@ -236,6 +239,159 @@ function blogUebersicht(html, artikel, katName) {
   return zwischen(html, 'BLOG-SCHEMA', `  <script type="application/ld+json">\n${json(schema)}\n  </script>`);
 }
 
+/* ---------- Steuerrechner: Kantonsseiten und Kantonsliste (17.12.2026) ----------
+   Eine Seite je Kanton unter /fachkraefte/steuerrechner/<kanton>/ (Lohntabelle, Familie, Nachbarkantone, offene Stellen, FAQ)
+   und die Balkenliste der Deutschschweiz auf der Steuerrechner-Seite. Gerechnet mit lib/steuer.mjs, also gleich wie der Rechner. */
+const LOEHNE = [60000, 70000, 80000, 90000, 100000, 120000, 150000, 200000];
+const FAMILIE = [['A0', 'Ledig, ohne Kinder (Tarif A0)'], ['H1', 'Alleinerziehend, 1 Kind (Tarif H1)'], ['B0', 'Verheiratet, ein Einkommen (Tarif B0)'],
+  ['B2', 'Verheiratet, ein Einkommen, 2 Kinder (Tarif B2)'], ['C0', 'Verheiratet, beide berufstätig (Tarif C0)']];
+const NICHT_DEUTSCHSCHWEIZ = new Set(['VS', 'TI', 'GE', 'VD', 'FR', 'JU', 'NE']);
+const zahl = (n) => chf(Math.round(n));
+const prozent = (teil, ganz) => `${(teil / ganz * 100).toFixed(2).replace('.', ',')} %`;
+function steuerUebersicht(stichtag) {
+  const daten = steuerDaten(WURZEL, Number(stichtag.slice(0, 4)));
+  const reihe = KANTONE.map((k) => ({ ...k, ...rechne(daten, k.code, 100000) })).sort((a, b) => a.steuer - b.steuer);
+  reihe.forEach((k, i) => { k.rang = i + 1; });
+  const nach = Object.fromEntries(reihe.map((k) => [k.code, k]));
+  return { daten, reihe, nach, jahr: Math.max(...Object.values(daten.tarifJahr)) };
+}
+function kantonsliste(html, { reihe }) {
+  const liste = reihe.filter((k) => !NICHT_DEUTSCHSCHWEIZ.has(k.code)), fehlen = reihe.filter((k) => NICHT_DEUTSCHSCHWEIZ.has(k.code));
+  const zeilen = liste.map((k, i) => `            <li class="st2-kanton${i === 0 ? ' st2-kanton--tief' : i === liste.length - 1 ? ' st2-kanton--hoch' : ''}">
+              <span class="st2-kanton__name"><span class="st2-kanton__platz" title="Platz ${k.rang} von 26 Kantonen"><span class="visually-hidden">Platz </span>${k.rang}<span class="visually-hidden"> von 26</span></span> <a class="st2-kanton__link" href="${k.slug}/">${k.name}</a></span>
+              <span class="st2-kanton__spur" aria-hidden="true"><span class="st2-kanton__balken" style="width:${(k.steuer / 15000 * 100).toFixed(1)}%"></span></span>
+              <span class="st2-kanton__betrag">CHF ${zahl(k.steuer)}</span>
+              <span class="st2-kanton__rang">${prozent(k.steuer, k.brutto)} vom Lohn</span>
+            </li>`).join('\n');
+  const uebrige = fehlen.map((k) => `<a class="text-link" href="${k.slug}/">${k.name}</a> (${k.rang})`);
+  const neu = `        <div class="st2-vergleich" role="region" aria-label="Steuern pro Jahr bei CHF 100'000 Bruttolohn, ledig, ohne Kinder, ohne Kirchensteuer, Kantone der Deutschschweiz">
+          <p class="st2-vergleich__titel">Steuern pro Jahr bei CHF 100'000 Bruttolohn, ledig, ohne Kinder, ohne Kirchensteuer, Kantone der Deutschschweiz</p>
+          <ol class="st2-vergleich__liste">
+${zeilen}
+          </ol>
+        </div>
+        <p class="st2-platz-hinweis"><strong>Die Zahl im Kreis ist der Platz unter allen 26 Kantonen der Schweiz:</strong> 1 = tiefste Steuern, 26 = höchste. Nicht in der Liste und deshalb als Nummern übersprungen: ${uebrige.slice(0, -1).join(', ')} und ${uebrige.at(-1)}. Ein Klick auf einen Kanton zeigt Lohntabelle, Familie und Nachbarkantone.</p>`;
+  return zwischen(html, 'KANTON-LISTE', neu);
+}
+const KANTON_JOB = `          <li class="sk2-job"><a class="sk2-job__link" href="../../../jobs/{{slug}}/"><span class="sk2-job__branche">{{branche}}</span><span class="sk2-job__titel">{{titelKurz}}</span><span class="sk2-job__ort">{{ort}} · {{pensum}}</span><span class="sk2-job__fuss"><span class="sk2-job__lohn">{{lohn}}</span><span class="sk2-job__pfeil" aria-hidden="true">→</span></span></a></li>`;
+function kantonSeite(k, uebersicht, offene, vorlage, teile) {
+  const { daten, reihe, nach } = uebersicht, jahr = daten.tarifJahr[k.code];
+  const url = `${BASIS}/fachkraefte/steuerrechner/${k.slug}/`, r100 = nach[k.code], tief = reihe[0], hoch = reihe.at(-1);
+  const r80 = rechne(daten, k.code, 80000);
+  const zeilen = LOEHNE.map((b) => {
+    const r = rechne(daten, k.code, b);
+    return { brutto: zahl(b), sozial: zahl(r.sozial), steuer: zahl(r.steuer), satz: prozent(r.steuer, b), netto: zahl(r.netto), monat: zahl(r.netto / 12), markiert: b === 100000 ? ' class="sk2-tabelle__markiert"' : '' };
+  });
+  const familie = FAMILIE.map(([tarif, situation]) => {
+    const r = rechne(daten, k.code, 100000, { tarif });
+    return { situation, steuer: zahl(r.steuer), netto: zahl(r.netto), monat: zahl(r.netto / 12) };
+  });
+  const gruppe = [k.code, ...NACHBARN[k.code]].map((c) => nach[c]).sort((a, b) => a.steuer - b.steuer);
+  const nachbarn = gruppe.map((n) => ({
+    rang: n.rang, steuer: zahl(n.steuer), satz: prozent(n.steuer, n.brutto), breite: (n.steuer / 16000 * 100).toFixed(1),
+    klasse: n.code === k.code ? ' sk2-kanton--hier' : '', link: n.code === k.code ? `<strong>${esc(n.name)}</strong>` : `<a class="st2-kanton__link" href="../${n.slug}/">${esc(n.name)}</a>`
+  }));
+  const guenstigsterNachbar = gruppe.find((n) => n.code !== k.code);
+  let vergleichSatz;
+  if (r100.rang === 1) vergleichSatz = `${k.name} hat die tiefsten Steuern der Schweiz. Im Kanton ${hoch.name} zahlst du bei gleichem Lohn CHF ${zahl(hoch.steuer - r100.steuer)} mehr pro Jahr.`;
+  else if (r100.rang === 26) vergleichSatz = `${k.name} hat die höchsten Steuern der Schweiz. Im Kanton ${tief.name} zahlst du bei gleichem Lohn CHF ${zahl(r100.steuer - tief.steuer)} weniger pro Jahr.`;
+  else vergleichSatz = `Gegenüber dem Kanton ${tief.name} mit den tiefsten Steuern zahlst du im Kanton ${k.name} CHF ${zahl(r100.steuer - tief.steuer)} mehr pro Jahr, gegenüber dem Kanton ${hoch.name} mit den höchsten Steuern CHF ${zahl(hoch.steuer - r100.steuer)} weniger.`;
+  if (guenstigsterNachbar.code !== tief.code) vergleichSatz += guenstigsterNachbar.steuer < r100.steuer
+    ? ` Unter den Nachbarkantonen ist ${guenstigsterNachbar.name} am günstigsten (CHF ${zahl(r100.steuer - guenstigsterNachbar.steuer)} weniger).`
+    : ` Alle Nachbarkantone haben höhere Steuern.`;
+  /* Stellen: im Kanton, sonst in den Nachbarkantonen, sonst die neusten */
+  let stellenListe = offene.filter((j) => j.kanton === k.code), stellenTitel = `Offene Stellen im Kanton ${k.name}`;
+  if (!stellenListe.length) { stellenListe = offene.filter((j) => NACHBARN[k.code].includes(j.kanton)); stellenTitel = `Offene Stellen in der Nähe des Kantons ${k.name}`; }
+  if (!stellenListe.length) { stellenListe = offene; stellenTitel = 'Offene Stellen in der Deutschschweiz'; }
+  const gezeigt = stellenListe.slice(0, 6), mehr = stellenListe.length - gezeigt.length;
+  const stellenSatz = `Festanstellungen in Bauwesen, Gebäudetechnik, Industrie & Technik und Finanzwesen, diskret vermittelt von ScaleZ.${mehr > 0 ? ` ${anzahl(mehr, 'weitere Stelle', 'weitere Stellen')} findest du in der Übersicht.` : ''}`;
+  const einordnung = r100.rang <= 8 ? `Damit gehört ${k.name} zu den günstigeren Kantonen.` : r100.rang <= 18 ? `Damit liegt ${k.name} im Mittelfeld.` : `Damit gehört ${k.name} zu den teureren Kantonen.`;
+  const fragen = [
+    [`Wie viel Steuern zahle ich im Kanton ${k.name} bei CHF 100'000 Lohn?`, `Als ledige Person ohne Kinder rund CHF ${zahl(r100.steuer)} pro Jahr (${prozent(r100.steuer, 100000)} des Lohns), ohne Kirchensteuer. Nach Sozialabzügen und Steuern bleiben dir rund CHF ${zahl(r100.netto)} im Jahr oder CHF ${zahl(r100.netto / 12)} pro Monat.`],
+    [`Wie viel bleibt netto von CHF 80'000 im Kanton ${k.name}?`, `Bei CHF 80'000 Bruttolohn bleiben einer ledigen Person ohne Kinder rund CHF ${zahl(r80.netto)} im Jahr, also CHF ${zahl(r80.netto / 12)} pro Monat. Davon gehen CHF ${zahl(r80.sozial)} an Sozialabzügen und CHF ${zahl(r80.steuer)} an Steuern ab.`],
+    [`Ist der Kanton ${k.name} steuergünstig?`, `${k.name} liegt bei CHF 100'000 Bruttolohn auf Platz ${r100.rang} von 26 Kantonen (1 = tiefste Steuern). ${einordnung} Am tiefsten sind die Steuern im Kanton ${tief.name}, am höchsten im Kanton ${hoch.name}.`],
+    ['Gilt die Rechnung auch, wenn ich keine Quellensteuer zahle?', 'Ja, als gute Schätzung. Die Quellensteuertarife bilden die ordentliche Steuer mit einem durchschnittlichen Gemeindesteuerfuss ab. Wer ordentlich besteuert wird, kann eigene Abzüge geltend machen, zum Beispiel für die Säule 3a, und zahlt deshalb oft etwas weniger. Je nach Gemeinde liegt der Betrag höher oder tiefer.']
+  ].map(([frage, antwort]) => ({ frage, antwort }));
+  const seitentitel = `Steuern Kanton ${k.name} ${jahr}: Netto vom Bruttolohn | ScaleZ`;
+  const beschreibung = `Steuerrechner ${k.name}: Bei CHF 100'000 Bruttolohn bleiben ledig rund CHF ${zahl(r100.netto)} netto, die Steuern betragen CHF ${zahl(r100.steuer)} (Platz ${r100.rang} von 26). Lohntabelle, Familie, Nachbarkantone.`;
+  const graph = [
+    { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: seitentitel, description: beschreibung, inLanguage: 'de-CH', isPartOf: { '@id': `${BASIS}/#website` }, publisher: { '@id': ORG }, breadcrumb: { '@id': `${url}#breadcrumb` }, about: { '@type': 'AdministrativeArea', name: `Kanton ${k.name}` } },
+    krumen(url, ['Start', '/'], ['Fachkräfte', '/fachkraefte/'], ['Steuerrechner', '/fachkraefte/steuerrechner/'], [`Kanton ${k.name}`, `/fachkraefte/steuerrechner/${k.slug}/`]),
+    { '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: fragen.map((f) => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: f.antwort } })) }
+  ];
+  return fuelle(vorlage, {
+    ...teile, slug: k.slug, name: k.name, jahr, url, seitentitel, beschreibung, ogTitel: `Steuern im Kanton ${k.name}: Was bleibt vom Lohn?`,
+    schema: json({ '@context': 'https://schema.org', '@graph': graph }),
+    antwort: `Bei CHF 100'000 Bruttolohn bleiben einer ledigen Person ohne Kinder im Kanton ${k.name} rund CHF ${zahl(r100.netto)} netto im Jahr. Die Steuern von Bund, Kanton und Gemeinde betragen rund CHF ${zahl(r100.steuer)}, das ist Platz ${r100.rang} von 26 Kantonen.`,
+    nettoMonat: zahl(r100.netto / 12), steuer: zahl(r100.steuer), rang: r100.rang, zeilen, familie, nachbarn, vergleichSatz,
+    stellenTitel, stellenSatz, hatStellen: gezeigt.length > 0,
+    stellen: gezeigt.map((j) => { const [, titelKurz] = j.titel.match(/^(.*?)\s*(\(m\/w\/d\))$/i) || [null, j.titel]; return fuelle(KANTON_JOB, { slug: j.slug, titelKurz, branche: BRANCHEN[j.branche].name, ort: j.ort, pensum: pensumText(j), lohn: lohnKurz(j) }); }).join('\n'),
+    fragen, alleKantone: KANTONE.filter((x) => x.code !== k.code).map((x) => `          <li><a class="sk2-alle__link" href="../${x.slug}/">${esc(x.name)}</a></li>`).join('\n')
+  });
+}
+
+/* ---------- Sitemap und llms.txt (17.12.2026) ----------
+   sitemap.xml: alle öffentlichen Seiten (ohne Admin, Modul-Bibliotheken, Weiterleitungen und noindex-Seiten), offene Stellen, Artikel, Kantonsseiten.
+   llms.txt: Kurzbeschreibung von ScaleZ mit den wichtigsten Seiten für KI-Systeme (Format nach llmstxt.org). */
+const NICHT_IN_SITEMAP = /^(admin|modul|docs|vorlagen|content|lib|tools|dist|node_modules|assets|\.)/;
+function statischeSeiten() {
+  return readdirSync(WURZEL, { recursive: true }).map((d) => d.split(sep).join('/')).filter((d) => d.endsWith('index.html') && !NICHT_IN_SITEMAP.test(d) && !/^(jobs|blog)\/[^/]+\/|^fachkraefte\/steuerrechner\/[^/]+\//.test(d))
+    .filter((d) => !/<meta name="robots" content="[^"]*noindex/.test(lies(d))).map((d) => `/${d.replace(/index\.html$/, '')}`).sort();
+}
+function sitemap(statisch, offene, artikel) {
+  const eintrag = (pfad, datum) => `  <url><loc>${BASIS}${pfad}</loc>${datum ? `<lastmod>${datum}</lastmod>` : ''}</url>`;
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<!-- Erzeugt mit tools/build.mjs. Nicht von Hand ändern. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[...statisch.map((p) => eintrag(p)), ...KANTONE.map((k) => eintrag(`/fachkraefte/steuerrechner/${k.slug}/`)),
+  ...offene.map((j) => eintrag(`/jobs/${j.slug}/`, j.publiziert)), ...artikel.map((a) => eintrag(`/blog/${a.slug}/`, a.geaendert || a.publiziert))].join('\n')}
+</urlset>
+`;
+}
+function llmsText(offene, artikel, { reihe, jahr }) {
+  const l = (name, pfad, text) => `- [${name}](${BASIS}${pfad})${text ? `: ${text}` : ''}`;
+  return `# ScaleZ
+
+> ScaleZ ist eine Personalvermittlung (Headhunter) aus Zürich für Festanstellungen in vier Fachbereichen: Bauwesen, Gebäudetechnik, Industrie & Technik und Finanzwesen. Tätig in der ganzen Deutschschweiz, persönlich geführt von Max Schönpflug (Managing Partner) und Kevin Kigle (Managing Director). Für Fachkräfte ist die Vermittlung kostenlos und diskret.
+
+ScaleZ GmbH, Frankentalerstrasse 54, 8049 Zürich, Schweiz. Telefon +41 79 704 60 00, E-Mail info@scale-z.ch.
+Arbeitsweise: ein fester Ansprechpartner vom ersten Gespräch bis zum Vertrag, wenige geprüfte Profile statt Massenversand, Profile nur mit Zustimmung der Fachkraft.
+
+## Für Fachkräfte
+${l('Offene Stellen', '/jobs/', `${anzahl(offene.length, 'offene Festanstellung', 'offene Festanstellungen')} mit Lohnangabe`)}
+${l('Jobwechsel mit ScaleZ', '/fachkraefte/', 'so begleitet ScaleZ Fachkräfte beim Jobwechsel')}
+${l('Ablauf in 5 Schritten', '/fachkraefte/ablauf/')}
+${l('Lebenslauf senden', '/fachkraefte/bewerben/')}
+${l('FAQ für Fachkräfte', '/fachkraefte/faq/', 'Kosten, Diskretion, Lohn, Kündigung')}
+${l('Ratgeber', '/fachkraefte/ratgeber/', 'Lohn, Bewerbung, Kündigung in der Schweiz')}
+
+## Steuerrechner Schweiz ${jahr}
+${l('Steuerrechner', '/fachkraefte/steuerrechner/', 'Nettolohn nach AHV, ALV, Pensionskasse und Steuern für alle 26 Kantone, mit den offiziellen Quellensteuertarifen der ESTV')}
+${reihe.map((k) => l(`Steuern Kanton ${k.name}`, `/fachkraefte/steuerrechner/${k.slug}/`, `Platz ${k.rang} von 26, bei CHF 100'000 Bruttolohn (ledig) rund CHF ${zahl(k.steuer)} Steuern und CHF ${zahl(k.netto)} netto pro Jahr`)).join('\n')}
+
+## Fachbereiche
+${l('Jobs Bauwesen', '/fachkraefte/fachbereiche/bauwesen/', 'Bauleitung, Polier, Tiefbau, Architektur')}
+${l('Jobs Gebäudetechnik', '/fachkraefte/fachbereiche/gebaeudetechnik/', 'Elektro, HLKS, Gebäudeautomation')}
+${l('Jobs Industrie & Technik', '/fachkraefte/fachbereiche/industrie-technik/', 'Automation, SPS, Maschinenbau')}
+${l('Jobs Finanzwesen', '/fachkraefte/fachbereiche/finance/', 'Buchhaltung, Treuhand, Controlling')}
+
+## Für Unternehmen
+${l('Fachkräfte finden', '/unternehmen/', 'Headhunting für Festanstellungen')}
+${l('Leistungen', '/unternehmen/leistungen/')}
+${l('Ablauf Suchmandat', '/unternehmen/ablauf/')}
+${l('Warum ScaleZ', '/unternehmen/warum-wir/')}
+${l('FAQ für Unternehmen', '/unternehmen/faq/', 'Kosten, Garantie, Diskretion, Dauer')}
+
+## Über ScaleZ
+${l('Über uns', '/ueber-uns/', 'Geschichte, Team, Arbeitsweise, Mission und Vision')}
+${l('Bewertungen', '/fachkraefte/bewertungen/')}
+${l('Kontakt', '/kontakt/')}
+
+## Blog
+${artikel.slice(0, 12).map((a) => l(a.titel, `/blog/${a.slug}/`, a.auszug)).join('\n')}
+`;
+}
+
 /* ---------- Alles erzeugen: Map Pfad -> Inhalt ---------- */
 export function erzeuge({ stichtag, auchAbgelaufene }) {
   const stellenAlle = ladeOrdner('content/jobs'), artikel = ladeOrdner('content/blog'), kategorien = JSON.parse(lies('content/kategorien.json'));
@@ -249,6 +405,11 @@ export function erzeuge({ stichtag, auchAbgelaufene }) {
   seiten.set('jobs/index.html', stellenUebersicht(lies('jobs/index.html'), stellen));
   seiten.set('blog/index.html', blogUebersicht(lies('blog/index.html'), artikel, katName));
   seiten.set('fachkraefte/index.html', neueStellen(lies('fachkraefte/index.html'), offene));
+  const steuer = steuerUebersicht(stichtag), kantonVorlage = lies('vorlagen/steuer-kanton.html'), kantonTeile = rahmen('fachkraefte/steuerrechner/index.html');
+  for (const k of KANTONE) seiten.set(`fachkraefte/steuerrechner/${k.slug}/index.html`, kantonSeite(k, steuer, offene, kantonVorlage, kantonTeile));
+  seiten.set('fachkraefte/steuerrechner/index.html', kantonsliste(lies('fachkraefte/steuerrechner/index.html'), steuer));
+  seiten.set('sitemap.xml', sitemap(statischeSeiten(), offene, artikel));
+  seiten.set('llms.txt', llmsText(offene, artikel, steuer));
   seiten.set('blog/suche.json', JSON.stringify(Object.fromEntries(artikel.map((a) => [a.slug, klartext(a.html)]))));
   return { seiten, stellen, artikel, abgelaufen: stellenAlle.filter((j) => !istOffen(j, stichtag)) };
 }

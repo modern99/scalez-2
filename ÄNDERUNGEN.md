@@ -1135,3 +1135,54 @@ Korrektur Max: Der Blocksatz hatte sich auch auf Titel übertragen, z.B. die Kac
 - Inhalt und Gestaltung sind unverändert.
 - Datei: `fachkraefte/steuerrechner/index.html`.
 - Geprüft: keine Fehler, kein Überlauf auf dem Handy.
+
+### 137. Steuerrechner: 26 Kantonsseiten, Kantonsliste automatisch, Luzern korrigiert
+- **26 neue Seiten**, eine pro Kanton, z.B. `/fachkraefte/steuerrechner/zuerich/`. Ziel: bei Suchen wie «Steuern Kanton Zürich» oder «Netto 100'000 Zug» bei Google und in KI-Antworten erscheinen.
+- **Inhalt jeder Seite:**
+  - Hero mit der Antwort in einem Satz (netto bei CHF 100'000, Steuern, Platz unter 26 Kantonen) und drei Kennzahlen.
+  - Lohntabelle CHF 60'000 bis 200'000: Sozialabzüge, Steuern, netto pro Jahr und Monat.
+  - Familie: Steuern und Netto für ledig, alleinerziehend, verheiratet mit einem Einkommen, mit zwei Kindern, beide berufstätig.
+  - Vergleich mit den Nachbarkantonen als Balken, der Kanton der Seite in Orange.
+  - Offene Stellen im Kanton. Gibt es keine, dann aus den Nachbarkantonen.
+  - Vier häufige Fragen, auch als FAQ-Daten für Google.
+  - Links auf alle anderen Kantone und der gleiche Abschluss mit Kevin wie auf der Steuerrechner-Seite.
+- **Immer aktuell:**
+  - Die Seiten erzeugt `tools/build.mjs` aus `vorlagen/steuer-kanton.html` und den Tarifdaten.
+  - Gerechnet wird mit dem neuen `lib/steuer.mjs`, das genau wie der Rechner im Browser rechnet. Ein neuer Test prüft das.
+  - Neue Tarife (z.B. 2027) und neue Stellen fliessen beim nächsten Build automatisch ein.
+- **Kantonsliste auf der Steuerrechner-Seite:**
+  - Wird jetzt ebenfalls vom Build erzeugt, zwischen den Markierungen `KANTON-LISTE`.
+  - Jeder Kanton ist ein Link auf seine Seite.
+- **Fehler korrigiert:**
+  - Luzern stand mit CHF 12'070 (Platz 13) in der Liste. Das war der Wert **mit** Kirchensteuer.
+  - Ohne Kirchensteuer, wie die Liste beschriftet ist, zeigt der Rechner CHF 11'280, also Platz 11.
+  - Damit ist die Korrektur aus Eintrag 99 rückgängig gemacht. Glarus und Thurgau rücken auf Platz 12 und 13.
+- **Stellenseiten:** Der Link «Nettolohn berechnen» heisst jetzt «Netto im Kanton …» und führt auf die Seite des Kantons der Stelle.
+- **Handy:**
+  - Die Tabellen erscheinen als Karten, ohne seitliches Scrollen.
+  - Startseite: «Fachkräfte finden» passte auf sehr schmalen Handys (320 px) nicht in den Umschalter. Die Schrift ist dort jetzt etwas kleiner.
+- **Dateien:**
+  - `lib/steuer.mjs`, `vorlagen/steuer-kanton.html`, `tools/build.mjs`, `tools/test_build.mjs`, `vorlagen/stelle.html`
+  - `assets/css/design-sand.css`, Abschnitte 73b, 76 und 76b
+  - die 26 Kantonsseiten und `fachkraefte/steuerrechner/index.html`
+- **Geprüft:**
+  - 26 Kantonsseiten, die Steuerrechner-Seite und die Startseite: keine Fehler, kein Überlauf, alle Bilder da.
+  - Tests 10/10.
+
+### 138. Auffindbarkeit bei Google und KI: robots.txt, sitemap.xml, llms.txt, Firmendaten
+- **`robots.txt`:**
+  - Erlaubt allen Suchmaschinen und ausdrücklich den KI-Crawlern alle öffentlichen Seiten: ChatGPT (GPTBot, OAI-SearchBot), Claude, Perplexity, Google, Apple, Bing.
+  - Gesperrt sind nur `/admin/` und die Modul-Bibliotheken.
+  - Verweist auf die Sitemap.
+- **`sitemap.xml`:**
+  - Liste aller öffentlichen Seiten für Google und Bing: 25 Seiten, 26 Kantonsseiten, offene Stellen und Blogartikel, zusammen 90 Adressen.
+  - Erzeugt vom Build, also immer aktuell. Abgelaufene Stellen und noindex-Seiten fehlen bewusst.
+- **`llms.txt`:**
+  - Kurzbeschreibung von ScaleZ für KI-Systeme: wer, wo, welche Fachbereiche, Kontakt, Arbeitsweise.
+  - Dazu die wichtigsten Seiten mit einem Satz Erklärung, alle Kantonsseiten mit Kennzahlen und die neusten Artikel.
+  - Erzeugt vom Build.
+- **Firmendaten für Google und KI (Startseite, strukturierte Daten):** Neu sind Rechtsform «ScaleZ GmbH», eine Beschreibung, das LinkedIn-Firmenprofil, die Fachgebiete und Max und Kevin als Personen mit ihren LinkedIn-Profilen.
+- **Titel gekürzt:**
+  - «Leistungen» (81 Zeichen) und «Warum wir» (74 Zeichen) waren zu lang, Google schneidet nach etwa 60 Zeichen ab.
+  - Die Beschreibungen von «Leistungen» und «Blog» sind auf unter 160 Zeichen gekürzt.
+- **Wichtig für den Livegang (Quentin):** In `_headers` steht für alle Seiten `X-Robots-Tag: noindex`, das gilt für die Netlify-Vorschau. Diese Zeile muss beim Umzug auf www.scale-z.ch weg, sonst nimmt Google keine Seite auf.

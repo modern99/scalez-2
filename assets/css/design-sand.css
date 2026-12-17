@@ -3836,7 +3836,7 @@ main .ko2-hero__titel > span { display: inline; }
 #legacy-startseite [role="group"][aria-label="Ich suche"] > button,
 #legacy-startseite form button[type="submit"] {
   display: inline-flex; align-items: center; justify-content: center; text-align: center;
-  padding-inline: 1rem; white-space: nowrap;
+  padding-inline: clamp(0.5rem, 3vw, 1rem); white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -3933,4 +3933,95 @@ main .ko2-hero__titel > span { display: inline; }
   .uu3 .uu3-vs { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 1rem; }
   .uu3 .uu3-vs__seite, .uu3 .uu3-vs__liste { display: block; grid-row: auto; }
   .uu3 .uu3-vs::after { display: none; }
+}
+
+/* ==========================================================================
+   76. Steuerrechner › Kantonsseiten /fachkraefte/steuerrechner/<kanton>/ (17.12.2026). Klassen .st2 .sk2 am <main>, erzeugt mit tools/build.mjs.
+   Gleiche Bausteine wie die Steuerrechner-Seite (Bild-Hero, Dachzeilen, Balkenliste, FAQ, Abschluss); neu: Kennzahlen im Hero,
+   Lohntabellen, Stellenkarten, Liste aller Kantone. Keine neuen Farben.
+   ========================================================================== */
+.sk2 .sk2-hero { box-shadow: inset 0 0 0 100vmax rgb(26 24 21 / 0.55); }
+.sk2 .sk2-hero > .page-section__inner { padding-bottom: clamp(3.5rem, 7vw, 5.5rem) !important; }
+.sk2 .sk2-hero__titel { max-width: 18ch; }
+.sk2 .sk2-hero__lede { max-width: 42rem; margin: 1.5rem 0 0 !important; color: rgb(255 255 255 / 0.9) !important; font-size: clamp(1.05rem, 1.4vw, 1.2rem) !important; line-height: 1.6 !important; }
+.sk2 .sk2-fakten { display: grid; grid-template-columns: repeat(3, minmax(0, max-content)); gap: 1rem clamp(1.5rem, 4vw, 3.5rem); margin: 2rem 0 0 !important; padding: 1.5rem 0 0; border-top: 1px solid rgb(255 255 255 / 0.25); }
+.sk2 .sk2-fakt { margin: 0; }
+.sk2 .sk2-fakt dt { margin: 0 0 0.35rem; color: rgb(255 255 255 / 0.75); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.sk2 .sk2-fakt dd { margin: 0; color: var(--color-pure-white); font-size: clamp(1.6rem, 2.8vw, 2.25rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+.sk2 .sk2-fakt__klein { font-size: 0.55em; font-weight: 600; opacity: 0.8; }
+.sk2 .sk2-fakten__hinweis { margin: 0.9rem 0 0 !important; color: rgb(255 255 255 / 0.75) !important; font-size: 0.85rem !important; text-align: left !important; }
+.sk2 .sk2-hero__knoepfe { margin-top: 2rem; }
+.sk2 .sk2-hero .button--secondary { border: 1px solid rgb(255 255 255 / 0.5) !important; background: transparent !important; color: var(--color-pure-white) !important; }
+
+/* Abschnitte: Dachzeile, Titel, Einleitung */
+.sk2 .sk2-bereich h2 { margin: 0 0 1rem !important; }
+.sk2 .sk2-lede { max-width: 46rem; margin: 0 0 2rem !important; color: #4a463f !important; font-size: 1.05rem !important; line-height: 1.65 !important; }
+
+/* Lohntabellen: weisse Tafel, Zahlen rechtsbündig, Zeile CHF 100'000 hervorgehoben */
+.sk2 .sk2-tabelle-rahmen { overflow-x: auto; border: 1px solid rgba(36, 33, 29, 0.08); border-radius: 1.25rem; background: var(--color-pure-white); }
+.sk2 .sk2-tabelle-rahmen:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+.sk2 .sk2-tabelle { width: 100%; min-width: 40rem; border-collapse: collapse; font-size: 0.98rem; font-variant-numeric: tabular-nums; }
+.sk2 .sk2-tabelle th, .sk2 .sk2-tabelle td { padding: 0.95rem 1.5rem; border-bottom: 1px solid rgb(36 33 29 / 0.08); text-align: right; white-space: nowrap; }
+.sk2 .sk2-tabelle :is(th, td):first-child { text-align: left; }
+.sk2 .sk2-tabelle thead th { color: #6a655f; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.sk2 .sk2-tabelle tbody th { color: var(--color-core-black); font-weight: 600; }
+.sk2 .sk2-tabelle tbody td { color: #4a463f; }
+.sk2 .sk2-tabelle tbody td:nth-last-child(-n+2) { color: var(--color-core-black); font-weight: 600; }
+.sk2 .sk2-tabelle tbody tr:last-child :is(th, td) { border-bottom: 0; }
+.sk2 .sk2-tabelle__satz { color: #6a655f; font-size: 0.85em; font-weight: 400; }
+.sk2 .sk2-tabelle__markiert :is(th, td) { background: #f6f1ec; }
+.sk2 .sk2-tabelle__markiert th { box-shadow: inset 3px 0 0 var(--color-accent); }
+
+/* Balkenliste: der Kanton der Seite orange, Namen der Nachbarn als Links */
+.sk2 .sk2-kanton--hier .st2-kanton__balken { background: var(--color-accent) !important; }
+.sk2 .sk2-kanton--hier .st2-kanton__platz { background: var(--color-accent) !important; color: var(--color-core-black) !important; }
+.st2 .st2-kanton__link { color: inherit !important; text-decoration: underline; text-decoration-color: rgb(36 33 29 / 0.3); text-underline-offset: 3px; }
+.st2 .st2-kanton__link:hover { text-decoration-color: var(--color-accent); }
+
+/* Stellenkarten: ganze Karte ist der Link */
+.sk2 .sk2-jobs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0 0 2rem !important; padding: 0 !important; list-style: none; }
+.sk2 .sk2-job { margin: 0 !important; padding: 0 !important; }
+.sk2 .sk2-job::before, .sk2 .sk2-job::marker { content: none !important; }
+.sk2 .sk2-job__link { position: relative; display: flex; flex-direction: column; gap: 0.45rem; height: 100%; padding: 1.6rem 1.5rem 1.4rem; border: 1px solid rgba(36, 33, 29, 0.08); border-radius: 1.25rem; background: var(--color-pure-white); color: var(--color-core-black) !important; text-decoration: none !important; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.sk2 .sk2-job__link::before { content: ""; position: absolute; left: 1.5rem; top: 0; width: 3rem; height: 3px; background: var(--color-accent); }
+.sk2 .sk2-job__link:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgb(36 33 29 / 0.08); }
+.sk2 .sk2-job__branche { color: #b33c06; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.sk2 .sk2-job__titel { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+.sk2 .sk2-job__ort { color: #5d5850; font-size: 0.92rem; }
+.sk2 .sk2-job__fuss { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 0.9rem; border-top: 1px solid rgb(36 33 29 / 0.1); }
+.sk2 .sk2-job__lohn { color: #4a463f; font-size: 0.88rem; }
+.sk2 .sk2-job__pfeil { display: grid; flex: none; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--color-accent); color: var(--color-core-black); font-weight: 700; transition: transform 0.25s ease; }
+.sk2 .sk2-job__link:hover .sk2-job__pfeil { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .sk2 .sk2-job__link, .sk2 .sk2-job__pfeil { transition: none; } }
+
+/* Alle Kantone als Knöpfe */
+.sk2 .sk2-alle__liste { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 0 !important; padding: 0 !important; list-style: none; }
+.sk2 .sk2-alle__liste li { margin: 0 !important; padding: 0 !important; }
+.sk2 .sk2-alle__liste li::before, .sk2 .sk2-alle__liste li::marker { content: none !important; }
+.sk2 .sk2-alle__link { display: inline-block; padding: 0.55rem 1rem; border: 1px solid rgba(36, 33, 29, 0.12); border-radius: 999px; background: var(--color-pure-white); color: var(--color-core-black) !important; font-size: 0.92rem; font-weight: 600; text-decoration: none !important; }
+.sk2 .sk2-alle__link:hover { border-color: var(--color-accent); }
+
+@media (max-width: 62.5em) { .sk2 .sk2-jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 39.99em) {
+  .sk2 .sk2-jobs { grid-template-columns: minmax(0, 1fr); }
+  .sk2 .sk2-fakten { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .sk2 .sk2-tabelle th, .sk2 .sk2-tabelle td { padding: 0.8rem 1rem; }
+}
+/* 76b. Kantonsseiten auf dem Handy: Tabellenzeilen als Karten (Titel oben, darunter Beschriftung und Wert), kein seitliches Scrollen */
+@media (max-width: 39.99em) {
+  .sk2 .sk2-tabelle-rahmen { overflow: visible; }
+  .sk2 .sk2-tabelle { min-width: 0; }
+  .sk2 .sk2-tabelle thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .sk2 .sk2-tabelle tr { display: block; padding: 1rem 1.1rem; border-bottom: 1px solid rgb(36 33 29 / 0.08); }
+  .sk2 .sk2-tabelle tbody tr:last-child { border-bottom: 0; }
+  .sk2 .sk2-tabelle th, .sk2 .sk2-tabelle td { display: flex; justify-content: space-between; gap: 1rem; padding: 0.2rem 0; border: 0; white-space: normal; }
+  .sk2 .sk2-tabelle tbody th { margin-bottom: 0.35rem; font-size: 1.05rem; }
+  .sk2 .sk2-tabelle td::before { content: attr(data-label); color: #6a655f; font-weight: 400; }
+  .sk2 .sk2-tabelle__markiert th { box-shadow: none; }
+  .sk2 .sk2-tabelle__markiert { box-shadow: inset 3px 0 0 var(--color-accent); background: #f6f1ec; }
+  .sk2 .sk2-tabelle__markiert :is(th, td) { background: none; }
+}
+/* 73b. Sehr schmale Handys (bis 360 px): «Fachkräfte finden» war breiter als der halbe Umschalter. Schrift etwas kleiner, Innenabstand knapper. */
+@media (max-width: 22.5em) {
+  #legacy-startseite [role="group"][aria-label="Ich suche"] > button { padding-inline: 0.25rem; font-size: 12.5px; }
 }
