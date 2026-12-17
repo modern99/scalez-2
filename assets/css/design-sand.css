@@ -4031,3 +4031,13 @@ main .ko2-hero__titel > span { display: inline; }
 @media (max-width: 62.5em) { .rg3 .sk2-jobs.rg3-vier { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 40em) { .rg3 .sk2-jobs.rg3-vier { grid-template-columns: minmax(0, 1fr); } }
 .sk2 .rg3-hinweis { margin-top: 1.5rem !important; }
+
+/* 78. «Wo wir Fachkräfte vermitteln» (17.12.2026): kurzer Überblick auf beiden Ablauf-Seiten und Knopf in den FAQ-Antworten, führt zu /regionen/. */
+.wo2 .wo2-lede { max-width: 42rem; margin: 0 !important; }
+.wo2 .wo2-liste { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 0 !important; padding: 0 !important; list-style: none; }
+.wo2 .wo2-liste li { margin: 0 !important; padding: 0 !important; }
+.wo2 .wo2-liste li::before, .wo2 .wo2-liste li::marker { content: none !important; }
+.wo2 .wo2-link { display: inline-block; padding: 0.55rem 1rem; border: 1px solid rgba(36, 33, 29, 0.12); border-radius: 999px; background: var(--color-pure-white); color: var(--color-core-black) !important; font-size: 0.92rem; font-weight: 600; text-decoration: none !important; }
+.wo2 .wo2-link:hover { border-color: var(--color-accent); }
+.wo2 .wo2-knopf { margin-top: 1.75rem; }
+.fq2-frage .fq2-frage__antwort p.wo2-faqknopf { margin: 1.25rem 0 0.25rem !important; padding-top: 0.25rem; text-align: left !important; }

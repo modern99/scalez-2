@@ -1234,3 +1234,13 @@ Korrektur Max: Der Blocksatz hatte sich auch auf Titel übertragen, z.B. die Kac
   - Die Testkopie enthält jetzt auch `unternehmen/`.
   - Tests 11/11.
 - **Geprüft:** Regionen, Übersicht, Artikel, Blog und Unternehmens-FAQ: keine Fehler, kein Überlauf, alle Bilder da, Kontrast in Ordnung.
+
+### 141. «Wo wir vermitteln»: im Menü, auf beiden Ablauf-Seiten und in beiden FAQ
+- **Menü:** In «Für Fachkräfte» und «Für Unternehmen» steht direkt unter «Ablauf mit ScaleZ» der neue Punkt «Wo wir vermitteln». Er führt zur Übersicht `/regionen/`. Geändert ist die Kopfzeile auf allen 109 Seiten.
+- **Ablauf-Seiten:** Auf «Ablauf mit ScaleZ» für Fachkräfte und für Unternehmen gibt es einen kurzen Überblick «Wo wir Fachkräfte vermitteln». Er besteht aus einem Satz, den sieben Regionen als Links und dem Knopf «Alle Regionen ansehen».
+  - Für Fachkräfte steht er nach «Was erwartet dich bei ScaleZ?».
+  - Für Unternehmen steht er vor dem Abschluss mit Max.
+- **FAQ für Fachkräfte:** Neue Frage «In welchen Regionen vermittelt ihr Stellen?» im Block «Ablauf», mit Knopf «Wo wir vermitteln». Der Block hat jetzt 5 Fragen, die Frage steht auch in den FAQ-Daten für Google.
+- **FAQ für Unternehmen:** Die bestehende Frage «In welchen Regionen sucht ihr?» hat zusätzlich den Knopf «Wo wir vermitteln».
+- **CSS:** Abschnitt 78.
+- **Geprüft:** Ablauf-Seiten, beide FAQ, Regionen, Jobs, ein Artikel und eine Kantonsseite: keine Fehler, kein Überlauf, Kontrast in Ordnung. Tests 11/11.
