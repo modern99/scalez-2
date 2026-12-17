@@ -1115,3 +1115,16 @@ Korrektur Max: Der Blocksatz hatte sich auch auf Titel übertragen, z.B. die Kac
 - **Dateien:** `ueber-uns/index.html` und `assets/css/design-sand.css`, Abschnitt 74.
 - **Geprüft** auf Computer und Handy: keine Fehler, Kontrast in Ordnung, kein Überlauf, alle Bilder vorhanden.
 - **Bitte von Max bestätigen:** die neuen und längeren Texte.
+
+### 135. Über uns: Einleitungen neben den Kapitelüberschriften entfernt, «Wie wir arbeiten» ohne Bild neu gestaltet
+- **Einleitungen entfernt.** Bei 01 (Woher wir kommen), 02 (Wer dahinter steht) und 04 (Wohin wir wollen) ist der Text rechts neben der Überschrift weg. Die Kapitelköpfe bestehen jetzt nur aus Dachzeile und Überschrift.
+- **Kapitel 03 «Wie wir arbeiten» komplett neu:**
+  - Neue Überschrift: «Wir sind kein Konzern und wollen auch keiner werden.»
+  - Kein Bild mehr. Das Pexels-Bild bleibt in `assets/images/`, wird aber nicht mehr verwendet.
+  - Statt Bild und Tabelle stehen zwei grosse Tafeln nebeneinander: links «Grosse Agentur» (weiss, gedämpft, ×), rechts «ScaleZ» (dunkel, ✓ in Orange).
+  - In beiden Tafeln stehen dieselben vier Punkte auf gleicher Höhe: Kontakt, Entscheidungen, Vorgehen, Fokus.
+  - Dazwischen sitzt ein oranger «vs»-Kreis.
+  - Auf dem Handy stehen die beiden Tafeln untereinander, die kurzen Vergleichstexte sind linksbündig statt im Blocksatz.
+  - Die vier Werte darunter bleiben wie bisher.
+- **Dateien:** `ueber-uns/index.html` und `assets/css/design-sand.css`, Abschnitt 75. Im Blocksatz-Abschnitt 69 ist `.uu3-vs` ausgenommen.
+- **Geprüft** auf Computer und Handy: keine Fehler, Kontrast in Ordnung, kein Überlauf.

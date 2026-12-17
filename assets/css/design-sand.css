@@ -3756,7 +3756,7 @@ main.fk2 section.page-section.fk2-wechsel { border-top: 0 !important; }
      Zahlen, Dachzeilen, Kacheln mit Links, grosse Schrift. Listenpunkte nur, wenn sie selbst nur Text enthalten (sonst würde der Blocksatz
      an Titel in Kacheln vererbt, z.B. «Alles für Fachkräfte im Überblick»). */
   /* Einleitungen (.lede) sind immer Fliesstext */
-  main p.lede, main :is(p, dd, figcaption, li:not([class]):not(:has(p, div, h2, h3, h4, img, button, figure, ul, ol, a[class]:only-child, a[class*="button"]))):not(.fk-bw-leer__text, .job-detail__note, .job-detail__contact, .uu2-vergleich *, [class*="titel"], [class*="title"], [class*="name"], [class*="wert"], [class*="role"], [class*="rolle"], [class*="eyebrow"], [class*="label"], [class*="datum"], [class*="date"], [class*="pill"], [class*="kopf"], [class*="head"], [class*="meta"], [class*="kicker"], [class*="aussage"], [class*="zitat__autor"], [class*="author"], [class*="lohn"], [class*="wort"], [class*="__satz"], [class*="chip"], [class*="__zeit"], [class*="zitat"], [class*="wahl__hinweis"], .fk-leistung__fuss > p, .uw2-karte--aktion > p, [class*="haken"] > li, [class*="punkte"] > li, .breadcrumb *, nav *) {
+  main p.lede, main :is(p, dd, figcaption, li:not([class]):not(:has(p, div, h2, h3, h4, img, button, figure, ul, ol, a[class]:only-child, a[class*="button"]))):not(.fk-bw-leer__text, .job-detail__note, .job-detail__contact, .uu2-vergleich *, .uu3-vs *, [class*="titel"], [class*="title"], [class*="name"], [class*="wert"], [class*="role"], [class*="rolle"], [class*="eyebrow"], [class*="label"], [class*="datum"], [class*="date"], [class*="pill"], [class*="kopf"], [class*="head"], [class*="meta"], [class*="kicker"], [class*="aussage"], [class*="zitat__autor"], [class*="author"], [class*="lohn"], [class*="wort"], [class*="__satz"], [class*="chip"], [class*="__zeit"], [class*="zitat"], [class*="wahl__hinweis"], .fk-leistung__fuss > p, .uw2-karte--aktion > p, [class*="haken"] > li, [class*="punkte"] > li, .breadcrumb *, nav *) {
     text-align: justify !important;
     text-justify: inter-word;
     -webkit-hyphens: auto !important;
@@ -3901,3 +3901,36 @@ main .ko2-hero__titel > span { display: inline; }
   .uu3 .uu3-kapitel__liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 37.49em) { .uu3 .uu3-grundsaetze { grid-template-columns: minmax(0, 1fr); } }
+
+/* 75. Über uns, Korrekturen (17.12.2026, Wunsch Max): Einleitungen neben den Kapitelüberschriften entfernt, Kapitelkopf daher einspaltig.
+   Kapitel 03 «Wie wir arbeiten» ohne Bild neu: zwei Tafeln im direkten Vergleich, links «Grosse Agentur» (weiss, ×, gedämpft),
+   rechts «ScaleZ» (dunkel, ✓ orange). Die vier Punkte stehen in beiden Tafeln auf gleicher Höhe (Subgrid), dazwischen ein «vs»-Kreis. */
+.uu3 .uu3-kopf { display: block; }
+.uu3 .uu3-kopf h2 { max-width: 16em; }
+.uu3 .uu3-vs { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto repeat(4, auto); gap: 0 1rem; }
+.uu3 .uu3-vs__seite { position: relative; display: grid; grid-row: span 5; grid-template-rows: subgrid; padding: clamp(1.75rem, 3vw, 2.75rem); border-radius: 1.25rem; }
+.uu3 .uu3-vs__seite--gross { background: var(--color-pure-white); border: 1px solid rgba(36, 33, 29, 0.08); }
+.uu3 .uu3-vs__seite--wir { background: var(--color-core-black); }
+.uu3 .uu3-vs__seite--wir::before { content: ""; position: absolute; left: clamp(1.75rem, 3vw, 2.75rem); top: 0; width: 3rem; height: 3px; background: var(--color-accent); }
+.uu3 .uu3-vs__titel { margin: 0 0 0.75rem !important; font-size: clamp(1.6rem, 2.6vw, 2.1rem) !important; font-weight: 700; line-height: 1.15 !important; letter-spacing: -0.02em; }
+.uu3 .uu3-vs__seite--gross .uu3-vs__titel { color: #6a655f !important; }
+.uu3 .uu3-vs__seite--wir .uu3-vs__titel { color: var(--color-pure-white) !important; }
+.uu3 .uu3-vs__liste { display: grid; grid-row: span 4; grid-template-rows: subgrid; margin: 0 !important; padding: 0 !important; list-style: none; }
+.uu3 .uu3-vs__punkt { display: flex; gap: 1rem; align-items: flex-start; margin: 0 !important; padding: 1.25rem 0 !important; border-top: 1px solid rgb(36 33 29 / 0.1); }
+.uu3 .uu3-vs__punkt::before, .uu3 .uu3-vs__punkt::marker { content: none !important; }
+.uu3 .uu3-vs__seite--wir .uu3-vs__punkt { border-top-color: rgb(255 255 255 / 0.14); }
+.uu3 .uu3-vs__zeichen { flex: none; display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; font-size: 0.85rem; font-weight: 700; line-height: 1; }
+.uu3 .uu3-vs__seite--gross .uu3-vs__zeichen { background: #efeae3; color: #6a655f; }
+.uu3 .uu3-vs__seite--wir .uu3-vs__zeichen { background: var(--color-accent); color: var(--color-core-black); }
+.uu3 .uu3-vs__thema { margin: 0 0 0.3rem !important; font-size: 0.75rem !important; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.uu3 .uu3-vs__seite--gross .uu3-vs__thema { color: #6a655f !important; }
+.uu3 .uu3-vs__seite--wir .uu3-vs__thema { color: rgb(255 255 255 / 0.65) !important; }
+.uu3 .uu3-vs__text { margin: 0 !important; font-size: 1.1rem !important; line-height: 1.5 !important; text-align: left !important; hyphens: manual !important; }
+.uu3 .uu3-vs__seite--gross .uu3-vs__text { color: #6a655f !important; }
+.uu3 .uu3-vs__seite--wir .uu3-vs__text { color: var(--color-pure-white) !important; font-weight: 500; }
+.uu3 .uu3-vs::after { content: "vs"; position: absolute; left: 50%; top: clamp(1.6rem, 2.8vw, 2.5rem); display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border: 4px solid #f0eae5; border-radius: 50%; background: var(--color-accent); color: var(--color-core-black); font-size: 0.95rem; font-weight: 700; transform: translateX(-50%); }
+@media (max-width: 47.99em) {
+  .uu3 .uu3-vs { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 1rem; }
+  .uu3 .uu3-vs__seite, .uu3 .uu3-vs__liste { display: block; grid-row: auto; }
+  .uu3 .uu3-vs::after { display: none; }
+}
