@@ -45,7 +45,7 @@
   function karte(e) {
     var st = A.statusVon(e), id = 'wahl-' + e.slug, ziel = vorlage + '?slug=' + encodeURIComponent(e.slug);
     var zeilen = istJob
-      ? '<li>' + icon('ort') + esc(e.ort || 'Ort fehlt') + ' · ' + esc(A.pensumText(e)) + '</li><li>' + icon('kalender') + esc(fristText(e)) + '</li>' + (e.autoVerlaengern ? '<li>' + icon('wiederholen') + 'Verlängert sich automatisch</li>' : '')
+      ? '<li>' + icon('ort') + esc(e.ort || 'Ort fehlt') + ' · ' + esc(A.pensumText(e)) + '</li><li>' + icon('kalender') + esc(fristText(e)) + '</li>' + (e.autoVerlaengern ? '<li>' + icon('wiederholen') + 'Wird alle 60 Tage neu veröffentlicht</li>' : '')
       : '<li>' + icon('kalender') + (e.publiziert ? 'Publiziert am ' + A.datumDe(e.publiziert) : 'Noch nicht publiziert') + '</li><li>' + icon('person') + esc(A.AUTOREN[e.autor]) + '</li>';
     return '<li class="admin-eintrag' + (gewaehlt[e.slug] ? ' ist-gewaehlt' : '') + '" data-slug="' + esc(e.slug) + '">' +
       '<div class="admin-eintrag__kopf"><h2>' + esc(e.titel) + '</h2><label class="admin-wahl" for="' + id + '"><input type="checkbox" id="' + id + '"' + (gewaehlt[e.slug] ? ' checked' : '') + '><span class="visually-hidden">' + esc(e.titel) + ' auswählen</span></label></div>' +
@@ -132,7 +132,7 @@
       if (!an) return tun();
       A.dialog({
         titel: 'Automatisch verlängern', ja: 'Einschalten',
-        inhalt: '<p>Kurz vor Ablauf kommen jeweils 30 Tage dazu. Alle 60 Tage fragen wir hier nach, ob die Stelle noch offen ist. Ohne Bestätigung läuft sie aus.</p>' + A.titelListe(l)
+        inhalt: '<p>Alle 60 Tage wird die Stelle neu veröffentlicht: neues Datum, neue Frist von 60 Tagen, wieder oben in der Liste. Schalte die Automatik aus oder nimm die Stelle offline, sobald sie besetzt ist.</p>' + A.titelListe(l)
       }).then(function (ja) { if (ja) tun(); });
     },
     bestaetigen: function () {

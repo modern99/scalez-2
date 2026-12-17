@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fuelle, klartext, pruefeArtikel } from './build.mjs';
-import { jobPosting, pruefeStelle } from '../lib/job-schema.mjs';
+import { jobPosting, pruefeStelle, verlaengert } from '../lib/job-schema.mjs';
 import { rechne, steuerDaten } from '../lib/steuer.mjs';
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -45,6 +45,16 @@ test('Steuern: Kantonsseiten rechnen wie der Rechner', () => {
     assert.equal(Math.round(r.netto), netto, k);
   }
   assert.ok(rechne(d, 'ZH', 100000, { kirche: true }).steuer > rechne(d, 'ZH', 100000).steuer);
+});
+
+test('Automatisch verlängern: alle 60 Tage neu veröffentlicht, sonst unverändert', () => {
+  const j = { ...stelle(), publiziert: '2026-09-01', frist: '2026-10-31', autoVerlaengern: true };
+  assert.deepEqual([verlaengert(j, '2026-10-31').publiziert, verlaengert(j, '2026-10-31').frist], ['2026-09-01', '2026-10-31']);
+  const v = verlaengert(j, '2026-12-17');
+  assert.deepEqual([v.publiziert, v.frist, v.erstPubliziert], ['2026-10-31', '2026-12-30', '2026-09-01']);
+  const w = verlaengert(j, '2027-03-15');
+  assert.deepEqual([w.publiziert, w.frist], ['2027-02-28', '2027-04-29']); /* drei Runden: 31.10., 30.12., 28.2. */
+  assert.equal(verlaengert({ ...j, autoVerlaengern: false }, '2026-12-17').frist, '2026-10-31');
 });
 
 test('Pflichtangaben einer Stelle', () => {

@@ -1186,3 +1186,21 @@ Korrektur Max: Der Blocksatz hatte sich auch auf Titel übertragen, z.B. die Kac
   - «Leistungen» (81 Zeichen) und «Warum wir» (74 Zeichen) waren zu lang, Google schneidet nach etwa 60 Zeichen ab.
   - Die Beschreibungen von «Leistungen» und «Blog» sind auf unter 160 Zeichen gekürzt.
 - **Wichtig für den Livegang (Quentin):** In `_headers` steht für alle Seiten `X-Robots-Tag: noindex`, das gilt für die Netlify-Vorschau. Diese Zeile muss beim Umzug auf www.scale-z.ch weg, sonst nimmt Google keine Seite auf.
+
+### 139. Stellen verlängern sich automatisch alle 60 Tage
+- **Neu:**
+  - Ist bei einer Stelle «Automatisch verlängern» eingeschaltet, wird sie alle 60 Tage neu veröffentlicht.
+  - Am Ablauftag bekommt sie ein neues Publikationsdatum und eine neue Frist 60 Tage später.
+  - Sie rutscht in der Stellenliste wieder nach oben, und Google bekommt das neue Datum (`datePosted`, `validThrough`).
+- **Wie es funktioniert:**
+  - Der Build rechnet das neue Datum beim Bauen aus (`verlaengert` in `lib/job-schema.mjs`). Die Datei der Stelle in `content/jobs/` bleibt unverändert.
+  - Ausprobiert für den 1. März 2027: Alle 22 Stellen sind noch online, der Polier Hochbau zum Beispiel mit «Publiziert 19.02.2027», Frist 20.04.2027.
+- **Eingeschaltet** bei allen 22 Stellen, die heute offen sind.
+  - Die 6 abgelaufenen bzw. besetzten Stellen bleiben aus, sonst kämen sie wieder auf die Website.
+  - Ausschalten geht pro Stelle im Admin.
+- **Täglicher Build:**
+  - Neu ist `.github/workflows/taeglich-bauen.yml`. Diese Automatik stösst jeden Morgen um ca. 05:15 einen Netlify-Build an. Erst damit rollen die Daten weiter, und abgelaufene Stellen ohne Automatik verschwinden pünktlich.
+  - **Einmal einrichten (Quentin):** Build-Hook in Netlify anlegen und als GitHub-Secret `NETLIFY_BUILD_HOOK` speichern. Die Anleitung steht oben in der Datei. Die Automatik läuft nur auf dem Standard-Branch (main).
+- **Admin:** Die Texte zur Automatik beschreiben jetzt die neue Regel. Vorher stand dort: «30 Tage dazu, alle 60 Tage nachfragen».
+- **Wichtig:** Besetzte Stellen im Admin offline nehmen oder die Automatik ausschalten. Sonst bleiben sie für immer online, und Google wertet dauerhaft wiederkehrende Stellen, die es nicht mehr gibt, negativ.
+- **Tests:** neuer Test für die Verlängerung, 11/11 bestanden.

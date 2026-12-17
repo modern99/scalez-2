@@ -43,7 +43,7 @@
   "notiz": "Diskrete Besetzung · Alle Angaben vertraulich",
   "publiziert": "2026-11-09",
   "frist": "2027-01-07",
-  "autoVerlaengern": false,
+  "autoVerlaengern": true,
   "google": "",
   "reihenfolge": 2
 }

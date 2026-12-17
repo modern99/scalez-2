@@ -10,7 +10,7 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BASIS, BRANCHEN, FACHBEREICHE, chf, esc, heuteCH, istOffen, jobPosting, lohnKurz, lohnLang, pensumText, pruefeStelle } from '../lib/job-schema.mjs';
+import { BASIS, BRANCHEN, FACHBEREICHE, chf, esc, heuteCH, istOffen, jobPosting, lohnKurz, lohnLang, pensumText, pruefeStelle, verlaengert } from '../lib/job-schema.mjs';
 import { KANTONE, NACHBARN, rechne, steuerDaten } from '../lib/steuer.mjs';
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -394,10 +394,13 @@ ${artikel.slice(0, 12).map((a) => l(a.titel, `/blog/${a.slug}/`, a.auszug)).join
 
 /* ---------- Alles erzeugen: Map Pfad -> Inhalt ---------- */
 export function erzeuge({ stichtag, auchAbgelaufene }) {
-  const stellenAlle = ladeOrdner('content/jobs'), artikel = ladeOrdner('content/blog'), kategorien = JSON.parse(lies('content/kategorien.json'));
+  let stellenAlle = ladeOrdner('content/jobs');
+  const artikel = ladeOrdner('content/blog'), kategorien = JSON.parse(lies('content/kategorien.json'));
   const fehler = [...stellenAlle.flatMap((j) => pruefeStelle(j).map((f) => `Stelle ${j.slug}: ${f}`)), ...artikel.flatMap((a) => pruefeArtikel(a, kategorien).map((f) => `Artikel ${a.slug}: ${f}`))];
   if (fehler.length) throw new Error(`Der Build stoppt, weil Angaben fehlen:\n- ${fehler.join('\n- ')}`);
   const katName = (slug) => kategorien.find((k) => k.slug === slug).name;
+  /* automatisch verlängerte Stellen mit neuem Datum, danach wie gewohnt sortieren (neuste zuerst), damit sie wieder oben stehen */
+  stellenAlle = stellenAlle.map((j) => verlaengert(j, stichtag)).sort((a, b) => b.publiziert.localeCompare(a.publiziert) || (a.reihenfolge ?? 0) - (b.reihenfolge ?? 0) || a.slug.localeCompare(b.slug));
   const offene = stellenAlle.filter((j) => istOffen(j, stichtag)), stellen = auchAbgelaufene ? stellenAlle : offene;
   const seiten = new Map(), jobVorlage = lies('vorlagen/stelle.html'), blogVorlage = lies('vorlagen/artikel.html'), jobTeile = rahmen('jobs/index.html'), blogTeile = rahmen('blog/index.html');
   for (const j of stellen) seiten.set(`jobs/${j.slug}/index.html`, stelleSeite(j, jobVorlage, jobTeile, stichtag));

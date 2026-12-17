@@ -1,0 +1,28 @@
+# Website jeden Morgen neu bauen (17.12.2026), damit
+#   - Stellen mit «Automatisch verlängern» alle 60 Tage mit neuem Datum neu erscheinen (lib/job-schema.mjs, verlaengert),
+#   - abgelaufene Stellen ohne Automatik am Tag nach der Frist von der Website verschwinden,
+#   - Kantonsseiten und Sitemap aktuell bleiben.
+# Ruft den Build-Hook von Netlify auf. Einmal einrichten: In Netlify unter Site configuration › Build & deploy › Build hooks
+# einen Hook anlegen (Branch: der Branch der Live-Website) und die Adresse in GitHub unter Settings › Secrets and variables › Actions
+# als Secret NETLIFY_BUILD_HOOK speichern. Zeitpläne laufen nur, wenn diese Datei auf dem Standard-Branch (main) liegt.
+name: Täglich bauen
+
+on:
+  schedule:
+    - cron: "15 4 * * *" # jeden Tag um 05:15 (Winterzeit) bzw. 06:15 (Sommerzeit) Schweizer Zeit
+  workflow_dispatch:
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Netlify neu bauen lassen
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::warning::Secret NETLIFY_BUILD_HOOK fehlt, die Website wird nicht neu gebaut. Anleitung oben in dieser Datei."
+            exit 0
+          fi
+          curl --fail --silent --show-error -X POST -d '{}' "$HOOK"
