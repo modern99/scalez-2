@@ -459,32 +459,40 @@
       <div class="page-section__inner">
         <h2 id="karriere-titel">Karriere</h2>
         <p class="lede lede--strich">Wie kommst du in der Gebäudetechnik weiter? Fast jede Karriere beginnt mit einer Lehre. Danach gehst du über Montage und Service, über die Elektrobranche oder über die Planung nach oben. Alle drei Wege führen mit der passenden Weiterbildung in die Projektleitung.</p>
-        <div class="karriere-wege">
-          <div class="karriere-weg">
-            <h3 class="karriere-weg__titel"><span class="karriere-weg__nr">Weg 1</span>Heizung, Lüftung, Sanitär</h3>
-            <ol class="karriere-weg__schritte">
-              <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Einstieg</span><h4>Installateur EFZ</h4><p>Lehre, 3 Jahre. Heizung, Lüftung oder Sanitär.</p></li>
-              <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Praxis</span><h4>Servicetechniker</h4><p>Du hältst Anlagen beim Kunden am Laufen, zum Beispiel Wärmepumpen.</p></li>
-              <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Weiterbildung</span><h4>Chefmonteur</h4><p>Chefmonteur mit eidg. Fachausweis, berufsbegleitend.</p></li>
-              <li class="karriere-weg__schritt karriere-weg__schritt--ziel"><span class="karriere-weg__stufe">Ziel</span><h4>Projektleitung</h4><p>Projektleiter Gebäudetechnik mit eidg. Fachausweis.</p></li>
+        <!-- Karriere neu (17.12.2026, Wunsch Max «stylischer, dass man Bock bekommt»): Die drei Wege lassen sich oben umschalten
+             (karriere-wege.js; ohne JavaScript stehen alle drei untereinander). Jeder Weg ist eine aufsteigende Treppe aus vier Stufen,
+             das Ziel ist die höchste, dunkle Stufe. Inhalte unverändert. -->
+        <div class="kr4" data-kr4>
+          <div class="kr4-tabs" role="tablist" aria-label="Karrierewege">
+            <button class="kr4-tab" type="button" role="tab" id="kr4-tab-1" aria-controls="kr4-weg-1" aria-selected="true"><span class="kr4-tab__nr">Weg 1</span>Heizung, Lüftung, Sanitär</button>
+            <button class="kr4-tab" type="button" role="tab" id="kr4-tab-2" aria-controls="kr4-weg-2" aria-selected="false"><span class="kr4-tab__nr">Weg 2</span>Elektro</button>
+            <button class="kr4-tab" type="button" role="tab" id="kr4-tab-3" aria-controls="kr4-weg-3" aria-selected="false"><span class="kr4-tab__nr">Weg 3</span>Planung</button>
+          </div>
+          <div class="kr4-weg" id="kr4-weg-1" role="tabpanel" aria-labelledby="kr4-tab-1">
+            <h3 class="kr4-weg__titel"><span>Weg 1</span>Heizung, Lüftung, Sanitär</h3>
+            <ol class="kr4-treppe">
+              <li class="kr4-stufe" style="--i:0"><span class="kr4-stufe__art">Einstieg</span><h4>Installateur EFZ</h4><p>Lehre, 3 Jahre. Heizung, Lüftung oder Sanitär.</p><span class="kr4-stufe__nr" aria-hidden="true">1</span></li>
+              <li class="kr4-stufe" style="--i:1"><span class="kr4-stufe__art">Praxis</span><h4>Servicetechniker</h4><p>Du hältst Anlagen beim Kunden am Laufen, zum Beispiel Wärmepumpen.</p><span class="kr4-stufe__nr" aria-hidden="true">2</span></li>
+              <li class="kr4-stufe" style="--i:2"><span class="kr4-stufe__art">Weiterbildung</span><h4>Chefmonteur</h4><p>Chefmonteur mit eidg. Fachausweis, berufsbegleitend.</p><span class="kr4-stufe__nr" aria-hidden="true">3</span></li>
+              <li class="kr4-stufe kr4-stufe--ziel" style="--i:3"><span class="kr4-stufe__art">Ziel</span><h4>Projektleitung</h4><p>Projektleiter Gebäudetechnik mit eidg. Fachausweis.</p><span class="kr4-stufe__nr" aria-hidden="true">4</span></li>
             </ol>
           </div>
-          <div class="karriere-weg">
-            <h3 class="karriere-weg__titel"><span class="karriere-weg__nr">Weg 2</span>Elektro</h3>
-            <ol class="karriere-weg__schritte">
-              <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Einstieg</span><h4>Elektroinstallateur EFZ</h4><p>Lehre, 4 Jahre.</p></li>
-              <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Praxis</span><h4>Teamleiter</h4><p>Du führst ein kleines Team auf der Baustelle.</p></li>
-              <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Weiterbildung</span><h4>Elektroprojektleiter</h4><p>Elektroprojektleiter Installation und Sicherheit mit eidg. Fachausweis.</p></li>
-              <li class="karriere-weg__schritt karriere-weg__schritt--ziel"><span class="karriere-weg__stufe">Ziel</span><h4>Experte</h4><p>Elektroinstallations- und Sicherheitsexperte mit eidg. Diplom.</p></li>
+          <div class="kr4-weg" id="kr4-weg-2" role="tabpanel" aria-labelledby="kr4-tab-2">
+            <h3 class="kr4-weg__titel"><span>Weg 2</span>Elektro</h3>
+            <ol class="kr4-treppe">
+              <li class="kr4-stufe" style="--i:0"><span class="kr4-stufe__art">Einstieg</span><h4>Elektroinstallateur EFZ</h4><p>Lehre, 4 Jahre.</p><span class="kr4-stufe__nr" aria-hidden="true">1</span></li>
+              <li class="kr4-stufe" style="--i:1"><span class="kr4-stufe__art">Praxis</span><h4>Teamleiter</h4><p>Du führst ein kleines Team auf der Baustelle.</p><span class="kr4-stufe__nr" aria-hidden="true">2</span></li>
+              <li class="kr4-stufe" style="--i:2"><span class="kr4-stufe__art">Weiterbildung</span><h4>Elektroprojektleiter</h4><p>Elektroprojektleiter Installation und Sicherheit mit eidg. Fachausweis.</p><span class="kr4-stufe__nr" aria-hidden="true">3</span></li>
+              <li class="kr4-stufe kr4-stufe--ziel" style="--i:3"><span class="kr4-stufe__art">Ziel</span><h4>Experte</h4><p>Elektroinstallations- und Sicherheitsexperte mit eidg. Diplom.</p><span class="kr4-stufe__nr" aria-hidden="true">4</span></li>
             </ol>
           </div>
-          <div class="karriere-weg">
-            <h3 class="karriere-weg__titel"><span class="karriere-weg__nr">Weg 3</span>Planung</h3>
-            <ol class="karriere-weg__schritte">
-              <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Einstieg</span><h4>Gebäudetechnikplaner EFZ</h4><p>Lehre, 4 Jahre. Heizung, Lüftung oder Sanitär.</p></li>
-              <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Praxis</span><h4>Projektplaner</h4><p>Du planst eigene Teile von Anlagen, oft mit 3D-Modellen.</p></li>
-              <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Weiterbildung</span><h4>Gebäudetechniker HF</h4><p>Dipl. Gebäudetechniker HF oder Bachelor FH.</p></li>
-              <li class="karriere-weg__schritt karriere-weg__schritt--ziel"><span class="karriere-weg__stufe">Ziel</span><h4>Projektleitung</h4><p>Du verantwortest Planung, Kosten und Termine ganzer Projekte.</p></li>
+          <div class="kr4-weg" id="kr4-weg-3" role="tabpanel" aria-labelledby="kr4-tab-3">
+            <h3 class="kr4-weg__titel"><span>Weg 3</span>Planung</h3>
+            <ol class="kr4-treppe">
+              <li class="kr4-stufe" style="--i:0"><span class="kr4-stufe__art">Einstieg</span><h4>Gebäudetechnikplaner EFZ</h4><p>Lehre, 4 Jahre. Heizung, Lüftung oder Sanitär.</p><span class="kr4-stufe__nr" aria-hidden="true">1</span></li>
+              <li class="kr4-stufe" style="--i:1"><span class="kr4-stufe__art">Praxis</span><h4>Projektplaner</h4><p>Du planst eigene Teile von Anlagen, oft mit 3D-Modellen.</p><span class="kr4-stufe__nr" aria-hidden="true">2</span></li>
+              <li class="kr4-stufe" style="--i:2"><span class="kr4-stufe__art">Weiterbildung</span><h4>Gebäudetechniker HF</h4><p>Dipl. Gebäudetechniker HF oder Bachelor FH.</p><span class="kr4-stufe__nr" aria-hidden="true">3</span></li>
+              <li class="kr4-stufe kr4-stufe--ziel" style="--i:3"><span class="kr4-stufe__art">Ziel</span><h4>Projektleitung</h4><p>Du verantwortest Planung, Kosten und Termine ganzer Projekte.</p><span class="kr4-stufe__nr" aria-hidden="true">4</span></li>
             </ol>
           </div>
         </div>
@@ -910,6 +918,7 @@
   <script src="../../../assets/js/font-switch.js" defer></script>
   <!-- FOOTER:END -->
 <script src="../../../assets/js/wort-passt.js" defer></script>
+  <script src="../../../assets/js/karriere-wege.js" defer></script>
   <script src="../../../assets/js/lohn-balken.js" defer></script>
 </body>
 </html>

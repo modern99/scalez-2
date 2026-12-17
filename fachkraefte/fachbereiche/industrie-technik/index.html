@@ -468,32 +468,40 @@
       <div class="page-section__inner">
         <h2 id="karriere-titel">Karriere</h2>
         <p class="lede lede--strich">Wie kommst du in Industrie und Technik weiter? Die meisten Karrieren beginnen mit einer technischen Lehre. Danach entscheidest du, ob du an der Anlage arbeiten, Steuerungen bauen oder Maschinen entwickeln willst. Für alle drei Wege gibt es eine passende Weiterbildung.</p>
-        <div class="karriere-wege">
-          <div class="karriere-weg">
-            <h3 class="karriere-weg__titel"><span class="karriere-weg__nr">Weg 1</span>Anlage und Service</h3>
-            <ol class="karriere-weg__schritte">
-              <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Einstieg</span><h4>Polymechaniker EFZ</h4><p>Lehre, 4 Jahre.</p></li>
-              <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Praxis</span><h4>Servicetechniker</h4><p>Montage, Inbetriebnahme und Service beim Kunden.</p></li>
-              <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Weiterbildung</span><h4>Maschinenbautechniker HF</h4><p>Dipl. Maschinenbautechniker HF, berufsbegleitend.</p></li>
-              <li class="karriere-weg__schritt karriere-weg__schritt--ziel"><span class="karriere-weg__stufe">Ziel</span><h4>Leitung Service</h4><p>Du führst Montage oder Service für ganze Anlagen.</p></li>
+        <!-- Karriere neu (17.12.2026, Wunsch Max «stylischer, dass man Bock bekommt»): Die drei Wege lassen sich oben umschalten
+             (karriere-wege.js; ohne JavaScript stehen alle drei untereinander). Jeder Weg ist eine aufsteigende Treppe aus vier Stufen,
+             das Ziel ist die höchste, dunkle Stufe. Inhalte unverändert. -->
+        <div class="kr4" data-kr4>
+          <div class="kr4-tabs" role="tablist" aria-label="Karrierewege">
+            <button class="kr4-tab" type="button" role="tab" id="kr4-tab-1" aria-controls="kr4-weg-1" aria-selected="true"><span class="kr4-tab__nr">Weg 1</span>Anlage und Service</button>
+            <button class="kr4-tab" type="button" role="tab" id="kr4-tab-2" aria-controls="kr4-weg-2" aria-selected="false"><span class="kr4-tab__nr">Weg 2</span>Automation</button>
+            <button class="kr4-tab" type="button" role="tab" id="kr4-tab-3" aria-controls="kr4-weg-3" aria-selected="false"><span class="kr4-tab__nr">Weg 3</span>Konstruktion und Entwicklung</button>
+          </div>
+          <div class="kr4-weg" id="kr4-weg-1" role="tabpanel" aria-labelledby="kr4-tab-1">
+            <h3 class="kr4-weg__titel"><span>Weg 1</span>Anlage und Service</h3>
+            <ol class="kr4-treppe">
+              <li class="kr4-stufe" style="--i:0"><span class="kr4-stufe__art">Einstieg</span><h4>Polymechaniker EFZ</h4><p>Lehre, 4 Jahre.</p><span class="kr4-stufe__nr" aria-hidden="true">1</span></li>
+              <li class="kr4-stufe" style="--i:1"><span class="kr4-stufe__art">Praxis</span><h4>Servicetechniker</h4><p>Montage, Inbetriebnahme und Service beim Kunden.</p><span class="kr4-stufe__nr" aria-hidden="true">2</span></li>
+              <li class="kr4-stufe" style="--i:2"><span class="kr4-stufe__art">Weiterbildung</span><h4>Maschinenbautechniker HF</h4><p>Dipl. Maschinenbautechniker HF, berufsbegleitend.</p><span class="kr4-stufe__nr" aria-hidden="true">3</span></li>
+              <li class="kr4-stufe kr4-stufe--ziel" style="--i:3"><span class="kr4-stufe__art">Ziel</span><h4>Leitung Service</h4><p>Du führst Montage oder Service für ganze Anlagen.</p><span class="kr4-stufe__nr" aria-hidden="true">4</span></li>
             </ol>
           </div>
-          <div class="karriere-weg">
-            <h3 class="karriere-weg__titel"><span class="karriere-weg__nr">Weg 2</span>Automation</h3>
-            <ol class="karriere-weg__schritte">
-              <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Einstieg</span><h4>Automatiker EFZ</h4><p>Lehre, 4 Jahre.</p></li>
-              <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Praxis</span><h4>Steuerungsbau</h4><p>Schaltschränke bauen und SPS programmieren.</p></li>
-              <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Weiterbildung</span><h4>Systemtechniker HF</h4><p>Dipl. Systemtechniker HF oder Elektrotechniker HF.</p></li>
-              <li class="karriere-weg__schritt karriere-weg__schritt--ziel"><span class="karriere-weg__stufe">Ziel</span><h4>Projektleitung Automation</h4><p>Du verantwortest die Automation ganzer Anlagen.</p></li>
+          <div class="kr4-weg" id="kr4-weg-2" role="tabpanel" aria-labelledby="kr4-tab-2">
+            <h3 class="kr4-weg__titel"><span>Weg 2</span>Automation</h3>
+            <ol class="kr4-treppe">
+              <li class="kr4-stufe" style="--i:0"><span class="kr4-stufe__art">Einstieg</span><h4>Automatiker EFZ</h4><p>Lehre, 4 Jahre.</p><span class="kr4-stufe__nr" aria-hidden="true">1</span></li>
+              <li class="kr4-stufe" style="--i:1"><span class="kr4-stufe__art">Praxis</span><h4>Steuerungsbau</h4><p>Schaltschränke bauen und SPS programmieren.</p><span class="kr4-stufe__nr" aria-hidden="true">2</span></li>
+              <li class="kr4-stufe" style="--i:2"><span class="kr4-stufe__art">Weiterbildung</span><h4>Systemtechniker HF</h4><p>Dipl. Systemtechniker HF oder Elektrotechniker HF.</p><span class="kr4-stufe__nr" aria-hidden="true">3</span></li>
+              <li class="kr4-stufe kr4-stufe--ziel" style="--i:3"><span class="kr4-stufe__art">Ziel</span><h4>Projektleitung Automation</h4><p>Du verantwortest die Automation ganzer Anlagen.</p><span class="kr4-stufe__nr" aria-hidden="true">4</span></li>
             </ol>
           </div>
-          <div class="karriere-weg">
-            <h3 class="karriere-weg__titel"><span class="karriere-weg__nr">Weg 3</span>Konstruktion und Entwicklung</h3>
-            <ol class="karriere-weg__schritte">
-              <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Einstieg</span><h4>Konstrukteur EFZ</h4><p>Lehre, 4 Jahre.</p></li>
-              <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Praxis</span><h4>Konstrukteur</h4><p>Du konstruierst eigene Baugruppen im CAD.</p></li>
-              <li class="karriere-weg__schritt"><span class="karriere-weg__stufe">Weiterbildung</span><h4>Studium FH</h4><p>Bachelor FH Maschinentechnik, auch berufsbegleitend.</p></li>
-              <li class="karriere-weg__schritt karriere-weg__schritt--ziel"><span class="karriere-weg__stufe">Ziel</span><h4>Entwicklung</h4><p>Entwicklungsingenieur oder Projektleitung Anlagenbau.</p></li>
+          <div class="kr4-weg" id="kr4-weg-3" role="tabpanel" aria-labelledby="kr4-tab-3">
+            <h3 class="kr4-weg__titel"><span>Weg 3</span>Konstruktion und Entwicklung</h3>
+            <ol class="kr4-treppe">
+              <li class="kr4-stufe" style="--i:0"><span class="kr4-stufe__art">Einstieg</span><h4>Konstrukteur EFZ</h4><p>Lehre, 4 Jahre.</p><span class="kr4-stufe__nr" aria-hidden="true">1</span></li>
+              <li class="kr4-stufe" style="--i:1"><span class="kr4-stufe__art">Praxis</span><h4>Konstrukteur</h4><p>Du konstruierst eigene Baugruppen im CAD.</p><span class="kr4-stufe__nr" aria-hidden="true">2</span></li>
+              <li class="kr4-stufe" style="--i:2"><span class="kr4-stufe__art">Weiterbildung</span><h4>Studium FH</h4><p>Bachelor FH Maschinentechnik, auch berufsbegleitend.</p><span class="kr4-stufe__nr" aria-hidden="true">3</span></li>
+              <li class="kr4-stufe kr4-stufe--ziel" style="--i:3"><span class="kr4-stufe__art">Ziel</span><h4>Entwicklung</h4><p>Entwicklungsingenieur oder Projektleitung Anlagenbau.</p><span class="kr4-stufe__nr" aria-hidden="true">4</span></li>
             </ol>
           </div>
         </div>
@@ -1004,6 +1012,7 @@
   <script src="../../../assets/js/font-switch.js" defer></script>
   <!-- FOOTER:END -->
 <script src="../../../assets/js/wort-passt.js" defer></script>
+  <script src="../../../assets/js/karriere-wege.js" defer></script>
   <script src="../../../assets/js/lohn-balken.js" defer></script>
 </body>
 </html>

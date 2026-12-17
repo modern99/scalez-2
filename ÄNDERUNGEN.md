@@ -1353,3 +1353,31 @@ Die Texte sind unverändert, ausser wo unten genannt. Es gibt keine neuen Farben
 - **Geprüft:**
   - Beide Ablauf-Seiten und alle acht Fachbereich-Seiten auf Desktop und Handy: keine Konsolenfehler, keine fehlenden Bilder, kein Überlauf, keine Kontrastprobleme.
   - Tests 11/11.
+
+### 148. Ablauf Unternehmen, Mindestlohn und Karriere: von Grund auf neu (Wunsch Max «stylischer, dass man Bock bekommt»)
+Die Inhalte sind unverändert, die Gestaltung ist neu. Neue Farben gibt es nicht: Dunkel ist das Schwarz der Website, Orange die Akzentfarbe.
+- **Unternehmen › Ablauf, «Wie arbeitet ein Headhunter im Suchmandat?»**
+  - Oben stehen Titel und eine neue Einleitung: «Neun Schritte in drei Phasen … Mit dem wöchentlichen Reporting wissen Sie immer, wo Ihre Suche steht.»
+  - Links läuft eine Navigation mit allen neun Schritten mit, gegliedert in drei Phasen. Der Schritt, den man gerade liest, wird markiert (`assets/js/ablauf-navi.js`), und ein Klick springt zum Schritt. Darunter steht Max als Ansprechpartner.
+  - Rechts stehen die Schritte als weisse Karten mit grosser oranger Nummer und einer Zeitangabe. Die Zeitangaben stammen aus «Der Ablauf auf einen Blick» weiter oben: Vor dem Start, Woche 1, ab Woche 2, laufend, meist innert 23 Tagen, Monat 1 und 3.
+  - Die drei Phasen heissen «Vorbereiten» (Schritte 1–2), «Suchen und prüfen» (3–5) und «Entscheiden und starten» (6–9).
+  - In Schritt 3 stehen die Kanäle als helle Kacheln. Der letzte Schritt mit Nachbetreuung und Garantie ist dunkel.
+  - Auf dem Handy entfällt die Navigation, und Max steht oben.
+- **Mindestlohn nach Gesamtarbeitsvertrag (alle acht Fachbereichsseiten, Fachkräfte und Unternehmen):**
+  - Der Mindestlohn ist jetzt eine dunkle Karte unter der weissen Marktlohn-Tafel.
+  - Die Beträge stehen gross in Kacheln mit feinen hellen Trennlinien, jeweils mit einem kurzen orangen Strich davor. Die Funktion steht klein darüber.
+  - Die Quellen stehen unten in der Karte. Im Finanzwesen (Unternehmen) zeigt die dunkle Karte nur den Hinweis, dass es keinen GAV gibt.
+- **Fachkräfte › Fachbereiche › Karriere (alle vier):**
+  - Oben ist ein Umschalter für die drei Wege (`assets/js/karriere-wege.js`). Er lässt sich auch mit der Tastatur bedienen (Pfeiltasten).
+  - Der gewählte Weg erscheint als aufsteigende Treppe aus vier Stufen: Einstieg, Praxis, Weiterbildung, Ziel. Jede Stufe steht höher als die vorige, das Ziel ist die höchste, dunkle Stufe. Jede Stufe trägt eine grosse, blasse Nummer.
+  - Beim Umschalten steigen die Stufen nacheinander auf. Wer am Gerät «weniger Bewegung» eingestellt hat, sieht keine Animation.
+  - «Gut zu wissen» steht als drei helle Kacheln darunter.
+  - Ohne JavaScript stehen alle drei Wege untereinander.
+  - Auf dem Handy stehen die Stufen untereinander und rücken leicht nach rechts ein, wie eine Treppe.
+- **Technisch:**
+  - In `design-sand.css` sind Abschnitt 23f (Karriere) und der Mindestlohn-Teil in 23d ersetzt, Abschnitt 81 ist neu.
+  - Die Regeln des Zwischenstands aus Eintrag 147 für den Unternehmensablauf sind entfernt.
+- **Geprüft:**
+  - Beide Ablauf-Seiten und alle acht Fachbereichsseiten auf Desktop und Handy: keine Konsolenfehler, keine fehlenden Bilder, kein Überlauf, keine Kontrastprobleme.
+  - Umschalter (Klick und Tastatur) und Navigation per Testskript geprüft.
+  - Tests 11/11.
